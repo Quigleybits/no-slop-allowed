@@ -178,6 +178,17 @@ DOSSIER_LIST_LIMITS = {
 }
 
 
+def raw_text(value, limit: int = 2000) -> str:
+    """A model answer for the trace when it held no valid JSON: the first 2000 characters, with
+    control, format and surrogate characters removed (new lines and tabs stay)."""
+    text = value if isinstance(value, str) else repr(value)
+    return "".join(
+        c
+        for c in text[: limit * 2]
+        if c in "\n\t" or category(c) not in {"Cc", "Cf", "Cs"}
+    )[:limit]
+
+
 def _dossier_string(value):
     if not isinstance(value, str):
         return ""
@@ -347,9 +358,11 @@ class Run:
                 **(extra or {}),
             }
             t0 = time.time()
+            raw = None  # the model's answer, once the call has come back
             try:
                 res = guard.call(endpoint, args, self.id)
-                data = parse_json(res.get("output", ""))
+                raw = res.get("output", "")
+                data = parse_json(raw)
                 shown = {
                     k: v
                     for k, v in args.items()
@@ -386,7 +399,13 @@ class Run:
                             "tool": endpoint,
                             "arguments": {"model": m},
                             "result": {
-                                "error": f"{type(exc).__name__}: {str(exc)[:300]}"
+                                "error": f"{type(exc).__name__}: {str(exc)[:300]}",
+                                # no valid JSON: keep what the model said, to see why
+                                **(
+                                    {"raw_answer": raw_text(raw)}
+                                    if raw is not None
+                                    else {}
+                                ),
                             },
                         }
                     ],
@@ -525,7 +544,8 @@ class Run:
     def research(self):
         t0 = time.time()
         if not self.research_enabled:
-            safe_step(self.trace,
+            safe_step(
+                self.trace,
                 "research",
                 None,
                 {},
@@ -550,6 +570,8 @@ class Run:
             "web_search_options": dict(guard.WEB_SEARCH_OPTIONS),
         }
         completed = SimpleQueue()
+
+        raw_answer = []  # set by the worker before it puts an "invalid JSON" result
 
         def fetch():
             seconds = deadline - time.monotonic()
@@ -579,6 +601,13 @@ class Run:
                     result = sanitize_dossier(parse_json(output))
                 except (KeyError, TypeError, ValueError, RecursionError):
                     result = (None, [], "invalid JSON")
+                    raw_answer.append(
+                        raw_text(
+                            response.get("output")
+                            if isinstance(response, dict)
+                            else response
+                        )
+                    )
             completed.put(result)
 
         # A slow HTTP request cannot hold the planner, and the worker never writes the trace.
@@ -597,7 +626,10 @@ class Run:
         outputs = {"dossier": dossier, "sources": sources}
         if reason:
             outputs["reason"] = reason
-        safe_step(self.trace, 
+        if reason == "invalid JSON" and raw_answer:
+            outputs["raw_answer"] = raw_answer[0]  # no valid JSON: keep what the model said
+        safe_step(
+            self.trace,
             "research",
             f"{ROUTER} ({guard.WEB_SEARCH_MODEL})",
             {},
