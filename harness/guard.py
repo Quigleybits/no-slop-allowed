@@ -26,7 +26,12 @@ import httpx
 
 CAP_USD = 130.0  # day ceiling for this harness. HARNESS_CAP_USD can only lower it.
 LEDGER = Path(os.environ.get("HARNESS_LEDGER") or ".harness/spend.jsonl").resolve()
-ROUTER_MAX_TOKENS = 8000  # output tokens, reasoning included
+ROUTER_MAX_TOKENS = 16000  # output tokens, reasoning included; only the expand stage asks for more than 8000
+# A router reserve covers one block of 8000 output tokens; a call books it once per block it may use.
+# Check (OpenRouter list prices, 28 Nov 2026): the most expensive text model, Opus 5.5, costs 4 USD per
+# 1M input and 20 USD per 1M output tokens. At most 25k input tokens (ROUTER_MAX_BYTES) and 16000
+# output tokens cost 0.10 + 0.32 = 0.42 USD, under the 1.20 USD booked for 2 blocks of the 0.60 reserve.
+ROUTER_RESERVE_TOKENS = 8000
 ROUTER_MAX_BYTES = 25_000  # prompt + system prompt in UTF-8; a byte-level token is at least one byte, so at most 25k input tokens
 VIDEO_MAX_SECONDS = 60  # total length of the videos in one video-judge call
 MICRO = 1_000_000
@@ -117,7 +122,8 @@ def _router(reserve, models, media_key=None, media_max=0, *, allow_search=False)
                     raise Refused(
                         f"video_urls must be registered videos of at most {VIDEO_MAX_SECONDS} s in total"
                     )
-        return reserve + WEB_SEARCH_RESERVE if search else reserve
+        blocks = -(-mt // ROUTER_RESERVE_TOKENS)  # 1 up to 8000 tokens, 2 up to 16000
+        return reserve * blocks + (WEB_SEARCH_RESERVE if search else 0)
 
     return price
 

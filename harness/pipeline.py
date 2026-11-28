@@ -47,6 +47,8 @@ ROUTER, VISION, WATCH = (
 )
 
 RESEARCH_TIMEOUT = 45.0
+STAGE_MAX_TOKENS = 8000  # output tokens per call, reasoning included
+EXPAND_MAX_TOKENS = 16000  # expand only: 3 full concepts after long reasoning
 RESEARCH = """You are a researcher for a film studio. You get today's date and a brief for a promotional film. Search the web, then report what a creative director must know about this product and brand today.
 
 Do at most 3 searches:
@@ -336,8 +338,10 @@ class Run:
         max_tokens=3500,
         temperature=0.9,
         inputs=None,
+        limit=STAGE_MAX_TOKENS,
     ):
-        """One language-model call through the guard, parsed as JSON. One retry, then the fallback model."""
+        """One language-model call through the guard, parsed as JSON. One retry, then the fallback model.
+        `limit` caps the output tokens, reasoning included: 8000 for every stage, 16000 for expand."""
         last = None
         skip_retry = False
         for attempt, m in enumerate((model, model, FALLBACK)):
@@ -351,7 +355,9 @@ class Run:
                 "system_prompt": system,
                 "prompt": prompt,
                 "max_tokens": min(
-                    guard.ROUTER_MAX_TOKENS, max_tokens + (4000 if thinks else 0)
+                    limit,
+                    guard.ROUTER_MAX_TOKENS,
+                    max_tokens + (4000 if thinks else 0),
                 ),
                 "temperature": temperature if attempt == 0 else 0.4,
                 **({"reasoning": True} if thinks else {}),
@@ -627,7 +633,9 @@ class Run:
         if reason:
             outputs["reason"] = reason
         if reason == "invalid JSON" and raw_answer:
-            outputs["raw_answer"] = raw_answer[0]  # no valid JSON: keep what the model said
+            outputs["raw_answer"] = raw_answer[
+                0
+            ]  # no valid JSON: keep what the model said
         safe_step(
             self.trace,
             "research",
@@ -728,7 +736,8 @@ class Run:
             PLANNER,
             EXPAND_SYSTEM + ("\n\n" + experts.expand_add(routed) if routed else ""),
             f"{context}\n\nIdeas to expand:\n{json.dumps(keep, indent=1, ensure_ascii=False)}",
-            max_tokens=4000,
+            max_tokens=12000,  # 3 full concepts; at 8000 with reasoning on, Opus gave no JSON on the v3 prompts
+            limit=EXPAND_MAX_TOKENS,
         )
         concepts = [
             c
