@@ -40,11 +40,11 @@ FALLBACK = "google/gemini-2.5-flash"
 IMAGE = guard.IMAGE
 IMAGE_EDIT = guard.IMAGE_EDIT
 REF_FRAME_PROMPT = (
+    "Do not copy the reference's composition, setting or camera position. "
     "Make a new image for a different shot of the same film. "
     "From the reference image keep only the look: the same character or product "
     "(same shape, features, material, colour and scale), the same visual medium, "
     "palette and lighting. "
-    "Do not copy the reference's composition, setting or camera position. "
     "New shot: {key_frame}. Style: {style}. "
     "16:9 frame that fills the whole image, no text, no watermark."
 )
@@ -66,6 +66,7 @@ Do at most 3 searches:
 1. The product or brand page from the link in the brief: what the product is, what it is made of, how it looks and sounds.
 2. What is new: launches, campaigns, collaborations and news about this brand from the last 12 months.
 3. What is happening now in the world of the people who buy it: current formats, visual trends, jokes and cultural moments, and what ads in this category usually show.
+For new, prefer what a camera can show: a launch, a new colour, a collaboration, a campaign, an event. Leave out bug fixes and maintenance updates. Use the third search for culture_now.
 
 Report only what the pages say. Do not guess a specification, a price or a claim. If the pages do not answer a field, leave its list empty. Prefer facts that a camera or a microphone can capture: materials, shapes, colours, sounds, rituals of use. Give a date for every item in "new" and "culture_now", and leave out anything older than 12 months.
 
