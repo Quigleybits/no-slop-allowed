@@ -176,13 +176,23 @@ class Run:
     ):
         """One language-model call through the guard, parsed as JSON. One retry, then the fallback model."""
         last = None
+        skip_retry = False
         for attempt, m in enumerate((model, model, FALLBACK)):
+            if attempt == 1 and skip_retry:
+                continue  # a request error repeats on the same model: go to the fallback
+            thinks = m in (
+                PLANNER,
+                JUDGE,
+            )  # these models need reasoning on; it shares max_tokens
             args = {
                 "model": m,
                 "system_prompt": system,
                 "prompt": prompt,
-                "max_tokens": max_tokens,
+                "max_tokens": min(
+                    guard.ROUTER_MAX_TOKENS, max_tokens + (4000 if thinks else 0)
+                ),
                 "temperature": temperature if attempt == 0 else 0.4,
+                **({"reasoning": True} if thinks else {}),
                 **(extra or {}),
             }
             t0 = time.time()
@@ -214,6 +224,7 @@ class Run:
                 raise
             except Exception as exc:  # model or parse error: retry, then fall back
                 last = exc
+                skip_retry = "HTTP 4" in str(exc)
                 self.trace.step(
                     f"{name} (failed attempt)",
                     f"{endpoint} ({m})",

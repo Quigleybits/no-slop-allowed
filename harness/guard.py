@@ -24,7 +24,7 @@ import httpx
 
 CAP_USD = 100.0  # day ceiling for this harness. HARNESS_CAP_USD can only lower it.
 LEDGER = Path(os.environ.get("HARNESS_LEDGER") or ".harness/spend.jsonl").resolve()
-ROUTER_MAX_TOKENS = 4000
+ROUTER_MAX_TOKENS = 8000  # output tokens, reasoning included
 ROUTER_MAX_BYTES = 25_000  # prompt + system prompt in UTF-8; a byte-level token is at least one byte, so at most 25k input tokens
 VIDEO_MAX_SECONDS = 60  # total length of the videos in one video-judge call
 MICRO = 1_000_000
@@ -54,7 +54,7 @@ def _only(a, allowed, endpoint):
 
 
 def _router(reserve, models, media_key=None, media_max=0):
-    allowed = {"model", "prompt", "system_prompt", "max_tokens", "temperature"} | (
+    allowed = {"model", "prompt", "system_prompt", "max_tokens", "temperature", "reasoning"} | (
         {media_key} if media_key else set()
     )
 
@@ -65,6 +65,8 @@ def _router(reserve, models, media_key=None, media_max=0):
             raise Refused(
                 f"router calls need max_tokens between 1 and {ROUTER_MAX_TOKENS}"
             )
+        if type(a.get("reasoning", False)) is not bool:
+            raise Refused("reasoning must be true or false")
         if a.get("model") not in models:
             raise Refused("router model not on the allowlist")
         size = len(str(a.get("prompt", "")).encode("utf-8")) + len(
@@ -144,7 +146,7 @@ def _lyria(a):
 
 
 PRICES = {
-    "openrouter/router": _router(0.40, TEXT_MODELS),
+    "openrouter/router": _router(0.60, TEXT_MODELS),
     "openrouter/router/vision": _router(0.20, MEDIA_MODELS, "image_urls", 2),
     "openrouter/router/video": _router(0.40, MEDIA_MODELS, "video_urls", 2),
     "fal-ai/nano-banana-pro": _nano_banana,

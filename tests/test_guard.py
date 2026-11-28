@@ -56,7 +56,7 @@ class GuardTest(unittest.TestCase):
             with self.assertRaises(self.g.Refused):
                 self.g.admit("openrouter/router", bad, "t")
         self.assertAlmostEqual(
-            self.g.admit("openrouter/router", {"model": "anthropic/claude-opus-5.5", "max_tokens": 2000}, "t"), 0.40
+            self.g.admit("openrouter/router", {"model": "anthropic/claude-opus-5.5", "max_tokens": 2000}, "t"), 0.60
         )
 
     def test_nano_banana_limits(self):
@@ -107,11 +107,11 @@ class GuardTest(unittest.TestCase):
 
     def test_router_models_chars_and_media(self):
         ok = {"model": "openai/gpt-6-sol", "prompt": "x", "max_tokens": 100}
-        self.assertAlmostEqual(self.g.admit("openrouter/router", ok, "t"), 0.40)
+        self.assertAlmostEqual(self.g.admit("openrouter/router", ok, "t"), 0.60)
         for bad in (
             {**ok, "model": "some/expensive-model"},
             {**ok, "prompt": "x" * 50_000},
-            {**ok, "reasoning": True},
+            {**ok, "reasoning": "yes"},
             {**ok, "max_tokens": True},
         ):
             with self.assertRaises(self.g.Refused):
