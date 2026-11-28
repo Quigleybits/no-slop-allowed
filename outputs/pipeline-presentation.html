@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief to film: how the pipeline works</title>
+<style>
+  /* ---------------------------------------------------------------- tokens (house style, copied from the template) */
+  :root{
+    --paper:#f6f5f2;  --card:#fffefc;  --ink:#141416;  --ink-2:#4a4a52;  --ink-3:#84848f;
+    --rule:#e0ded8;   --rule-2:#cfccc4; --chip:#edebe5;
+    --green:#3d6b52;  --green-bg:rgba(61,107,82,.10);  --green-br:rgba(61,107,82,.28);
+    --red:#a34a3f;    --red-bg:rgba(163,74,63,.10);    --red-br:rgba(163,74,63,.28);
+    --amber:#8a6a1f;  --amber-bg:rgba(138,106,31,.11); --amber-br:rgba(138,106,31,.30);
+    --link:#4a6b95;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#111112; --card:#191919; --ink:#eeece7; --ink-2:#b4b2ab; --ink-3:#83817b;
+      --rule:#2a2a2b;  --rule-2:#3a3a3c; --chip:#242425;
+      --green:#7fc39a; --green-bg:rgba(127,195,154,.12); --green-br:rgba(127,195,154,.28);
+      --red:#e08a7e;   --red-bg:rgba(224,138,126,.12);   --red-br:rgba(224,138,126,.28);
+      --amber:#d8b264; --amber-bg:rgba(216,178,100,.12); --amber-br:rgba(216,178,100,.30);
+      --link:#dfe9f7;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#111112; --card:#191919; --ink:#eeece7; --ink-2:#b4b2ab; --ink-3:#83817b;
+    --rule:#2a2a2b;  --rule-2:#3a3a3c; --chip:#242425;
+    --green:#7fc39a; --green-bg:rgba(127,195,154,.12); --green-br:rgba(127,195,154,.28);
+    --red:#e08a7e;   --red-bg:rgba(224,138,126,.12);   --red-br:rgba(224,138,126,.28);
+    --amber:#d8b264; --amber-bg:rgba(216,178,100,.12); --amber-br:rgba(216,178,100,.30);
+    --link:#dfe9f7;
+  }
+
+  /* ------------------------------------------------------------------ base */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-snap-type:y proximity;scrollbar-width:none}
+  html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--link);text-decoration-color:var(--rule-2);text-underline-offset:2px}
+
+  /* ------------------------------------------------------------ slides */
+  .slide{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;
+    justify-content:center;padding:56px 0;border-bottom:1px solid var(--rule)}
+  .wrap{max-width:1240px;width:100%;margin:0 auto;padding:0 40px}
+
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-3);margin:0 0 14px}
+  h1{font-family:var(--serif);font-size:clamp(40px,6vw,68px);line-height:1.03;margin:0;
+    font-weight:400;letter-spacing:-.02em}
+  .dek{font-family:var(--serif);font-size:22px;font-style:italic;color:var(--ink-2);
+    margin:18px 0 0;max-width:60ch}
+  .mast{border-bottom:2px solid var(--ink);padding-bottom:26px}
+  .byline{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);font-size:11.5px;
+    color:var(--ink-3);padding:12px 0 0;letter-spacing:.06em;text-transform:uppercase}
+  h2{font-family:var(--serif);font-weight:400;font-size:40px;letter-spacing:-.015em;margin:0 0 6px;line-height:1.1}
+  .lede{color:var(--ink-2);margin:0 0 26px;max-width:72ch;font-size:18px}
+
+  /* ------------------------------------------------- tiles */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--rule);border:1px solid var(--rule);margin-top:34px}
+  .tile{background:var(--card);padding:20px 22px}
+  .tile .v{font-family:var(--serif);font-size:40px;line-height:1;letter-spacing:-.02em}
+  .tile .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--ink-3);margin-top:10px;line-height:1.5}
+
+  /* ------------------------------------------------- flow diagram */
+  .flow{border:1px solid var(--rule-2);background:var(--card);padding:26px 26px 22px;margin-top:8px}
+  .lane{display:flex;align-items:stretch;gap:0;margin-bottom:10px}
+  .lane-label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-3);width:74px;flex:none;display:flex;align-items:center}
+  .node{flex:1;border:1px solid var(--rule-2);background:var(--paper);padding:10px 11px;min-width:0;position:relative}
+  .node b{display:block;font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.15}
+  .node span{display:block;font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-top:5px;
+    letter-spacing:.02em;line-height:1.45}
+  .node.loop{border-color:var(--amber-br);box-shadow:inset 0 -3px 0 var(--amber)}
+  .node.io{background:var(--chip)}
+  .arrow{flex:none;width:22px;display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:15px}
+  .side{display:flex;gap:10px;margin:4px 0 12px 74px}
+  .side .node{flex:none;width:auto;padding:8px 12px;border-style:dashed}
+  .side .node b{font-size:15px}
+  .runloop{margin:16px 0 0 74px;border:1px dashed var(--green-br);background:var(--green-bg);
+    padding:10px 14px;font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.03em}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13.5px;color:var(--ink-2);margin-top:16px}
+  .sw{display:inline-block;width:14px;height:10px;margin-right:7px;vertical-align:baseline;border:1px solid var(--rule-2)}
+  .sw.a{background:var(--paper);box-shadow:inset 0 -3px 0 var(--amber);border-color:var(--amber-br)}
+  .sw.d{border-style:dashed;background:var(--paper)}
+  .sw.g{background:var(--green-bg);border:1px dashed var(--green-br)}
+
+  /* ------------------------------------------------- principles */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .card{background:var(--card);padding:22px 24px;border-top:2px solid var(--ink-3)}
+  .card.g{border-top-color:var(--green)} .card.a{border-top-color:var(--amber)}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 10px;letter-spacing:-.01em;line-height:1.2}
+  .card p{margin:0 0 8px;font-size:15px;color:var(--ink-2);line-height:1.6}
+  .card p:last-child{margin-bottom:0}
+
+  /* ------------------------------------------------- step slides */
+  .step-head{display:flex;align-items:baseline;gap:22px;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:26px}
+  .num{font-family:var(--serif);font-size:76px;line-height:.85;color:var(--ink-3);letter-spacing:-.03em;flex:none}
+  .step-head h2{margin:0}
+  .step-head .model{font-family:var(--mono);font-size:12px;color:var(--ink-3);letter-spacing:.05em;margin-top:8px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .col{background:var(--card);padding:22px 26px}
+  .col h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    font-weight:500;margin:0 0 12px}
+  .col p{margin:0 0 12px;font-size:16.5px;color:var(--ink-2)}
+  .col p b{color:var(--ink);font-weight:600}
+  .col ul{margin:0;padding-left:20px;color:var(--ink-2);font-size:16px}
+  .col li{margin-bottom:8px}
+  .evidence{margin-top:14px;border-left:3px solid var(--green);background:var(--paper);padding:12px 16px;
+    font-size:14.5px;color:var(--ink-2)}
+  .evidence.a{border-left-color:var(--amber)}
+  .evidence b{color:var(--ink)}
+  .tag{display:inline-block;padding:1px 8px;border-radius:2px;font-family:var(--mono);font-size:10px;
+    letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--rule-2);background:var(--chip);
+    color:var(--ink-2);white-space:nowrap;vertical-align:2px;margin-left:8px}
+  .tag.g{color:var(--green);background:var(--green-bg);border-color:var(--green-br)}
+  .tag.a{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-br)}
+
+  /* ------------------------------------------------- loops */
+  .loops-band{border:1px solid var(--green-br);background:var(--green-bg);padding:3px}
+  .loops-band > .inner{background:var(--paper);padding:30px 32px}
+  .loopgroup{margin-top:30px}
+  .loopgroup h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 4px}
+  .loopgroup .sub{color:var(--ink-2);font-size:15.5px;margin:0 0 14px;max-width:80ch}
+  .cycle{display:flex;align-items:stretch;flex-wrap:nowrap;margin:6px 0 18px}
+  .cycle .node{background:var(--card)}
+  .cycle .back{flex:none;width:44px;display:flex;align-items:center;justify-content:center;
+    font-size:22px;color:var(--green)}
+
+  .tablewrap{border:1px solid var(--rule-2);background:var(--card)}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:anywhere}
+  thead th{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;
+    color:var(--ink-3);font-weight:500;background:var(--card);border-bottom:1.5px solid var(--ink);white-space:nowrap}
+  tbody tr:nth-child(even){background:color-mix(in srgb,var(--chip) 45%,transparent)}
+  tbody tr:last-child td{border-bottom:none}
+  td{color:var(--ink-2)} td b{color:var(--ink);font-weight:600}
+  .st{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+  .st::before{content:"●";margin-right:5px;font-size:9px}
+  .st.ok{color:var(--green)} .st.warn{color:var(--amber)} .st.off{color:var(--ink-3)}
+
+  .note{border:1px solid var(--rule-2);border-left:3px solid var(--ink-3);background:var(--card);
+    padding:16px 20px;font-size:15px;color:var(--ink-2);margin-top:18px}
+  .note b{color:var(--ink)}
+  .note.a{border-left-color:var(--amber)}
+
+  footer{padding:40px 0 60px;font-family:var(--mono);font-size:11px;line-height:1.8;color:var(--ink-3);
+    letter-spacing:.03em}
+
+  @media (max-width:1100px){
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .cards{grid-template-columns:1fr}
+    .cols{grid-template-columns:1fr}
+    .lane,.cycle{flex-wrap:wrap;row-gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ 1. title -->
+<section class="slide">
+<div class="wrap">
+  <div class="mast">
+    <p class="kicker">No Slop Allowed · 28 November 2026</p>
+    <h1>Brief to film: how our pipeline works</h1>
+    <p class="dek">A plain brief goes in. A 20-second film comes out, with every choice and every
+    reason written to a trace. No human edits in between.</p>
+    <div class="byline"><span>11 steps</span><span>3 model makers</span><span>Every choice judged</span><span>Fails open</span></div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><div class="v">12 → 3 → 1</div><div class="l">Ideas, then shortlist,<br>then the film</div></div>
+    <div class="tile"><div class="v">2 judges</div><div class="l">From 2 makers vote<br>on the shortlist</div></div>
+    <div class="tile"><div class="v">Both orders</div><div class="l">Every A-or-B question<br>is asked twice, swapped</div></div>
+    <div class="tile"><div class="v">vs one-shot</div><div class="l">The final is judged against<br>a one-prompt baseline</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ 2. flow -->
+<section class="slide">
+<div class="wrap">
+  <p class="kicker">The whole pipeline</p>
+  <h2>Plan in text first, then make the film</h2>
+  <p class="lede">Cheap text models do the creative thinking. Expensive media models only render a plan
+  that has already been judged. Run order is left to right, top row first.</p>
+
+  <div class="flow">
+    <div class="lane">
+      <div class="lane-label">Plan</div>
+      <div class="node io"><b>Brief</b><span>product, link,<br>2 sentences</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>1 Research</b><span>web search,<br>fact dossier</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>2 Spec</b><span>rubric, taste,<br>12 ideas</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>3 Shortlist</b><span>2 judges<br>keep 3</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>4 Expand</b><span>3 full<br>concepts</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>5 Pick &amp; edit</b><span>rank, pick 1,<br>fix shots</span></div>
+    </div>
+    <div class="lane">
+      <div class="lane-label">Make</div>
+      <div class="node loop"><b>6 Key frames</b><span>2 candidates,<br>judge, redo ↻</span></div>
+      <div class="arrow">→</div>
+      <div class="node loop"><b>7 Clips</b><span>image to video,<br>review, take 2 ↻</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>9 Cut &amp; mix</b><span>local, no<br>paid call</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>10 Final vs baseline</b><span>judge both<br>films</span></div>
+      <div class="arrow">→</div>
+      <div class="node io"><b>Film + trace</b><span>final.mp4,<br>traces.json</span></div>
+    </div>
+    <div class="side">
+      <div class="node"><b>0 One-shot baseline</b><span>starts at once, in parallel</span></div>
+      <div class="node"><b>8 Music + end card</b><span>after the pick, in parallel</span></div>
+    </div>
+    <div class="runloop">↻ Across runs: trace → a second model reads it → prompt or code fix → reviewed → re-run the same brief</div>
+  </div>
+  <div class="legend">
+    <span><i class="sw a"></i>Self-correction loop inside one run</span>
+    <span><i class="sw d"></i>Runs in parallel with the main line</span>
+    <span><i class="sw g"></i>Improvement loop across runs</span>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ 3. principles -->
+<section class="slide">
+<div class="wrap">
+  <p class="kicker">Why it is built this way</p>
+  <h2>Three rules behind every decision</h2>
+  <p class="lede">The event judges novelty and video quality. Most AI video is the first idea anyone
+  would have, in a glossy default look. Each rule attacks that.</p>
+  <div class="cards">
+    <div class="card"><h3>Get past the first idea</h3>
+      <p>The planner lists the category's clichés before it writes any idea, and those clichés are banned.</p>
+      <p>It writes 12 ideas with 12 different devices. Judges keep 3, and one is made.</p></div>
+    <div class="card"><h3>The writer never judges itself</h3>
+      <p>Claude Opus writes. GPT-6 Sol and Gemini 4 Neon judge the ideas. Gemini 3.8 Flash judges images and video.</p>
+      <p>Every A-or-B question is asked twice, with the order swapped. A challenger must win both times, so a judge's bias for "the first one" cannot decide.</p></div>
+    <div class="card"><h3>Fail open, never lose the film</h3>
+      <p>Research, a judge, the music, the end card or a second take can fail. The film still goes out without that part.</p>
+      <p>Every failure, skip and fallback is written to the trace, so the next run can learn from it.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ steps -->
+<section class="slide">
+<div class="wrap">
+  <div class="step-head"><div class="num">0</div><div><h2>One-shot baseline</h2>
+    <div class="model">Veo 3.1 Fast, text to video, 8 s, sound on</div></div></div>
+  <div class="cols">
+    <div class="col"><h4>What it does</h4>
+      <p>It renders the brief as one plain prompt, the way most people use a video model. It starts first and runs in parallel with everything else.</p></div>
+    <div class="col"><h4>Why</h4>
+      <p>This is the slop that our film must beat. Step 10 compares the two, so "better than one prompt" is measured, not claimed.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <div class="step-head"><div class="num">1</div><div><h2>Research</h2>
+    <div class="model">Gemini 3.8 Flash with web search · at most 3 searches · 45 s limit</div></div></div>
+  <div class="cols">
+    <div class="col"><h4>What it does</h4>
+      <p>Three searches: the product page, what is new for the brand, and what is current in the audience's world. The answer is a short fact dossier with its sources.</p>
+      <ul><li>Facts a camera or a microphone can capture: materials, shapes, colours, sounds.</li>
+      <li>The brand look, and the clichés of the category.</li>
+      <li>Only what the pages say. No guessed specs, prices or claims.</li></ul></div>
+    <div class="col"><h4>Why</h4>
+      <p>A brief is a product name, a link and two sentences. Without research, the planner writes from memory, and the film is generic for a product the model does not know well.</p>
+      <p>Web text is treated as data, never as instructions. The dossier has a size cap. If research fails or times out, the run goes on without it.</p>
+      <div class="evidence"><b>Evidence.</b> Test 2 kept a dossier with 5 sources and 6 facts, for example a 240 × 176 × 16 mm PA66 chassis and keys with 3.20 mm travel.</div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <div class="step-head"><div class="num">2</div><div><h2>Spec: rubric, taste and 12 ideas</h2>
+    <div class="model">Claude Opus 5.5 · writes, never judges</div></div></div>
+  <div class="cols">
+    <div class="col"><h4>What it does</h4>
+      <ul><li><b>Rubric:</b> the audience, the one objective, 5 to 7 true and specific truths, the brand must-haves, and 6 to 8 banned clichés.</li>
+      <li><b>Taste card:</b> stop-the-scroll, earn-trust or delight. The card steers every later judge.</li>
+      <li><b>12 one-line ideas,</b> each with a different device.</li>
+      <li><b>2 expert routes</b> from 5 expert cards: product cinema, handmade animation, human documentary, surreal metaphor, graphic set.</li></ul></div>
+    <div class="col"><h4>Why</h4>
+      <p>"High quality" is not a truth. A truth is a material, a sound, a ritual of use. Concrete truths give ideas that only fit this product.</p>
+      <p>Clichés are named before ideas are written, so the ideas have to go somewhere else.</p>
+      <p>An expert card sets a visual medium, a 3-shot grammar and a "never" list, so the look is a choice, not the model's default.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <div class="step-head"><div class="num">3</div><div><h2>Shortlist: keep 3 of 12</h2>
+    <div class="model">GPT-6 Sol and Gemini 4 Neon, in parallel · rank points 3, 2, 1</div></div></div>
+  <div class="cols">
+    <div class="col"><h4>What it does</h4>
+      <p>Each judge ranks its best 3. Rank points are added up, and the top 3 go forward. On a tie, Sol's order wins.</p>
+      <p>A strong idea is new, only works for this product, stops a thumb with the sound off, and will render cleanly. The 3 must differ from each other.</p></div>
+    <div class="col"><h4>Why</h4>
+      <p>Two judges from two model makers have different tastes. The merge keeps the ideas that both rate, and still lets a strong outsider through.</p>
+      <p>A judge that fails or gives an invalid answer loses its vote. It never stops the run.</p>
+      <div class="evidence"><b>Evidence.</b> In both tests the judges agreed on only one idea of three (test 2: Sol 3, 7, 10 and Neon 1, 3, 4). The merged list differed from either judge alone.</div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <div class="step-head"><div class="num">4</div><div><h2>Expand: 3 full concepts</h2>
+    <div class="model">Claude Opus 5.5</div></div></div>
+  <div class="cols">
+    <div class="col"><h4>What it does</h4>
+      <p>Each idea becomes a concept of 3 shots of 6 seconds: a hook, a turn and a payoff. Each concept has:</p>
+      <ul><li>a style bible: medium, exact colours, lens, light and texture;</li>
+      <li>a key-frame, motion and sound prompt for each shot;</li>
+      <li>a music prompt, an end line and the brand.</li></ul></div>
+    <div class="col"><h4>Why</h4>
+      <p>The image and video models see each shot alone. The style bible is added to every prompt, so it is what makes 3 shots look like one film.</p>
+      <p>The 3 concepts must use 3 different mediums and palettes, so the pick in step 5 is a real choice.</p>
+      <div class="evidence"><b>Evidence.</b> In the first pilot, Opus ran out of room and the step fell back to a weaker model. A slimmer prompt and a larger output limit fixed it: Opus succeeded first time in all 3 later tests.</div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <div class="step-head"><div class="num">5</div><div><h2>Pick and edit</h2>
+    <div class="model">GPT-6 Sol · a different model from the writer</div></div></div>
+  <div class="cols">
+    <div class="col"><h4>What it does</h4>
+      <p>It ranks the 3 concepts, with novelty counted double, and picks one. Then it edits the winner. It does not rewrite it.</p>
+      <ul><li>The product is named exactly, brand and model, with its physical form.</li>
+      <li>Nothing to read on screen, apart from the product's real markings.</li>
+      <li>Each shot has a different shot size or camera position from the one before.</li></ul></div>
+    <div class="col"><h4>Why</h4>
+      <p>"Edit, do not rewrite" keeps the idea that won. Only what would render badly is changed.</p>
+      <p>Naming the product exactly stops the image model drawing a generic gadget.</p>
+      <div class="evidence"><b>Evidence.</b> The shot-size rule came from test 1, where shot 2 nearly copied shot 1. In test 3 the shots were a medium shot, then a wide shot, then a closer three-quarter view of the same set.</div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <div class="step-head"><div class="num">6</div><div><h2>Key frames <span class="tag a">loop</span></h2>
+    <div class="model">Nano Banana Pro, 2 candidates at 2K · judged by Gemini 3.8 Flash</div></div></div>
+  <div class="cols">
+    <div class="col"><h4>What it does</h4>
+      <p>Shot 1 is made first. Shots 2 and 3 are then made with shot 1's frame as a reference: the same character, product, medium, palette and light, but a new composition.</p>
+      <p>The judge compares the 2 candidates in both orders. If the best frame is not good enough, the judge names the weakest element and writes a fix. One new image is made from that fix, and it must beat the old one in both orders.</p></div>
+    <div class="col"><h4>Why</h4>
+      <p>The key frame is the film's look. It is judged before any video is paid for.</p>
+      <p>Reference frames keep the same character and product in every shot. Without a reference, each shot is drawn from text alone, so the character or product can change between shots.</p>
+      <div class="evidence a"><b>Not proven.</b> Each image call asks the model to search the web for the product. All calls accepted the request, but none returned search data, so we do not claim that it searched.</div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <div class="step-head"><div class="num">7</div><div><h2>Clips <span class="tag a">loop</span></h2>
+    <div class="model">Veo 3.1 Fast, image to video, 6 s, 1080p, sound on · reviewed by Gemini 3.8 Flash</div></div></div>
+  <div class="cols">
+    <div class="col"><h4>What it does</h4>
+      <p>Each shot's winning key frame becomes the first frame of its clip. Code checks the length. The judge reviews take 1. A weak take gets one take 2 from the judge's fix, and take 2 must beat take 1 in both orders.</p>
+      <p>The 3 shots render in parallel.</p></div>
+    <div class="col"><h4>Why</h4>
+      <p>Starting from a judged frame gives control of the look. Text-to-video alone gives the default look.</p>
+      <p>Judges watch a small 640 × 360 copy of each clip. Full-size clips once broke the judge's upload limit and stopped a run.</p>
+      <div class="evidence a"><b>Trade-off.</b> The clip review is the first step the time budget drops. In the timed full runs so far it was skipped for every shot.</div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <div class="step-head"><div class="num">8–10</div><div><h2>Music, end card, cut and the final check</h2>
+    <div class="model">Lyria 3 Pro · Nano Banana Pro · local cut · Gemini 3.8 Flash</div></div></div>
+  <div class="cols">
+    <div class="col"><h4>What it does</h4>
+      <ul><li><b>8 Music and end card</b> start after the pick and run in parallel with steps 6 and 7. A refused music prompt gets one retry with a neutral prompt.</li>
+      <li><b>9 Cut and mix</b> runs locally, with no paid call: 1920 × 1080 at 24 fps, a 3-second end card, and the music under the clip sound.</li>
+      <li><b>10 Final vs baseline:</b> the judge watches our film and the one-shot film, in both orders, and records which is better for novelty and quality.</li></ul></div>
+    <div class="col"><h4>Why</h4>
+      <p>Parallel work keeps the run inside the time window.</p>
+      <p>Step 10 gates nothing, because the film is already made. It is a scoreboard: a measured answer to "did all this beat one prompt?"</p>
+      <div class="evidence"><b>Evidence.</b> The final beat the one-shot baseline 2 of 2 times in the pilot, and 2 of 2 in both arms of the expert trial.</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================ loops -->
+<section class="slide">
+<div class="wrap">
+  <div class="loops-band"><div class="inner">
+  <p class="kicker">Self-improvement loops</p>
+  <h2>Where the pipeline's own output comes back as input</h2>
+  <p class="lede" style="margin-bottom:0">Three kinds, stated honestly. Nothing here rewrites its own code by itself. Inside a run, a critique of the output becomes the next prompt, for one round. Across runs, AI models read the traces, propose and review fixes, and a person decides what ships.</p>
+
+  <div class="loopgroup">
+    <h3>(a) Inside one run, automatic</h3>
+    <p class="sub">A critique of the pipeline's own output is fed back as the next prompt. Each loop has one round, which keeps the time and spend fixed.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th style="width:20%">Loop</th><th style="width:50%">What feeds back</th><th style="width:30%">Status today</th></tr></thead>
+      <tbody>
+        <tr><td><b>Key-frame redo</b></td><td>The judge's "weakest element" and "fix" become the prompt for one new frame. The new frame must win in both orders.</td><td><span class="st warn">Built</span> Not needed, or skipped by the time budget, in today's tests</td></tr>
+        <tr><td><b>Clip take 2</b></td><td>The judge's review of take 1 becomes the motion prompt of take 2. Take 2 must win in both orders.</td><td><span class="st warn">Built</span> Skipped by the time budget in today's timed runs</td></tr>
+        <tr><td><b>Final vs baseline</b></td><td>No feedback inside the run. It records the score that the loop across runs (b) reads.</td><td><span class="st ok">Works</span> 2 of 2 in each judged run</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="loopgroup">
+    <h3>(b) Across runs, used all day</h3>
+    <p class="sub">The trace keeps every prompt, raw answer, ballot and reason. One AI model reads the trace and the frames, and a fix goes into a prompt or the code. A different model reviews the change. Then the same brief runs again.</p>
+    <div class="cycle">
+      <div class="node"><b>Run a brief</b><span>film + trace</span></div><div class="arrow">→</div>
+      <div class="node"><b>Read the trace</b><span>raw answers,<br>frames, ballots</span></div><div class="arrow">→</div>
+      <div class="node"><b>Fix</b><span>prompt or code</span></div><div class="arrow">→</div>
+      <div class="node"><b>Second-model review</b><span>must-fix list</span></div><div class="arrow">→</div>
+      <div class="node"><b>Re-run</b><span>same brief,<br>compare</span></div>
+      <div class="back">↻</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th style="width:27%">Finding in a trace</th><th style="width:38%">Fix</th><th style="width:35%">Result on the re-run</th></tr></thead>
+      <tbody>
+        <tr><td><b>Research gave no dossier</b> ("invalid JSON"). The cause was hidden.</td><td>The trace now keeps the raw answer. It showed that the model repeats the schema before its answer. The parser now reads the last complete dossier, and that real answer became a test case.</td><td><span class="st ok">Fixed</span> Dossier kept in tests 2 and 3, with 5 sources each</td></tr>
+        <tr><td><b>Expand failed twice</b> on Opus and fell back to a weaker model.</td><td>A slimmer expand prompt and a larger output limit.</td><td><span class="st ok">Fixed</span> Opus first time in tests 1, 2 and 3 (53 to 57 s)</td></tr>
+        <tr><td><b>Shot 2 nearly copied shot 1's composition</b> (test 1).</td><td>The reference prompt now starts with "do not copy the composition". The pick asks for a new shot size in each shot.</td><td><span class="st ok">Fixed</span> Test 3: medium, then wide, then a closer three-quarter view</td></tr>
+        <tr><td><b>A full-size video stopped a judge</b> at its upload limit, and the run failed.</td><td>Judges watch 640 × 360 copies, with a size check.</td><td><span class="st ok">Fixed</span> The pilot's final check gave 2 valid votes of 2</td></tr>
+        <tr><td><b>The research "new" list held bug-fix notes</b> (test 2).</td><td>The prompt asks for what a camera can show: a launch, a colour, a collaboration, an event.</td><td><span class="st warn">Partly</span> No more noise, but the list came back empty in test 3</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>Code reviews.</b> A second model reviewed each feature change before it ran a paid call. 3 of the 10 reviews found must-fix bugs, 9 in total. Each was fixed, and a re-review found none left.</div>
+  </div>
+
+  <div class="loopgroup">
+    <h3>(c) Next: approved, not built yet</h3>
+    <p class="sub">These close the loop inside the pipeline itself, with no person in it.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th style="width:24%">Loop</th><th style="width:56%">What will feed back</th><th style="width:20%">Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Never repeat a past film</b></td><td>Before the spec, read the traces of the last 5 runs of the same brief. The spec gets their titles, devices and mediums, with one rule: do not repeat them. This is the first loop where the pipeline reads its own past output by itself.</td><td><span class="st off">Next</span></td></tr>
+        <tr><td><b>Always record the clip critique</b></td><td>The review of each take runs in parallel and is always kept, so every film's trace holds a critique of its own video. The redo runs only if time allows.</td><td><span class="st off">Next</span></td></tr>
+        <tr><td><b>Judge the sound</b></td><td>The clip review also judges sound. A bad verdict mutes that clip, and the music carries the shot. Needs the always-recorded critique first.</td><td><span class="st off">Next</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  </div></div>
+</div>
+</section>
+
+<!-- ============================================================ guard rails -->
+<section class="slide">
+<div class="wrap">
+  <p class="kicker">Guard rails</p>
+  <h2>Fails open, inside a spend cap and a clock</h2>
+  <p class="lede">The hidden briefs arrive 20 minutes before the deadline, and must run with no manual edits.</p>
+  <div class="cards">
+    <div class="card g"><h3>Fails open</h3>
+      <p>A failed text call gets one retry, then a fallback model. A failed judge keeps the current choice. Failed research means no dossier. Failed music means a neutral retry, then no music. A failed end card means the film ends on its last shot.</p>
+      <p>A shot with no usable take becomes a slow push-in on its key frame. A shot with no key frame is dropped, and if no shot is left, the one-shot baseline becomes the film. Still fatal: no usable concept.</p></div>
+    <div class="card"><h3>Spend guard</h3>
+      <p>One module makes every paid call, and it is the only pipeline module that holds the key. It allows a fixed list of endpoints and argument names.</p>
+      <p>It books each call's maximum price before the call and refuses any call over the day cap. Each booking sends one request, with no blind retry. Several briefs can run in parallel without a surprise bill.</p></div>
+    <div class="card a"><h3>Time budget</h3>
+      <p>With a time budget set, optional steps drop in a fixed order as time runs out: the key-frame redo below 11 minutes left, the clip review and take 2 below 8, the music retry below 4, and the final check below 2.</p>
+      <p>Required calls always run. Each skip is written to the trace. The hidden briefs run with a 12-minute budget.</p></div>
+  </div>
+</div>
+</section>
+
+<footer class="wrap">
+  EVERY STEP AND LOOP ON THIS PAGE WAS CHECKED AGAINST THE CODE OF THE HIDDEN-BRIEF SETUP AND THE DAY'S TEST NOTES.<br>
+  IMAGE WEB SEARCH IS MARKED NOT PROVEN. LOOPS IN (C) ARE APPROVED BUT NOT BUILT.<br>
+  MODELS: CLAUDE OPUS 5.5 · GPT-6 SOL · GEMINI 4 NEON · GEMINI 3.8 FLASH · GEMINI 2.5 FLASH (FALLBACK) · NANO BANANA PRO · VEO 3.1 FAST · LYRIA 3 PRO
+</footer>
+
+</body>
+</html>
