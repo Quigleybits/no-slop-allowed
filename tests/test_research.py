@@ -194,7 +194,7 @@ class ResearchDossierTests(unittest.TestCase):
                     "culture_now": ["x" * 240] * 3,
                     "category_cliches": ["x" * 240] * 5,
                 },
-                "dossier exceeds 4000 characters",
+                "dossier exceeds 4000 bytes",
             ),
         )
         for raw, expected in cases:
