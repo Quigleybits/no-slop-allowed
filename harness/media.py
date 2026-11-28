@@ -15,7 +15,8 @@ ALLOWED_HOSTS = ("fal.media", "fal.run", "fal.ai")
 FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
 FFPROBE = shutil.which("ffprobe") or "ffprobe"
 W, H, FPS = 1920, 1080, 24
-VF = f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={FPS},format=yuv420p"
+FIT = f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,setsar=1"
+VF = f"{FIT},fps={FPS},format=yuv420p"
 ENC = [
     "-c:v",
     "libx264",
@@ -118,6 +119,39 @@ def still(image: Path, out: Path, secs: float = 3.0) -> Path:
             str(out),
         ]
     )
+    return out
+
+
+def slow_push(image: Path, out: Path, seconds: int) -> Path:
+    """Turn a key frame into a centered, silent push-in at the cut's format."""
+    frames = seconds * FPS
+    zoom = f"1+0.10*on/{max(1, frames - 1)}"
+    filt = (
+        f"{FIT},zoompan=z='{zoom}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2'"
+        f":d={frames}:s={W}x{H}:fps={FPS},format=yuv420p"
+    )
+    _ffmpeg(
+        [
+            "-i",
+            str(image),
+            *SILENCE,
+            "-vf",
+            filt,
+            *ENC,
+            "-t",
+            str(seconds),
+            "-shortest",
+            str(out),
+        ]
+    )
+    return out
+
+
+def copy_video(source: Path, out: Path) -> Path:
+    """Publish an existing clip without recoding or taking away the source."""
+    temp = out.with_suffix(".tmp")
+    shutil.copyfile(source, temp)
+    temp.replace(out)
     return out
 
 

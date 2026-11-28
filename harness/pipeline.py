@@ -49,6 +49,7 @@ REF_FRAME_PROMPT = (
     "16:9 frame that fills the whole image, no text, no watermark."
 )
 VIDEO = "fal-ai/veo3.1/fast/image-to-video"
+SHOT_SECONDS = 6
 BASELINE = "fal-ai/veo3.1/fast"
 MUSIC = "fal-ai/lyria3/pro"
 ROUTER, VISION, WATCH = (
@@ -1055,14 +1056,21 @@ class Run:
         return champ
 
     def key_frames(self, shots, style):
+        def prepare(i, shot, reference_url=None):
+            try:
+                if reference_url is None:
+                    return self.frame(i, shot, style)
+                return self.frame(i, shot, style, reference_url)
+            except Exception as exc:
+                self.failed(f"shot {i + 1}: key frame", exc, "no generated key frame")
+                return None
+
         if not self.ref_frames:
-            return list(
-                self.pool.map(lambda a: self.frame(a[0], a[1], style), enumerate(shots))
-            )
-        reference_url = self.frame(0, shots[0], style)
+            return list(self.pool.map(lambda a: prepare(*a), enumerate(shots)))
+        reference_url = prepare(0, shots[0])
         self.trace.put(ref_frames={"reference_url": reference_url})
         later = self.pool.map(
-            lambda a: self.frame(a[0], a[1], style, reference_url),
+            lambda a: prepare(*a, reference_url),
             enumerate(shots[1:], start=1),
         )
         return [reference_url, *later]
@@ -1074,7 +1082,7 @@ class Run:
             {
                 "prompt": motion,
                 "image_url": key_url,
-                "duration": "6s",
+                "duration": f"{SHOT_SECONDS}s",
                 "resolution": "1080p",
                 "aspect_ratio": "16:9",
                 "generate_audio": True,
@@ -1110,9 +1118,35 @@ class Run:
         )
         return (url, path) if ok else (None, None)
 
+    def local_clip(self, i):
+        key_frame = self.dir / f"shot{i + 1}_key.png"
+        if not key_frame.is_file():
+            self.note(f"shot {i + 1}: no usable key frame, shot dropped", {}, {})
+            return None
+        out = self.dir / f"shot{i + 1}_take_fallback.mp4"
+        try:
+            media.slow_push(key_frame, out, SHOT_SECONDS)
+        except Exception as exc:
+            self.failed(f"shot {i + 1}: local fallback", exc, "shot dropped")
+            return None
+        self.note(
+            f"shot {i + 1}: local key-frame push-in (ffmpeg)",
+            {"key_frame": key_frame.name, "seconds": SHOT_SECONDS},
+            {"file": out.name, "resolution": "1920x1080", "audio": "silent"},
+        )
+        return out
+
     def clip(self, i, shot, key_url, style):
+        if not key_url or not isinstance(shot, dict) or "motion" not in shot:
+            return self.local_clip(i)
         sound = f" Sound: {shot.get('sound', '')}."
-        url, path = self.take(i, 1, f"{shot['motion']}{sound} Style: {style}", key_url)
+        try:
+            url, path = self.take(
+                i, 1, f"{shot['motion']}{sound} Style: {style}", key_url
+            )
+        except Exception as exc:
+            self.failed(f"shot {i + 1}: video take 1", exc, "trying take 2")
+            url, path = None, None
         brief = f"Shot: {shot['motion']}\nStyle: {style}\n\n{self.card}"
         if url and self.left() < 480:
             self.skip(f"shot {i + 1}: clip review and redo", "time budget")
@@ -1145,14 +1179,14 @@ class Run:
         try:
             url2, path2 = self.take(i, 2, f"{fix}{sound} Style: {style}", key_url)
         except Exception as exc:
-            if not path:
-                raise  # no usable take at all: the shot fails as before
-            self.failed(f"shot {i + 1}: video take 2", exc, "take 1 stays")
-            return path
+            self.failed(
+                f"shot {i + 1}: video take 2",
+                exc,
+                "take 1 stays" if path else "trying local fallback",
+            )
+            return path if path else self.local_clip(i)
         if not url2:
-            if path:
-                return path
-            raise RuntimeError(f"shot {i + 1}: no usable take")
+            return path if path else self.local_clip(i)
         if not url:
             return path2
         try:
@@ -1215,11 +1249,44 @@ class Run:
             self.failed("end card", exc, "the film goes on without this part")
             return None
 
+    def baseline_result(self, future):
+        try:
+            return future.result()
+        except Exception as exc:
+            self.trace.put(baseline_error=f"{type(exc).__name__}: {str(exc)[:300]}")
+            return None
+
+    def surviving_video(self, baseline_future, clips=()):
+        self.baseline_result(baseline_future)
+        baseline = self.dir / "baseline.mp4"
+        if baseline.is_file():
+            return baseline
+        return next((clip for clip in clips if clip and clip.is_file()), None)
+
+    def ship_existing(self, source, reason):
+        media.copy_video(source, self.final)
+        self.trace.put(
+            final_fallback={"source": source.name, "reason": reason},
+            finished_at=now(),
+        )
+        self.trace.save()
+        return self.final
+
     def go(self):
         dossier = self.research()
         if not self.frames_only:
             base_f = self.pool.submit(self.baseline)
-        concept = self.plan(dossier)
+        try:
+            concept = self.plan(dossier)
+        except Exception as exc:
+            if not self.frames_only:
+                source = self.surviving_video(base_f)
+                if source is not None:
+                    self.failed("plan", exc, "using the baseline")
+                    return self.ship_existing(source, "planning failed")
+            self.trace.put(output_video=None, finished_at=now())
+            self.trace.save()
+            raise
         self.trace.put(concept=concept)
         self.trace.save()
         style = concept.get("style_bible", "")
@@ -1230,6 +1297,7 @@ class Run:
                 key_frames=[
                     {"file": self.public(self.dir / f"shot{i}_key.png"), "url": url}
                     for i, url in enumerate(keys, start=1)
+                    if url
                 ],
                 finished_at=now(),
             )
@@ -1244,14 +1312,66 @@ class Run:
             )
         )
         t0 = time.time()
-        parts = [
-            media.normalize(c, self.dir / f"part{n + 1}.mp4")
-            for n, c in enumerate(clips)
-        ]
+        parts = []
+        for n, clip in enumerate(clips):
+            if clip is None:
+                continue
+            try:
+                part = media.normalize(clip, self.dir / f"part{n + 1}.mp4")
+            except Exception as exc:
+                self.failed(
+                    f"shot {n + 1}: normalization", exc, "trying local fallback"
+                )
+                part = self.local_clip(n)
+            if part is not None:
+                parts.append(part)
+        parts = [part for part in parts if part.is_file()]
+        if not parts:
+            source = self.surviving_video(base_f, clips)
+            if source is not None:
+                return self.ship_existing(source, "no normalized shot clips")
         card = card_f.result()
         if card:
-            parts.append(media.still(card, self.dir / "part_end.mp4", 3.0))
-        joined = media.concat(parts, self.dir / "joined.mp4")
+            try:
+                part = media.still(card, self.dir / "part_end.mp4", 3.0)
+            except Exception as exc:
+                self.failed("end card render", exc, "the film goes on without the card")
+            else:
+                if part.is_file():
+                    parts.append(part)
+        existing = [part for part in parts if part.is_file()]
+        if len(existing) != len(parts):
+            missing = [part.name for part in parts if part not in existing]
+            self.note("cut: missing parts skipped", {"files": missing}, {})
+        parts = existing
+        if not any(part.name != "part_end.mp4" for part in parts):
+            source = self.surviving_video(base_f, clips)
+            if source is not None:
+                return self.ship_existing(source, "no usable cut parts")
+        if not parts:
+            self.trace.put(output_video=None, finished_at=now())
+            self.trace.save()
+            raise RuntimeError("no usable shot clips, end card, or baseline")
+        try:
+            joined = media.concat(parts, self.dir / "joined.mp4")
+        except Exception as exc:
+            self.failed("cut", exc, "trying available video")
+            existing = [part for part in parts if part.is_file()]
+            if existing and len(existing) != len(parts):
+                try:
+                    joined = media.concat(existing, self.dir / "joined.mp4")
+                except Exception:
+                    return self.ship_existing(existing[0], "cut unavailable")
+                parts = existing
+            elif existing:
+                return self.ship_existing(existing[0], "cut unavailable")
+            else:
+                source = self.surviving_video(base_f, clips)
+                if source is not None:
+                    return self.ship_existing(source, "cut unavailable")
+                self.trace.put(output_video=None, finished_at=now())
+                self.trace.save()
+                raise
         music = (
             music_f.result()
         )  # music() and end_card() return None on failure, never raise
@@ -1288,11 +1408,7 @@ class Run:
             {"final": self.public(self.final)},
             t0,
         )
-        base_url = None
-        try:
-            base_url = base_f.result()
-        except Exception as exc:
-            self.trace.put(baseline_error=f"{type(exc).__name__}: {str(exc)[:300]}")
+        base_url = self.baseline_result(base_f)
         if base_url and self.left() < 120:
             self.skip("final vs one-shot baseline", "time budget")
         elif base_url:

@@ -113,6 +113,10 @@ FAIL_PARTS = (
 FAIL_RESEARCH = os.environ.get("DRY_FAIL_RESEARCH") == "1"
 FAIL_SHORTLIST = os.environ.get("DRY_FAIL_SHORTLIST")
 FAIL_EDIT = os.environ.get("DRY_FAIL_EDIT") == "1"
+FAIL_SHOTS = os.environ.get("DRY_FAIL_SHOTS")
+if FAIL_SHOTS == "2":
+    CONCEPT["shots"][1]["motion"] = "motion for shot 2"
+shot_two_attempts = []
 REF_FRAMES = "--ref-frames" in sys.argv[3:]
 FRAMES_ONLY = "--frames-only" in sys.argv[3:]
 
@@ -167,6 +171,10 @@ def fake_send(endpoint, args, timeout, *, deadline=None):
             assert "enable_web_search" not in args, args
         else:
             assert args["enable_web_search"] is True, args
+            if FAIL_SHOTS == "all" or (
+                FAIL_SHOTS == "2-no-key" and "frame for shot 2" in args["prompt"]
+            ):
+                raise guard.Refused("synthetic key-frame refusal")
         if endpoint == pipeline.IMAGE_EDIT:
             edit_calls.append(args)
             if FAIL_EDIT:
@@ -181,6 +189,11 @@ def fake_send(endpoint, args, timeout, *, deadline=None):
             ]
         }
     if endpoint == "fal-ai/veo3.1/fast/image-to-video":
+        if FAIL_SHOTS == "2" and "motion for shot 2" in args["prompt"]:
+            shot_two_attempts.append(args)
+            if len(shot_two_attempts) == 1:
+                raise RuntimeError("synthetic take 1 failure")
+            raise guard.Refused("synthetic take 2 refusal")
         return {
             "video": {"url": f"https://v3.fal.media/files/x/clip{len(calls) % 2}.mp4"}
         }
@@ -208,6 +221,14 @@ def fake_download(url, dest):
 guard._send = fake_send
 guard.upload = lambda path: f"https://v3.fal.media/files/x/up-{Path(path).name}"
 media.download = fake_download
+if FAIL_SHOTS == "missing-part":
+    real_still = media.still
+
+    def remove_part_then_render_card(image, out, seconds):
+        (out.parent / "part2.mp4").unlink()
+        return real_still(image, out, seconds)
+
+    media.still = remove_part_then_render_card
 
 # the real download check must refuse other hosts
 for bad in (
@@ -249,6 +270,50 @@ if FRAMES_ONLY:
     print("frames-only check: OK")
 else:
     assert (traces.parent / "final.mp4").exists(), "no final.mp4"
+fallbacks = [step for step in steps if "local key-frame push-in" in step["name"]]
+if FAIL_SHOTS == "2":
+    assert len(shot_two_attempts) == 2, shot_two_attempts
+    assert len(fallbacks) == 1 and fallbacks[0]["name"].startswith("shot 2:"), fallbacks
+    clip = traces.parent / "shot2_take_fallback.mp4"
+    assert (
+        clip.is_file()
+        and media.has_audio(clip)
+        and abs(media.duration(clip) - 6.0) < 0.1
+    )
+    assert (
+        media._probe(
+            clip, ["-select_streams", "v:0", "-show_entries", "stream=width,height"]
+        )
+        == "1920,1080"
+    )
+    assert all((traces.parent / f"part{i}.mp4").is_file() for i in (1, 2, 3))
+    print("shot 2 push-in check: OK")
+elif FAIL_SHOTS == "2-no-key":
+    assert not fallbacks and "final_fallback" not in data
+    assert any(
+        step["name"] == "shot 2: no usable key frame, shot dropped" for step in steps
+    )
+    cut = next(step for step in steps if step["name"] == "cut and mix (ffmpeg, local)")
+    assert cut["inputs"]["parts"] == ["part1.mp4", "part3.mp4", "part_end.mp4"], cut
+    print("missing shot cut check: OK")
+elif FAIL_SHOTS == "missing-part":
+    missing = next(
+        step for step in steps if step["name"] == "cut: missing parts skipped"
+    )
+    assert missing["inputs"]["files"] == ["part2.mp4"], missing
+    cut = next(step for step in steps if step["name"] == "cut and mix (ffmpeg, local)")
+    assert cut["inputs"]["parts"] == ["part1.mp4", "part3.mp4", "part_end.mp4"], cut
+    assert cut["inputs"]["music"] is True, cut
+    print("missing normalized part check: OK")
+elif FAIL_SHOTS == "all":
+    assert sum("no usable key frame" in step["name"] for step in steps) == 3
+    assert data["final_fallback"]["source"] == "baseline.mp4", data
+    assert (traces.parent / "final.mp4").read_bytes() == (
+        traces.parent / "baseline.mp4"
+    ).read_bytes()
+    print("baseline fallback check: OK")
+else:
+    assert not fallbacks and "final_fallback" not in data
 assert data.get("finished_at") and "error" not in data, data.get("error")
 assert steps[0]["name"] == "research", steps[0]["name"]
 research_step = steps[0]

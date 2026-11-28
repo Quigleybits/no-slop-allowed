@@ -106,9 +106,31 @@ class JudgeTest(unittest.TestCase):
             "shot 1: video take 2: failed, take 1 stays",
             [s["name"] for s in r.trace.data["steps"]],
         )
-        self.take1_ok = False  # no usable take at all: the shot still fails
-        with self.assertRaises(RuntimeError):
-            r.clip(0, shot, "key", "style")
+        self.take1_ok = False
+        self.assertIsNone(r.clip(0, shot, "key", "style"))
+        self.assertIn(
+            "shot 1: no usable key frame, shot dropped",
+            [s["name"] for s in r.trace.data["steps"]],
+        )
+
+    def test_planning_failure_publishes_existing_baseline(self):
+        run = self.run_
+        run.research = lambda: None
+
+        def baseline():
+            path = run.dir / "baseline.mp4"
+            path.write_bytes(b"baseline fixture")
+            return "unused baseline URL"
+
+        def plan(_):
+            raise RuntimeError("synthetic planning failure")
+
+        run.baseline = baseline
+        run.plan = plan
+        self.assertEqual(run.go(), run.final)
+        self.assertEqual(run.final.read_bytes(), b"baseline fixture")
+        self.assertEqual(run.trace.data["final_fallback"]["source"], "baseline.mp4")
+        self.assertTrue(run.trace.data["finished_at"])
 
     def test_video_pair_over_the_byte_budget_is_refused(self):
         r = self.run_
