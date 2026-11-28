@@ -23,7 +23,7 @@ from pathlib import Path
 
 import httpx
 
-CAP_USD = 140.0  # day ceiling for this harness. HARNESS_CAP_USD can only lower it.
+CAP_USD = 130.0  # day ceiling for this harness. HARNESS_CAP_USD can only lower it.
 LEDGER = Path(os.environ.get("HARNESS_LEDGER") or ".harness/spend.jsonl").resolve()
 ROUTER_MAX_TOKENS = 8000  # output tokens, reasoning included
 ROUTER_MAX_BYTES = 25_000  # prompt + system prompt in UTF-8; a byte-level token is at least one byte, so at most 25k input tokens
