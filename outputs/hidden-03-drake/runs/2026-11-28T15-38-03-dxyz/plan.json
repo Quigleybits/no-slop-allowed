@@ -1,0 +1,128 @@
+{
+  "shots": [
+    {
+      "type": "broll",
+      "duration_s": 4,
+      "keyframe_prompt": "Extreme macro, low angle looking up: a long clear icicle hanging off an ornate stone window ledge of a grand house at night, backlit by a warm brass wall lantern just out of frame, frosted dark hedge blurred in the foreground, deep blue night sky behind, water bead frozen mid-drip.",
+      "motion_prompt": "Slow patient push-in along the icicle toward the amber lantern glow, tiny frost particles drifting through the light, faint handheld breathing in the frame.",
+      "dialogue": "",
+      "on_screen_text": "someone iced the whole house over",
+      "id": "s1",
+      "speaker": "",
+      "vo": "In the long Toronto winter, the house seals itself.",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "product",
+      "duration_s": 3,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "someone iced the whole house over",
+      "id": "s2",
+      "speaker": "",
+      "vo": "Three specimens. Dormant. Awaiting spring.",
+      "uses_product_photo": true,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "broll",
+      "duration_s": 3,
+      "keyframe_prompt": "Photoreal, one impossible element: top-down close-up of a young woman's thumb pressing a phone screen in a dark bedroom, and frost crystals blooming outward from under her thumb across the glass; the screen is pure cool out-of-focus glow, duvet and a glass of water in the soft foreground, light only from the phone.",
+      "motion_prompt": "Top-down macro, rack focus from the duvet fibres to the thumb as the frost spreads in a quick crackling bloom, slight handheld drift.",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s3",
+      "speaker": "",
+      "vo": "The creature does not knock. It taps.",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "product",
+      "duration_s": 3,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s4",
+      "speaker": "",
+      "vo": "Inside, it is forty degrees warmer.",
+      "uses_product_photo": true,
+      "product_image_index": 1,
+      "motion": "parallax",
+      "scene_prompt": "a dark bedroom wall at night lit by one warm bedside lamp, clothes draped over a chair, empty space in the centre of the frame"
+    },
+    {
+      "type": "broll",
+      "duration_s": 4,
+      "keyframe_prompt": "Photoreal, one impossible element: medium close-up of a 24-year-old woman with braids in a plain white oversized tee standing in a cluttered bedroom mirror, and a sheet of frost is sliding off her shoulder and evaporating into vapour mid-air; streetlight through a blind behind her, warm bedside lamp on her face, makeup and cables on the dresser in soft foreground.",
+      "motion_prompt": "Handheld, slow drift closer as the frost cracks and slides from her shoulder into vapour; she turns her head to watch it go, no smile, breath visible once.",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s5",
+      "speaker": "Noor",
+      "vo": "The pelt is collected here, then worn into the cold.",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "type",
+      "duration_s": 3,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "eight rooms. shop the one you're in.",
+      "id": "s6",
+      "speaker": "",
+      "vo": "Eight rooms. Shop the one you're in.",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    }
+  ],
+  "cast": [
+    {
+      "name": "Noor",
+      "description": "Female, 24, Gen Z, box braids pulled up, plain oversized white tee and gold hoops, tired-but-amused energy, films herself in a messy bedroom mirror late at night",
+      "voice": "Rachel"
+    }
+  ],
+  "narrator_voice": "Daniel",
+  "vo_style": "[whispers] Hushed male naturalist narration, patient and deadpan, as if not to startle the specimen; long pauses, zero irony in the voice.",
+  "captions": "doc",
+  "look_id": "cinestill_night",
+  "look": "CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.",
+  "type_style": {
+    "bg": "#000000",
+    "fg": "#FFFFFF",
+    "accent": "#9DB4CC",
+    "font": "bold"
+  },
+  "end_card": {
+    "line": "Drake Related ®",
+    "cta": "drakerelated.com"
+  },
+  "title": "The Frozen Habitat",
+  "format": "mockumentary",
+  "aspect": "9:16",
+  "music": {
+    "prompt": "Instrumental mid-tempo trap bed in the style of a beat-drop appear-transition sound: heavy slow 808s, sparse icy bell plucks, tape hiss, one hard snap on the drop; no vocals",
+    "volume": 0.25
+  },
+  "post": {
+    "caption": "narrating this site like a nature doc because someone iced the entire house over. eight rooms. i tapped in. 🥶",
+    "sound_suggestion": "Add the 'Maneesh on the beat, shabang' beat-drop appear-transition sound in-app and line the snap up with the frost-off-the-shoulder cut; that tag is the cue viewers already know.",
+    "hashtags": null
+  }
+}

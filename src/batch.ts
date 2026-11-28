@@ -16,10 +16,17 @@ if (!briefs.length) {
   console.error("usage: node src/batch.ts <brief.md> [more.md ...] [--out outputs]");
   process.exit(1);
 }
+// An unexpanded glob (no briefs/hidden-*.md saved yet) must not be treated as a plain-text prompt.
+const missing = briefs.filter((b) => /[*?]/.test(b) || (/\.md$/i.test(b) && !fs.existsSync(b)));
+if (missing.length) {
+  console.error(`no such brief file(s): ${missing.join(", ")}. Save the hidden briefs as briefs/hidden-1.md, briefs/hidden-2.md, …`);
+  process.exit(1);
+}
 const t0 = Date.now();
 const keys = [process.env.FAL_KEY, process.env.FAL_KEY_2].filter((k): k is string => !!k && k.startsWith("fal_"));
 
-if (process.env.BATCH_CHILD) console.log(`batch child: ${briefs.length} brief(s) on fal key …${(process.env.FAL_KEY ?? "").slice(-4)}`);
+if (process.env.BATCH_CHILD) console.log(`batch child: ${briefs.length} brief(s) on fal key …${(process.env.FAL_KEY ?? "").slice(-4)}: ${briefs.join(", ")}`);
+if (process.env.BATCH_CHILD && process.env.BATCH_DRY === "1") process.exit(0); // dry run: check the split, generate nothing
 let results: RunResult[];
 if (!process.env.BATCH_CHILD && keys.length > 1 && briefs.length > 1) {
   const groups = keys.map((_, k) => briefs.filter((_, i) => i % keys.length === k)).filter((g) => g.length);

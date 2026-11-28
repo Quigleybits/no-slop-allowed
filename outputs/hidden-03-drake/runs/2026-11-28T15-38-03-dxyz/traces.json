@@ -1,0 +1,2028 @@
+{
+  "brief": "briefs/hidden-03-drake.md",
+  "run_id": "2026-11-28T15-38-03-dxyz",
+  "seed": 880769339,
+  "models": {
+    "llm": {
+      "brain": "anthropic/claude-opus-5.5",
+      "fast": "anthropic/claude-sonnet-5.5",
+      "video": "google/gemini-3.1-pro-preview"
+    },
+    "fal": {
+      "textToImage": "bytedance/seedream/v5.5/text-to-image",
+      "editImage": "fal-ai/nano-banana-pro/edit",
+      "talking": "fal-ai/veo3.1/fast/image-to-video",
+      "broll": "fal-ai/veo3.1/fast/image-to-video",
+      "tts": "fal-ai/elevenlabs/tts/eleven-v3",
+      "avatar": "heygen/avatar-6/turbo/image-to-video",
+      "music": "elevenlabs/music/v2.5"
+    }
+  },
+  "budget": {
+    "runMinutes": 12,
+    "conceptRounds": 2,
+    "planRounds": 2,
+    "keyframeOptions": 1,
+    "lookOptions": 1,
+    "maxMotionShots": 3,
+    "passScore": 7.5,
+    "redoBelow": 6.5
+  },
+  "pipeline": [
+    "research",
+    "concepts (write N formats → judge → loop)",
+    "plan (write → judge → loop)",
+    "generate (options → vision pick → animate → QC)",
+    "assemble",
+    "final review (watch video → redo weakest shot → keep the better cut)"
+  ],
+  "started_at": "2026-11-28T15:38:03.973Z",
+  "steps": [
+    {
+      "id": "step-1",
+      "name": "scrape-site",
+      "phase": "research",
+      "model": null,
+      "inputs": {
+        "url": "https://drakerelated.com/"
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "chrome:capture",
+          "arguments": {
+            "url": "https://drakerelated.com/"
+          },
+          "result": {
+            "source": "browser+fetch",
+            "title": "Drake Related – The Official Website of Drake",
+            "images": 3,
+            "logos": [
+              "https://cdn.shopify.com/oxygen-v2/27038/49697/104294/3591016/assets/favicon-BaeAQNqa.png"
+            ],
+            "text_chars": 805
+          }
+        }
+      ],
+      "outputs": {
+        "title": "Drake Related – The Official Website of Drake",
+        "meta_description": "Drake Related is the official website of Drake. Shop Drake products • Certified Lover Boy • NOCTA • Better World Fragrance House • El Chico Studios",
+        "images": [
+          "https://cdn.shopify.com/s/files/1/0454/5616/2972/files/front_frozen.png?v=1777936635?w=1024",
+          "https://cdn.shopify.com/s/files/1/0454/5616/2972/files/front_frozen.png?v=1777936635?w=100",
+          "https://cdn.shopify.com/s/files/1/0454/5616/2972/files/cover-image_1b6f9254-77d4-4b0a-abdf-e3119f0ff44a.webp?v=1686597752"
+        ],
+        "logos": [
+          "https://cdn.shopify.com/oxygen-v2/27038/49697/104294/3591016/assets/favicon-BaeAQNqa.png"
+        ],
+        "colors": [
+          "#ffffff",
+          "#000000"
+        ],
+        "fonts": [
+          {
+            "family": "Helvetica Neue wf",
+            "url": "https://cdn.shopify.com/oxygen-v2/27038/49697/104294/3591016/assets/HelveticaNeueLTPro-Roman-Ss2npeHW.woff2",
+            "weight": "400"
+          },
+          {
+            "family": "Helvetica Neue wf",
+            "url": "https://cdn.shopify.com/oxygen-v2/27038/49697/104294/3591016/assets/HelveticaNeueLTPro-Bd-8YaHn8ov.woff2",
+            "weight": "700"
+          }
+        ],
+        "font_family": "Helvetica Neue wf",
+        "font_file": "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/research/site/brand-font.woff2",
+        "screenshots": [
+          "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/research/site/site-mobile.png",
+          "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/research/site/site-desktop.png"
+        ]
+      },
+      "started_at": "2026-11-28T15:38:03.974Z",
+      "duration_ms": 10117
+    },
+    {
+      "id": "step-2",
+      "name": "customer-voice-search",
+      "phase": "research",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {},
+      "prompt": "Research what REAL people say about \"Drake\" (https://drakerelated.com/). A Toronto rapper, singer and songwriter whose music spans hip-hop, R&B and pop. His albums include Take Care, Views and Scorpion.\n\nSearch reviews, Reddit threads, forum posts, YouTube/TikTok comments and press. Report, with no marketing gloss:\n1. 10-15 verbatim or near-verbatim phrases real customers use (love AND complaints), with where they came from.\n2. The specific moments/situations people use it in.\n3. Honest objections, doubts and running jokes.\n4. Who actually buys it (be specific: jobs, scenes, subcultures).\n5. Concrete product facts: specs, prices, features, numbers.\n6. Recent news or cultural moments around it (2025-2026).\n8. HOOK HUNT: for the reasons people want this kind of product, find the top-performing short-form videos (TikTok, Reels, YouTube Shorts) around that desire, not around the product category: storytimes, \"how I…\", \"POV\", apartment tours, confessions. List 6-10 hooks verbatim (the first line said or shown), with view counts if you can see them and the container (talking head storytime, tour, series, skit, screen recording).\n7. SOUND: what audio is trending on TikTok and Instagram Reels right now under content in this category or for this audience? Describe 3 trending sound styles concretely (genre, tempo, instrumentation, texture, and the trend/meme format each belongs to, e.g. \"sped-up nostalgic R&B used for 'POV you finally found…' reveals\"). Name example tracks if you know them.\nBe concrete. Quote people. No generic adjectives.",
+      "tool_calls": [
+        {
+          "tool": "fal:openrouter/router",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "Research what REAL people say about \"Drake\" (https://drakerelated.com/). A Toronto rapper, singer and songwriter whose music spans hip-hop, R&B and pop. His albums include Take Care, Views and Scorpion.\n\nSearch reviews, Reddit threads, forum posts, YouTube/TikTok comments and press. Report, with no marketing gloss:\n1. 10-15 verbatim or near-verbatim phrases real customers use (love AND complaints), with where they came from.\n2. The specific moments/situations people use it in.\n3. Honest objections, doubts and running jokes.\n4. Who actually buys it (be specific: jobs, scenes, subcultures).\n5. Concrete product facts: specs, prices, features, numbers.\n6. Recent news or cultural moments around it (2025-2026).\n8. HOOK HUNT: for the reasons people want this kind of product, find the top-performing short-form videos (TikTok, Reels, YouTube Shorts) around that desire, not around the product category: storytimes, \"how I…\", \"POV\", apartment tours, confessions. List 6-10 hooks verbatim (the first line said or shown), with view counts if you can see them and the container (talking head storytime, tour, series, skit, screen recording).\n7. SOUND: what audio is trending on TikTok and Instagram Reels right now under content in this category or for this audience? Describe 3 trending sound styles concretely (genre, tempo, instrumentation, texture, and the trend/meme format each belongs to, e.g. \"sped-up nostalgic R&B used for 'POV you finally found…' reveals\"). Name example tracks if you know them.\nBe concrete. Quote people. No generic adjectives.",
+            "system_prompt": "You are a sharp consumer-insight researcher. You report what people actually say, not what brands say.",
+            "enable_web_search": true,
+            "reasoning": true,
+            "max_tokens": 6000,
+            "temperature": 0.4
+          },
+          "result": {
+            "output": "# Drake: what people actually say (research as of Nov 28, 2026)\n\n**Limits up front:** My searches didn't return any actual Reddit threads, and I didn't find merch prices on drakerelated.com or view counts for TikToks. Most of the fan quotes below are X, YouTube and TikTok comments as quoted in press coverage. Where something is my own inference, I say so.\n\n## 1. Phrases people use (praise and complaints)\n\n- *\"No wonder Kendrick fled the continent, he felt the goats aura coming.\"* A fan reacting to \"What Did I Miss?\" (Sportskeeda, from X/YouTube). Fans also flooded his official YouTube channel with comments calling his upcoming album the \"album of the year.\"\n- *\"Not a single person jumping or hyping up drake , stadium filled my a*s\"* (X, after Birmingham tour opener). Defenders answered with versions of \"let me know when Kendrick can do this.\"\n- Fans said he's \"back to making H&M music,\" meaning store-playlist background music. This was about a 2025 snippet (Sportskeeda).\n- *\"Yea the ice is really Melting\"*: the internet reacting to DJ Hed asking why fans were surprised Iceman Ep. 3 was \"cold\"\n- *\"A lot of crying to do\"*: reaction to Drake confirming the album title\n- *\"The fact drake liked this 😂 he stealing into [sic] 1 & 4\"*: a TikTok user about the monologue-parody trend\n- *\"My official audition for Shabang: The Musical 😂\"* (TikTok @jahir.hipps)\n- *\"Drake released FOMO the internet is going crazy 😳\"* (TikTok)\n- The Super Bowl bet: fans rushed to the comments with classic sarcasm, joking that Seattle had already won\n- From the rival camp: a pgLang affiliate texted Kendrick \"You done turned blood into a streamer on Phillies,\" and Kendrick replied with laughing emojis.\n- Critics: The Independent ran \"Drake can still produce gold. So why does he insist on being such a loser?\" and The Guardian called the three albums \"a boring, bloated disaster.\"\n- Drake's own line, now a meme: \"We're cheffing\"\n\n## 2. When people use the music\n\n- **Birthday and \"my month\" posts:** A trending TikTok sound uses Drake's \"October is all about me\" line with simple videos and on-screen text to celebrate numero uno.\n- **Transition edits:** The \"Maneesh on the beat, shabang\" opening bars prompt users to make drinks, food and other objects magically appear through quick edits.\n- **Lyric edits** of FOMO and \"Choosin' Texas\" songs (169.6K likes on one)\n- **Parties:** Drake hosted \"apology parties\" for people named Janice in NYC, LA, Toronto, Miami and Houston on June 28, 2026.\n- **Live-watching** his livestream \"episodes\" as events, on streamer platforms\n\n## 3. Objections, doubts and running jokes\n\n- **Still stuck on Kendrick.** Iceman got mixed reviews: praise for production and lyrics, criticism for its length and focus on past feuds. On \"Janice STFU,\" Drake accuses Lamar of inauthenticity and of appealing to \"white kids.\"\n- **Too much music.** Three albums on one day led to the \"bloated\" complaints above.\n- **The \"Drake Curse.\"** He put $1M on the Patriots to win the 2026 Super Bowl; when it lost, fans revived jokes about the \"Drake Curse.\" Earlier, a $200,000 slip on Jake Paul over Anthony Joshua also lost.\n- **\"Iceman/nice man.\"** Complex ran \"Yup, Drake Really Did the Meme and Rhymed 'Iceman' With 'Nice Man'\"\n- **Pinocchio = Kendrick memes.** Drake was chased by Pinocchio on a stream, and most memes said Kendrick was in the costume.\n- **\"Colonizer\" jabs.** Some detractors called him a \"Colonizer\" over the Wireless takeover, though artists and fans there disagreed.\n- **Drake's monologue intros** got parodied over JMSN's \"Love Me.\" That song jumped to 250,000 streams a day.\n\n## 4. Who actually listens (my inference from the coverage)\n\n- **Streamer and Kick/Twitch culture:** Twitch streamer Kishka recovered the album's release date, and he's said on Adin Ross's stream that he'd \"stay up all night\" recording.\n- **Sports bettors and the Stake audience:** he did a three-night livestream on Stake\n- **Toronto loyalists and Raptors crowds:** his courtside …[+2818 chars]",
+            "reasoning": null,
+            "partial": false,
+            "error": null,
+            "usage": {
+              "prompt_tokens": 88160,
+              "completion_tokens": 6624,
+              "total_tokens": 94784,
+              "cost": 0.53512,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222ce-9865-7fd1-b761-440459c80984",
+            "queued_ms": 2342,
+            "run_ms": 64401
+          },
+          "duration_ms": 66743
+        }
+      ],
+      "outputs": "# Drake: what people actually say (research as of Nov 28, 2026)\n\n**Limits up front:** My searches didn't return any actual Reddit threads, and I didn't find merch prices on drakerelated.com or view counts for TikToks. Most of the fan quotes below are X, YouTube and TikTok comments as quoted in press coverage. Where something is my own inference, I say so.\n\n## 1. Phrases people use (praise and complaints)\n\n- *\"No wonder Kendrick fled the continent, he felt the goats aura coming.\"* A fan reacting to \"What Did I Miss?\" (Sportskeeda, from X/YouTube). Fans also flooded his official YouTube channel with comments calling his upcoming album the \"album of the year.\"\n- *\"Not a single person jumping or hyping up drake , stadium filled my a*s\"* (X, after Birmingham tour opener). Defenders answered with versions of \"let me know when Kendrick can do this.\"\n- Fans said he's \"back to making H&M music,\" meaning store-playlist background music. This was about a 2025 snippet (Sportskeeda).\n- *\"Yea the ice is really Melting\"*: the internet reacting to DJ Hed asking why fans were surprised Iceman Ep. 3 was \"cold\"\n- *\"A lot of crying to do\"*: reaction to Drake confirming the album title\n- *\"The fact drake liked this 😂 he stealing into [sic] 1 & 4\"*: a TikTok user about the monologue-parody trend\n- *\"My official audition for Shabang: The Musical 😂\"* (TikTok @jahir.hipps)\n- *\"Drake released FOMO the internet is going crazy 😳\"* (TikTok)\n- The Super Bowl bet: fans rushed to the comments with classic sarcasm, joking that Seattle had already won\n- From the rival camp: a pgLang affiliate texted Kendrick \"You done turned blood into a streamer on Phillies,\" and Kendrick replied with laughing emojis.\n- Critics: The Independent ran \"Drake can still produce gold. So why does he insist on being such a loser?\" and The Guardian called the three albums \"a boring, bloated disaster.\"\n- Drake's own line, now a meme: \"We're cheffing\"\n\n## 2. When people use the music\n\n- **Birthday and \"my month\" posts:** A trending TikTok sound uses Drake's \"October is all about me\" line with simple videos and on-screen text to celebrate numero uno.\n- **Transition edits:** The \"Maneesh on the beat, shabang\" opening bars prompt users to make drinks, food and other objects magically appear through quick edits.\n- **Lyric edits** of FOMO and \"Choosin' Texas\" songs (169.6K likes on one)\n- **Parties:** Drake hosted \"apology parties\" for people named Janice in NYC, LA, Toronto, Miami and Houston on June 28, 2026.\n- **Live-watching** his livestream \"episodes\" as events, on streamer platforms\n\n## 3. Objections, doubts and running jokes\n\n- **Still stuck on Kendrick.** Iceman got mixed reviews: praise for production and lyrics, criticism for its length and focus on past feuds. On \"Janice STFU,\" Drake accuses Lamar of inauthenticity and of appealing to \"white kids.\"\n- **Too much music.** Three albums on one day led to the \"bloated\" complaints above.\n- **The \"Drake Curse.\"** He put $1M on the Patriots to win the 2026 Super Bowl; when it lost, fans revived jokes about the \"Drake Curse.\" Earlier, a $200,000 slip on Jake Paul over Anthony Joshua also lost.\n- **\"Iceman/nice man.\"** Complex ran \"Yup, Drake Really Did the Meme and Rhymed 'Iceman' With 'Nice Man'\"\n- **Pinocchio = Kendrick memes.** Drake was chased by Pinocchio on a stream, and most memes said Kendrick was in the costume.\n- **\"Colonizer\" jabs.** Some detractors called him a \"Colonizer\" over the Wireless takeover, though artists and fans there disagreed.\n- **Drake's monologue intros** got parodied over JMSN's \"Love Me.\" That song jumped to 250,000 streams a day.\n\n## 4. Who actually listens (my inference from the coverage)\n\n- **Streamer and Kick/Twitch culture:** Twitch streamer Kishka recovered the album's release date, and he's said on Adin Ross's stream that he'd \"stay up all night\" recording.\n- **Sports bettors and the Stake audience:** he did a three-night livestream on Stake\n- **Toronto loyalists and Raptors crowds:** his courtside …[+2818 chars]",
+      "started_at": "2026-11-28T15:38:14.092Z",
+      "duration_ms": 66743
+    },
+    {
+      "id": "step-3",
+      "name": "collect-product-images",
+      "phase": "research",
+      "model": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "logo-0.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/MzxFK18spW6xLC6mAnIyn_1795880294817.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-2.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/JNcgfxLiayYbOZ06yR6Fw_1795880294817.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-0.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/6-xihm-0-8ko7GdvH-LWz_1795880294817.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "site-mobile.png"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/o-TjPJyxcqIgZXY9saylK_1795880296578.png"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "site-desktop.png"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/XsmSCSR2AxvlLMLZiTPW-_1795880296579.png"
+          }
+        }
+      ],
+      "outputs": {
+        "downloaded": 3,
+        "uploaded": [
+          {
+            "src": "https://cdn.shopify.com/s/files/1/0454/5616/2972/files/front_frozen.png?v=1777936635?w=1024",
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/6-xihm-0-8ko7GdvH-LWz_1795880294817.jpeg",
+            "w": 1586,
+            "h": 992
+          },
+          {
+            "src": "https://cdn.shopify.com/s/files/1/0454/5616/2972/files/cover-image_1b6f9254-77d4-4b0a-abdf-e3119f0ff44a.webp?v=1686597752",
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/JNcgfxLiayYbOZ06yR6Fw_1795880294817.jpeg",
+            "w": 1200,
+            "h": 630
+          },
+          {
+            "src": "https://cdn.shopify.com/oxygen-v2/27038/49697/104294/3591016/assets/favicon-BaeAQNqa.png",
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/MzxFK18spW6xLC6mAnIyn_1795880294817.jpeg",
+            "w": 512,
+            "h": 512
+          }
+        ],
+        "screenshots": [
+          {
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/research/site/site-mobile.png",
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/o-TjPJyxcqIgZXY9saylK_1795880296578.png"
+          },
+          {
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/research/site/site-desktop.png",
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/XsmSCSR2AxvlLMLZiTPW-_1795880296579.png"
+          }
+        ]
+      },
+      "started_at": "2026-11-28T15:38:14.092Z",
+      "duration_ms": 4365
+    },
+    {
+      "id": "step-4",
+      "name": "synthesise-brand-sheet",
+      "phase": "research",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {},
+      "prompt": "BRIEF:\n# Drake\n\nURL: https://drakerelated.com/\n\nA Toronto rapper, singer and songwriter whose music spans hip-hop, R&B and pop. His albums include Take Care, Views and Scorpion.\n\n\nWEBSITE (Drake Related – The Official Website of Drake):\nmeta: {\"viewport\":\"width=device-width,initial-scale=1\",\"google-site-verification\":\"aXLLfov_Lm4EeeWysgFr7PbmNmsoTuEsXseQLLlTty4\",\"og:title\":\"Drake Related – The Official Website of Drake\",\"twitter:title\":\"Drake Related – The Official Website of Drake\",\"og:image\":\"https://cdn.shopify.com/s/files/1/0454/5616/2972/files/cover-image_1b6f9254-77d4-4b0a-abdf-e3119f0ff44a.webp?v=1686597752\",\"description\":\"Drake Related is the official website of Drake. Shop Drake products • Certified Lover Boy • NOCTA • Better World Fragrance House • El Chico Studios\",\"og:description\":\"Drake Related is the official website of Drake. Shop Drake products • Certified Lover Boy • NOCTA • Better World Fragrance House • El Chico Studios\",\"twitter:description\":\"Drake Related is the official website of Drake. Shop Drake products • Certified Lover Boy • NOCTA • Better World Fragrance House • El Chico Studios\",\"twitter:site\":\"@drakerelated\",\"twitter:creator\":\"@drakerelated\",\"og:url\":\"https://drakerelated.com/rooms/front\",\"robots\":\"index,follow\"}\ncolours found in css: #ffffff, #000000\nweb fonts in use: Helvetica Neue wf (headings); all: Helvetica Neue wf\npage text: Drake Related – The Official Website of Drake Skip to content Albums Projects Shop All Explore ® Menu Albums Projects Shop All Explore Front Studio Bedroom Closet El Chico Studios Air Drake Pool Kitchen Albums $ome $exy $ongs 4 U For All The Dogs Her Loss Honestly, Nevermind Certified Lover Boy Dark Lane Demo Tapes Scorpion More Life Views Take Care Thank Me Later So Far Gone If You’re Reading This… Nothing Was The Same Shop All Projects DreamCrew El Chico Studios NOCTA October&#x27;s Very Own OVO Sound Better World Fragrance House Shop All Explore Front Studio Bedroom Closet El Chico Studios Air Drake Pool Kitchen Instagram Facebook Twitter Subscribe Terms Privacy FAQ Close Cart ( 0 ) Cart Close Drake Related Cart ( 0 ) Drake Related Enter Studio Enter Bedroom Enter Pool Enter El Chico Studios\n\nCUSTOMER VOICE RESEARCH:\n# Drake: what people actually say (research as of Nov 28, 2026)\n\n**Limits up front:** My searches didn't return any actual Reddit threads, and I didn't find merch prices on drakerelated.com or view counts for TikToks. Most of the fan quotes below are X, YouTube and TikTok comments as quoted in press coverage. Where something is my own inference, I say so.\n\n## 1. Phrases people use (praise and complaints)\n\n- *\"No wonder Kendrick fled the continent, he felt the goats aura coming.\"* A fan reacting to \"What Did I Miss?\" (Sportskeeda, from X/YouTube). Fans also flooded his official YouTube channel with comments calling his upcoming album the \"album of the year.\"\n- *\"Not a single person jumping or hyping up drake , stadium filled my a*s\"* (X, after Birmingham tour opener). Defenders answered with versions of \"let me know when Kendrick can do this.\"\n- Fans said he's \"back to making H&M music,\" meaning store-playlist background music. This was about a 2025 snippet (Sportskeeda).\n- *\"Yea the ice is really Melting\"*: the internet reacting to DJ Hed asking why fans were surprised Iceman Ep. 3 was \"cold\"\n- *\"A lot of crying to do\"*: reaction to Drake confirming the album title\n- *\"The fact drake liked this 😂 he stealing into [sic] 1 & 4\"*: a TikTok user about the monologue-parody trend\n- *\"My official audition for Shabang: The Musical 😂\"* (TikTok @jahir.hipps)\n- *\"Drake released FOMO the internet is going crazy 😳\"* (TikTok)\n- The Super Bowl bet: fans rushed to the comments with classic sarcasm, joking that Seattle had already won\n- From the rival camp: a pgLang affiliate texted Kendrick \"You done turned blood into a streamer on Phillies,\" and Kendrick replied with laughing emojis.\n- Critics: The Independent ran \"Drake can still produce gold. So why does he insist on being such a loser?\" and The Guardian called the three albums \"a boring, bloated disaster.\"\n- Drake's own line, now a meme: \"We're cheffing\"\n\n## 2. When people use the music\n\n- **Birthday and \"my month\" posts:** A trending TikTok sound uses Drake's \"October is all about me\" line with simple videos and on-screen text to celebrate numero uno.\n- **Transition edits:** The \"Maneesh on the beat, shabang\" opening bars prompt users to make drinks, food and other objects magically appear through quick edits.\n- **Lyric edits** of FOMO and \"Choosin' Texas\" songs (169.6K likes on one)\n- **Parties:** Drake hosted \"apology parties\" for people named Janice in NYC, LA, Toronto, Miami and Houston on June 28, 2026.\n- **Live-watching** his livestream \"episodes\" as events, on streamer platforms\n\n## 3. Objections, doubts and running jokes\n\n- **Still stuck on Kendrick.** Iceman got mixed reviews: praise for production and lyrics, criticism for its length and focus on past feuds. On \"Janice STFU,\" Drake accuses Lamar of inauthenticity and of appealing to \"white kids.\"\n- **Too much music.** Three albums on one day led to the \"bloated\" complaints above.\n- **The \"Drake Curse.\"** He put $1M on the Patriots to win the 2026 Super Bowl; when it lost, fans revived jokes about the \"Drake Curse.\" Earlier, a $200,000 slip on Jake Paul over Anthony Joshua also lost.\n- **\"Iceman/nice man.\"** Complex ran \"Yup, Drake Really Did the Meme and Rhymed 'Iceman' With 'Nice Man'\"\n- **Pinocchio = Kendrick memes.** Drake was chased by Pinocchio on a stream, and most memes said Kendrick was in the costume.\n- **\"Colonizer\" jabs.** Some detractors called him a \"Colonizer\" over the Wireless takeover, though artists and fans there disagreed.\n- **Drake's monologue intros** got parodied over JMSN's \"Love Me.\" That song jumped to 250,000 streams a day.\n\n## 4. Who actually listens (my inference from the coverage)\n\n- **Streamer and Kick/Twitch culture:** Twitch streamer Kishka recovered the album's release date, and he's said on Adin Ross's stream that he'd \"stay up all night\" recording.\n- **Sports bettors and the Stake audience:** he did a three-night livestream on Stake\n- **Toronto loyalists and Raptors crowds:** his courtside seats were encased in artificial ice\n- **Texas and Houston rap fans, college football crowds:** He references Johnny Manziel and has shouted out Houston, Dallas and Austin.\n- **UK rap fans:** the Wireless headline run and Central Cee features\n- **R&B and \"sexy songs\" listeners,** mostly women in my read, for Habibti and Some Sexy Songs 4 U. This is the \"H&M music\" crowd.\n- **Gen Z 2016-nostalgia posters** (more below)\n\n## 5. Product facts\n\n- **Iceman:** released May 15, 2026, 18 songs, 1 hour 8 minutes, OVO under exclusive license to Republic/UMG. Producers include Conductor Williams, FnZ, Gyz, Oz and Tay Keith.\n- **Habibti:** R&B, 36:33, 114,000 first-week units\n- **Charts:** Drake became the first artist ever to hold the top three spots on the Billboard 200 at the same time.\n- **Singles:** \"What Did I Miss?\" (July 5, 2025), \"2 Hard 4 the Radio / Janice STFU\" (May 19, 2026) and \"Shabang\" (June 16, 2026)\n- **Merch and ticket prices:** I couldn't find them.\n\n## 6. News and cultural moments, 2025–26\n\n- In Toronto, police sealed off an area after fans hacked at an Iceman statue with pickaxes and hammers, then set it on fire.\n- **\"Janice STFU\" lawsuit:** Producer Avi sued, saying the chorus was stolen. Drake's team called the lawsuit a money grab.\n- **40th birthday:** Drake freaked out over the Backstreet Boys at his party and performed with them.\n- **$100K gift:** On OVO Night he surprised a mom and her son with courtside seats and $100,000 (Nov 18).\n- **\"Ya Hit\" (Nov 6):** the first song to put Future, Drake and Travis Scott together, with Loe Shimmy. Rice University addressed an unauthorized video shoot on its campus.\n- **Yesterday:** He was on Texas A&M's sideline at the Texas rivalry game, Nov 27, 2026.\n\n## 8. Hook hunt\n\nI couldn't see view counts, and these are tied to Drake songs rather than the underlying desires. The real formats:\n\n- **AI-parody skit:** \"Shabang but its on broadway\" from @kingwillonius. Follow-ups included \"Somebody tag Disney\" and the \"audition tape\" series. It went viral in August as users posted \"audition tapes.\"\n- **Transition edit:** \"Maneesh on the beat, shabang\" with something appearing in your hand. Drake did one himself.\n- **Text-on-screen self-celebration:** \"October is all about me\"\n- **Spoken-word parody:** fake mixtape-Drake intro monologues over slow soul\n- **Reaction talking head:** \"Drake released FOMO the internet is going crazy 😳\"\n- **Nostalgia storytime:** \"Where I was in 2016.\" Participants share where they were in 2016 or why the year mattered. This one fits the Views era.\n\n## 7. Sound: three trending styles\n\n1. **Beat-drop \"appear\" transition (\"Shabang\").** A hard rap beat where the producer tag is the cue. The edit snaps on \"shabang,\" and objects or outfits appear. It's used for glow-ups and \"made this out of nothing\" reve\n\nATTACHED: 3 images scraped from the site, in order (index 0..2).\nThe LAST 2 attached images (index 3..4) are screenshots of the brand's website (mobile, then desktop). Classify them as \"junk\" for product purposes, but use them to describe visual_identity (layout, type, colour, photography style).\n\nBuild the brand sheet a top creative director would want before writing a single idea.\nSTORIES: list 3-5 stories, ranked best first. A story is why → what → how: the why is the hook (a 0 to 1 transformation the buyer wants), the what is the body (the filmable user action), the how is the payoff (the proof moment, always visual). Rank by what the feed has already proved (big videos around that why, especially where nobody ties it to a product like this one) and by whether the product can visibly deliver the proof moment. Be ruthlessly specific; anything that could describe any brand in the category is worthless.\nFor each attached image, classify it: \"product\" (clean shot of the actual product), \"lifestyle\" (product in use), \"logo\", or \"junk\" (unrelated, UI chrome, people-only stock, banners with lots of text).\n\nReturn JSON:\n{\n \"brand\": \"\", \"product\": \"the specific thing being promoted\", \"one_liner\": \"\", \"category\": \"\",\n \"truths\": [\"8-12 specific facts, numbers, features, rituals\"],\n \"audience_segments\": [{\"name\":\"\", \"who\":\"very specific person\", \"desire\":\"what they really want\", \"setting\":\"where they'd watch/use\"}],\n \"customer_voice\": [\"8-12 real phrases from the research\"],\n \"objections\": [\"honest doubts/complaints\"],\n \"category_cliches\": [\"6-10 things every ad in this category does that we must avoid\"],\n \"tone_words\": [\"5 words\"], \"palette\": [\"#hex brand colours, 2-5\"],\n \"visual_identity\": \"how the brand looks: type, colour, photography style\",\n \"taste\": \"stop-the-scroll|earn-trust|delight: the point of view that fits this brief's job\",\n \"taste_reason\": \"one line\",\n \"stories\": [{\"why\":\"the psychographic reason, as a 0 to 1: from <current situation> to <the situation they want>\", \"what\":\"the specific, filmable thing the user is doing in their life when they need this (not 'using the app')\", \"proof_moment\":\"the first visual moment where the product makes the 0 to 1 happen (a screen, an action, a result we can show with the real product images)\", \"hook_seed\":\"the sentence this buyer already says to themselves\", \"evidence\":\"which researched videos/posts/quotes show the feed already cares\", \"rank_reason\":\"why this ranks where it does\"}],\n \"validated_hooks\": [\"verbatim hooks from the hook hunt with views + container, e.g. '\"I furnished my entire apartment for $200\" (2.1M, apartment tour)'\"],\n \"trending_sounds\": [\"3 trending TikTok/Reels sound styles for this category from the research: genre, tempo, instrumentation, texture, the trend it is used for, example track if known\"],\n \"product_appearance\": \"precise physical description of the product so an image model can draw it faithfully (shape, colours, materials, markings, scale)\",\n \"images\": [{\"index\":0, \"kind\":\"product|lifestyle|logo|junk\", \"description\":\"what it shows\"}]\n}",
+      "tool_calls": [
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "BRIEF:\n# Drake\n\nURL: https://drakerelated.com/\n\nA Toronto rapper, singer and songwriter whose music spans hip-hop, R&B and pop. His albums include Take Care, Views and Scorpion.\n\n\nWEBSITE (Drake Related – The Official Website of Drake):\nmeta: {\"viewport\":\"width=device-width,initial-scale=1\",\"google-site-verification\":\"aXLLfov_Lm4EeeWysgFr7PbmNmsoTuEsXseQLLlTty4\",\"og:title\":\"Drake Related – The Official Website of Drake\",\"twitter:title\":\"Drake Related – The Official Website of Drake\",\"og:image\":\"https://cdn.shopify.com/s/files/1/0454/5616/2972/files/cover-image_1b6f9254-77d4-4b0a-abdf-e3119f0ff44a.webp?v=1686597752\",\"description\":\"Drake Related is the official website of Drake. Shop Drake products • Certified Lover Boy • NOCTA • Better World Fragrance House • El Chico Studios\",\"og:description\":\"Drake Related is the official website of Drake. Shop Drake products • Certified Lover Boy • NOCTA • Better World Fragrance House • El Chico Studios\",\"twitter:description\":\"Drake Related is the official website of Drake. Shop Drake products • Certified Lover Boy • NOCTA • Better World Fragrance House • El Chico Studios\",\"twitter:site\":\"@drakerelated\",\"twitter:creator\":\"@drakerelated\",\"og:url\":\"https://drakerelated.com/rooms/front\",\"robots\":\"index,follow\"}\ncolours found in css: #ffffff, #000000\nweb fonts in use: Helvetica Neue wf (headings); all: Helvetica Neue wf\npage text: Drake Related – The Official Website of Drake Skip to content Albums Projects Shop All Explore ® Menu Albums Projects Shop All Explore Front Studio Bedroom Closet El Chico Studios Air Drake Pool Kitchen Albums $ome $exy $ongs 4 U For All The Dogs Her Loss Honestly, Nevermind Certified Lover Boy Dark Lane Demo Tapes Scorpion More Life Views Take Care Thank Me Later So Far Gone If You’re Reading This… Nothing Was The Same Shop All Projects DreamCrew El Chico Studios NOCTA October&#x27;s Very Own OVO Sound Better World Fragrance House Shop All Explore Front Studio Bedroom Closet El Chico Studios Air Drake Pool Kitchen Instagram Facebook Twitter Subscribe Terms Privacy FAQ Close Cart ( 0 ) Cart Close Drake Related Cart ( 0 ) Drake Related Enter Studio Enter Bedroom Enter Pool Enter El Chico Studios\n\nCUSTOMER VOICE RESEARCH:\n# Drake: what people actually say (research as of Nov 28, 2026)\n\n**Limits up front:** My searches didn't return any actual Reddit threads, and I didn't find merch prices on drakerelated.com or view counts for TikToks. Most of the fan quotes below are X, YouTube and TikTok comments as quoted in press coverage. Where something is my own inference, I say so.\n\n## 1. Phrases people use (praise and complaints)\n\n- *\"No wonder Kendrick fled the continent, he felt the goats aura coming.\"* A fan reacting to \"What Did I Miss?\" (Sportskeeda, from X/YouTube). Fans also flooded his official YouTube channel with comments calling his upcoming album the \"album of the year.\"\n- *\"Not a single person jumping or hyping up drake , stadium filled my a*s\"* (X, after Birmingham tour opener). Defenders answered with versions of \"let me know when Kendrick can do this.\"\n- Fans said he's \"back to making H&M music,\" meaning store-playlist background music. This was about a 2025 snippet (Sportskeeda).\n- *\"Yea the ice is really Melting\"*: the internet reacting to DJ Hed asking why fans were surprised Iceman Ep. 3 was \"cold\"\n- *\"A lot of crying to do\"*: reaction to Drake confirming the album title\n- *\"The fact drake liked this 😂 he stealing into [sic] 1 & 4\"*: a TikTok user about the monologue-parody trend\n- *\"My official audition for Shabang: The Musical 😂\"* (TikTok @jahir.hipps)\n- *\"Drake released FOMO the internet is going crazy 😳\"* (TikTok)\n- The Super Bowl bet: fans rushed to the comments with classic sarcasm, joking that Seattle had already won\n- From the rival camp: a pgLang affiliate texted Kendrick \"You done turned blood into a streamer on Phillies,\" and Kendrick replied with laughing emojis.\n- Critics: The Independent ran \"Drake can still produce gold. So why does he insis…[+8291 chars]",
+            "max_tokens": 10000,
+            "temperature": 0.4,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44bbd/6-xihm-0-8ko7GdvH-LWz_1795880294817.jpeg",
+              "https://v3b.fal.media/files/b/0ab44bbd/JNcgfxLiayYbOZ06yR6Fw_1795880294817.jpeg",
+              "https://v3b.fal.media/files/b/0ab44bbd/MzxFK18spW6xLC6mAnIyn_1795880294817.jpeg",
+              "https://v3b.fal.media/files/b/0ab44bbd/o-TjPJyxcqIgZXY9saylK_1795880296578.png",
+              "https://v3b.fal.media/files/b/0ab44bbd/XsmSCSR2AxvlLMLZiTPW-_1795880296579.png"
+            ]
+          },
+          "result": {
+            "output": "```json\n{\n \"brand\": \"Drake Related\",\n \"product\": \"drakerelated.com, Drake's official site and shop. It is built as an explorable isometric 3D mansion (Front, Studio, Bedroom, Closet, El Chico Studios, Air Drake, Pool, Kitchen), currently frozen over for the Iceman era. It sells merch from OVO, NOCTA, Certified Lover Boy, DreamCrew, El Chico Studios and Better World Fragrance House.\",\n \"one_liner\": \"Walk through Drake's iced-out house and shop whatever is in the room.\",\n \"category\": \"Artist official website / music merch and lifestyle store\",\n \"truths\": [\n  \"The homepage drops you into the 'Front' room: an isometric render of a French-style mansion courtyard coated in ice and icicles, with frozen G-Wagons and a Rolls-Royce in the drive.\",\n  \"Circular arrow hotspots move you between rooms: Front, Studio, Bedroom, Closet, El Chico Studios, Air Drake, Pool, Kitchen.\",\n  \"The Studio room is a red-lit isometric render with a sunken sectional couch, a mic stand, a white cap, headphones, an MPC and a keyboard.\",\n  \"The site carries the full catalog under 'Albums', from So Far Gone and Thank Me Later through Views, Scorpion, Her Loss, For All The Dogs and $ome $exy $ongs 4 U.\",\n  \"The shop spans six projects: DreamCrew, El Chico Studios, NOCTA, October's Very Own, OVO Sound and Better World Fragrance House.\",\n  \"Iceman came out May 15, 2026: 18 songs, 1 hour 8 minutes, produced by Conductor Williams, FnZ, Gyz, Oz and Tay Keith.\",\n  \"Drake became the first artist to hold the top three spots on the Billboard 200 at the same time.\",\n  \"Habibti is a 36:33 R&B album that did 114,000 first-week units.\",\n  \"Recent singles: 'What Did I Miss?' (Jul 5, 2025), '2 Hard 4 the Radio / Janice STFU' (May 19, 2026) and 'Shabang' (Jun 16, 2026), which opens with 'Maneesh on the beat, shabang'.\",\n  \"He threw 'apology parties' for people named Janice in NYC, LA, Toronto, Miami and Houston on June 28, 2026.\",\n  \"His Raptors courtside seats were encased in artificial ice, and he gave a mom and son courtside seats plus $100,000 on OVO Night (Nov 18).\",\n  \"Merch prices were not found in the research.\"\n ],\n \"audience_segments\": [\n  {\"name\": \"Gen Z 2016 nostalgics\", \"who\": \"A 22-26 year old who was 14 when Views dropped and still has 'Hotline Bling' and 'One Dance' tied to a specific summer.\", \"desire\": \"To feel like that version of themselves again, and to own a piece of the era that raised them.\", \"setting\": \"Late-night TikTok scrolling in bed, joining 'Where I was in 2016' storytimes.\"},\n  {\"name\": \"Kick/Twitch stream regulars\", \"who\": \"An 18-24 year old guy who watches Adin Ross and Kishka live and treats Drake's livestream 'episodes' as events.\", \"desire\": \"To be in on the moment before the timeline is, and to rep the side that's winning the discourse.\", \"setting\": \"Desktop with chat open at 1am on release nights.\"},\n  {\"name\": \"Toronto and OVO loyalists\", \"who\": \"A Toronto 6ix native who goes to Raptors OVO Night and owns at least one owl piece.\", \"desire\": \"Hometown pride, plus proof they were down before the world was.\", \"setting\": \"Scotiabank Arena concourse, Queen West, and winter fit posts.\"},\n  {\"name\": \"R&B 'sexy songs' listeners\", \"who\": \"A 20-30 year old woman who plays Habibti and $ome $exy $ongs 4 U while getting ready.\", \"desire\": \"To feel like the main character for one evening.\", \"setting\": \"A getting-ready mirror before a night out, or a birthday-month content dump.\"},\n  {\"name\": \"UK rap fans\", \"who\": \"A London 19-25 year old who went to the Wireless headline run and rates the Central Cee features.\", \"desire\": \"To claim Drake as partly theirs and wear the run.\", \"setting\": \"Festival fields, the Tube, and Instagram carousels.\"}\n ],\n \"customer_voice\": [\n  \"\\\"No wonder Kendrick fled the continent, he felt the goats aura coming.\\\"\",\n  \"\\\"album of the year\\\"\",\n  \"\\\"Not a single person jumping or hyping up drake, stadium filled my a*s\\\"\",\n  \"\\\"let me know when Kendrick can do this\\\"\",\n  \"\\\"back to making H&M music\\\"\",\n  \"\\\"Yea the ice is really M…[+8379 chars]",
+            "usage": {
+              "prompt_tokens": 12712,
+              "completion_tokens": 5929,
+              "total_tokens": 18641,
+              "cost": 0.169428,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222cf-9bfe-7353-ab50-26028b1622a2",
+            "queued_ms": 1821,
+            "run_ms": 60654
+          },
+          "duration_ms": 62475
+        }
+      ],
+      "outputs": {
+        "brand": "Drake Related",
+        "product": "drakerelated.com, Drake's official site and shop. It is built as an explorable isometric 3D mansion (Front, Studio, Bedroom, Closet, El Chico Studios, Air Drake, Pool, Kitchen), currently frozen over for the Iceman era. It sells merch from OVO, NOCTA, Certified Lover Boy, DreamCrew, El Chico Studios and Better World Fragrance House.",
+        "one_liner": "Walk through Drake's iced-out house and shop whatever is in the room.",
+        "category": "Artist official website / music merch and lifestyle store",
+        "truths": [
+          "The homepage drops you into the 'Front' room: an isometric render of a French-style mansion courtyard coated in ice and icicles, with frozen G-Wagons and a Rolls-Royce in the drive.",
+          "Circular arrow hotspots move you between rooms: Front, Studio, Bedroom, Closet, El Chico Studios, Air Drake, Pool, Kitchen.",
+          "The Studio room is a red-lit isometric render with a sunken sectional couch, a mic stand, a white cap, headphones, an MPC and a keyboard.",
+          "The site carries the full catalog under 'Albums', from So Far Gone and Thank Me Later through Views, Scorpion, Her Loss, For All The Dogs and $ome $exy $ongs 4 U.",
+          "The shop spans six projects: DreamCrew, El Chico Studios, NOCTA, October's Very Own, OVO Sound and Better World Fragrance House.",
+          "Iceman came out May 15, 2026: 18 songs, 1 hour 8 minutes, produced by Conductor Williams, FnZ, Gyz, Oz and Tay Keith.",
+          "Drake became the first artist to hold the top three spots on the Billboard 200 at the same time.",
+          "Habibti is a 36:33 R&B album that did 114,000 first-week units.",
+          "Recent singles: 'What Did I Miss?' (Jul 5, 2025), '2 Hard 4 the Radio / Janice STFU' (May 19, 2026) and 'Shabang' (Jun 16, 2026), which opens with 'Maneesh on the beat, shabang'.",
+          "He threw 'apology parties' for people named Janice in NYC, LA, Toronto, Miami and Houston on June 28, 2026.",
+          "His Raptors courtside seats were encased in artificial ice, and he gave a mom and son courtside seats plus $100,000 on OVO Night (Nov 18).",
+          "Merch prices were not found in the research."
+        ],
+        "audience_segments": [
+          {
+            "name": "Gen Z 2016 nostalgics",
+            "who": "A 22-26 year old who was 14 when Views dropped and still has 'Hotline Bling' and 'One Dance' tied to a specific summer.",
+            "desire": "To feel like that version of themselves again, and to own a piece of the era that raised them.",
+            "setting": "Late-night TikTok scrolling in bed, joining 'Where I was in 2016' storytimes."
+          },
+          {
+            "name": "Kick/Twitch stream regulars",
+            "who": "An 18-24 year old guy who watches Adin Ross and Kishka live and treats Drake's livestream 'episodes' as events.",
+            "desire": "To be in on the moment before the timeline is, and to rep the side that's winning the discourse.",
+            "setting": "Desktop with chat open at 1am on release nights."
+          },
+          {
+            "name": "Toronto and OVO loyalists",
+            "who": "A Toronto 6ix native who goes to Raptors OVO Night and owns at least one owl piece.",
+            "desire": "Hometown pride, plus proof they were down before the world was.",
+            "setting": "Scotiabank Arena concourse, Queen West, and winter fit posts."
+          },
+          {
+            "name": "R&B 'sexy songs' listeners",
+            "who": "A 20-30 year old woman who plays Habibti and $ome $exy $ongs 4 U while getting ready.",
+            "desire": "To feel like the main character for one evening.",
+            "setting": "A getting-ready mirror before a night out, or a birthday-month content dump."
+          },
+          {
+            "name": "UK rap fans",
+            "who": "A London 19-25 year old who went to the Wireless headline run and rates the Central Cee features.",
+            "desire": "To claim Drake as partly theirs and wear the run.",
+            "setting": "Festival fields, the Tube, and Instagram carousels."
+          }
+        ],
+        "customer_voice": [
+          "\"No wonder Kendrick fled the continent, he felt the goats aura coming.\"",
+          "\"album of the year\"",
+          "\"Not a single person jumping or hyping up drake, stadium filled my a*s\"",
+          "\"let me know when Kendrick can do this\"",
+          "\"back to making H&M music\"",
+          "\"Yea the ice is really Melting\"",
+          "\"A lot of crying to do\"",
+          "\"My official audition for Shabang: The Musical 😂\"",
+          "\"Drake released FOMO the internet is going crazy 😳\"",
+          "\"The fact drake liked this 😂 he stealing into 1 & 4\"",
+          "\"We're cheffing\"",
+          "\"October is all about me\""
+        ],
+        "objections": [
+          "He's still stuck on Kendrick; Iceman was criticised for dwelling on past feuds.",
+          "There's too much music. The Guardian called the three albums 'a boring, bloated disaster.'",
+          "Some call the R&B output 'H&M music' that sounds like store-playlist filler.",
+          "The 'Drake Curse': a $1M Patriots Super Bowl bet and a $200K Jake Paul bet both lost.",
+          "Rhyming 'Iceman' with 'nice man' got clowned by Complex.",
+          "Some detractors threw 'colonizer' jabs over the Wireless takeover.",
+          "The 'Janice STFU' plagiarism lawsuit from producer Avi.",
+          "No visible merch prices, so value is unclear before clicking in."
+        ],
+        "category_cliches": [
+          "A slow-mo model in a hoodie against a concrete wall with the logo stamped center.",
+          "A 'LIMITED DROP' countdown timer with a glitch text effect.",
+          "Album-cover-on-a-tee flat lays on a white sweep.",
+          "Concert crowd b-roll with phone lights in the air.",
+          "Stacked-cash and luxury-car flex montages.",
+          "An artist voiceover saying 'link in bio' over a lookbook.",
+          "Fake streetwear 'unboxing' with a tissue-paper rustle ASMR.",
+          "Smoke-machine studio shots with red LEDs and no story."
+        ],
+        "tone_words": [
+          "cold",
+          "petty",
+          "lavish",
+          "self-aware",
+          "nocturnal"
+        ],
+        "palette": [
+          "#000000",
+          "#FFFFFF",
+          "#9DB4CC",
+          "#C8452F",
+          "#E9B36A"
+        ],
+        "visual_identity": "Full-bleed isometric 3D renders of rooms in a mansion: an ice-blue frozen chateau courtyard with warm amber lantern glow, and a saturated red studio. Minimal white Helvetica Neue nav floats in the corners (Albums, Projects, Shop All, Cart (0), Explore) with thin outlined boxes, circular arrow hotspots and a lone ® mark. There is no product-grid look on the front; it's diorama-first, like a luxury video game.",
+        "taste": "stop-the-scroll",
+        "taste_reason": "The audience already makes memes about Drake every day, so the job is to hijack their existing formats with something visually impossible (a frozen mansion) that makes them tap in.",
+        "stories": [
+          {
+            "why": "From an empty hand and a regular fit to 'how did that just appear' drip.",
+            "what": "Standing in a bedroom mirror with an empty hand or a plain tee as the 'Maneesh on the beat, shabang' tag plays.",
+            "proof_moment": "On the 'shabang' snap, an OVO or NOCTA piece appears on the body, then a cut to the phone showing the Closet room on drakerelated.com with Cart (1).",
+            "hook_seed": "I need something that makes people go 'wait, what' when I post.",
+            "evidence": "The 'Maneesh on the beat, shabang' appear-transition trend, which Drake did himself. Users make drinks, food and objects appear on the tag.",
+            "rank_reason": "This is the most-proven format, with Drake participating, and the appearing object can literally be the merch. Payoff is purely visual."
+          },
+          {
+            "why": "From a regular birthday to a month where 'October is all about me'.",
+            "what": "Posting an October birthday-month dump with on-screen text, outfit laid on the bed, cake on the counter.",
+            "proof_moment": "The OVO owl piece goes on, then a phone screen shows the frozen Front room as the background of the dump.",
+            "hook_seed": "It's my month, I'm not sharing it.",
+            "evidence": "A trending TikTok sound uses 'October is all about me' with text-on-screen self-celebration posts.",
+            "rank_reason": "The format is proven and tied to Drake's own October/OVO branding, so the merch fits natively. It's seasonal, which limits timing."
+          },
+          {
+            "why": "From a tired adult grind to the 2016 Views-era version of yourself.",
+            "what": "Filming a 'Where I was in 2016' storytime in a car or bedroom, holding up an old photo.",
+            "proof_moment": "Tap Albums on drakerelated.com, scroll to Views, then wear a 2026 OVO piece next to the 2016 photo.",
+            "hook_seed": "2016 was the last time everything felt right.",
+            "evidence": "The 'Where I was in 2016' nostalgia storytime trend, which maps to the Views era.",
+            "rank_reason": "The emotional pull is huge and nobody ties it to a product, but the payoff is softer than an object appearing."
+          },
+          {
+            "why": "From hearing 'the ice is really melting' to proving the Iceman is cold.",
+            "what": "A Kick/Twitch stream fan screen-recording themselves 'walking' the frozen mansion on release night with chat open.",
+            "proof_moment": "The cursor taps an arrow hotspot and the screen glides from the icicle-covered G-Wagon courtyard into the red Studio.",
+            "hook_seed": "Y'all said he fell off, look at this house.",
+            "evidence": "'Yea the ice is really Melting' discourse, live-watching of Drake stream 'episodes', and the iced Raptors seats.",
+            "rank_reason": "It shows the real product (the site) perfectly, but this is reaction content rather than a proven big trend."
+          },
+          {
+            "why": "From background fan to the lead in 'Shabang: The Musical'.",
+            "what": "Recording a dramatic Broadway-style 'audition tape' of Shabang in a hallway or kitchen.",
+            "proof_moment": "A spotlight cut where the performer is now wearing the merch, with the site's Studio room as the 'stage' backdrop.",
+            "hook_seed": "This is my official audition.",
+            "evidence": "@kingwillonius 'Shabang but its on broadway', 'Somebody tag Disney', and the '@jahir.hipps My official audition for Shabang: The Musical 😂' wave in August.",
+            "rank_reason": "It's funny and proven, but the trend peaked in August and the product link is weaker."
+          }
+        ],
+        "validated_hooks": [
+          "\"Shabang but its on broadway\" (views unknown, AI-parody skit, @kingwillonius)",
+          "\"My official audition for Shabang: The Musical 😂\" (views unknown, audition-tape series, @jahir.hipps)",
+          "\"Maneesh on the beat, shabang\" (views unknown, beat-drop appear transition; Drake made one himself)",
+          "\"October is all about me\" (views unknown, text-on-screen birthday-month post)",
+          "\"Drake released FOMO the internet is going crazy 😳\" (views unknown, reaction talking head)",
+          "FOMO / 'Choosin' Texas' lyric edit (169.6K likes, lyric edit)",
+          "\"Where I was in 2016\" (views unknown, nostalgia storytime)"
+        ],
+        "trending_sounds": [
+          "Beat-drop appear transition: a hard trap beat ('Shabang'), mid-tempo with heavy 808s. The producer tag 'Maneesh on the beat, shabang' is the edit cue for objects or outfits appearing.",
+          "Spoken-word intro parody: slow, warm soul sample (JMSN 'Love Me', ~250K streams/day after the trend) under a fake mixtape-era Drake monologue, used for mock-introspective skits.",
+          "Text-on-screen self-celebration: Drake's 'October is all about me' line over a smooth, moody OVO-style R&B bed, used for birthday-month posts with simple clips."
+        ],
+        "product_appearance": "A full-screen isometric 3D diorama of a French chateau courtyard entirely encased in ice. Long icicles hang from mansard roofs and window ledges; a white and a black Mercedes G-Wagon and a Rolls-Royce are frosted in the drive; frosted topiary trees sit in planters with warm amber uplights; curved stone steps carry small glowing lights; brass wall lanterns glow on the facade. White Helvetica nav ('Albums', 'Projects', 'Shop All', 'Drake Related', 'Cart ( 0 )', 'Explore', ®) sits in the corners with small white circular arrow hotspots. Alternate room: a red-lit studio with a sunken red velvet sectional, a mic stand, a white cap and headphones on a table, and an MPC and keyboard.",
+        "images": [
+          {
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/6-xihm-0-8ko7GdvH-LWz_1795880294817.jpeg",
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/research/img-0.jpg",
+            "kind": "product",
+            "description": "The site's 'Front' room: an isometric frozen chateau courtyard with icicle-covered G-Wagons, a Rolls-Royce, frosted trees and warm lantern light."
+          },
+          {
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/JNcgfxLiayYbOZ06yR6Fw_1795880294817.jpeg",
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/research/img-2.jpg",
+            "kind": "product",
+            "description": "The site's 'Studio' room: an isometric red-lit studio with a sunken sectional couch, mic stand, white cap, headphones, MPC, keyboard and chairs."
+          }
+        ],
+        "logo": {
+          "url": "https://v3b.fal.media/files/b/0ab44bbd/MzxFK18spW6xLC6mAnIyn_1795880294817.jpeg",
+          "local": "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/research/logo-0.jpg",
+          "kind": "logo",
+          "description": "Black registered-trademark ® symbol used as a nav icon on the site."
+        },
+        "brand_font_file": "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/research/site/brand-font.woff2",
+        "brand_font_family": "Helvetica Neue wf",
+        "site_screenshots": [
+          "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/research/site/site-mobile.png",
+          "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/research/site/site-desktop.png"
+        ]
+      },
+      "started_at": "2026-11-28T15:39:20.836Z",
+      "notes": [
+        "brand-sheet: 62s"
+      ],
+      "duration_ms": 62475
+    },
+    {
+      "id": "step-5",
+      "name": "write-concepts-round-1",
+      "phase": "concepts",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {
+        "formats": [
+          "honest_ad",
+          "ugc_creator",
+          "mockumentary",
+          "silent_ugc"
+        ],
+        "feedback": ""
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "claude-cli:opus",
+          "arguments": {
+            "label": "concepts:r1",
+            "user": "BRIEF: # Drake\n\nURL: https://drakerelated.com/\n\nA Toronto rapper, singer and songwriter whose music spans hip-hop, R&B and pop. His albums include Take Care, Views and Scorpion.\n\n\nBRAND SHEET:\n{\n \"brand\": \"Drake Related\",\n \"product\": \"drakerelated.com, Drake's official site and shop. It is built as an explorable isometric 3D mansion (Front, Studio, Bedroom, Closet, El Chico Studios, Air Drake, Pool, Kitchen), currently frozen over for the Iceman era. It sells merch from OVO, NOCTA, Certified Lover Boy, DreamCrew, El Chico Studios and Better World Fragrance House.\",\n \"one_liner\": \"Walk through Drake's iced-out house and shop whatever is in the room.\",\n \"category\": \"Artist official website / music merch and lifestyle store\",\n \"truths\": [\n  \"The homepage drops you into the 'Front' room: an isometric render of a French-style mansion courtyard coated in ice and icicles, with frozen G-Wagons and a Rolls-Royce in the drive.\",\n  \"Circular arrow hotspots move you between rooms: Front, Studio, Bedroom, Closet, El Chico Studios, Air Drake, Pool, Kitchen.\",\n  \"The Studio room is a red-lit isometric render with a sunken sectional couch, a mic stand, a white cap, headphones, an MPC and a keyboard.\",\n  \"The site carries the full catalog under 'Albums', from So Far Gone and Thank Me Later through Views, Scorpion, Her Loss, For All The Dogs and $ome $exy $ongs 4 U.\",\n  \"The shop spans six projects: DreamCrew, El Chico Studios, NOCTA, October's Very Own, OVO Sound and Better World Fragrance House.\",\n  \"Iceman came out May 15, 2026: 18 songs, 1 hour 8 minutes, produced by Conductor Williams, FnZ, Gyz, Oz and Tay Keith.\",\n  \"Drake became the first artist to hold the top three spots on the Billboard 200 at the same time.\",\n  \"Habibti is a 36:33 R&B album that did 114,000 first-week units.\",\n  \"Recent singles: 'What Did I Miss?' (Jul 5, 2025), '2 Hard 4 the Radio / Janice STFU' (May 19, 2026) and 'Shabang' (Jun 16, 2026), which opens with 'Maneesh on the beat, shabang'.\",\n  \"He threw 'apology parties' for people named Janice in NYC, LA, Toronto, Miami and Houston on June 28, 2026.\",\n  \"His Raptors courtside seats were encased in artificial ice, and he gave a mom and son courtside seats plus $100,000 on OVO Night (Nov 18).\",\n  \"Merch prices were not found in the research.\"\n ],\n \"audience_segments\": [\n  {\n   \"name\": \"Gen Z 2016 nostalgics\",\n   \"who\": \"A 22-26 year old who was 14 when Views dropped and still has 'Hotline Bling' and 'One Dance' tied to a specific summer.\",\n   \"desire\": \"To feel like that version of themselves again, and to own a piece of the era that raised them.\",\n   \"setting\": \"Late-night TikTok scrolling in bed, joining 'Where I was in 2016' storytimes.\"\n  },\n  {\n   \"name\": \"Kick/Twitch stream regulars\",\n   \"who\": \"An 18-24 year old guy who watches Adin Ross and Kishka live and treats Drake's livestream 'episodes' as events.\",\n   \"desire\": \"To be in on the moment before the timeline is, and to rep the side that's winning the discourse.\",\n   \"setting\": \"Desktop with chat open at 1am on release nights.\"\n  },\n  {\n   \"name\": \"Toronto and OVO loyalists\",\n   \"who\": \"A Toronto 6ix native who goes to Raptors OVO Night and owns at least one owl piece.\",\n   \"desire\": \"Hometown pride, plus proof they were down before the world was.\",\n   \"setting\": \"Scotiabank Arena concourse, Queen West, and winter fit posts.\"\n  },\n  {\n   \"name\": \"R&B 'sexy songs' listeners\",\n   \"who\": \"A 20-30 year old woman who plays Habibti and $ome $exy $ongs 4 U while getting ready.\",\n   \"desire\": \"To feel like the main character for one evening.\",\n   \"setting\": \"A getting-ready mirror before a night out, or a birthday-month content dump.\"\n  },\n  {\n   \"name\": \"UK rap fans\",\n   \"who\": \"A London 19-25 year old who went to the Wireless headline run and rates the Central Cee features.\",\n   \"desire\": \"To claim Drake as partly theirs and wear the run.\",\n   \"setting\": \"Festival fields, the Tube, and Instagram carousels.\"\n  }\n ],\n \"customer_voice\": [\n  \"\\\"No wonder Kendrick fled …[+17933 chars]"
+          },
+          "result": {
+            "text": "{\"concepts\":[{\"format\":\"honest_ad\",\"expert\":\"ugc-selfie\",\"inserts_expert\":\"surreal-metaphor\",\"title\":\"Too Much Music, One Cold House\",\"logline\":\"A fan reads the harshest reviews out loud, then proves the site itself is the argument-winner by walking the frozen mansion room to room.\",\"hook\":\"Phone-held close-up, 1am bedroom lamp light: a guy reads off his screen, deadpan — 'A boring, bloated disaster. Okay. Have you seen the house though?'\",\"audience_segment\":\"Kick/Twitch stream regulars\",\"insight\":\"The objection 'there's too much music' is really a complaint about volume, and the site answers volume with navigation: eight rooms you can actually walk.\",\"beats\":[\"talking: creator reads 'a boring, bloated disaster' off his screen, shrugs, says 'that's a real quote, I'm not hiding it'\",\"talking: 'and they said the ice is really melting' — he turns his laptop toward the lens\",\"broll: screen-record glide across the isometric frozen chateau courtyard, icicles on the G-Wagons, amber lanterns burning\",\"broll: cursor taps a circular arrow hotspot; hard cut from ice-blue courtyard into the red-lit studio with the sunken sectional\",\"talking: 'eighteen songs is a lot. Eight rooms is the fix. Albums are all in there, So Far Gone to Iceman.'\",\"type: white Helvetica on black — 'walk the house. shop the room.' then drakerelated.com with the ® mark\"],\"why_it_works\":\"It says the worst review out loud in the first second, then wins the argument with a visually impossible frozen mansion nobody can scroll past.\"},{\"format\":\"ugc_creator\",\"expert\":\"ugc-selfie\",\"inserts_expert\":\"graphic-set\",\"title\":\"Shabang, It Appeared\",\"logline\":\"A Toronto fan explains why she only posts on the beat-drop tag, then does the appear-transition with an owl piece and shows the Closet room that sold it to her.\",\"hook\":\"Vertical mirror shot, messy bedroom, winter coat on the bed: 'okay so — sorry, my room's a mess — the only reason my posts do numbers is this one second of a beat.'\",\"audience_segment\":\"Toronto and OVO loyalists\",\"insight\":\"The appear-transition trend is a free distribution engine, and merch is the single best object to make appear because it stays on the body after the cut.\",\"beats\":[\"talking: creator in mirror, plain tee, empty hand, false start — 'the only reason my posts do numbers is one second of a beat'\",\"talking: 'you film the boring version first. Plain fit. Nothing. Then the tag hits.'\",\"broll: tight on the empty hand and plain tee in mirror light, 808s building, her thumb hovering over record\",\"broll: on the tag snap, the frame cuts and the OVO piece is on her body, hood up, mirror steady — one clean impossible change\",\"broll: she flips the phone to show the Closet room on drakerelated.com, then the courtyard of ice outside the window of the render\",\"talking: 'cart's at one. Scotiabank's Tuesday. That's the whole process.'\"],\"why_it_works\":\"It casts a believable hometown fan and makes the merch itself the trick, so the trend and the product are the same beat.\"},{\"format\":\"mockumentary\",\"expert\":\"human-documentary\",\"inserts_expert\":\"surreal-metaphor\",\"title\":\"The Frozen Habitat\",\"logline\":\"A hushed naturalist narrator studies a rare specimen — a mansion that has iced itself over for winter — and the nocturnal creatures who migrate through its rooms.\",\"hook\":\"Silence, then a wide patient push across the isometric ice-coated chateau courtyard; a whisper: 'In the long Toronto winter, the house seals itself.'\",\"audience_segment\":\"Gen Z 2016 nostalgics\",\"insight\":\"The site's defining image is a mansion frozen solid, which is already a nature-documentary subject: habitat, season, migration, dormant specimens under ice.\",\"beats\":[\"broll: slow wide across the frozen courtyard, icicles on mansard roofs, amber uplights in frosted topiary — narrator: 'the house seals itself'\",\"product: the real Front room render, camera drifting over the frosted G-Wagons and Rolls-Royce — 'three specimens, dormant, awaiting spring'\",\"broll: a white circular arrow hotspot pu…[+1986 chars]"
+          },
+          "duration_ms": 40681
+        }
+      ],
+      "outputs": [
+        {
+          "format": "honest_ad",
+          "expert": "ugc-selfie",
+          "inserts_expert": "surreal-metaphor",
+          "title": "Too Much Music, One Cold House",
+          "logline": "A fan reads the harshest reviews out loud, then proves the site itself is the argument-winner by walking the frozen mansion room to room.",
+          "hook": "Phone-held close-up, 1am bedroom lamp light: a guy reads off his screen, deadpan — 'A boring, bloated disaster. Okay. Have you seen the house though?'",
+          "audience_segment": "Kick/Twitch stream regulars",
+          "insight": "The objection 'there's too much music' is really a complaint about volume, and the site answers volume with navigation: eight rooms you can actually walk.",
+          "beats": [
+            "talking: creator reads 'a boring, bloated disaster' off his screen, shrugs, says 'that's a real quote, I'm not hiding it'",
+            "talking: 'and they said the ice is really melting' — he turns his laptop toward the lens",
+            "broll: screen-record glide across the isometric frozen chateau courtyard, icicles on the G-Wagons, amber lanterns burning",
+            "broll: cursor taps a circular arrow hotspot; hard cut from ice-blue courtyard into the red-lit studio with the sunken sectional",
+            "talking: 'eighteen songs is a lot. Eight rooms is the fix. Albums are all in there, So Far Gone to Iceman.'",
+            "type: white Helvetica on black — 'walk the house. shop the room.' then drakerelated.com with the ® mark"
+          ],
+          "why_it_works": "It says the worst review out loud in the first second, then wins the argument with a visually impossible frozen mansion nobody can scroll past.",
+          "round": 1
+        },
+        {
+          "format": "ugc_creator",
+          "expert": "ugc-selfie",
+          "inserts_expert": "graphic-set",
+          "title": "Shabang, It Appeared",
+          "logline": "A Toronto fan explains why she only posts on the beat-drop tag, then does the appear-transition with an owl piece and shows the Closet room that sold it to her.",
+          "hook": "Vertical mirror shot, messy bedroom, winter coat on the bed: 'okay so — sorry, my room's a mess — the only reason my posts do numbers is this one second of a beat.'",
+          "audience_segment": "Toronto and OVO loyalists",
+          "insight": "The appear-transition trend is a free distribution engine, and merch is the single best object to make appear because it stays on the body after the cut.",
+          "beats": [
+            "talking: creator in mirror, plain tee, empty hand, false start — 'the only reason my posts do numbers is one second of a beat'",
+            "talking: 'you film the boring version first. Plain fit. Nothing. Then the tag hits.'",
+            "broll: tight on the empty hand and plain tee in mirror light, 808s building, her thumb hovering over record",
+            "broll: on the tag snap, the frame cuts and the OVO piece is on her body, hood up, mirror steady — one clean impossible change",
+            "broll: she flips the phone to show the Closet room on drakerelated.com, then the courtyard of ice outside the window of the render",
+            "talking: 'cart's at one. Scotiabank's Tuesday. That's the whole process.'"
+          ],
+          "why_it_works": "It casts a believable hometown fan and makes the merch itself the trick, so the trend and the product are the same beat.",
+          "round": 1
+        },
+        {
+          "format": "mockumentary",
+          "expert": "human-documentary",
+          "inserts_expert": "surreal-metaphor",
+          "title": "The Frozen Habitat",
+          "logline": "A hushed naturalist narrator studies a rare specimen — a mansion that has iced itself over for winter — and the nocturnal creatures who migrate through its rooms.",
+          "hook": "Silence, then a wide patient push across the isometric ice-coated chateau courtyard; a whisper: 'In the long Toronto winter, the house seals itself.'",
+          "audience_segment": "Gen Z 2016 nostalgics",
+          "insight": "The site's defining image is a mansion frozen solid, which is already a nature-documentary subject: habitat, season, migration, dormant specimens under ice.",
+          "beats": [
+            "broll: slow wide across the frozen courtyard, icicles on mansard roofs, amber uplights in frosted topiary — narrator: 'the house seals itself'",
+            "product: the real Front room render, camera drifting over the frosted G-Wagons and Rolls-Royce — 'three specimens, dormant, awaiting spring'",
+            "broll: a white circular arrow hotspot pulses in the corner — 'the creature does not knock. It taps.'",
+            "product: hard cut to the red-lit Studio render, mic stand and sunken sectional glowing — 'inside, it is forty degrees warmer'",
+            "broll: slow drift over the white cap and headphones on the studio table — 'the pelt is collected here, and worn out into the cold'",
+            "type: black card, white Helvetica — 'eight rooms. shop the one you're standing in.' / drakerelated.com ®"
+          ],
+          "why_it_works": "Deadpan wildlife narration over an impossible iced-over diorama makes the site look like a place, and places make you want to go in.",
+          "round": 1
+        },
+        {
+          "format": "silent_ugc",
+          "expert": "ugc-selfie",
+          "inserts_expert": "graphic-set",
+          "title": "Wait, What Just Happened",
+          "logline": "A silent double-take reaction to the appear-transition, with the buyer's own sentence sitting on screen from frame one.",
+          "hook": "Frame 1, lowercase text top of screen: 'i need something that makes people go wait what when i post ??' — under it, a girl in a plain tee stares at her mirror, eyebrows up, no sound but 808s.",
+          "audience_segment": "R&B 'sexy songs' listeners",
+          "insight": "The buyer's real need is a reaction, not a garment, so the ad should show the reaction first and let the garment be the punchline.",
+          "beats": [
+            "reaction: plain tee, empty hands, slight head-tilt disbelief toward the mirror; hook text locked on screen",
+            "reaction: she blinks, glances off-frame as the beat builds, mouth slightly open — awkward, unpolished, no words",
+            "broll: on the tag snap the frame changes and the NOCTA piece is on her, hood settling; she looks down at it, then up",
+            "product: quick tilt to her phone showing the Closet room on drakerelated.com, ice-blue glow on her face, Cart at 1",
+            "reaction: she shrugs at camera, small grin, lets the fit speak",
+            "type: lowercase white on black — 'drakerelated.com / walk in, wear it out'"
+          ],
+          "why_it_works": "The hook is the buyer's exact sentence and the silent face plus one impossible outfit change delivers that promise in under three seconds.",
+          "round": 1
+        }
+      ],
+      "started_at": "2026-11-28T15:40:23.312Z",
+      "duration_ms": 40681
+    },
+    {
+      "id": "step-6",
+      "name": "judge-concepts-round-1",
+      "phase": "judge",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {
+        "candidates": [
+          "Too Much Music, One Cold House",
+          "Shabang, It Appeared",
+          "The Frozen Habitat",
+          "Wait, What Just Happened"
+        ]
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "claude-cli:opus",
+          "arguments": {
+            "label": "judge:concepts",
+            "system": "You are a famously demanding creative director at a top agency, and an expert in what captures human attention in short-form video. You reward specificity and surprise and punish anything generic.",
+            "user": "BRIEF: # Drake\n\nURL: https://drakerelated.com/\n\nA Toronto rapper, singer and songwriter whose music spans hip-hop, R&B and pop. His albums include Take Care, Views and Scorpion.\n\n\nBRAND SHEET:\n{\n \"brand\": \"Drake Related\",\n \"product\": \"drakerelated.com, Drake's official site and shop. It is built as an explorable isometric 3D mansion (Front, Studio, Bedroom, Closet, El Chico Studios, Air Drake, Pool, Kitchen), currently frozen over for the Iceman era. It sells merch from OVO, NOCTA, Certified Lover Boy, DreamCrew, El Chico Studios and Better World Fragrance House.\",\n \"one_liner\": \"Walk through Drake's iced-out house and shop whatever is in the room.\",\n \"category\": \"Artist official website / music merch and lifestyle store\",\n \"truths\": [\n  \"The homepage drops you into the 'Front' room: an isometric render of a French-style mansion courtyard coated in ice and icicles, with frozen G-Wagons and a Rolls-Royce in the drive.\",\n  \"Circular arrow hotspots move you between rooms: Front, Studio, Bedroom, Closet, El Chico Studios, Air Drake, Pool, Kitchen.\",\n  \"The Studio room is a red-lit isometric render with a sunken sectional couch, a mic stand, a white cap, headphones, an MPC and a keyboard.\",\n  \"The site carries the full catalog under 'Albums', from So Far Gone and Thank Me Later through Views, Scorpion, Her Loss, For All The Dogs and $ome $exy $ongs 4 U.\",\n  \"The shop spans six projects: DreamCrew, El Chico Studios, NOCTA, October's Very Own, OVO Sound and Better World Fragrance House.\",\n  \"Iceman came out May 15, 2026: 18 songs, 1 hour 8 minutes, produced by Conductor Williams, FnZ, Gyz, Oz and Tay Keith.\",\n  \"Drake became the first artist to hold the top three spots on the Billboard 200 at the same time.\",\n  \"Habibti is a 36:33 R&B album that did 114,000 first-week units.\",\n  \"Recent singles: 'What Did I Miss?' (Jul 5, 2025), '2 Hard 4 the Radio / Janice STFU' (May 19, 2026) and 'Shabang' (Jun 16, 2026), which opens with 'Maneesh on the beat, shabang'.\",\n  \"He threw 'apology parties' for people named Janice in NYC, LA, Toronto, Miami and Houston on June 28, 2026.\",\n  \"His Raptors courtside seats were encased in artificial ice, and he gave a mom and son courtside seats plus $100,000 on OVO Night (Nov 18).\",\n  \"Merch prices were not found in the research.\"\n ],\n \"audience_segments\": [\n  {\n   \"name\": \"Gen Z 2016 nostalgics\",\n   \"who\": \"A 22-26 year old who was 14 when Views dropped and still has 'Hotline Bling' and 'One Dance' tied to a specific summer.\",\n   \"desire\": \"To feel like that version of themselves again, and to own a piece of the era that raised them.\",\n   \"setting\": \"Late-night TikTok scrolling in bed, joining 'Where I was in 2016' storytimes.\"\n  },\n  {\n   \"name\": \"Kick/Twitch stream regulars\",\n   \"who\": \"An 18-24 year old guy who watches Adin Ross and Kishka live and treats Drake's livestream 'episodes' as events.\",\n   \"desire\": \"To be in on the moment before the timeline is, and to rep the side that's winning the discourse.\",\n   \"setting\": \"Desktop with chat open at 1am on release nights.\"\n  },\n  {\n   \"name\": \"Toronto and OVO loyalists\",\n   \"who\": \"A Toronto 6ix native who goes to Raptors OVO Night and owns at least one owl piece.\",\n   \"desire\": \"Hometown pride, plus proof they were down before the world was.\",\n   \"setting\": \"Scotiabank Arena concourse, Queen West, and winter fit posts.\"\n  },\n  {\n   \"name\": \"R&B 'sexy songs' listeners\",\n   \"who\": \"A 20-30 year old woman who plays Habibti and $ome $exy $ongs 4 U while getting ready.\",\n   \"desire\": \"To feel like the main character for one evening.\",\n   \"setting\": \"A getting-ready mirror before a night out, or a birthday-month content dump.\"\n  },\n  {\n   \"name\": \"UK rap fans\",\n   \"who\": \"A London 19-25 year old who went to the Wireless headline run and rates the Central Cee features.\",\n   \"desire\": \"To claim Drake as partly theirs and wear the run.\",\n   \"setting\": \"Festival fields, the Tube, and Instagram carousels.\"\n  }\n ],\n \"customer_voice\": [\n  \"\\\"No wonder Kendrick fled …[+18405 chars]"
+          },
+          "result": {
+            "text": "{\"scores\":[{\"title\":\"Too Much Music, One Cold House\",\"attention\":7,\"insight\":8,\"brand_fit\":6,\"originality\":6,\"feasibility\":8,\"clarity\":8,\"overall\":7.1,\"critique\":\"Opening with 'a boring, bloated disaster' is brave and specific, but the concept spends its first third in the critics' frame and the rebuttal is just a product demo. The honest-ad teardown is now its own cliche, and the frozen mansion deserves better than being the comeback slide.\"},{\"title\":\"Shabang, It Appeared\",\"attention\":7,\"insight\":7,\"brand_fit\":8,\"originality\":5,\"feasibility\":7,\"clarity\":8,\"overall\":6.65,\"critique\":\"Riding the appear-transition is riding a format the feed has already seen ten thousand times today, so the ad becomes indistinguishable from the organic posts it imitates. 'Sorry, my room's a mess' is a nice human beat, but we are paying to make a trend video that already exists for free.\"},{\"title\":\"The Frozen Habitat\",\"attention\":8,\"insight\":8,\"brand_fit\":9,\"originality\":9,\"feasibility\":9,\"clarity\":7,\"overall\":8.25,\"critique\":\"Treating an iced-over isometric mansion as a wildlife habitat with 'three specimens, dormant' and 'the creature does not knock, it taps' is the only line in this pile I have not heard before, and it runs entirely on real renders so no AI hands or fake logos. Risk is the hushed open reading as slow — the ice-to-red-studio cut must land hard and the closing card must do the selling.\"},{\"title\":\"Wait, What Just Happened\",\"attention\":6,\"insight\":6,\"brand_fit\":7,\"originality\":4,\"feasibility\":6,\"clarity\":6,\"overall\":5.45,\"critique\":\"A silent double-take plus lowercase on-screen text is the default setting of the entire category, and 'reaction' is not even a shot type our toolkit builds cleanly. It is concept 2 with the words removed, which removes the only thing that was human about it.\"}],\"winner\":\"The Frozen Habitat\",\"pass\":true,\"notes_for_writers\":\"Ship it, but protect the first two seconds: open on the hardest, widest frame of the ice-locked courtyard already in motion with the narrator's first clause landing by 0:01 — no black, no fade, no held silence longer than a beat. Keep the cut from ice-blue to the red Studio violent and unmissable, and make the final type card state plainly that this is Drake's site and shop so a stranger can name what is being sold.\"}"
+          },
+          "duration_ms": 29557
+        }
+      ],
+      "outputs": {
+        "scores": [
+          {
+            "title": "Too Much Music, One Cold House",
+            "attention": 7,
+            "insight": 8,
+            "brand_fit": 6,
+            "originality": 6,
+            "feasibility": 8,
+            "clarity": 8,
+            "overall": 7.1,
+            "critique": "Opening with 'a boring, bloated disaster' is brave and specific, but the concept spends its first third in the critics' frame and the rebuttal is just a product demo. The honest-ad teardown is now its own cliche, and the frozen mansion deserves better than being the comeback slide."
+          },
+          {
+            "title": "Shabang, It Appeared",
+            "attention": 7,
+            "insight": 7,
+            "brand_fit": 8,
+            "originality": 5,
+            "feasibility": 7,
+            "clarity": 8,
+            "overall": 6.65,
+            "critique": "Riding the appear-transition is riding a format the feed has already seen ten thousand times today, so the ad becomes indistinguishable from the organic posts it imitates. 'Sorry, my room's a mess' is a nice human beat, but we are paying to make a trend video that already exists for free."
+          },
+          {
+            "title": "The Frozen Habitat",
+            "attention": 8,
+            "insight": 8,
+            "brand_fit": 9,
+            "originality": 9,
+            "feasibility": 9,
+            "clarity": 7,
+            "overall": 8.25,
+            "critique": "Treating an iced-over isometric mansion as a wildlife habitat with 'three specimens, dormant' and 'the creature does not knock, it taps' is the only line in this pile I have not heard before, and it runs entirely on real renders so no AI hands or fake logos. Risk is the hushed open reading as slow — the ice-to-red-studio cut must land hard and the closing card must do the selling."
+          },
+          {
+            "title": "Wait, What Just Happened",
+            "attention": 6,
+            "insight": 6,
+            "brand_fit": 7,
+            "originality": 4,
+            "feasibility": 6,
+            "clarity": 6,
+            "overall": 5.45,
+            "critique": "A silent double-take plus lowercase on-screen text is the default setting of the entire category, and 'reaction' is not even a shot type our toolkit builds cleanly. It is concept 2 with the words removed, which removes the only thing that was human about it."
+          }
+        ],
+        "winner": "The Frozen Habitat",
+        "pass": true,
+        "notes_for_writers": "Ship it, but protect the first two seconds: open on the hardest, widest frame of the ice-locked courtyard already in motion with the narrator's first clause landing by 0:01 — no black, no fade, no held silence longer than a beat. Keep the cut from ice-blue to the red Studio violent and unmissable, and make the final type card state plainly that this is Drake's site and shop so a stranger can name what is being sold."
+      },
+      "started_at": "2026-11-28T15:41:03.994Z",
+      "duration_ms": 29557
+    },
+    {
+      "id": "step-7",
+      "name": "write-plan-round-1",
+      "phase": "plan",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {
+        "concept": "The Frozen Habitat",
+        "fixes": ""
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "claude-cli:opus",
+          "arguments": {
+            "label": "plan",
+            "user": "BRIEF: # Drake\n\nURL: https://drakerelated.com/\n\nA Toronto rapper, singer and songwriter whose music spans hip-hop, R&B and pop. His albums include Take Care, Views and Scorpion.\n\n\nBRAND SHEET: {\"brand\":\"Drake Related\",\"product\":\"drakerelated.com, Drake's official site and shop. It is built as an explorable isometric 3D mansion (Front, Studio, Bedroom, Closet, El Chico Studios, Air Drake, Pool, Kitchen), currently frozen over for the Iceman era. It sells merch from OVO, NOCTA, Certified Lover Boy, DreamCrew, El Chico Studios and Better World Fragrance House.\",\"one_liner\":\"Walk through Drake's iced-out house and shop whatever is in the room.\",\"category\":\"Artist official website / music merch and lifestyle store\",\"truths\":[\"The homepage drops you into the 'Front' room: an isometric render of a French-style mansion courtyard coated in ice and icicles, with frozen G-Wagons and a Rolls-Royce in the drive.\",\"Circular arrow hotspots move you between rooms: Front, Studio, Bedroom, Closet, El Chico Studios, Air Drake, Pool, Kitchen.\",\"The Studio room is a red-lit isometric render with a sunken sectional couch, a mic stand, a white cap, headphones, an MPC and a keyboard.\",\"The site carries the full catalog under 'Albums', from So Far Gone and Thank Me Later through Views, Scorpion, Her Loss, For All The Dogs and $ome $exy $ongs 4 U.\",\"The shop spans six projects: DreamCrew, El Chico Studios, NOCTA, October's Very Own, OVO Sound and Better World Fragrance House.\",\"Iceman came out May 15, 2026: 18 songs, 1 hour 8 minutes, produced by Conductor Williams, FnZ, Gyz, Oz and Tay Keith.\",\"Drake became the first artist to hold the top three spots on the Billboard 200 at the same time.\",\"Habibti is a 36:33 R&B album that did 114,000 first-week units.\",\"Recent singles: 'What Did I Miss?' (Jul 5, 2025), '2 Hard 4 the Radio / Janice STFU' (May 19, 2026) and 'Shabang' (Jun 16, 2026), which opens with 'Maneesh on the beat, shabang'.\",\"He threw 'apology parties' for people named Janice in NYC, LA, Toronto, Miami and Houston on June 28, 2026.\",\"His Raptors courtside seats were encased in artificial ice, and he gave a mom and son courtside seats plus $100,000 on OVO Night (Nov 18).\",\"Merch prices were not found in the research.\"],\"audience_segments\":[{\"name\":\"Gen Z 2016 nostalgics\",\"who\":\"A 22-26 year old who was 14 when Views dropped and still has 'Hotline Bling' and 'One Dance' tied to a specific summer.\",\"desire\":\"To feel like that version of themselves again, and to own a piece of the era that raised them.\",\"setting\":\"Late-night TikTok scrolling in bed, joining 'Where I was in 2016' storytimes.\"},{\"name\":\"Kick/Twitch stream regulars\",\"who\":\"An 18-24 year old guy who watches Adin Ross and Kishka live and treats Drake's livestream 'episodes' as events.\",\"desire\":\"To be in on the moment before the timeline is, and to rep the side that's winning the discourse.\",\"setting\":\"Desktop with chat open at 1am on release nights.\"},{\"name\":\"Toronto and OVO loyalists\",\"who\":\"A Toronto 6ix native who goes to Raptors OVO Night and owns at least one owl piece.\",\"desire\":\"Hometown pride, plus proof they were down before the world was.\",\"setting\":\"Scotiabank Arena concourse, Queen West, and winter fit posts.\"},{\"name\":\"R&B 'sexy songs' listeners\",\"who\":\"A 20-30 year old woman who plays Habibti and $ome $exy $ongs 4 U while getting ready.\",\"desire\":\"To feel like the main character for one evening.\",\"setting\":\"A getting-ready mirror before a night out, or a birthday-month content dump.\"},{\"name\":\"UK rap fans\",\"who\":\"A London 19-25 year old who went to the Wireless headline run and rates the Central Cee features.\",\"desire\":\"To claim Drake as partly theirs and wear the run.\",\"setting\":\"Festival fields, the Tube, and Instagram carousels.\"}],\"customer_voice\":[\"\\\"No wonder Kendrick fled the continent, he felt the goats aura coming.\\\"\",\"\\\"album of the year\\\"\",\"\\\"Not a single person jumping or hyping up drake, stadium filled my a*s\\\"\",\"\\\"let me know when Kendrick can do this\\\"\",\"…[+23195 chars]"
+          },
+          "result": {
+            "text": "{\"title\":\"The Frozen Habitat\",\"format\":\"mockumentary\",\"aspect\":\"9:16\",\"cast\":[{\"name\":\"Noor\",\"description\":\"Female, 24, Gen Z, box braids pulled up, plain oversized white tee and gold hoops, tired-but-amused energy, films herself in a messy bedroom mirror late at night\",\"voice\":\"Alice\"}],\"narrator_voice\":\"Daniel\",\"vo_style\":\"[whispers] Hushed male naturalist narration, patient and deadpan, as if not to startle the specimen; long pauses, zero irony in the voice.\",\"music\":{\"prompt\":\"Instrumental mid-tempo trap bed in the style of a beat-drop appear-transition sound: heavy slow 808s, sparse icy bell plucks, tape hiss, one hard snap on the drop; no vocals\",\"volume\":0.25},\"post\":{\"caption\":\"narrating this site like a nature doc because someone iced the entire house over. eight rooms. i tapped in. 🥶\",\"sound_suggestion\":\"Add the 'Maneesh on the beat, shabang' beat-drop appear-transition sound in-app and line the snap up with the frost-off-the-shoulder cut; that tag is the cue viewers already know.\",\"hashtags\":null},\"captions\":\"doc\",\"look_id\":\"cinestill_night\",\"look\":\"CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.\",\"type_style\":{\"bg\":\"#000000\",\"fg\":\"#FFFFFF\",\"accent\":\"#9DB4CC\",\"font\":\"bold\"},\"shots\":[{\"id\":\"s1\",\"type\":\"broll\",\"duration_s\":4,\"keyframe_prompt\":\"Extreme macro, low angle looking up: a long clear icicle hanging off an ornate stone window ledge of a grand house at night, backlit by a warm brass wall lantern just out of frame, frosted dark hedge blurred in the foreground, deep blue night sky behind, water bead frozen mid-drip.\",\"motion_prompt\":\"Slow patient push-in along the icicle toward the amber lantern glow, tiny frost particles drifting through the light, faint handheld breathing in the frame.\",\"dialogue\":\"\",\"speaker\":\"\",\"vo\":\"In the long Toronto winter, the house seals itself.\",\"on_screen_text\":\"someone iced the whole house over\",\"uses_product_photo\":false,\"product_image_index\":0,\"motion\":\"push-in\",\"scene_prompt\":\"\"},{\"id\":\"s2\",\"type\":\"product\",\"duration_s\":3,\"keyframe_prompt\":\"\",\"motion_prompt\":\"\",\"dialogue\":\"\",\"speaker\":\"\",\"vo\":\"Three specimens. Dormant. Awaiting spring.\",\"on_screen_text\":\"someone iced the whole house over\",\"uses_product_photo\":true,\"product_image_index\":0,\"motion\":\"push-in\",\"scene_prompt\":\"\"},{\"id\":\"s3\",\"type\":\"broll\",\"duration_s\":3,\"keyframe_prompt\":\"Photoreal, one impossible element: top-down close-up of a young woman's thumb pressing a phone screen in a dark bedroom, and frost crystals blooming outward from under her thumb across the glass; the screen is pure cool out-of-focus glow, duvet and a glass of water in the soft foreground, light only from the phone.\",\"motion_prompt\":\"Top-down macro, rack focus from the duvet fibres to the thumb as the frost spreads in a quick crackling bloom, slight handheld drift.\",\"dialogue\":\"\",\"speaker\":\"\",\"vo\":\"The creature does not knock. It taps.\",\"on_screen_text\":\"\",\"uses_product_photo\":false,\"product_image_index\":0,\"motion\":\"push-in\",\"scene_prompt\":\"\"},{\"id\":\"s4\",\"type\":\"product\",\"duration_s\":3,\"keyframe_prompt\":\"\",\"motion_prompt\":\"\",\"dialogue\":\"\",\"speaker\":\"\",\"vo\":\"Inside, it is forty degrees warmer.\",\"on_screen_text\":\"\",\"uses_product_photo\":true,\"product_image_index\":1,\"motion\":\"parallax\",\"scene_prompt\":\"a dark bedroom wall at night lit by one warm bedside lamp, clothes draped over a chair, empty space in the centre of the frame\"},{\"id\":\"s5\",\"type\":\"broll\",\"duration_s\":4,\"keyframe_prompt\":\"Photoreal, one impossible element: medium close-up of a 24-year-old woman with braids in a plain white oversized tee standing in a cluttered bedroom mirror, and a sheet of frost is sliding off her shoulder and evaporating into vapour mid-air; streetlight through a blind behind her, warm bedside lamp on her face, makeup and cables on the dresser in soft foreground.\",\"motion_prompt\":\"Handheld, slow drift closer as the frost cracks and slides from her shoulder into vapour…[+629 chars]"
+          },
+          "duration_ms": 51391
+        }
+      ],
+      "outputs": {
+        "shots": [
+          {
+            "type": "broll",
+            "duration_s": 4,
+            "keyframe_prompt": "Extreme macro, low angle looking up: a long clear icicle hanging off an ornate stone window ledge of a grand house at night, backlit by a warm brass wall lantern just out of frame, frosted dark hedge blurred in the foreground, deep blue night sky behind, water bead frozen mid-drip.",
+            "motion_prompt": "Slow patient push-in along the icicle toward the amber lantern glow, tiny frost particles drifting through the light, faint handheld breathing in the frame.",
+            "dialogue": "",
+            "on_screen_text": "someone iced the whole house over",
+            "id": "s1",
+            "speaker": "",
+            "vo": "In the long Toronto winter, the house seals itself.",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          },
+          {
+            "type": "product",
+            "duration_s": 3,
+            "keyframe_prompt": "",
+            "motion_prompt": "",
+            "dialogue": "",
+            "on_screen_text": "someone iced the whole house over",
+            "id": "s2",
+            "speaker": "",
+            "vo": "Three specimens. Dormant. Awaiting spring.",
+            "uses_product_photo": true,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          },
+          {
+            "type": "broll",
+            "duration_s": 3,
+            "keyframe_prompt": "Photoreal, one impossible element: top-down close-up of a young woman's thumb pressing a phone screen in a dark bedroom, and frost crystals blooming outward from under her thumb across the glass; the screen is pure cool out-of-focus glow, duvet and a glass of water in the soft foreground, light only from the phone.",
+            "motion_prompt": "Top-down macro, rack focus from the duvet fibres to the thumb as the frost spreads in a quick crackling bloom, slight handheld drift.",
+            "dialogue": "",
+            "on_screen_text": "",
+            "id": "s3",
+            "speaker": "",
+            "vo": "The creature does not knock. It taps.",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          },
+          {
+            "type": "product",
+            "duration_s": 3,
+            "keyframe_prompt": "",
+            "motion_prompt": "",
+            "dialogue": "",
+            "on_screen_text": "",
+            "id": "s4",
+            "speaker": "",
+            "vo": "Inside, it is forty degrees warmer.",
+            "uses_product_photo": true,
+            "product_image_index": 1,
+            "motion": "parallax",
+            "scene_prompt": "a dark bedroom wall at night lit by one warm bedside lamp, clothes draped over a chair, empty space in the centre of the frame"
+          },
+          {
+            "type": "broll",
+            "duration_s": 4,
+            "keyframe_prompt": "Photoreal, one impossible element: medium close-up of a 24-year-old woman with braids in a plain white oversized tee standing in a cluttered bedroom mirror, and a sheet of frost is sliding off her shoulder and evaporating into vapour mid-air; streetlight through a blind behind her, warm bedside lamp on her face, makeup and cables on the dresser in soft foreground.",
+            "motion_prompt": "Handheld, slow drift closer as the frost cracks and slides from her shoulder into vapour; she turns her head to watch it go, no smile, breath visible once.",
+            "dialogue": "",
+            "on_screen_text": "",
+            "id": "s5",
+            "speaker": "Noor",
+            "vo": "The pelt is collected here, then worn into the cold.",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          },
+          {
+            "type": "type",
+            "duration_s": 3,
+            "keyframe_prompt": "",
+            "motion_prompt": "",
+            "dialogue": "",
+            "on_screen_text": "eight rooms. shop the one you're in.",
+            "id": "s6",
+            "speaker": "",
+            "vo": "Eight rooms. Shop the one you're in.",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          }
+        ],
+        "cast": [
+          {
+            "name": "Noor",
+            "description": "Female, 24, Gen Z, box braids pulled up, plain oversized white tee and gold hoops, tired-but-amused energy, films herself in a messy bedroom mirror late at night",
+            "voice": "Rachel"
+          }
+        ],
+        "narrator_voice": "Daniel",
+        "vo_style": "[whispers] Hushed male naturalist narration, patient and deadpan, as if not to startle the specimen; long pauses, zero irony in the voice.",
+        "captions": "doc",
+        "look_id": "cinestill_night",
+        "look": "CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.",
+        "type_style": {
+          "bg": "#000000",
+          "fg": "#FFFFFF",
+          "accent": "#9DB4CC",
+          "font": "bold"
+        },
+        "end_card": {
+          "line": "Drake Related ®",
+          "cta": "drakerelated.com"
+        },
+        "title": "The Frozen Habitat",
+        "format": "mockumentary",
+        "aspect": "9:16",
+        "music": {
+          "prompt": "Instrumental mid-tempo trap bed in the style of a beat-drop appear-transition sound: heavy slow 808s, sparse icy bell plucks, tape hiss, one hard snap on the drop; no vocals",
+          "volume": 0.25
+        },
+        "post": {
+          "caption": "narrating this site like a nature doc because someone iced the entire house over. eight rooms. i tapped in. 🥶",
+          "sound_suggestion": "Add the 'Maneesh on the beat, shabang' beat-drop appear-transition sound in-app and line the snap up with the frost-off-the-shoulder cut; that tag is the cue viewers already know.",
+          "hashtags": null
+        }
+      },
+      "started_at": "2026-11-28T15:41:33.553Z",
+      "duration_ms": 51392
+    },
+    {
+      "id": "step-8",
+      "name": "look-frame",
+      "phase": "look",
+      "model": "bytedance/seedream/v5.5/text-to-image",
+      "inputs": {
+        "look": "CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.",
+        "look_id": "cinestill_night"
+      },
+      "prompt": "Extreme macro, low angle looking up: a long clear icicle hanging off an ornate stone window ledge of a grand house at night, backlit by a warm brass wall lantern just out of frame, frosted dark hedge blurred in the foreground, deep blue night sky behind, water bead frozen mid-drip.. shot on CineStill 800T at night, tungsten street light, red halation around highlights, deep teal shadows, visible grain, wet reflective surfaces. CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.. Cinematic still frame from a premium vertical ad, 9:16, considered composition, real textures. No text, no logos, no watermark.",
+      "tool_calls": [
+        {
+          "tool": "fal:bytedance/seedream/v5.5/text-to-image",
+          "arguments": {
+            "prompt": "Extreme macro, low angle looking up: a long clear icicle hanging off an ornate stone window ledge of a grand house at night, backlit by a warm brass wall lantern just out of frame, frosted dark hedge blurred in the foreground, deep blue night sky behind, water bead frozen mid-drip.. shot on CineStill 800T at night, tungsten street light, red halation around highlights, deep teal shadows, visible grain, wet reflective surfaces. CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.. Cinematic still frame from a premium vertical ad, 9:16, considered composition, real textures. No text, no logos, no watermark.",
+            "image_size": {
+              "width": 1440,
+              "height": 2560
+            },
+            "output_format": "jpeg",
+            "num_images": 1
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44bd8/faQx2hk2yO9q9vIq8tQa0_dd5f047ab5034c7f83b370bbaa3f662f.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "dd5f047ab5034c7f83b370bbaa3f662f.jpg",
+                "file_size": 442254,
+                "width": null,
+                "height": null
+              }
+            ],
+            "request_id": "01a222d2-6b42-7a23-8e35-681099d2c354",
+            "queued_ms": 1781,
+            "run_ms": 16691
+          },
+          "duration_ms": 18472
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "1 candidate look frames (index 0..0) for a vertical ad for Drake Related. Intended look: shot on CineStill 800T at night, tungsten street light, red halation around highlights, deep teal shadows, visible grain, wet reflective surfaces. CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain..\nPick the one a top cinematographer would choose to set the visual tone of the whole film: most cinematic, most specific, least \"AI stock\". Penalise plastic skin, over-smooth CGI, generic gloss, warped anatomy.\nReturn JSON {\"choice\": index, \"why\": \"one sentence\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 800,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44bd8/faQx2hk2yO9q9vIq8tQa0_dd5f047ab5034c7f83b370bbaa3f662f.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"choice\": 0, \"why\": \"The only candidate, and a strong one: ice-blue night shadows against an amber lantern with genuine red halation bleeding off the icicle and lamp, plus organic grain and wet specular stone, give a specific, tactile 800T feel with no plastic CGI gloss.\"}",
+            "usage": {
+              "prompt_tokens": 5104,
+              "completion_tokens": 103,
+              "total_tokens": 5207,
+              "cost": 0.022476,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222d2-b37a-7263-ad16-f9e7af380af6",
+            "queued_ms": 1808,
+            "run_ms": 2796
+          },
+          "duration_ms": 4604
+        }
+      ],
+      "outputs": {
+        "candidates": [
+          "https://v3b.fal.media/files/b/0ab44bd8/faQx2hk2yO9q9vIq8tQa0_dd5f047ab5034c7f83b370bbaa3f662f.jpg"
+        ],
+        "chosen": "https://v3b.fal.media/files/b/0ab44bd8/faQx2hk2yO9q9vIq8tQa0_dd5f047ab5034c7f83b370bbaa3f662f.jpg",
+        "recipe": "shot on CineStill 800T at night, tungsten street light, red halation around highlights, deep teal shadows, visible grain, wet reflective surfaces. CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain."
+      },
+      "started_at": "2026-11-28T15:42:24.946Z",
+      "notes": [
+        "pick:look: 5s",
+        "look frame: picked 1/1: The only candidate, and a strong one: ice-blue night shadows against an amber lantern with genuine red halation bleeding off the icicle and lamp, plus organic grain and wet specular stone, give a specific, tactile 800T feel with no plastic CGI gloss."
+      ],
+      "duration_ms": 24236
+    },
+    {
+      "id": "step-9",
+      "name": "judge-plan-round-1",
+      "phase": "judge",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "claude-cli:opus",
+          "arguments": {
+            "label": "judge:plan",
+            "system": "You are a ruthless ad editor who has cut thousands of short-form spots.",
+            "user": "BRIEF: # Drake\n\nURL: https://drakerelated.com/\n\nA Toronto rapper, singer and songwriter whose music spans hip-hop, R&B and pop. His albums include Take Care, Views and Scorpion.\n\n\nBRAND SHEET: {\"brand\":\"Drake Related\",\"product\":\"drakerelated.com, Drake's official site and shop. It is built as an explorable isometric 3D mansion (Front, Studio, Bedroom, Closet, El Chico Studios, Air Drake, Pool, Kitchen), currently frozen over for the Iceman era. It sells merch from OVO, NOCTA, Certified Lover Boy, DreamCrew, El Chico Studios and Better World Fragrance House.\",\"one_liner\":\"Walk through Drake's iced-out house and shop whatever is in the room.\",\"category\":\"Artist official website / music merch and lifestyle store\",\"truths\":[\"The homepage drops you into the 'Front' room: an isometric render of a French-style mansion courtyard coated in ice and icicles, with frozen G-Wagons and a Rolls-Royce in the drive.\",\"Circular arrow hotspots move you between rooms: Front, Studio, Bedroom, Closet, El Chico Studios, Air Drake, Pool, Kitchen.\",\"The Studio room is a red-lit isometric render with a sunken sectional couch, a mic stand, a white cap, headphones, an MPC and a keyboard.\",\"The site carries the full catalog under 'Albums', from So Far Gone and Thank Me Later through Views, Scorpion, Her Loss, For All The Dogs and $ome $exy $ongs 4 U.\",\"The shop spans six projects: DreamCrew, El Chico Studios, NOCTA, October's Very Own, OVO Sound and Better World Fragrance House.\",\"Iceman came out May 15, 2026: 18 songs, 1 hour 8 minutes, produced by Conductor Williams, FnZ, Gyz, Oz and Tay Keith.\",\"Drake became the first artist to hold the top three spots on the Billboard 200 at the same time.\",\"Habibti is a 36:33 R&B album that did 114,000 first-week units.\",\"Recent singles: 'What Did I Miss?' (Jul 5, 2025), '2 Hard 4 the Radio / Janice STFU' (May 19, 2026) and 'Shabang' (Jun 16, 2026), which opens with 'Maneesh on the beat, shabang'.\",\"He threw 'apology parties' for people named Janice in NYC, LA, Toronto, Miami and Houston on June 28, 2026.\",\"His Raptors courtside seats were encased in artificial ice, and he gave a mom and son courtside seats plus $100,000 on OVO Night (Nov 18).\",\"Merch prices were not found in the research.\"],\"audience_segments\":[{\"name\":\"Gen Z 2016 nostalgics\",\"who\":\"A 22-26 year old who was 14 when Views dropped and still has 'Hotline Bling' and 'One Dance' tied to a specific summer.\",\"desire\":\"To feel like that version of themselves again, and to own a piece of the era that raised them.\",\"setting\":\"Late-night TikTok scrolling in bed, joining 'Where I was in 2016' storytimes.\"},{\"name\":\"Kick/Twitch stream regulars\",\"who\":\"An 18-24 year old guy who watches Adin Ross and Kishka live and treats Drake's livestream 'episodes' as events.\",\"desire\":\"To be in on the moment before the timeline is, and to rep the side that's winning the discourse.\",\"setting\":\"Desktop with chat open at 1am on release nights.\"},{\"name\":\"Toronto and OVO loyalists\",\"who\":\"A Toronto 6ix native who goes to Raptors OVO Night and owns at least one owl piece.\",\"desire\":\"Hometown pride, plus proof they were down before the world was.\",\"setting\":\"Scotiabank Arena concourse, Queen West, and winter fit posts.\"},{\"name\":\"R&B 'sexy songs' listeners\",\"who\":\"A 20-30 year old woman who plays Habibti and $ome $exy $ongs 4 U while getting ready.\",\"desire\":\"To feel like the main character for one evening.\",\"setting\":\"A getting-ready mirror before a night out, or a birthday-month content dump.\"},{\"name\":\"UK rap fans\",\"who\":\"A London 19-25 year old who went to the Wireless headline run and rates the Central Cee features.\",\"desire\":\"To claim Drake as partly theirs and wear the run.\",\"setting\":\"Festival fields, the Tube, and Instagram carousels.\"}],\"customer_voice\":[\"\\\"No wonder Kendrick fled the continent, he felt the goats aura coming.\\\"\",\"\\\"album of the year\\\"\",\"\\\"Not a single person jumping or hyping up drake, stadium filled my a*s\\\"\",\"\\\"let me know when Kendrick can do this\\\"\",\"…[+29093 chars]"
+          },
+          "result": {
+            "text": "{\"cold_viewer_takeaway\":\"It's a nature documentary about a mansion made of ice, and at the end it says to shop something — I don't know what.\",\"makes_sense\":false,\"score\":5,\"pass\":false,\"problems\":[\"COLD VIEWER FAIL: no VO ever names the product or says what it is. 'Eight rooms. Shop the one you're in.' is the only commerce cue and it's cryptic — shop what? A stranger cannot say what is sold (merch) or where (an explorable 3D mansion site). The turn beat is missing entirely.\",\"No proof moment. The story's 0-to-1 (piece appears on the body, phone shows Closet room with Cart (1)) is nowhere in the plan. Shot 5 says 'the pelt is collected here, then worn into the cold' while no garment ever appears on screen, so the central claim is unillustrated.\",\"First spoken line is 9 words ('In the long Toronto winter, the house seals itself'), over the 6-word cap, and 'Toronto' means nothing to a cold viewer in second one.\",\"AI tells in the narration: three consecutive clipped same-length fragments ('Three specimens. Dormant. Awaiting spring.') and the punchy inverted kicker 'The creature does not knock. It taps.' Both read as written-to-sound-clever rather than observed.\",\"Cast member Noor is defined with a voice (Rachel) and never speaks a word — dead weight that signals the plan was assembled, not written.\"],\"fixes\":\"1) Rewrite s4's VO as a real turn that names the thing in plain words: 'Eight rooms you can actually walk into. Every piece inside is for sale.' 2) Make s5 the proof: change it to a product shot using image index 1 with motion 'push-in', and add a new 3s broll before the end card — handheld over-the-shoulder of a phone in a dark bedroom, thumb hovering, the cool screen glow the only light, one garment (not described in detail, kept soft and out of focus on the bed in foreground) — VO: 'One tap. It leaves with you.' Hold the hook's on_screen_text through s4 so the loop stays open until the turn. 3) Cut s1's VO to six words: 'The house has sealed itself shut.' 4) Break the fragment rhythm: replace 'Three specimens. Dormant. Awaiting spring.' with one uneven sentence — 'Three of them, frozen where they parked.' and replace 'The creature does not knock. It taps.' with 'They come in through the corner, quietly.' 5) Either give Noor one 4s talking line at the payoff ('I bought the room I was standing in') or delete her from cast and the s5 speaker field.\"}"
+          },
+          "duration_ms": 37960
+        }
+      ],
+      "outputs": {
+        "cold_viewer_takeaway": "It's a nature documentary about a mansion made of ice, and at the end it says to shop something — I don't know what.",
+        "makes_sense": false,
+        "score": 5,
+        "pass": false,
+        "problems": [
+          "COLD VIEWER FAIL: no VO ever names the product or says what it is. 'Eight rooms. Shop the one you're in.' is the only commerce cue and it's cryptic — shop what? A stranger cannot say what is sold (merch) or where (an explorable 3D mansion site). The turn beat is missing entirely.",
+          "No proof moment. The story's 0-to-1 (piece appears on the body, phone shows Closet room with Cart (1)) is nowhere in the plan. Shot 5 says 'the pelt is collected here, then worn into the cold' while no garment ever appears on screen, so the central claim is unillustrated.",
+          "First spoken line is 9 words ('In the long Toronto winter, the house seals itself'), over the 6-word cap, and 'Toronto' means nothing to a cold viewer in second one.",
+          "AI tells in the narration: three consecutive clipped same-length fragments ('Three specimens. Dormant. Awaiting spring.') and the punchy inverted kicker 'The creature does not knock. It taps.' Both read as written-to-sound-clever rather than observed.",
+          "Cast member Noor is defined with a voice (Rachel) and never speaks a word — dead weight that signals the plan was assembled, not written."
+        ],
+        "fixes": "1) Rewrite s4's VO as a real turn that names the thing in plain words: 'Eight rooms you can actually walk into. Every piece inside is for sale.' 2) Make s5 the proof: change it to a product shot using image index 1 with motion 'push-in', and add a new 3s broll before the end card — handheld over-the-shoulder of a phone in a dark bedroom, thumb hovering, the cool screen glow the only light, one garment (not described in detail, kept soft and out of focus on the bed in foreground) — VO: 'One tap. It leaves with you.' Hold the hook's on_screen_text through s4 so the loop stays open until the turn. 3) Cut s1's VO to six words: 'The house has sealed itself shut.' 4) Break the fragment rhythm: replace 'Three specimens. Dormant. Awaiting spring.' with one uneven sentence — 'Three of them, frozen where they parked.' and replace 'The creature does not knock. It taps.' with 'They come in through the corner, quietly.' 5) Either give Noor one 4s talking line at the payoff ('I bought the room I was standing in') or delete her from cast and the s5 speaker field."
+      },
+      "started_at": "2026-11-28T15:42:24.947Z",
+      "duration_ms": 37960
+    },
+    {
+      "id": "step-10",
+      "name": "audio",
+      "phase": "generate",
+      "model": "fal-ai/elevenlabs/tts/eleven-v3 + elevenlabs/music/v2.5",
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "[whispers] In the long Toronto winter, the house seals itself.",
+            "voice": "Daniel",
+            "stability": 0.5
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44bdc/PcoGPvAnbT_DOeam849wG_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 85307
+            },
+            "timestamps": null,
+            "request_id": "01a222d3-58ec-7fa0-a414-2082f7bbc8ec",
+            "queued_ms": 1741,
+            "run_ms": 2788
+          },
+          "duration_ms": 27431
+        },
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "[whispers] Three specimens. Dormant. Awaiting spring.",
+            "voice": "Daniel",
+            "stability": 0.5
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44bdd/r9TlZ0357Kt21bvr6T79I_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 79874
+            },
+            "timestamps": null,
+            "request_id": "01a222d3-65c9-7dd1-b464-363c7b0f1c1c",
+            "queued_ms": 1735,
+            "run_ms": 2754
+          },
+          "duration_ms": 30690
+        },
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "[whispers] The creature does not knock. It taps.",
+            "voice": "Daniel",
+            "stability": 0.5
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44bdd/GNsmQ4Y81C2C8D9fQi99z_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 53124
+            },
+            "timestamps": null,
+            "request_id": "01a222d3-6a97-7f90-a395-fe28a382ed45",
+            "queued_ms": 1743,
+            "run_ms": 2729
+          },
+          "duration_ms": 31903
+        },
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "[whispers] Inside, it is forty degrees warmer.",
+            "voice": "Daniel",
+            "stability": 0.5
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44bdd/hBvAVDz_gwKM3oOifwPfx_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 50617
+            },
+            "timestamps": null,
+            "request_id": "01a222d3-7755-76f2-812e-a42c6e74d1fb",
+            "queued_ms": 1774,
+            "run_ms": 2750
+          },
+          "duration_ms": 35214
+        },
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "[whispers] The pelt is collected here, then worn into the cold.",
+            "voice": "Daniel",
+            "stability": 0.5
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44bdd/yNU37WX7_4U-t-JP8SIiI_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 82381
+            },
+            "timestamps": null,
+            "request_id": "01a222d3-7c0f-73e2-8f90-9944ea31dff3",
+            "queued_ms": 1739,
+            "run_ms": 2854
+          },
+          "duration_ms": 36496
+        },
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "[whispers] Eight rooms. Shop the one you're in.",
+            "voice": "Daniel",
+            "stability": 0.5
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44bde/rYXA5c31iPgtUU-u7RzGw_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 49363
+            },
+            "timestamps": null,
+            "request_id": "01a222d3-88ff-75d3-9607-dc2abe7d8832",
+            "queued_ms": 1775,
+            "run_ms": 2756
+          },
+          "duration_ms": 39745
+        },
+        {
+          "tool": "fal:elevenlabs/music/v2.5",
+          "arguments": {
+            "prompt": "Instrumental mid-tempo trap bed in the style of a beat-drop appear-transition sound: heavy slow 808s, sparse icy bell plucks, tape hiss, one hard snap on the drop; no vocals. Should sound like a trending TikTok/Reels audio a creator picked, slightly lo-fi and raw, a clear hook from the first second, no corporate build-ups, no stock-ad polish, no vocals.",
+            "music_length_ms": 27500,
+            "force_instrumental": true
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44bde/njRhvsodI8JJ3SYYH1m6C_music_generated.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "music_generated.mp3",
+              "file_size": 660140
+            },
+            "request_id": "01a222d3-8e1c-7b02-a6a4-b2e03651e803",
+            "queued_ms": 1764,
+            "run_ms": 5405
+          },
+          "duration_ms": 43666
+        }
+      ],
+      "outputs": {
+        "vo": 6,
+        "music": true
+      },
+      "started_at": "2026-11-28T15:43:02.909Z",
+      "duration_ms": 44811
+    },
+    {
+      "id": "step-11",
+      "name": "shot-s1-broll",
+      "phase": "generate",
+      "model": "fal-ai/veo3.1/fast/image-to-video",
+      "inputs": {
+        "shot": {
+          "type": "broll",
+          "duration_s": 4,
+          "keyframe_prompt": "Extreme macro, low angle looking up: a long clear icicle hanging off an ornate stone window ledge of a grand house at night, backlit by a warm brass wall lantern just out of frame, frosted dark hedge blurred in the foreground, deep blue night sky behind, water bead frozen mid-drip.",
+          "motion_prompt": "Slow patient push-in along the icicle toward the amber lantern glow, tiny frost particles drifting through the light, faint handheld breathing in the frame.",
+          "dialogue": "",
+          "on_screen_text": "someone iced the whole house over",
+          "id": "s1",
+          "speaker": "",
+          "vo": "In the long Toronto winter, the house seals itself.",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        "fix": ""
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana-pro/edit",
+          "arguments": {
+            "prompt": "Reference images, in order: (1) STYLE ONLY: match its colour grade, lighting, lens and film texture; do not copy its content or composition. Extreme macro, low angle looking up: a long clear icicle hanging off an ornate stone window ledge of a grand house at night, backlit by a warm brass wall lantern just out of frame, frosted dark hedge blurred in the foreground, deep blue night sky behind, water bead frozen mid-drip.. CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.. Vertical 9:16 frame. No text, no captions, no signage, no watermarks, no logos or brand marks on anything (microphones, clothes, cups, devices) anywhere in frame.",
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44bd8/faQx2hk2yO9q9vIq8tQa0_dd5f047ab5034c7f83b370bbaa3f662f.jpg"
+            ],
+            "aspect_ratio": "9:16",
+            "resolution": "1K",
+            "output_format": "jpeg",
+            "seed": 781071
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44bde/O-qPcL8xrD2gtrbeuk5Y3_wAFGSqdH.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "O-qPcL8xrD2gtrbeuk5Y3_wAFGSqdH.jpg",
+                "file_size": null,
+                "width": 768,
+                "height": 1376
+              }
+            ],
+            "description": "",
+            "conversations": [],
+            "grounding_metadata": [],
+            "request_id": "01a222d3-9ab9-73f1-b098-73a66db24736",
+            "queued_ms": 1734,
+            "run_ms": 18819
+          },
+          "duration_ms": 60297
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt": "These are 1 candidate keyframes (in order, index 0..0) for shot s1 of a vertical ad for Drake Related.\nShot intent: broll: Extreme macro, low angle looking up: a long clear icicle hanging off an ornate stone window ledge of a grand house at night, backlit by a warm brass wall lantern just out of frame, frosted dark hedge blurred in the foreground, deep blue night sky behind, water bead frozen mid-drip.\nThe real product looks like: A full-screen isometric 3D diorama of a French chateau courtyard entirely encased in ice. Long icicles hang from mansard roofs and window ledges; a white and a black Mercedes G-Wagon and a Rolls-Royce are frosted in the drive; frosted topiary trees sit in planters with warm amber uplights; curved stone steps carry small glowing lights; brass wall lanterns glow on the facade. White Helvetica nav ('Albums', 'Projects', 'Shop All', 'Drake Related', 'Cart ( 0 )', 'Explore', ®) sits in the corners with small white circular arrow hotspots. Alternate room: a red-lit studio with a sunken red velvet sectional, a mic stand, a white cap and headphones on a table, and an MPC and keyboard.\nTASTE CARD: stop-the-scroll (content whose job is to grab attention in a feed)\nCraft (always):\n- One clear focal point per frame.\n- Composition with a readable hierarchy: the eye knows where to go first.\n- One palette, one lens language and one lighting plan across every shot.\n- No artefacts: no warped hands or faces, melted objects, garbled text or broken physics.\n- Motion is motivated and smooth: every camera move has a reason.\nPoint of view:\n- One bold idea that reads in under a second.\n- A hook in the first two seconds: an image or line the viewer has not seen before.\n- Strong contrast in colour, scale or speed between shots.\n- Escalate: every shot raises the stakes of the one before.\n- End on a payoff that reframes the opening.\nNever: slow fade-in openings; generic b-roll; muted beige palettes; product turntables; talking heads with nothing to say.\nPick the strongest frame for a scroll-stopping, believable ad, judged by the taste card and the craft rules. Reject frames with AI tells: warped hands or faces, extra fingers, plastic skin, gibberish text, fake logos, a product that doesn't match the real one, stock-photo blandness.\nReturn JSON: {\"choice\": index, \"ok\": true if the chosen frame is good enough to animate, \"issue\": \"what is wrong, if anything, as a correction for the image prompt\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 1500,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44bde/O-qPcL8xrD2gtrbeuk5Y3_wAFGSqdH.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"choice\":0,\"ok\":true,\"issue\":\"Strong single focal point: a clear icicle backlit by a warm lantern, with a water bead at the tip, a frosted hedge in the foreground and a deep blue sky. Minor drift from the brief: the lantern is visible at frame right and reads red-orange rather than warm brass-amber, and the shot is less extreme-macro than asked. For a re-prompt, push the lantern fully out of frame, make the glow amber, and move closer so the icicle fills more of the frame.\"}",
+            "usage": {
+              "prompt_tokens": 2374,
+              "completion_tokens": 176,
+              "total_tokens": 2550,
+              "cost": 0.006508,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222d4-4e93-7173-ba2b-2bd9a58fe7a7",
+            "queued_ms": 1736,
+            "run_ms": 5356
+          },
+          "duration_ms": 32589
+        },
+        {
+          "tool": "fal:fal-ai/veo3.1/fast/image-to-video",
+          "arguments": {
+            "image_url": "https://v3b.fal.media/files/b/0ab44bde/O-qPcL8xrD2gtrbeuk5Y3_wAFGSqdH.jpg",
+            "prompt": "Slow patient push-in along the icicle toward the amber lantern glow, tiny frost particles drifting through the light, faint handheld breathing in the frame.. CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.. Smooth, physically plausible motion. Hands, if any, are anatomically correct. Every object is plain and unbranded: no logos, no text, no brand marks anywhere.  No dialogue.",
+            "aspect_ratio": "9:16",
+            "duration": "4s",
+            "generate_audio": false,
+            "resolution": "720p"
+          },
+          "result": {
+            "video": {
+              "url": "https://v3b.fal.media/files/b/0ab44be9/xe-OCMlI60LmWap7EZNql_7ea77300eff2419aabc57d5769af949a.mp4",
+              "content_type": "video/mp4",
+              "file_name": "7ea77300eff2419aabc57d5769af949a.mp4",
+              "file_size": 1043872
+            },
+            "request_id": "01a222d4-9f79-70d2-8a9f-1350f641f151",
+            "queued_ms": 1757,
+            "run_ms": 45014
+          },
+          "duration_ms": 59111
+        }
+      ],
+      "outputs": {
+        "keyframe": "https://v3b.fal.media/files/b/0ab44bde/O-qPcL8xrD2gtrbeuk5Y3_wAFGSqdH.jpg",
+        "clip": "https://v3b.fal.media/files/b/0ab44be9/xe-OCMlI60LmWap7EZNql_7ea77300eff2419aabc57d5769af949a.mp4",
+        "fallback": false
+      },
+      "started_at": "2026-11-28T15:43:02.910Z",
+      "notes": [
+        "pick:s1: 33s",
+        "s1 keyframe: picked 1/1, ok=true, issue: Strong single focal point: a clear icicle backlit by a warm lantern, with a water bead at the tip, a frosted hedge in the foreground and a deep blue sky. Minor drift from the brief: the lantern is visible at frame right and reads red-orange rather than warm brass-amber, and the shot is less extreme-macro than asked. For a re-prompt, push the lantern fully out of frame, make the glow amber, and move closer so the icicle fills more of the frame.",
+        "s1 clip qc ok=true skipped: low on time"
+      ],
+      "duration_ms": 154517
+    },
+    {
+      "id": "step-12",
+      "name": "shot-s2-product-still",
+      "phase": "generate",
+      "model": null,
+      "inputs": {
+        "shot": {
+          "type": "product",
+          "duration_s": 3,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "someone iced the whole house over",
+          "id": "s2",
+          "speaker": "",
+          "vo": "Three specimens. Dormant. Awaiting spring.",
+          "uses_product_photo": true,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        }
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "keyframe": "https://v3b.fal.media/files/b/0ab44bbd/6-xihm-0-8ko7GdvH-LWz_1795880294817.jpeg",
+        "research_image_index": 0,
+        "research_image": "The site's 'Front' room: an isometric frozen chateau courtyard with icicle-covered G-Wagons, a Rolls-Royce, frosted trees and warm lantern light.",
+        "real_photo": true,
+        "motion": "push-in"
+      },
+      "started_at": "2026-11-28T15:43:02.911Z",
+      "duration_ms": 4
+    },
+    {
+      "id": "step-13",
+      "name": "shot-s3-broll",
+      "phase": "generate",
+      "model": "fal-ai/veo3.1/fast/image-to-video",
+      "inputs": {
+        "shot": {
+          "type": "broll",
+          "duration_s": 3,
+          "keyframe_prompt": "Photoreal, one impossible element: top-down close-up of a young woman's thumb pressing a phone screen in a dark bedroom, and frost crystals blooming outward from under her thumb across the glass; the screen is pure cool out-of-focus glow, duvet and a glass of water in the soft foreground, light only from the phone.",
+          "motion_prompt": "Top-down macro, rack focus from the duvet fibres to the thumb as the frost spreads in a quick crackling bloom, slight handheld drift.",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s3",
+          "speaker": "",
+          "vo": "The creature does not knock. It taps.",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        "fix": ""
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana-pro/edit",
+          "arguments": {
+            "prompt": "Reference images, in order: (1) STYLE ONLY: match its colour grade, lighting, lens and film texture; do not copy its content or composition. Photoreal, one impossible element: top-down close-up of a young woman's thumb pressing a phone screen in a dark bedroom, and frost crystals blooming outward from under her thumb across the glass; the screen is pure cool out-of-focus glow, duvet and a glass of water in the soft foreground, light only from the phone.. CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.. Vertical 9:16 frame. No text, no captions, no signage, no watermarks, no logos or brand marks on anything (microphones, clothes, cups, devices) anywhere in frame.",
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44bd8/faQx2hk2yO9q9vIq8tQa0_dd5f047ab5034c7f83b370bbaa3f662f.jpg"
+            ],
+            "aspect_ratio": "9:16",
+            "resolution": "1K",
+            "output_format": "jpeg",
+            "seed": 122368
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44bde/fOEqER0en_IlSD7MgGxQD_P19OblSr.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "fOEqER0en_IlSD7MgGxQD_P19OblSr.jpg",
+                "file_size": null,
+                "width": 768,
+                "height": 1376
+              }
+            ],
+            "description": "",
+            "conversations": [],
+            "grounding_metadata": [],
+            "request_id": "01a222d3-aa04-78e0-8198-34eaa7c30b5a",
+            "queued_ms": 1750,
+            "run_ms": 18561
+          },
+          "duration_ms": 63973
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt": "These are 1 candidate keyframes (in order, index 0..0) for shot s3 of a vertical ad for Drake Related.\nShot intent: broll: Photoreal, one impossible element: top-down close-up of a young woman's thumb pressing a phone screen in a dark bedroom, and frost crystals blooming outward from under her thumb across the glass; the screen is pure cool out-of-focus glow, duvet and a glass of water in the soft foreground, light only from the phone.\nThe real product looks like: A full-screen isometric 3D diorama of a French chateau courtyard entirely encased in ice. Long icicles hang from mansard roofs and window ledges; a white and a black Mercedes G-Wagon and a Rolls-Royce are frosted in the drive; frosted topiary trees sit in planters with warm amber uplights; curved stone steps carry small glowing lights; brass wall lanterns glow on the facade. White Helvetica nav ('Albums', 'Projects', 'Shop All', 'Drake Related', 'Cart ( 0 )', 'Explore', ®) sits in the corners with small white circular arrow hotspots. Alternate room: a red-lit studio with a sunken red velvet sectional, a mic stand, a white cap and headphones on a table, and an MPC and keyboard.\nTASTE CARD: stop-the-scroll (content whose job is to grab attention in a feed)\nCraft (always):\n- One clear focal point per frame.\n- Composition with a readable hierarchy: the eye knows where to go first.\n- One palette, one lens language and one lighting plan across every shot.\n- No artefacts: no warped hands or faces, melted objects, garbled text or broken physics.\n- Motion is motivated and smooth: every camera move has a reason.\nPoint of view:\n- One bold idea that reads in under a second.\n- A hook in the first two seconds: an image or line the viewer has not seen before.\n- Strong contrast in colour, scale or speed between shots.\n- Escalate: every shot raises the stakes of the one before.\n- End on a payoff that reframes the opening.\nNever: slow fade-in openings; generic b-roll; muted beige palettes; product turntables; talking heads with nothing to say.\nPick the strongest frame for a scroll-stopping, believable ad, judged by the taste card and the craft rules. Reject frames with AI tells: warped hands or faces, extra fingers, plastic skin, gibberish text, fake logos, a product that doesn't match the real one, stock-photo blandness.\nReturn JSON: {\"choice\": index, \"ok\": true if the chosen frame is good enough to animate, \"issue\": \"what is wrong, if anything, as a correction for the image prompt\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 1500,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44bde/fOEqER0en_IlSD7MgGxQD_P19OblSr.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"choice\":0,\"ok\":true,\"issue\":\"Minor: the hand reads as an index finger rather than a thumb, the angle is oblique rather than top-down, and the duvet and phone-glow light has a warm amber cast. For the next pass, ask for a top-down view with the thumb pressing and a cooler duvet tone from phone light only. The frost bloom, believable skin, and glass in the foreground are strong enough to animate as is.\"}",
+            "usage": {
+              "prompt_tokens": 2379,
+              "completion_tokens": 147,
+              "total_tokens": 2526,
+              "cost": 0.006228,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222d4-6a49-79f1-a1ac-56ea2a171382",
+            "queued_ms": 1743,
+            "run_ms": 2737
+          },
+          "duration_ms": 33391
+        },
+        {
+          "tool": "fal:fal-ai/veo3.1/fast/image-to-video",
+          "arguments": {
+            "image_url": "https://v3b.fal.media/files/b/0ab44bde/fOEqER0en_IlSD7MgGxQD_P19OblSr.jpg",
+            "prompt": "Top-down macro, rack focus from the duvet fibres to the thumb as the frost spreads in a quick crackling bloom, slight handheld drift.. CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.. Smooth, physically plausible motion. Hands, if any, are anatomically correct. Every object is plain and unbranded: no logos, no text, no brand marks anywhere.  No dialogue.",
+            "aspect_ratio": "9:16",
+            "duration": "4s",
+            "generate_audio": false,
+            "resolution": "720p"
+          },
+          "result": {
+            "video": {
+              "url": "https://v3b.fal.media/files/b/0ab44bea/caUqCGqmh6UknptQcOrtq_0ac276d6e6d747faba81e786d5585ca8.mp4",
+              "content_type": "video/mp4",
+              "file_name": "0ac276d6e6d747faba81e786d5585ca8.mp4",
+              "file_size": 1033801
+            },
+            "request_id": "01a222d4-e7e0-7150-ad7f-7ca738f32317",
+            "queued_ms": 1826,
+            "run_ms": 42371
+          },
+          "duration_ms": 71006
+        }
+      ],
+      "outputs": {
+        "keyframe": "https://v3b.fal.media/files/b/0ab44bde/fOEqER0en_IlSD7MgGxQD_P19OblSr.jpg",
+        "clip": "https://v3b.fal.media/files/b/0ab44bea/caUqCGqmh6UknptQcOrtq_0ac276d6e6d747faba81e786d5585ca8.mp4",
+        "fallback": false
+      },
+      "started_at": "2026-11-28T15:43:02.911Z",
+      "notes": [
+        "pick:s3: 33s",
+        "s3 keyframe: picked 1/1, ok=true, issue: Minor: the hand reads as an index finger rather than a thumb, the angle is oblique rather than top-down, and the duvet and phone-glow light has a warm amber cast. For the next pass, ask for a top-down view with the thumb pressing and a cooler duvet tone from phone light only. The frost bloom, believable skin, and glass in the foreground are strong enough to animate as is.",
+        "s3 clip qc ok=true skipped: low on time"
+      ],
+      "duration_ms": 170439
+    },
+    {
+      "id": "step-14",
+      "name": "shot-s4-product-still",
+      "phase": "generate",
+      "model": null,
+      "inputs": {
+        "shot": {
+          "type": "product",
+          "duration_s": 3,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s4",
+          "speaker": "",
+          "vo": "Inside, it is forty degrees warmer.",
+          "uses_product_photo": true,
+          "product_image_index": 1,
+          "motion": "parallax",
+          "scene_prompt": "a dark bedroom wall at night lit by one warm bedside lamp, clothes draped over a chair, empty space in the centre of the frame"
+        }
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana-pro/edit",
+          "arguments": {
+            "prompt": "Reference images, in order: (1) STYLE ONLY: match its colour grade, lighting, lens and film texture; do not copy its content or composition. a dark bedroom wall at night lit by one warm bedside lamp, clothes draped over a chair, empty space in the centre of the frame. Empty space in the centre of the frame where an object will be placed. No products, no devices, no packaging, no text.. CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.. Vertical 9:16 frame. No text, no captions, no signage, no watermarks, no logos or brand marks on anything (microphones, clothes, cups, devices) anywhere in frame.",
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44bd8/faQx2hk2yO9q9vIq8tQa0_dd5f047ab5034c7f83b370bbaa3f662f.jpg"
+            ],
+            "aspect_ratio": "9:16",
+            "resolution": "1K",
+            "output_format": "jpeg",
+            "seed": 156759
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44be0/Fzda7-JXphJQuWdmlbxa5_LP010p9k.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "Fzda7-JXphJQuWdmlbxa5_LP010p9k.jpg",
+                "file_size": null,
+                "width": 768,
+                "height": 1376
+              }
+            ],
+            "description": "",
+            "conversations": [],
+            "grounding_metadata": [],
+            "request_id": "01a222d3-eb0a-7483-9211-4b263d37432a",
+            "queued_ms": 1825,
+            "run_ms": 16189
+          },
+          "duration_ms": 78308
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt": "These are 1 candidate keyframes (in order, index 0..0) for shot s4-plate of a vertical ad for Drake Related.\nShot intent: broll: a dark bedroom wall at night lit by one warm bedside lamp, clothes draped over a chair, empty space in the centre of the frame. Empty space in the centre of the frame where an object will be placed. No products, no devices, no packaging, no text.\nThe real product looks like: A full-screen isometric 3D diorama of a French chateau courtyard entirely encased in ice. Long icicles hang from mansard roofs and window ledges; a white and a black Mercedes G-Wagon and a Rolls-Royce are frosted in the drive; frosted topiary trees sit in planters with warm amber uplights; curved stone steps carry small glowing lights; brass wall lanterns glow on the facade. White Helvetica nav ('Albums', 'Projects', 'Shop All', 'Drake Related', 'Cart ( 0 )', 'Explore', ®) sits in the corners with small white circular arrow hotspots. Alternate room: a red-lit studio with a sunken red velvet sectional, a mic stand, a white cap and headphones on a table, and an MPC and keyboard.\nTASTE CARD: stop-the-scroll (content whose job is to grab attention in a feed)\nCraft (always):\n- One clear focal point per frame.\n- Composition with a readable hierarchy: the eye knows where to go first.\n- One palette, one lens language and one lighting plan across every shot.\n- No artefacts: no warped hands or faces, melted objects, garbled text or broken physics.\n- Motion is motivated and smooth: every camera move has a reason.\nPoint of view:\n- One bold idea that reads in under a second.\n- A hook in the first two seconds: an image or line the viewer has not seen before.\n- Strong contrast in colour, scale or speed between shots.\n- Escalate: every shot raises the stakes of the one before.\n- End on a payoff that reframes the opening.\nNever: slow fade-in openings; generic b-roll; muted beige palettes; product turntables; talking heads with nothing to say.\nPick the strongest frame for a scroll-stopping, believable ad, judged by the taste card and the craft rules. Reject frames with AI tells: warped hands or faces, extra fingers, plastic skin, gibberish text, fake logos, a product that doesn't match the real one, stock-photo blandness.\nReturn JSON: {\"choice\": index, \"ok\": true if the chosen frame is good enough to animate, \"issue\": \"what is wrong, if anything, as a correction for the image prompt\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 1500,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44be0/Fzda7-JXphJQuWdmlbxa5_LP010p9k.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"choice\": 0, \"ok\": true, \"issue\": \"Minor: the red edge glow on the left and right is a bit distracting, and the lamp and chair sit at the edges, so the centre stays empty as intended. If regenerating, keep the red spill subtle so it echoes the red studio and tone it down elsewhere. Otherwise there are no AI artefacts, no text and no devices.\"}",
+            "usage": {
+              "prompt_tokens": 2355,
+              "completion_tokens": 129,
+              "total_tokens": 2484,
+              "cost": 0.006,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222d4-7bc7-7871-abdf-a9297c7c64d7",
+            "queued_ms": 1728,
+            "run_ms": 5375
+          },
+          "duration_ms": 26158
+        }
+      ],
+      "outputs": {
+        "keyframe": "https://v3b.fal.media/files/b/0ab44bbd/JNcgfxLiayYbOZ06yR6Fw_1795880294817.jpeg",
+        "research_image_index": 1,
+        "research_image": "The site's 'Studio' room: an isometric red-lit studio with a sunken sectional couch, mic stand, white cap, headphones, MPC, keyboard and chairs.",
+        "plate": "https://v3b.fal.media/files/b/0ab44be0/Fzda7-JXphJQuWdmlbxa5_LP010p9k.jpg",
+        "real_photo": true,
+        "motion": "parallax"
+      },
+      "started_at": "2026-11-28T15:43:02.913Z",
+      "notes": [
+        "pick:s4-plate: 26s",
+        "s4-plate keyframe: picked 1/1, ok=true, issue: Minor: the red edge glow on the left and right is a bit distracting, and the lamp and chair sit at the edges, so the centre stays empty as intended. If regenerating, keep the red spill subtle so it echoes the red studio and tone it down elsewhere. Otherwise there are no AI artefacts, no text and no devices."
+      ],
+      "duration_ms": 106325
+    },
+    {
+      "id": "step-15",
+      "name": "shot-s5-broll",
+      "phase": "generate",
+      "model": "fal-ai/veo3.1/fast/image-to-video",
+      "inputs": {
+        "shot": {
+          "type": "broll",
+          "duration_s": 4,
+          "keyframe_prompt": "Photoreal, one impossible element: medium close-up of a 24-year-old woman with braids in a plain white oversized tee standing in a cluttered bedroom mirror, and a sheet of frost is sliding off her shoulder and evaporating into vapour mid-air; streetlight through a blind behind her, warm bedside lamp on her face, makeup and cables on the dresser in soft foreground.",
+          "motion_prompt": "Handheld, slow drift closer as the frost cracks and slides from her shoulder into vapour; she turns her head to watch it go, no smile, breath visible once.",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s5",
+          "speaker": "Noor",
+          "vo": "The pelt is collected here, then worn into the cold.",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        "fix": ""
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana-pro/edit",
+          "arguments": {
+            "prompt": "Reference images, in order: (1) STYLE ONLY: match its colour grade, lighting, lens and film texture; do not copy its content or composition. Photoreal, one impossible element: medium close-up of a 24-year-old woman with braids in a plain white oversized tee standing in a cluttered bedroom mirror, and a sheet of frost is sliding off her shoulder and evaporating into vapour mid-air; streetlight through a blind behind her, warm bedside lamp on her face, makeup and cables on the dresser in soft foreground.. CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.. Vertical 9:16 frame. No text, no captions, no signage, no watermarks, no logos or brand marks on anything (microphones, clothes, cups, devices) anywhere in frame.",
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44bd8/faQx2hk2yO9q9vIq8tQa0_dd5f047ab5034c7f83b370bbaa3f662f.jpg"
+            ],
+            "aspect_ratio": "9:16",
+            "resolution": "1K",
+            "output_format": "jpeg",
+            "seed": 688490
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44be0/sWhdp5VFB9a9CyTO4E-ZS_4Jnk1gyW.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "sWhdp5VFB9a9CyTO4E-ZS_4Jnk1gyW.jpg",
+                "file_size": null,
+                "width": 768,
+                "height": 1376
+              }
+            ],
+            "description": "",
+            "conversations": [],
+            "grounding_metadata": [],
+            "request_id": "01a222d3-f963-7f43-ab16-693d725dda16",
+            "queued_ms": 1750,
+            "run_ms": 18504
+          },
+          "duration_ms": 84225
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt": "These are 1 candidate keyframes (in order, index 0..0) for shot s5 of a vertical ad for Drake Related.\nShot intent: broll: Photoreal, one impossible element: medium close-up of a 24-year-old woman with braids in a plain white oversized tee standing in a cluttered bedroom mirror, and a sheet of frost is sliding off her shoulder and evaporating into vapour mid-air; streetlight through a blind behind her, warm bedside lamp on her face, makeup and cables on the dresser in soft foreground.\nThe real product looks like: A full-screen isometric 3D diorama of a French chateau courtyard entirely encased in ice. Long icicles hang from mansard roofs and window ledges; a white and a black Mercedes G-Wagon and a Rolls-Royce are frosted in the drive; frosted topiary trees sit in planters with warm amber uplights; curved stone steps carry small glowing lights; brass wall lanterns glow on the facade. White Helvetica nav ('Albums', 'Projects', 'Shop All', 'Drake Related', 'Cart ( 0 )', 'Explore', ®) sits in the corners with small white circular arrow hotspots. Alternate room: a red-lit studio with a sunken red velvet sectional, a mic stand, a white cap and headphones on a table, and an MPC and keyboard.\nTASTE CARD: stop-the-scroll (content whose job is to grab attention in a feed)\nCraft (always):\n- One clear focal point per frame.\n- Composition with a readable hierarchy: the eye knows where to go first.\n- One palette, one lens language and one lighting plan across every shot.\n- No artefacts: no warped hands or faces, melted objects, garbled text or broken physics.\n- Motion is motivated and smooth: every camera move has a reason.\nPoint of view:\n- One bold idea that reads in under a second.\n- A hook in the first two seconds: an image or line the viewer has not seen before.\n- Strong contrast in colour, scale or speed between shots.\n- Escalate: every shot raises the stakes of the one before.\n- End on a payoff that reframes the opening.\nNever: slow fade-in openings; generic b-roll; muted beige palettes; product turntables; talking heads with nothing to say.\nPick the strongest frame for a scroll-stopping, believable ad, judged by the taste card and the craft rules. Reject frames with AI tells: warped hands or faces, extra fingers, plastic skin, gibberish text, fake logos, a product that doesn't match the real one, stock-photo blandness.\nReturn JSON: {\"choice\": index, \"ok\": true if the chosen frame is good enough to animate, \"issue\": \"what is wrong, if anything, as a correction for the image prompt\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 1500,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44be0/sWhdp5VFB9a9CyTO4E-ZS_4Jnk1gyW.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"choice\":0,\"ok\":true,\"issue\":\"The frost sheet on her shoulder is small and thin, and the vapour reads as smoke beside her rather than rising off her shoulder, so the impossible element is subtle. The mirror reflection is confusing: a second figure's hair and shirt sit in the right foreground, and the lamp is inconsistent. For a stronger hook, make the frost a larger, glassy sheet visibly peeling off her shoulder with vapour wisps rising from it, and remove the extra foreground figure.\"}",
+            "usage": {
+              "prompt_tokens": 2402,
+              "completion_tokens": 178,
+              "total_tokens": 2580,
+              "cost": 0.006584,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222d4-83c0-7053-9b09-8c77540d6302",
+            "queued_ms": 1770,
+            "run_ms": 5330
+          },
+          "duration_ms": 22272
+        },
+        {
+          "tool": "fal:fal-ai/veo3.1/fast/image-to-video",
+          "arguments": {
+            "image_url": "https://v3b.fal.media/files/b/0ab44be0/sWhdp5VFB9a9CyTO4E-ZS_4Jnk1gyW.jpg",
+            "prompt": "Handheld, slow drift closer as the frost cracks and slides from her shoulder into vapour; she turns her head to watch it go, no smile, breath visible once.. CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.. Smooth, physically plausible motion. Hands, if any, are anatomically correct. Every object is plain and unbranded: no logos, no text, no brand marks anywhere.  No dialogue.",
+            "aspect_ratio": "9:16",
+            "duration": "4s",
+            "generate_audio": false,
+            "resolution": "720p"
+          },
+          "result": {
+            "video": {
+              "url": "https://v3b.fal.media/files/b/0ab44bef/MkwNNmNqsCvBu8ZNs5BTf_116a724f69dd44b1bb3c1a13b10658e6.mp4",
+              "content_type": "video/mp4",
+              "file_name": "116a724f69dd44b1bb3c1a13b10658e6.mp4",
+              "file_size": 1674651
+            },
+            "request_id": "01a222d5-947f-7c22-9b43-10cf80c73abd",
+            "queued_ms": 1730,
+            "run_ms": 42510
+          },
+          "duration_ms": 105213
+        }
+      ],
+      "outputs": {
+        "keyframe": "https://v3b.fal.media/files/b/0ab44be0/sWhdp5VFB9a9CyTO4E-ZS_4Jnk1gyW.jpg",
+        "clip": "https://v3b.fal.media/files/b/0ab44bef/MkwNNmNqsCvBu8ZNs5BTf_116a724f69dd44b1bb3c1a13b10658e6.mp4",
+        "fallback": false
+      },
+      "started_at": "2026-11-28T15:43:02.914Z",
+      "notes": [
+        "pick:s5: 22s",
+        "s5 keyframe: picked 1/1, ok=true, issue: The frost sheet on her shoulder is small and thin, and the vapour reads as smoke beside her rather than rising off her shoulder, so the impossible element is subtle. The mirror reflection is confusing: a second figure's hair and shirt sit in the right foreground, and the lamp is inconsistent. For a stronger hook, make the frost a larger, glassy sheet visibly peeling off her shoulder with vapour wisps rising from it, and remove the extra foreground figure.",
+        "s5 clip qc ok=true skipped: low on time"
+      ],
+      "duration_ms": 216975
+    },
+    {
+      "id": "step-16",
+      "name": "compose-remotion",
+      "phase": "assemble",
+      "model": "remotion + whisper + librosa + rembg",
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "file": "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/cut-1.mp4",
+        "duration_s": 22.5,
+        "words": 44,
+        "beats": 61,
+        "cutouts": 2,
+        "props": "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/edit/props.json"
+      },
+      "started_at": "2026-11-28T15:46:40.013Z",
+      "notes": [
+        "captions: 44 words; beats: 61 (bpm 140); cutouts: 2"
+      ],
+      "duration_ms": 75927
+    },
+    {
+      "id": "step-17",
+      "name": "final-review-cut-1",
+      "phase": "judge",
+      "model": "google/gemini-3.1-pro-preview",
+      "inputs": {
+        "file": "/Users/zak/Work/no-slop-allowed/outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/cut-1.mp4"
+      },
+      "prompt": "Watch this vertical ad with sound. Concept: \"The Frozen Habitat\": A hushed naturalist narrator studies a rare specimen — a mansion that has iced itself over for winter — and the nocturnal creatures who migrate through its rooms.\nTimeline: s1 broll 0.0-4.0s, s2 product 4.0-7.0s, s3 broll 7.0-10.0s, s4 product 10.0-13.0s, s5 broll 13.0-17.0s, s6 type 17.0-20.0s, then end card.\nJudge it as a viewer scrolling TikTok and as a strict creative director:\n- hook (1-10): would you stop scrolling in the first 2 seconds?\n- craft (1-10): edit, pacing, audio mix, lip sync, captions, coherence.\n- slop_artifacts: list every AI tell you notice (morphing, bad hands, uncanny faces, garbled text, fake logos, robotic voice, mismatched lip sync).\n- weakest_shot: the id of the single shot that most hurts the video (or null), and fix: a concrete prompt correction for regenerating it.\n- score (1-10) overall.\nReturn ONLY JSON: {\"score\":0,\"hook\":0,\"craft\":0,\"slop_artifacts\":[],\"weakest_shot\":\"s1\",\"fix\":\"\",\"summary\":\"two sentences\"}",
+      "tool_calls": [
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "cut-1.mp4"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44bf7/gOhSdFBgVT7SrWPbNZC-r_1795880875946.mp4"
+          }
+        },
+        {
+          "tool": "fal:openrouter/router/video",
+          "arguments": {
+            "model": "google/gemini-3.1-pro-preview",
+            "prompt": "Watch this vertical ad with sound. Concept: \"The Frozen Habitat\": A hushed naturalist narrator studies a rare specimen — a mansion that has iced itself over for winter — and the nocturnal creatures who migrate through its rooms.\nTimeline: s1 broll 0.0-4.0s, s2 product 4.0-7.0s, s3 broll 7.0-10.0s, s4 product 10.0-13.0s, s5 broll 13.0-17.0s, s6 type 17.0-20.0s, then end card.\nJudge it as a viewer scrolling TikTok and as a strict creative director:\n- hook (1-10): would you stop scrolling in the first 2 seconds?\n- craft (1-10): edit, pacing, audio mix, lip sync, captions, coherence.\n- slop_artifacts: list every AI tell you notice (morphing, bad hands, uncanny faces, garbled text, fake logos, robotic voice, mismatched lip sync).\n- weakest_shot: the id of the single shot that most hurts the video (or null), and fix: a concrete prompt correction for regenerating it.\n- score (1-10) overall.\nReturn ONLY JSON: {\"score\":0,\"hook\":0,\"craft\":0,\"slop_artifacts\":[],\"weakest_shot\":\"s1\",\"fix\":\"\",\"summary\":\"two sentences\"}",
+            "system_prompt": "You are an expert short-form video critic. Be honest and specific.",
+            "video_urls": [
+              "https://v3b.fal.media/files/b/0ab44bf7/gOhSdFBgVT7SrWPbNZC-r_1795880875946.mp4"
+            ],
+            "reasoning": true,
+            "max_tokens": 6000,
+            "temperature": 0.3
+          },
+          "result": {
+            "output": "{\n  \"score\": 3,\n  \"hook\": 4,\n  \"craft\": 2,\n  \"slop_artifacts\": [\n    \"overlapping AI voiceovers\",\n    \"morphing unrecognizable blobs in s2\",\n    \"malformed fingers on hand in s3\",\n    \"garbled morphing objects on chair in s4\",\n    \"unnatural smoke physics in s5\"\n  ],\n  \"weakest_shot\": \"s4\",\n  \"fix\": \"A cinematic, photorealistic shot of a premium winter parka draped neatly over a wooden chair in a dimly lit, moody bedroom, illuminated by a warm bedside lamp.\",\n  \"summary\": \"The concept of a nature documentary for a winter clothing drop is clever, but the execution is ruined by glaring AI artifacts and a disastrous audio mix. The overlapping voiceovers and morphing, unrecognizable product shots make it feel like low-effort slop rather than a premium brand ad.\"\n}",
+            "usage": {
+              "prompt_tokens": 2412,
+              "completion_tokens": 1369,
+              "total_tokens": 3781,
+              "cost": 0.021252,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222d7-8de2-70f3-8ef0-dbf320fe2e6a",
+            "queued_ms": 1787,
+            "run_ms": 21383
+          },
+          "duration_ms": 23477
+        }
+      ],
+      "outputs": {
+        "score": 3,
+        "hook": 4,
+        "craft": 2,
+        "slop_artifacts": [
+          "overlapping AI voiceovers",
+          "morphing unrecognizable blobs in s2",
+          "malformed fingers on hand in s3",
+          "garbled morphing objects on chair in s4",
+          "unnatural smoke physics in s5"
+        ],
+        "weakest_shot": "s4",
+        "fix": "A cinematic, photorealistic shot of a premium winter parka draped neatly over a wooden chair in a dimly lit, moody bedroom, illuminated by a warm bedside lamp.",
+        "summary": "The concept of a nature documentary for a winter clothing drop is clever, but the execution is ruined by glaring AI artifacts and a disastrous audio mix. The overlapping voiceovers and morphing, unrecognizable product shots make it feel like low-effort slop rather than a premium brand ad.",
+        "video_url": "https://v3b.fal.media/files/b/0ab44bf7/gOhSdFBgVT7SrWPbNZC-r_1795880875946.mp4"
+      },
+      "started_at": "2026-11-28T15:47:55.941Z",
+      "notes": [
+        "review cut-1: score 3 hook 4 craft 2; weakest s4"
+      ],
+      "duration_ms": 28731
+    }
+  ],
+  "concepts": {
+    "story": {
+      "why": "From an empty hand and a regular fit to 'how did that just appear' drip.",
+      "what": "Standing in a bedroom mirror with an empty hand or a plain tee as the 'Maneesh on the beat, shabang' tag plays.",
+      "proof_moment": "On the 'shabang' snap, an OVO or NOCTA piece appears on the body, then a cut to the phone showing the Closet room on drakerelated.com with Cart (1).",
+      "hook_seed": "I need something that makes people go 'wait, what' when I post.",
+      "evidence": "The 'Maneesh on the beat, shabang' appear-transition trend, which Drake did himself. Users make drinks, food and objects appear on the tag.",
+      "rank_reason": "This is the most-proven format, with Drake participating, and the appearing object can literally be the merch. Payoff is purely visual."
+    },
+    "candidates": [
+      {
+        "format": "honest_ad",
+        "expert": "ugc-selfie",
+        "inserts_expert": "surreal-metaphor",
+        "title": "Too Much Music, One Cold House",
+        "logline": "A fan reads the harshest reviews out loud, then proves the site itself is the argument-winner by walking the frozen mansion room to room.",
+        "hook": "Phone-held close-up, 1am bedroom lamp light: a guy reads off his screen, deadpan — 'A boring, bloated disaster. Okay. Have you seen the house though?'",
+        "audience_segment": "Kick/Twitch stream regulars",
+        "insight": "The objection 'there's too much music' is really a complaint about volume, and the site answers volume with navigation: eight rooms you can actually walk.",
+        "beats": [
+          "talking: creator reads 'a boring, bloated disaster' off his screen, shrugs, says 'that's a real quote, I'm not hiding it'",
+          "talking: 'and they said the ice is really melting' — he turns his laptop toward the lens",
+          "broll: screen-record glide across the isometric frozen chateau courtyard, icicles on the G-Wagons, amber lanterns burning",
+          "broll: cursor taps a circular arrow hotspot; hard cut from ice-blue courtyard into the red-lit studio with the sunken sectional",
+          "talking: 'eighteen songs is a lot. Eight rooms is the fix. Albums are all in there, So Far Gone to Iceman.'",
+          "type: white Helvetica on black — 'walk the house. shop the room.' then drakerelated.com with the ® mark"
+        ],
+        "why_it_works": "It says the worst review out loud in the first second, then wins the argument with a visually impossible frozen mansion nobody can scroll past.",
+        "round": 1
+      },
+      {
+        "format": "ugc_creator",
+        "expert": "ugc-selfie",
+        "inserts_expert": "graphic-set",
+        "title": "Shabang, It Appeared",
+        "logline": "A Toronto fan explains why she only posts on the beat-drop tag, then does the appear-transition with an owl piece and shows the Closet room that sold it to her.",
+        "hook": "Vertical mirror shot, messy bedroom, winter coat on the bed: 'okay so — sorry, my room's a mess — the only reason my posts do numbers is this one second of a beat.'",
+        "audience_segment": "Toronto and OVO loyalists",
+        "insight": "The appear-transition trend is a free distribution engine, and merch is the single best object to make appear because it stays on the body after the cut.",
+        "beats": [
+          "talking: creator in mirror, plain tee, empty hand, false start — 'the only reason my posts do numbers is one second of a beat'",
+          "talking: 'you film the boring version first. Plain fit. Nothing. Then the tag hits.'",
+          "broll: tight on the empty hand and plain tee in mirror light, 808s building, her thumb hovering over record",
+          "broll: on the tag snap, the frame cuts and the OVO piece is on her body, hood up, mirror steady — one clean impossible change",
+          "broll: she flips the phone to show the Closet room on drakerelated.com, then the courtyard of ice outside the window of the render",
+          "talking: 'cart's at one. Scotiabank's Tuesday. That's the whole process.'"
+        ],
+        "why_it_works": "It casts a believable hometown fan and makes the merch itself the trick, so the trend and the product are the same beat.",
+        "round": 1
+      },
+      {
+        "format": "mockumentary",
+        "expert": "human-documentary",
+        "inserts_expert": "surreal-metaphor",
+        "title": "The Frozen Habitat",
+        "logline": "A hushed naturalist narrator studies a rare specimen — a mansion that has iced itself over for winter — and the nocturnal creatures who migrate through its rooms.",
+        "hook": "Silence, then a wide patient push across the isometric ice-coated chateau courtyard; a whisper: 'In the long Toronto winter, the house seals itself.'",
+        "audience_segment": "Gen Z 2016 nostalgics",
+        "insight": "The site's defining image is a mansion frozen solid, which is already a nature-documentary subject: habitat, season, migration, dormant specimens under ice.",
+        "beats": [
+          "broll: slow wide across the frozen courtyard, icicles on mansard roofs, amber uplights in frosted topiary — narrator: 'the house seals itself'",
+          "product: the real Front room render, camera drifting over the frosted G-Wagons and Rolls-Royce — 'three specimens, dormant, awaiting spring'",
+          "broll: a white circular arrow hotspot pulses in the corner — 'the creature does not knock. It taps.'",
+          "product: hard cut to the red-lit Studio render, mic stand and sunken sectional glowing — 'inside, it is forty degrees warmer'",
+          "broll: slow drift over the white cap and headphones on the studio table — 'the pelt is collected here, and worn out into the cold'",
+          "type: black card, white Helvetica — 'eight rooms. shop the one you're standing in.' / drakerelated.com ®"
+        ],
+        "why_it_works": "Deadpan wildlife narration over an impossible iced-over diorama makes the site look like a place, and places make you want to go in.",
+        "round": 1,
+        "story": "why: From an empty hand and a regular fit to 'how did that just appear' drip. | what: Standing in a bedroom mirror with an empty hand or a plain tee as the 'Maneesh on the beat, shabang' tag plays. | proof moment: On the 'shabang' snap, an OVO or NOCTA piece appears on the body, then a cut to the phone showing the Closet room on drakerelated.com with Cart (1)."
+      },
+      {
+        "format": "silent_ugc",
+        "expert": "ugc-selfie",
+        "inserts_expert": "graphic-set",
+        "title": "Wait, What Just Happened",
+        "logline": "A silent double-take reaction to the appear-transition, with the buyer's own sentence sitting on screen from frame one.",
+        "hook": "Frame 1, lowercase text top of screen: 'i need something that makes people go wait what when i post ??' — under it, a girl in a plain tee stares at her mirror, eyebrows up, no sound but 808s.",
+        "audience_segment": "R&B 'sexy songs' listeners",
+        "insight": "The buyer's real need is a reaction, not a garment, so the ad should show the reaction first and let the garment be the punchline.",
+        "beats": [
+          "reaction: plain tee, empty hands, slight head-tilt disbelief toward the mirror; hook text locked on screen",
+          "reaction: she blinks, glances off-frame as the beat builds, mouth slightly open — awkward, unpolished, no words",
+          "broll: on the tag snap the frame changes and the NOCTA piece is on her, hood settling; she looks down at it, then up",
+          "product: quick tilt to her phone showing the Closet room on drakerelated.com, ice-blue glow on her face, Cart at 1",
+          "reaction: she shrugs at camera, small grin, lets the fit speak",
+          "type: lowercase white on black — 'drakerelated.com / walk in, wear it out'"
+        ],
+        "why_it_works": "The hook is the buyer's exact sentence and the silent face plus one impossible outfit change delivers that promise in under three seconds.",
+        "round": 1
+      }
+    ],
+    "verdicts": [
+      {
+        "scores": [
+          {
+            "title": "Too Much Music, One Cold House",
+            "attention": 7,
+            "insight": 8,
+            "brand_fit": 6,
+            "originality": 6,
+            "feasibility": 8,
+            "clarity": 8,
+            "overall": 7.1,
+            "critique": "Opening with 'a boring, bloated disaster' is brave and specific, but the concept spends its first third in the critics' frame and the rebuttal is just a product demo. The honest-ad teardown is now its own cliche, and the frozen mansion deserves better than being the comeback slide."
+          },
+          {
+            "title": "Shabang, It Appeared",
+            "attention": 7,
+            "insight": 7,
+            "brand_fit": 8,
+            "originality": 5,
+            "feasibility": 7,
+            "clarity": 8,
+            "overall": 6.65,
+            "critique": "Riding the appear-transition is riding a format the feed has already seen ten thousand times today, so the ad becomes indistinguishable from the organic posts it imitates. 'Sorry, my room's a mess' is a nice human beat, but we are paying to make a trend video that already exists for free."
+          },
+          {
+            "title": "The Frozen Habitat",
+            "attention": 8,
+            "insight": 8,
+            "brand_fit": 9,
+            "originality": 9,
+            "feasibility": 9,
+            "clarity": 7,
+            "overall": 8.25,
+            "critique": "Treating an iced-over isometric mansion as a wildlife habitat with 'three specimens, dormant' and 'the creature does not knock, it taps' is the only line in this pile I have not heard before, and it runs entirely on real renders so no AI hands or fake logos. Risk is the hushed open reading as slow — the ice-to-red-studio cut must land hard and the closing card must do the selling."
+          },
+          {
+            "title": "Wait, What Just Happened",
+            "attention": 6,
+            "insight": 6,
+            "brand_fit": 7,
+            "originality": 4,
+            "feasibility": 6,
+            "clarity": 6,
+            "overall": 5.45,
+            "critique": "A silent double-take plus lowercase on-screen text is the default setting of the entire category, and 'reaction' is not even a shot type our toolkit builds cleanly. It is concept 2 with the words removed, which removes the only thing that was human about it."
+          }
+        ],
+        "winner": "The Frozen Habitat",
+        "pass": true,
+        "notes_for_writers": "Ship it, but protect the first two seconds: open on the hardest, widest frame of the ice-locked courtyard already in motion with the narrator's first clause landing by 0:01 — no black, no fade, no held silence longer than a beat. Keep the cut from ice-blue to the red Studio violent and unmissable, and make the final type card state plainly that this is Drake's site and shop so a stranger can name what is being sold."
+      }
+    ],
+    "chosen": "The Frozen Habitat"
+  },
+  "plan": {
+    "final": {
+      "shots": [
+        {
+          "type": "broll",
+          "duration_s": 4,
+          "keyframe_prompt": "Extreme macro, low angle looking up: a long clear icicle hanging off an ornate stone window ledge of a grand house at night, backlit by a warm brass wall lantern just out of frame, frosted dark hedge blurred in the foreground, deep blue night sky behind, water bead frozen mid-drip.",
+          "motion_prompt": "Slow patient push-in along the icicle toward the amber lantern glow, tiny frost particles drifting through the light, faint handheld breathing in the frame.",
+          "dialogue": "",
+          "on_screen_text": "someone iced the whole house over",
+          "id": "s1",
+          "speaker": "",
+          "vo": "In the long Toronto winter, the house seals itself.",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        {
+          "type": "product",
+          "duration_s": 3,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "someone iced the whole house over",
+          "id": "s2",
+          "speaker": "",
+          "vo": "Three specimens. Dormant. Awaiting spring.",
+          "uses_product_photo": true,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        {
+          "type": "broll",
+          "duration_s": 3,
+          "keyframe_prompt": "Photoreal, one impossible element: top-down close-up of a young woman's thumb pressing a phone screen in a dark bedroom, and frost crystals blooming outward from under her thumb across the glass; the screen is pure cool out-of-focus glow, duvet and a glass of water in the soft foreground, light only from the phone.",
+          "motion_prompt": "Top-down macro, rack focus from the duvet fibres to the thumb as the frost spreads in a quick crackling bloom, slight handheld drift.",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s3",
+          "speaker": "",
+          "vo": "The creature does not knock. It taps.",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        {
+          "type": "product",
+          "duration_s": 3,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s4",
+          "speaker": "",
+          "vo": "Inside, it is forty degrees warmer.",
+          "uses_product_photo": true,
+          "product_image_index": 1,
+          "motion": "parallax",
+          "scene_prompt": "a dark bedroom wall at night lit by one warm bedside lamp, clothes draped over a chair, empty space in the centre of the frame"
+        },
+        {
+          "type": "broll",
+          "duration_s": 4,
+          "keyframe_prompt": "Photoreal, one impossible element: medium close-up of a 24-year-old woman with braids in a plain white oversized tee standing in a cluttered bedroom mirror, and a sheet of frost is sliding off her shoulder and evaporating into vapour mid-air; streetlight through a blind behind her, warm bedside lamp on her face, makeup and cables on the dresser in soft foreground.",
+          "motion_prompt": "Handheld, slow drift closer as the frost cracks and slides from her shoulder into vapour; she turns her head to watch it go, no smile, breath visible once.",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s5",
+          "speaker": "Noor",
+          "vo": "The pelt is collected here, then worn into the cold.",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        {
+          "type": "type",
+          "duration_s": 3,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "eight rooms. shop the one you're in.",
+          "id": "s6",
+          "speaker": "",
+          "vo": "Eight rooms. Shop the one you're in.",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        }
+      ],
+      "cast": [
+        {
+          "name": "Noor",
+          "description": "Female, 24, Gen Z, box braids pulled up, plain oversized white tee and gold hoops, tired-but-amused energy, films herself in a messy bedroom mirror late at night",
+          "voice": "Rachel"
+        }
+      ],
+      "narrator_voice": "Daniel",
+      "vo_style": "[whispers] Hushed male naturalist narration, patient and deadpan, as if not to startle the specimen; long pauses, zero irony in the voice.",
+      "captions": "doc",
+      "look_id": "cinestill_night",
+      "look": "CineStill 800T at night: ice-blue shadows against amber lantern halation and a bleeding red studio glow, 35mm lens, wet specular highlights, heavy grain.",
+      "type_style": {
+        "bg": "#000000",
+        "fg": "#FFFFFF",
+        "accent": "#9DB4CC",
+        "font": "bold"
+      },
+      "end_card": {
+        "line": "Drake Related ®",
+        "cta": "drakerelated.com"
+      },
+      "title": "The Frozen Habitat",
+      "format": "mockumentary",
+      "aspect": "9:16",
+      "music": {
+        "prompt": "Instrumental mid-tempo trap bed in the style of a beat-drop appear-transition sound: heavy slow 808s, sparse icy bell plucks, tape hiss, one hard snap on the drop; no vocals",
+        "volume": 0.25
+      },
+      "post": {
+        "caption": "narrating this site like a nature doc because someone iced the entire house over. eight rooms. i tapped in. 🥶",
+        "sound_suggestion": "Add the 'Maneesh on the beat, shabang' beat-drop appear-transition sound in-app and line the snap up with the frost-off-the-shoulder cut; that tag is the cue viewers already know.",
+        "hashtags": null
+      },
+      "look_frame_url": "https://v3b.fal.media/files/b/0ab44bd8/faQx2hk2yO9q9vIq8tQa0_dd5f047ab5034c7f83b370bbaa3f662f.jpg"
+    },
+    "verdicts": [
+      {
+        "cold_viewer_takeaway": "It's a nature documentary about a mansion made of ice, and at the end it says to shop something — I don't know what.",
+        "makes_sense": false,
+        "score": 5,
+        "pass": false,
+        "problems": [
+          "COLD VIEWER FAIL: no VO ever names the product or says what it is. 'Eight rooms. Shop the one you're in.' is the only commerce cue and it's cryptic — shop what? A stranger cannot say what is sold (merch) or where (an explorable 3D mansion site). The turn beat is missing entirely.",
+          "No proof moment. The story's 0-to-1 (piece appears on the body, phone shows Closet room with Cart (1)) is nowhere in the plan. Shot 5 says 'the pelt is collected here, then worn into the cold' while no garment ever appears on screen, so the central claim is unillustrated.",
+          "First spoken line is 9 words ('In the long Toronto winter, the house seals itself'), over the 6-word cap, and 'Toronto' means nothing to a cold viewer in second one.",
+          "AI tells in the narration: three consecutive clipped same-length fragments ('Three specimens. Dormant. Awaiting spring.') and the punchy inverted kicker 'The creature does not knock. It taps.' Both read as written-to-sound-clever rather than observed.",
+          "Cast member Noor is defined with a voice (Rachel) and never speaks a word — dead weight that signals the plan was assembled, not written."
+        ],
+        "fixes": "1) Rewrite s4's VO as a real turn that names the thing in plain words: 'Eight rooms you can actually walk into. Every piece inside is for sale.' 2) Make s5 the proof: change it to a product shot using image index 1 with motion 'push-in', and add a new 3s broll before the end card — handheld over-the-shoulder of a phone in a dark bedroom, thumb hovering, the cool screen glow the only light, one garment (not described in detail, kept soft and out of focus on the bed in foreground) — VO: 'One tap. It leaves with you.' Hold the hook's on_screen_text through s4 so the loop stays open until the turn. 3) Cut s1's VO to six words: 'The house has sealed itself shut.' 4) Break the fragment rhythm: replace 'Three specimens. Dormant. Awaiting spring.' with one uneven sentence — 'Three of them, frozen where they parked.' and replace 'The creature does not knock. It taps.' with 'They come in through the corner, quietly.' 5) Either give Noor one 4s talking line at the payoff ('I bought the room I was standing in') or delete her from cast and the s5 speaker field."
+      }
+    ]
+  },
+  "output_video": "outputs/hidden-03-drake/final.mp4",
+  "run_video": "outputs/hidden-03-drake/runs/2026-11-28T15-38-03-dxyz/final.mp4",
+  "chosen_cut": "cut-1.mp4",
+  "reviews": [
+    {
+      "cut": "cut-1.mp4",
+      "score": 3,
+      "hook": 4,
+      "craft": 2,
+      "slop_artifacts": [
+        "overlapping AI voiceovers",
+        "morphing unrecognizable blobs in s2",
+        "malformed fingers on hand in s3",
+        "garbled morphing objects on chair in s4",
+        "unnatural smoke physics in s5"
+      ],
+      "weakest_shot": "s4",
+      "fix": "A cinematic, photorealistic shot of a premium winter parka draped neatly over a wooden chair in a dimly lit, moody bedroom, illuminated by a warm bedside lamp.",
+      "summary": "The concept of a nature documentary for a winter clothing drop is clever, but the execution is ruined by glaring AI artifacts and a disastrous audio mix. The overlapping voiceovers and morphing, unrecognizable product shots make it feel like low-effort slop rather than a premium brand ad."
+    }
+  ],
+  "duration_s": 621,
+  "finished_at": "2026-11-28T15:48:24.742Z"
+}

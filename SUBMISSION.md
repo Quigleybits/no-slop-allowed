@@ -4,9 +4,9 @@ Fill this in before the submission deadline and submit your fork link through th
 
 ## Team
 
-- **Team name**:
-- **Members**:
-- **Hidden brief(s) run**:
+- **Team name**: Hex
+- **Members**: Zak, Aidey
+- **Hidden brief(s) run**: this harness (TypeScript, `src/`) ran 01 Louis Vuitton (1 of 3), 02 No Slop Allowed (1 of 2) and 03 Drake (1 of 1) in parallel across two fal keys; the team's second harness (Python, `harness/`) ran the remaining hidden videos.
 
 ## How it works
 

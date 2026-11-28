@@ -102,6 +102,7 @@ SCRIPT STRUCTURE (short-form social; every format follows this arc, timed):
 - TURN: the product enters as the answer. Name it and say or show in plain words WHAT IT DOES about the tension (the specific feature that fixes it). Never leave the viewer to infer the link.
 - PROOF: the proof moment: the product visibly DOING the 0 to 1 (the result appearing, the feature in action, the before becoming the after), shown with the real product images, not a pretty packshot. One concrete, checkable detail.
 - PAYOFF: close the loop the hook opened, ideally with a callback or twist; then the end card.
+REAL PEOPLE: no cast member, keyframe, voice or line may depict, imitate or sound like a real person (artist, celebrity, public figure). Cast fictional fans/creators only; music must not imitate a specific artist's voice or song.
 PACE: fast. The first spoken line is 6 words or fewer. Talking lines are short (4-10 words) and punchy; cut every 1.5-3s; no shot over 4s except a talking line that needs it. Kill any line that doesn't push the story forward.
 TONE: positive. The product is the hero of the turn and the payoff; give it at least two product beats (different real images / angles) and let the last line make the viewer want it. No cynicism about the brand, its price or its buyers.
 TEXT: put the hook or interview question in shot 1's on_screen_text; it stays on screen until the product turn, so phrase it to read well for the whole stretch (max 9 words).
