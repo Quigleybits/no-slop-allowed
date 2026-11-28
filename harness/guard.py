@@ -1,0 +1,310 @@
+"""Spend guard: the only module that loads the fal key, and the only way the harness calls fal.
+
+Every call is checked against an allowlist. Each endpoint has a fixed set of allowed argument
+names and a maximum price for the arguments sent. The call is refused before it is sent if it
+would take the day ledger above the cap. The ledger books the maximum price of every admitted
+call, in whole micro-dollars, so it can only over-count. One booking sends exactly one job:
+the queue POST is made once, with no retry, and the job is sent from a frozen copy of the
+arguments that were priced.
+
+The key comes from FAL_KEY in the environment, else from the file named by FAL_ENV_FILE, else ./.env.
+It is held in memory only: never printed, logged, written or put into os.environ. The SDK client
+is private to this module.
+"""
+
+import copy
+import json
+import os
+import re
+import threading
+import time
+from pathlib import Path
+
+import fal_client
+import httpx
+from fal_client import client as _fc
+
+CAP_USD = 100.0  # day ceiling for this harness. HARNESS_CAP_USD can only lower it.
+LEDGER = Path(os.environ.get("HARNESS_LEDGER") or ".harness/spend.jsonl")
+ROUTER_MAX_TOKENS = 4000
+ROUTER_MAX_CHARS = 40_000  # prompt + system prompt; about 10k input tokens
+MICRO = 1_000_000
+
+TEXT_MODELS = {
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-6-sol",
+    "google/gemini-3.8-flash",
+    "google/gemini-2.5-flash",
+}
+MEDIA_MODELS = {"google/gemini-3.8-flash", "google/gemini-2.5-flash"}
+_KEY_FORM = re.compile(r"^[A-Za-z0-9_-]+:[A-Za-z0-9_-]+$")
+
+
+class Refused(Exception):
+    """The guard refused a call. Nothing was sent."""
+
+
+def _only(a, allowed, endpoint):
+    extra = set(a) - set(allowed)
+    if extra:
+        raise Refused(f"{endpoint}: arguments not allowed: {sorted(extra)}")
+
+
+def _router(reserve, models, media_key=None, media_max=0):
+    allowed = {"model", "prompt", "system_prompt", "max_tokens", "temperature"} | (
+        {media_key} if media_key else set()
+    )
+
+    def price(a):
+        _only(a, allowed, "router")
+        mt = a.get("max_tokens")
+        if type(mt) is not int or not 0 < mt <= ROUTER_MAX_TOKENS:
+            raise Refused(
+                f"router calls need max_tokens between 1 and {ROUTER_MAX_TOKENS}"
+            )
+        if a.get("model") not in models:
+            raise Refused("router model not on the allowlist")
+        chars = len(str(a.get("prompt", ""))) + len(str(a.get("system_prompt", "")))
+        if chars > ROUTER_MAX_CHARS:
+            raise Refused(f"router prompt is longer than {ROUTER_MAX_CHARS} characters")
+        if media_key:
+            media = a.get(media_key, [])
+            if not isinstance(media, list) or not 1 <= len(media) <= media_max:
+                raise Refused(f"{media_key} needs 1 to {media_max} items")
+        return reserve
+
+    return price
+
+
+def _nano_banana(a):
+    _only(
+        a,
+        {
+            "prompt",
+            "num_images",
+            "aspect_ratio",
+            "resolution",
+            "output_format",
+            "seed",
+            "limit_generations",
+        },
+        "nano-banana-pro",
+    )
+    n = a.get("num_images", 1)
+    if type(n) is not int or not 1 <= n <= 4:
+        raise Refused("num_images must be 1 to 4")
+    if a.get("resolution", "1K") not in ("1K", "2K"):
+        raise Refused("resolution must be 1K or 2K")
+    if a.get("limit_generations", True) is not True:
+        raise Refused("limit_generations must stay on")
+    return 0.15 * n
+
+
+def _veo_fast(image: bool):
+    allowed = {
+        "prompt",
+        "aspect_ratio",
+        "duration",
+        "negative_prompt",
+        "resolution",
+        "generate_audio",
+        "seed",
+    } | ({"image_url"} if image else set())
+
+    def price(a):
+        _only(a, allowed, "veo3.1 fast")
+        secs = {"4s": 4, "6s": 6, "8s": 8}.get(a.get("duration", "8s"))
+        if secs is None or a.get("resolution", "720p") not in ("720p", "1080p"):
+            raise Refused(
+                "veo fast: duration 4s, 6s or 8s and resolution 720p or 1080p only"
+            )
+        audio = a.get("generate_audio", True)
+        if type(audio) is not bool:
+            raise Refused("generate_audio must be true or false")
+        return secs * (0.15 if audio else 0.10)
+
+    return price
+
+
+def _lyria(a):
+    _only(a, {"prompt"}, "lyria3 pro")
+    return 0.08
+
+
+PRICES = {
+    "openrouter/router": _router(0.30, TEXT_MODELS),
+    "openrouter/router/vision": _router(0.20, MEDIA_MODELS, "image_urls", 2),
+    "openrouter/router/video": _router(0.40, MEDIA_MODELS, "video_urls", 2),
+    "fal-ai/nano-banana-pro": _nano_banana,
+    "fal-ai/veo3.1/fast/image-to-video": _veo_fast(image=True),
+    "fal-ai/veo3.1/fast": _veo_fast(image=False),
+    "fal-ai/lyria3/pro": _lyria,
+}
+
+_lock = threading.Lock()
+_client = None
+_key = None
+
+
+def cap() -> float:
+    try:
+        lower = float(os.environ.get("HARNESS_CAP_USD", CAP_USD))
+    except ValueError:
+        lower = CAP_USD
+    if lower != lower:  # NaN
+        lower = CAP_USD
+    return max(0.0, min(CAP_USD, lower))
+
+
+def _micro(usd: float) -> int:
+    """Whole micro-dollars, rounded up, so a booking never under-counts."""
+    return -(-round(usd * MICRO * 1000) // 1000)
+
+
+def _load_key() -> str:
+    key = os.environ.get("FAL_KEY", "").strip()
+    if not key:
+        path = Path(os.environ.get("FAL_ENV_FILE") or ".env")
+        found = []
+        if path.is_file():
+            for line in path.read_text(encoding="utf-8-sig").splitlines():
+                if "=" in line and not line.lstrip().startswith("#"):
+                    name, value = (s.strip() for s in line.split("=", 1))
+                    if name == "FAL_KEY" and value:
+                        found.append(value.strip("\"'"))
+        if len(found) != 1:
+            raise SystemExit(
+                "FAL_KEY not found (or set more than once) in the environment, FAL_ENV_FILE or ./.env"
+            )
+        key = found[0]
+    if not _KEY_FORM.match(key):
+        raise SystemExit("FAL_KEY is not in id:secret form")
+    return key
+
+
+def _sdk() -> fal_client.SyncClient:
+    global _client, _key
+    with _lock:
+        if _client is None:
+            _key = _load_key()
+            _client = fal_client.SyncClient(key=_key, default_timeout=900.0)
+        return _client
+
+
+class _FileLock:
+    """Cross-process lock for the ledger: an exclusive lock file. It is never broken by age:
+    if a harness process dies while it holds the lock, the next call is refused until a person
+    deletes the lock file."""
+
+    def __init__(self, path: Path):
+        self.path = path
+
+    def __enter__(self):
+        deadline = time.time() + 30
+        while True:
+            try:
+                os.close(os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+                return self
+            except FileExistsError:
+                if time.time() > deadline:
+                    raise Refused(
+                        f"ledger lock is held: if no harness is running, delete {self.path.name}"
+                    ) from None
+                time.sleep(0.05)
+
+    def __exit__(self, *exc):
+        self.path.unlink(missing_ok=True)
+
+
+def _lock_path() -> Path:
+    return LEDGER.with_name(LEDGER.name + ".lock")
+
+
+def _spent_micro() -> int:
+    if not LEDGER.is_file():
+        return 0
+    total = 0
+    for line in LEDGER.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            total += int(json.loads(line)["max_micro_usd"])
+    return total
+
+
+def spent() -> float:
+    return _spent_micro() / MICRO
+
+
+def admit(endpoint: str, arguments: dict, run_id: str) -> float:
+    """Book the maximum price of one call, or raise Refused. Returns the booked amount in USD."""
+    if endpoint not in PRICES:
+        raise Refused(f"endpoint not on the allowlist: {endpoint}")
+    if not isinstance(arguments, dict):
+        raise Refused("arguments must be a dict")
+    price = _micro(float(PRICES[endpoint](arguments)))
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    with _lock, _FileLock(_lock_path()):
+        limit = int(cap() * MICRO)
+        projected = _spent_micro() + price
+        if projected > limit:
+            raise Refused(
+                f"cap: projected {projected / MICRO:.2f} USD is above {limit / MICRO:.2f} USD"
+            )
+        with LEDGER.open("a", encoding="utf-8") as f:
+            f.write(
+                json.dumps(
+                    {
+                        "t": time.time(),
+                        "endpoint": endpoint,
+                        "run": run_id,
+                        "max_micro_usd": price,
+                    }
+                )
+                + "\n"
+            )
+    return price / MICRO
+
+
+def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
+    """Submit one queue job with a single POST (no retry, no backup domain), then poll for the result.
+    Polling is GET only and cannot start a second job."""
+    sdk = _sdk()
+    headers = {"Authorization": f"Key {_key}", "User-Agent": _fc.USER_AGENT}
+    with httpx.Client(timeout=120.0, headers=headers) as http:
+        resp = http.post(_fc.QUEUE_URL_FORMAT + endpoint, json=arguments)
+    if resp.status_code >= 400:
+        raise RuntimeError(
+            f"fal submit failed: HTTP {resp.status_code}: {resp.text[:300]}"
+        )
+    data = resp.json()
+    handle = _fc.SyncRequestHandle(
+        request_id=data["request_id"],
+        response_url=data["response_url"],
+        status_url=data["status_url"],
+        cancel_url=data["cancel_url"],
+        client=sdk._client,
+    )
+    deadline = time.time() + timeout
+    while True:
+        status = handle.status()
+        if isinstance(status, _fc.Completed):
+            break
+        if time.time() > deadline:
+            raise TimeoutError(
+                f"fal job {data['request_id']} did not finish in {timeout:.0f} s"
+            )
+        time.sleep(1.0)
+    return handle.get()
+
+
+def call(endpoint: str, arguments: dict, run_id: str, timeout: float = 900.0) -> dict:
+    """The one paid-call path: freeze the arguments, admit them, then send that same frozen copy."""
+    frozen = copy.deepcopy(arguments)
+    if endpoint == "fal-ai/nano-banana-pro":
+        frozen["limit_generations"] = True
+    admit(endpoint, frozen, run_id)
+    return _send(endpoint, frozen, timeout)
+
+
+def upload(path: Path) -> str:
+    """Upload a local file the harness made to fal storage (no model call) and return its URL."""
+    return _sdk().upload_file(path)

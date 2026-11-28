@@ -11,3 +11,10 @@ dist/
 build/
 *.log
 *.tmp
+
+# harness: spend ledger and intermediate media (finals, traces, key frames and baselines are kept)
+.harness/
+outputs/**/part*.mp4
+outputs/**/joined.*
+outputs/**/shot*_take*.mp4
+outputs/**/music.wav

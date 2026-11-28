@@ -1,0 +1,641 @@
+"""Brief in, finished video out. Run: python -m harness.pipeline briefs/01-ep-133.md [more briefs] [--taste NAME]
+
+1. Spec: the brief becomes a rubric (audience, truths, must-haves, banned cliches), a taste card is
+   chosen, and 12 one-line ideas are written. Text is cheap, so ideas die here, before media costs money.
+2. Shortlist: a different model (the judge) keeps the 3 strongest ideas.
+3. Expand and pick: the 3 become full 3-shot concepts, and the judge picks one and sharpens it.
+4. Baseline: in parallel, a one-shot text-to-video of the brief. This is the slop the final must beat.
+5. Key frames: 2 candidates a shot, judged pairwise (A or B, asked twice with the order swapped).
+   If the winner is not good enough, the judge names the weakest element and only that is redone.
+6. Clips: image-to-video with sound. Code checks length and size, a video judge reviews the take,
+   and a weak take gets one narrow redo that must beat the first take pairwise.
+7. Music bed and end card, then an ffmpeg cut and mix.
+8. Final against baseline, pairwise with the order swapped. Every step goes to traces.json.
+"""
+
+import argparse
+import json
+import re
+import sys
+import threading
+import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import guard, media, taste
+
+PLANNER = "anthropic/claude-opus-5.5"  # writes; never judges
+JUDGE = "openai/gpt-6-sol"  # judges text
+EYE = "google/gemini-3.8-flash"  # judges images and video
+FALLBACK = "google/gemini-2.5-flash"
+IMAGE = "fal-ai/nano-banana-pro"
+VIDEO = "fal-ai/veo3.1/fast/image-to-video"
+BASELINE = "fal-ai/veo3.1/fast"
+MUSIC = "fal-ai/lyria3/pro"
+ROUTER, VISION, WATCH = (
+    "openrouter/router",
+    "openrouter/router/vision",
+    "openrouter/router/video",
+)
+
+SPEC_SYSTEM = """You are the creative director of a small studio famous for short films that stop people scrolling. You turn a plain brief into a 20 second film made with AI image and video models.
+
+First write the rubric for this brief. Then choose the taste card that fits the brief's job, from: stop-the-scroll, earn-trust, delight. Then write 12 one-line film ideas. Each idea uses a different creative device (for example: an impossible continuous world, a literal visual metaphor, a miniature macro world, an absurd escalation, a micro-documentary of an unlikely subject, a graphic colour-blocked set, an object with a life of its own). Every idea must rest on something true and specific about the product. Avoid default ads: product turntables, smiling people in kitchens, stock lifestyle shots, slogans such as "unleash" or "elevate".
+
+Answer with JSON only:
+{"audience": "", "objective": "", "truths": [""], "must_haves": [""], "banned_cliches": [""], "taste": "stop-the-scroll|earn-trust|delight", "taste_reason": "", "ideas": [{"device": "", "idea": "one line"}]}"""
+
+SHORTLIST_SYSTEM = """You judge film ideas for a creative competition that rewards novelty and video quality. Keep the 3 ideas that are most novel, most true to the product, and most likely to render cleanly with current AI video models (one clear subject a shot, simple strong motion, no small-button hand work, no readable text, no crowds). Prefer ideas that differ from each other. Answer with JSON only:
+{"keep": [0, 0, 0], "why": ["one line each"]}"""
+
+EXPAND_SYSTEM = """You are the creative director. Turn each of the given ideas into a full film concept of exactly 3 shots of 6 seconds: a hook, a turn and a payoff. A style bible fixes palette, lens, lighting, production design and texture for all shots, so they cut together. Write for what video models do well: one clear subject a shot, strong light, clear simple motion, rich texture. No readable text in shots, no real celebrities. Follow the taste card. Answer with JSON only:
+{"concepts": [{"title": "", "device": "", "logline": "", "why_novel": "", "style_bible": "", "shots": [{"key_frame": "a precise still-photograph prompt: subject, composition, lens, light, palette, texture", "motion": "what moves and how the camera moves in 6 seconds", "sound": "the sound in this shot"}], "music": "an instrumental music bed: genre, tempo in BPM, instruments, mood, no vocals", "end_line": "a tagline of at most 6 words", "brand": "the brand or product name"}]}"""
+
+PICK_SYSTEM = """You judge film concepts for a creative competition that rewards novelty and video quality. Rank the concepts by the taste card and the rubric, with novelty counting double. Then improve the winner: sharpen its key-frame and motion prompts and fix any shot that is hard to render. Keep its 3-shot shape and style bible. Answer with JSON only:
+{"ranking": [0, 0, 0], "reason": "one line", "concept": {the improved winner, same shape as the input concepts}}"""
+
+FRAME_PAIR = """You compare two candidate key frames, A (first image) and B (second image), for one shot of a film. Judge by the taste card and the craft rules. Pick the better one. Then say whether the winner is good enough to animate. If it is not, name its single weakest element and rewrite the key-frame prompt to fix only that. Answer with JSON only:
+{"winner": "A|B", "reason": "one line", "good_enough": true, "weakest_element": "", "fix": ""}"""
+
+CLIP_REVIEW = """You review one AI-generated video shot. Judge motion quality and fit to the shot by the taste card and the craft rules: look for morphing, flicker, melting objects, broken physics, garbled text. Say whether it is good enough for the final film. If not, name its single weakest element and rewrite the motion prompt to fix only that. Answer with JSON only:
+{"good_enough": true, "weakest_element": "", "fix": ""}"""
+
+CLIP_PAIR = """You compare two takes of the same shot, A (first video) and B (second video). Judge motion quality, artefacts and fit by the taste card. Answer with JSON only:
+{"winner": "A|B", "reason": "one line"}"""
+
+FINAL_PAIR = """You are a judge at a creative video competition that rewards novelty and video quality. Compare two films for the same brief, A (first video) and B (second video). Answer with JSON only:
+{"winner": "A|B", "novelty_winner": "A|B", "quality_winner": "A|B", "reason": "one or two lines"}"""
+
+
+class Trace:
+    """traces.json, saved after every step."""
+
+    def __init__(self, path: Path, brief: str, video: str):
+        self.path = path
+        self.data = {
+            "brief": brief,
+            "output_video": video,
+            "started_at": now(),
+            "finished_at": None,
+            "harness": {
+                "planner": PLANNER,
+                "judge": JUDGE,
+                "eye": EYE,
+                "image": IMAGE,
+                "video": VIDEO,
+                "baseline": BASELINE,
+                "music": MUSIC,
+            },
+            "steps": [],
+        }
+        self.save()
+
+    _lock = threading.RLock()
+
+    def step(self, name, model, inputs, prompt, calls, outputs, t0):
+        with self._lock:
+            self._step(name, model, inputs, prompt, calls, outputs, t0)
+
+    def _step(self, name, model, inputs, prompt, calls, outputs, t0):
+        self.data["steps"].append(
+            {
+                "id": f"step-{len(self.data['steps']) + 1}",
+                "name": name,
+                "model": model,
+                "inputs": inputs,
+                "prompt": prompt,
+                "tool_calls": calls,
+                "outputs": outputs,
+                "duration_ms": int((time.time() - t0) * 1000),
+            }
+        )
+        self.save()
+
+    def save(self):
+        with self._lock:
+            tmp = self.path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(self.data, indent=2, ensure_ascii=False), encoding="utf-8")
+            tmp.replace(self.path)
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_json(text: str):
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError("no JSON object in the model answer")
+    return json.loads(text[start : end + 1])
+
+
+def side(value) -> str:
+    return "B" if str(value).strip().upper().startswith("B") else "A"
+
+
+class Run:
+    def __init__(self, brief_path: Path, out_root: Path, taste_name: str | None):
+        self.brief_text = brief_path.read_text(encoding="utf-8")
+        slug = (
+            re.sub(r"[^a-z0-9-]+", "-", brief_path.stem.lower()).strip("-")[:40]
+            or "brief"
+        )
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+        self.dir = out_root / slug / f"{stamp}_veo3.1-fast_1920x1080_nbpro-2k_audio-on"
+        self.dir.mkdir(parents=True, exist_ok=False)
+        self.id = f"{slug}-{stamp}"
+        self.final = self.dir / "final.mp4"
+        self.public = lambda f: f"{out_root.name}/{f.relative_to(out_root).as_posix()}"  # no local paths in traces
+        self.trace = Trace(
+            self.dir / "traces.json", brief_path.name if brief_path.is_absolute() else brief_path.as_posix(), self.public(self.final)
+        )
+        self.pool = ThreadPoolExecutor(max_workers=8)
+        self.forced_taste = taste_name
+        self.card = ""
+
+    # --- model calls -------------------------------------------------------
+    def ask(
+        self,
+        name,
+        endpoint,
+        model,
+        system,
+        prompt,
+        extra=None,
+        max_tokens=3500,
+        temperature=0.9,
+        inputs=None,
+    ):
+        """One language-model call through the guard, parsed as JSON. One retry, then the fallback model."""
+        last = None
+        for attempt, m in enumerate((model, model, FALLBACK)):
+            args = {
+                "model": m,
+                "system_prompt": system,
+                "prompt": prompt,
+                "max_tokens": max_tokens,
+                "temperature": temperature if attempt == 0 else 0.4,
+                **(extra or {}),
+            }
+            t0 = time.time()
+            try:
+                res = guard.call(endpoint, args, self.id)
+                data = parse_json(res.get("output", ""))
+                shown = {
+                    k: v
+                    for k, v in args.items()
+                    if k not in ("system_prompt", "prompt")
+                }
+                self.trace.step(
+                    name,
+                    f"{endpoint} ({m})",
+                    inputs or {},
+                    prompt,
+                    [
+                        {
+                            "tool": endpoint,
+                            "arguments": shown,
+                            "result": {"output": res.get("output", "")},
+                        }
+                    ],
+                    data,
+                    t0,
+                )
+                return data
+            except guard.Refused:
+                raise
+            except Exception as exc:  # model or parse error: retry, then fall back
+                last = exc
+                self.trace.step(
+                    f"{name} (failed attempt)",
+                    f"{endpoint} ({m})",
+                    inputs or {},
+                    None,
+                    [
+                        {
+                            "tool": endpoint,
+                            "arguments": {"model": m},
+                            "result": {
+                                "error": f"{type(exc).__name__}: {str(exc)[:300]}"
+                            },
+                        }
+                    ],
+                    {},
+                    t0,
+                )
+        raise RuntimeError(f"{name} failed: {last}")
+
+    def media_call(self, name, endpoint, args, inputs=None):
+        t0 = time.time()
+        res = guard.call(endpoint, args, self.id)
+        self.trace.step(
+            name,
+            endpoint,
+            inputs or {},
+            args.get("prompt"),
+            [{"tool": endpoint, "arguments": args, "result": res}],
+            {},
+            t0,
+        )
+        return res
+
+    def pairwise(self, name, endpoint, system, prompt, champion, challenger, kind):
+        """A or B, asked twice with the order swapped. The challenger must win both to replace the champion."""
+        key = "image_urls" if kind == "image" else "video_urls"
+        votes, first = [], None
+        for order in ((champion, challenger), (challenger, champion)):
+            r = self.ask(
+                f"{name} ({'champion first' if order[0] == champion else 'challenger first'})",
+                endpoint,
+                EYE,
+                system,
+                prompt,
+                extra={key: list(order)},
+                max_tokens=1200,
+                temperature=0.2,
+            )
+            first = first or r
+            votes.append(order[0] if side(r.get("winner")) == "A" else order[1])
+        winner = challenger if votes == [challenger, challenger] else champion
+        return winner, votes, first
+
+    # --- steps ---------------------------------------------------------------
+    def plan(self):
+        spec = self.ask(
+            "spec: rubric, taste, 12 ideas",
+            ROUTER,
+            PLANNER,
+            SPEC_SYSTEM,
+            f"Brief:\n\n{self.brief_text}",
+            inputs={"brief": self.brief_text},
+        )
+        name = self.forced_taste or str(spec.get("taste", "")).strip()
+        if name not in taste.CARDS:
+            name = "stop-the-scroll"
+        self.card = taste.render(name)
+        self.trace.data["taste"] = {
+            "card": name,
+            "reason": spec.get("taste_reason", ""),
+            "forced": bool(self.forced_taste),
+            "text": self.card,
+        }
+        rubric = {
+            k: spec.get(k)
+            for k in ("audience", "objective", "truths", "must_haves", "banned_cliches")
+        }
+        self.trace.data["rubric"] = rubric
+        ideas = spec.get("ideas", [])[:12]
+        context = f"Brief:\n\n{self.brief_text}\n\nRubric:\n{json.dumps(rubric, ensure_ascii=False)}\n\n{self.card}"
+        short = self.ask(
+            "shortlist: keep 3 of 12 ideas",
+            ROUTER,
+            JUDGE,
+            SHORTLIST_SYSTEM,
+            f"{context}\n\nIdeas:\n{json.dumps(ideas, indent=1, ensure_ascii=False)}",
+            temperature=0.3,
+        )
+        keep = [
+            ideas[i]
+            for i in short.get("keep", [])
+            if isinstance(i, int) and 0 <= i < len(ideas)
+        ][:3] or ideas[:3]
+        full = self.ask(
+            "expand: 3 full concepts",
+            ROUTER,
+            PLANNER,
+            EXPAND_SYSTEM,
+            f"{context}\n\nIdeas to expand:\n{json.dumps(keep, indent=1, ensure_ascii=False)}",
+        )
+        concepts = [
+            c
+            for c in full.get("concepts", [])
+            if isinstance(c.get("shots"), list) and len(c["shots"]) >= 2
+        ][:3]
+        if not concepts:
+            raise RuntimeError("no usable concept")
+        pick = self.ask(
+            "pick and sharpen a concept",
+            ROUTER,
+            JUDGE,
+            PICK_SYSTEM,
+            f"{context}\n\nConcepts:\n{json.dumps(concepts, indent=1, ensure_ascii=False)}",
+            temperature=0.3,
+        )
+        concept = pick.get("concept")
+        if (
+            not isinstance(concept, dict)
+            or not isinstance(concept.get("shots"), list)
+            or len(concept["shots"]) < 2
+        ):
+            ranking = pick.get("ranking") or [0]
+            concept = concepts[
+                ranking[0]
+                if isinstance(ranking[0], int) and 0 <= ranking[0] < len(concepts)
+                else 0
+            ]
+        concept["shots"] = concept["shots"][:3]
+        return concept
+
+    def baseline(self):
+        """One-shot text-to-video straight from the brief: the default output every run must beat."""
+        res = self.media_call(
+            "baseline: one-shot text-to-video",
+            BASELINE,
+            {
+                "prompt": f"A promotional video for this brief:\n\n{self.brief_text}",
+                "duration": "8s",
+                "resolution": "1080p",
+                "aspect_ratio": "16:9",
+                "generate_audio": True,
+            },
+        )
+        url = (res.get("video") or {}).get("url")
+        if url:
+            media.download(url, self.dir / "baseline.mp4")
+        return url
+
+    def frame(self, i, shot, style):
+        def prompt_for(text):
+            return f"{text}\n\nStyle: {style}\n\n{self.card}\n\nCinematic 16:9 film still, no text, no watermark."
+
+        res = self.media_call(
+            f"shot {i + 1}: 2 key-frame candidates",
+            IMAGE,
+            {
+                "prompt": prompt_for(shot["key_frame"]),
+                "num_images": 2,
+                "aspect_ratio": "16:9",
+                "resolution": "2K",
+                "output_format": "png",
+            },
+        )
+        urls = [im["url"] for im in res.get("images", [])][:2]
+        if not urls:
+            raise RuntimeError(f"shot {i + 1}: no key frame")
+        brief = f"Shot: {shot['key_frame']}\nStyle: {style}\n\n{self.card}"
+        champ = urls[0]
+        if len(urls) == 2:
+            champ, _, verdict = self.pairwise(
+                f"shot {i + 1}: key frame A vs B",
+                VISION,
+                FRAME_PAIR,
+                brief,
+                urls[0],
+                urls[1],
+                "image",
+            )
+            if verdict.get("good_enough") is False and verdict.get("fix"):
+                redo = self.media_call(
+                    f"shot {i + 1}: narrow redo ({verdict.get('weakest_element', '')})",
+                    IMAGE,
+                    {
+                        "prompt": prompt_for(verdict["fix"]),
+                        "num_images": 1,
+                        "aspect_ratio": "16:9",
+                        "resolution": "2K",
+                        "output_format": "png",
+                    },
+                )
+                new = [im["url"] for im in redo.get("images", [])][:1]
+                if new:
+                    champ, _, _ = self.pairwise(
+                        f"shot {i + 1}: champion vs redo",
+                        VISION,
+                        FRAME_PAIR,
+                        brief,
+                        champ,
+                        new[0],
+                        "image",
+                    )
+        media.download(champ, self.dir / f"shot{i + 1}_key.png")
+        return champ
+
+    def take(self, i, n, motion, key_url):
+        res = self.media_call(
+            f"shot {i + 1}: video take {n}",
+            VIDEO,
+            {
+                "prompt": motion,
+                "image_url": key_url,
+                "duration": "6s",
+                "resolution": "1080p",
+                "aspect_ratio": "16:9",
+                "generate_audio": True,
+                "negative_prompt": "text, captions, watermark, morphing, melting, extra limbs, flicker",
+            },
+        )
+        url = (res.get("video") or {}).get("url")
+        if not url:
+            return None, None
+        path = media.download(url, self.dir / f"shot{i + 1}_take{n}.mp4")
+        t0 = time.time()
+        secs = media.duration(path)
+        ok = secs >= 4.0
+        self.trace.step(
+            f"shot {i + 1}: take {n} hard checks (code)",
+            None,
+            {"file": path.name},
+            None,
+            [
+                {
+                    "tool": "ffprobe",
+                    "arguments": {"file": path.name},
+                    "result": {
+                        "seconds": round(secs, 2),
+                        "has_audio": media.has_audio(path),
+                    },
+                }
+            ],
+            {"pass": ok},
+            t0,
+        )
+        return (url, path) if ok else (None, None)
+
+    def clip(self, i, shot, key_url, style):
+        sound = f" Sound: {shot.get('sound', '')}."
+        url, path = self.take(i, 1, f"{shot['motion']}{sound} Style: {style}", key_url)
+        brief = f"Shot: {shot['motion']}\nStyle: {style}\n\n{self.card}"
+        if url:
+            review = self.ask(
+                f"shot {i + 1}: review take 1",
+                WATCH,
+                EYE,
+                CLIP_REVIEW,
+                brief,
+                extra={"video_urls": [url]},
+                max_tokens=1000,
+                temperature=0.2,
+            )
+            if review.get("good_enough") is not False or not review.get("fix"):
+                return path
+            fix = review["fix"]
+        else:
+            fix = shot["motion"]
+        url2, path2 = self.take(i, 2, f"{fix}{sound} Style: {style}", key_url)
+        if not url2:
+            if path:
+                return path
+            raise RuntimeError(f"shot {i + 1}: no usable take")
+        if not url:
+            return path2
+        winner, _, _ = self.pairwise(
+            f"shot {i + 1}: take 1 vs take 2",
+            WATCH,
+            CLIP_PAIR,
+            brief,
+            url,
+            url2,
+            "video",
+        )
+        return path2 if winner == url2 else path
+
+    def music(self, concept):
+        res = self.media_call(
+            "music bed",
+            MUSIC,
+            {
+                "prompt": f"{concept.get('music', 'cinematic instrumental')}. Instrumental only, about 20 seconds, ends cleanly."
+            },
+        )
+        url = (res.get("audio") or {}).get("url")
+        return media.download(url, self.dir / "music.wav") if url else None
+
+    def end_card(self, concept):
+        words = (
+            f"'{concept.get('brand', '')}' and below it '{concept.get('end_line', '')}'"
+        )
+        res = self.media_call(
+            "end card",
+            IMAGE,
+            {
+                "prompt": f"A minimal end card for a film. Clean, well-kerned typography that reads exactly {words}. Style: {concept.get('style_bible', '')}. Plenty of empty space, no other text.",
+                "num_images": 1,
+                "aspect_ratio": "16:9",
+                "resolution": "2K",
+                "output_format": "png",
+            },
+        )
+        url = (res.get("images") or [{}])[0].get("url")
+        return media.download(url, self.dir / "end_card.png") if url else None
+
+    def go(self):
+        base_f = self.pool.submit(self.baseline)
+        concept = self.plan()
+        self.trace.data["concept"] = concept
+        self.trace.save()
+        style = concept.get("style_bible", "")
+        shots = concept["shots"]
+        music_f = self.pool.submit(self.music, concept)
+        card_f = self.pool.submit(self.end_card, concept)
+        keys = list(
+            self.pool.map(lambda a: self.frame(a[0], a[1], style), enumerate(shots))
+        )
+        clips = list(
+            self.pool.map(
+                lambda a: self.clip(a[0], a[1], keys[a[0]], style), enumerate(shots)
+            )
+        )
+        t0 = time.time()
+        parts = [
+            media.normalize(c, self.dir / f"part{n + 1}.mp4")
+            for n, c in enumerate(clips)
+        ]
+        card = card_f.result()
+        if card:
+            parts.append(media.still(card, self.dir / "part_end.mp4", 3.0))
+        joined = media.concat(parts, self.dir / "joined.mp4")
+        music = music_f.result()
+        if music:
+            media.mix_music(joined, music, self.final)
+        else:
+            joined.replace(self.final)
+        self.trace.step(
+            "cut and mix (ffmpeg, local)",
+            None,
+            {"parts": [p.name for p in parts], "music": bool(music)},
+            None,
+            [
+                {
+                    "tool": "ffmpeg",
+                    "arguments": {
+                        "steps": [
+                            "normalize 1920x1080 24 fps",
+                            "end card 3 s",
+                            "concat",
+                            "music bed under clip sound",
+                        ]
+                    },
+                    "result": {
+                        "file": self.final.name,
+                        "seconds": round(media.duration(self.final), 2),
+                    },
+                }
+            ],
+            {"final": self.public(self.final)},
+            t0,
+        )
+        base_url = None
+        try:
+            base_url = base_f.result()
+        except Exception as exc:
+            self.trace.data["baseline_error"] = (
+                f"{type(exc).__name__}: {str(exc)[:300]}"
+            )
+        if base_url:
+            final_url = guard.upload(self.final)
+            prompt = f"Brief:\n\n{self.brief_text}"
+            winner, votes, first = self.pairwise(
+                "final vs one-shot baseline",
+                WATCH,
+                FINAL_PAIR,
+                prompt,
+                base_url,
+                final_url,
+                "video",
+            )
+            self.trace.data["vs_baseline"] = {
+                "final_won_both_orders": winner == final_url,
+                "votes_for_final": sum(v == final_url for v in votes),
+                "of": len(votes),
+                "reason": first.get("reason", ""),
+            }
+        self.trace.data["finished_at"] = now()
+        self.trace.save()
+        return self.final
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Brief in, finished video out.")
+    ap.add_argument("briefs", nargs="+", type=Path)
+    ap.add_argument("--out", type=Path, default=Path("outputs"))
+    ap.add_argument(
+        "--taste",
+        choices=sorted(taste.CARDS),
+        help="force a taste card instead of letting the brief choose",
+    )
+    args = ap.parse_args(argv)
+    runs = [Run(b, args.out, args.taste) for b in args.briefs]
+    with ThreadPoolExecutor(max_workers=len(runs)) as pool:
+        futures = {pool.submit(r.go): r for r in runs}
+    code = 0
+    for fut, r in futures.items():
+        try:
+            print(f"done: {fut.result().as_posix()}")
+        except Exception as exc:
+            code = 1
+            r.trace.data["error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
+            r.trace.data["finished_at"] = now()
+            r.trace.save()
+            print(
+                f"failed: {r.dir.as_posix()}: {type(exc).__name__}: {exc}",
+                file=sys.stderr,
+            )
+            traceback.print_exception(exc, file=sys.stderr)
+    print(f"ledger: {guard.spent():.2f} USD of {guard.cap():.2f} USD booked")
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

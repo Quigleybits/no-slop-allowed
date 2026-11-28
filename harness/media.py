@@ -1,0 +1,158 @@
+"""Local media steps: download fal outputs, then cut and mix the final video with ffmpeg.
+
+Only paths that the harness makes and fixed arguments reach ffmpeg. No brief text and no model
+output goes into a command. Child processes get a minimal environment (no keys).
+"""
+
+import os
+import shutil
+import subprocess
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ALLOWED_HOSTS = ("fal.media", "fal.run", "fal.ai")
+FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
+FFPROBE = shutil.which("ffprobe") or "ffprobe"
+W, H, FPS = 1920, 1080, 24
+VF = f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={FPS},format=yuv420p"
+ENC = [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-crf",
+    "18",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "192k",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+]
+SILENCE = ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+
+
+def _env() -> dict:
+    return {
+        k: os.environ[k]
+        for k in ("PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP")
+        if k in os.environ
+    }
+
+
+def _ffmpeg(args: list) -> None:
+    subprocess.run(
+        [FFMPEG, "-hide_banner", "-loglevel", "error", "-y", *args],
+        check=True,
+        env=_env(),
+        stdin=subprocess.DEVNULL,
+    )
+
+
+def _probe(path: Path, entries: list) -> str:
+    out = subprocess.run(
+        [FFPROBE, "-v", "error", *entries, "-of", "csv=p=0", str(path)],
+        capture_output=True,
+        text=True,
+        env=_env(),
+        stdin=subprocess.DEVNULL,
+    )
+    return out.stdout.strip()
+
+
+def download(url: str, dest: Path) -> Path:
+    parts = urllib.parse.urlparse(url)
+    host = parts.hostname or ""
+    if parts.scheme != "https" or not any(
+        host == h or host.endswith("." + h) for h in ALLOWED_HOSTS
+    ):
+        raise ValueError("refused a download from a host outside fal storage")
+    with urllib.request.urlopen(url, timeout=300) as r, open(dest, "wb") as f:
+        shutil.copyfileobj(r, f)
+    return dest
+
+
+def has_audio(path: Path) -> bool:
+    return bool(_probe(path, ["-select_streams", "a", "-show_entries", "stream=index"]))
+
+
+def duration(path: Path) -> float:
+    return float(_probe(path, ["-show_entries", "format=duration"]) or 0)
+
+
+def normalize(clip: Path, out: Path) -> Path:
+    """Same size, frame rate and audio format for every part, so the parts join without a re-encode."""
+    audio = [] if has_audio(clip) else SILENCE
+    _ffmpeg(["-i", str(clip), *audio, "-vf", VF, *ENC, "-shortest", str(out)])
+    return out
+
+
+def still(image: Path, out: Path, secs: float = 3.0) -> Path:
+    """An end card: the still image held for a few seconds with a short fade in."""
+    t = f"{secs:.2f}"
+    _ffmpeg(
+        [
+            "-loop",
+            "1",
+            "-t",
+            t,
+            "-i",
+            str(image),
+            "-f",
+            "lavfi",
+            "-t",
+            t,
+            "-i",
+            "anullsrc=r=48000:cl=stereo",
+            "-vf",
+            VF + ",fade=t=in:st=0:d=0.6",
+            *ENC,
+            "-shortest",
+            str(out),
+        ]
+    )
+    return out
+
+
+def concat(parts: list, out: Path) -> Path:
+    listing = out.with_suffix(".txt")
+    listing.write_text(
+        "".join(f"file '{p.resolve().as_posix()}'\n" for p in parts), encoding="utf-8"
+    )
+    _ffmpeg(["-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(out)])
+    return out
+
+
+def mix_music(video: Path, music: Path, out: Path, music_level: float = 0.6) -> Path:
+    """Lay the music bed under the clips' own sound, with a fade in and a 2 s fade out."""
+    d = duration(video)
+    fade = max(0.0, d - 2.0)
+    graph = (
+        f"[1:a]atrim=0:{d:.2f},volume={music_level:.2f},afade=t=in:d=0.5,afade=t=out:st={fade:.2f}:d=2[m];"
+        f"[0:a]volume=0.85[v];[v][m]amix=inputs=2:duration=first:normalize=0[a]"
+    )
+    _ffmpeg(
+        [
+            "-i",
+            str(video),
+            "-i",
+            str(music),
+            "-filter_complex",
+            graph,
+            "-map",
+            "0:v",
+            "-map",
+            "[a]",
+            "-c:v",
+            "copy",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            str(out),
+        ]
+    )
+    return out
