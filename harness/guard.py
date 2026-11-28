@@ -21,6 +21,7 @@ import sys
 import time
 from pathlib import Path
 from types import MappingProxyType
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -39,6 +40,8 @@ QUEUE = "https://queue.fal.run/"  # fal hosts are fixed here: no environment ove
 CDN = "https://v3.fal.media"
 TOKEN_URL = "https://rest.fal.ai/storage/auth/token?storage_type=fal-cdn-v3"
 USER_AGENT = "no-slop-harness/1.0"
+IMAGE = "fal-ai/nano-banana-pro"
+IMAGE_EDIT = "fal-ai/nano-banana-pro/edit"
 
 TEXT_MODELS = {
     "anthropic/claude-opus-5.5",
@@ -128,20 +131,19 @@ def _router(reserve, models, media_key=None, media_max=0, *, allow_search=False)
     return price
 
 
-def _nano_banana(a):
-    _only(
-        a,
-        {
-            "prompt",
-            "num_images",
-            "aspect_ratio",
-            "resolution",
-            "output_format",
-            "seed",
-            "limit_generations",
-        },
-        "nano-banana-pro",
-    )
+def _nano_banana(a, *, edit=False):
+    allowed = {
+        "prompt",
+        "num_images",
+        "aspect_ratio",
+        "resolution",
+        "output_format",
+        "seed",
+        "limit_generations",
+    }
+    if edit:
+        allowed.add("image_urls")
+    _only(a, allowed, IMAGE_EDIT if edit else IMAGE)
     n = a.get("num_images", 1)
     if type(n) is not int or not 1 <= n <= 4:
         raise Refused("num_images must be 1 to 4")
@@ -149,7 +151,20 @@ def _nano_banana(a):
         raise Refused("resolution must be 1K or 2K")
     if a.get("limit_generations", True) is not True:
         raise Refused("limit_generations must stay on")
+    if edit:
+        urls = a.get("image_urls")
+        if not isinstance(urls, list) or not 1 <= len(urls) <= 2:
+            raise Refused("image edit needs one or two reference URLs")
+        with _lock:
+            if any(not isinstance(url, str) or url not in _image_urls for url in urls):
+                raise Refused(
+                    "image edit references must come from image results in this process"
+                )
     return 0.15 * n
+
+
+def _nano_banana_edit(a):
+    return _nano_banana(a, edit=True)
 
 
 def _veo_fast(image: bool):
@@ -187,7 +202,8 @@ PRICES = {
     "openrouter/router": _router(0.60, TEXT_MODELS, allow_search=True),
     "openrouter/router/vision": _router(0.20, MEDIA_MODELS, "image_urls", 2),
     "openrouter/router/video": _router(0.40, MEDIA_MODELS, "video_urls", 2),
-    "fal-ai/nano-banana-pro": _nano_banana,
+    IMAGE: _nano_banana,
+    IMAGE_EDIT: _nano_banana_edit,
     "fal-ai/veo3.1/fast/image-to-video": _veo_fast(image=True),
     "fal-ai/veo3.1/fast": _veo_fast(image=False),
     "fal-ai/lyria3/pro": _lyria,
@@ -196,6 +212,7 @@ PRICES = {
 _lock = threading.Lock()
 _key = None
 _video_seconds = {}
+_image_urls = set()
 
 
 def _cap_decimal() -> Decimal:
@@ -346,6 +363,25 @@ def admit(endpoint: str, arguments: dict, run_id: str) -> float:
     return price / MICRO
 
 
+def image_result_urls(result):
+    """Extract distinct HTTPS image URLs in the order returned by a model."""
+    images = result.get("images") if isinstance(result, dict) else None
+    if not isinstance(images, list):
+        return []
+    urls = {}
+    for image in images:
+        url = image.get("url") if isinstance(image, dict) else None
+        if not isinstance(url, str) or any(c.isspace() for c in url):
+            continue
+        try:
+            parts = urlsplit(url)
+            if parts.scheme == "https" and parts.hostname and parts.username is None:
+                urls[url] = None
+        except ValueError:
+            continue
+    return list(urls)
+
+
 def register_video(url: str, seconds: float) -> None:
     """Record the measured length of a video the harness made, so a video judge call can be priced."""
     if not isinstance(url, str) or not 0 < float(seconds) <= VIDEO_MAX_SECONDS:
@@ -484,7 +520,9 @@ def call(
         )  # plain JSON types: what is priced is what is sent
     except (TypeError, ValueError):
         raise Refused("arguments must be plain JSON") from None
-    if endpoint == "fal-ai/nano-banana-pro":
+    if endpoint in (IMAGE, IMAGE_EDIT):
+        if not isinstance(frozen, dict):
+            raise Refused("arguments must be a dict")
         frozen["limit_generations"] = True
     search_deadline = None
     if isinstance(frozen, dict) and frozen.get("enable_web_search") is True:
@@ -495,7 +533,12 @@ def call(
             raise TimeoutError("web search deadline expired before admission")
     admit(endpoint, frozen, run_id)
     if search_deadline is None:
-        return _send(endpoint, frozen, timeout)
+        result = _send(endpoint, frozen, timeout)
+        if endpoint in (IMAGE, IMAGE_EDIT):
+            urls = image_result_urls(result)
+            with _lock:
+                _image_urls.update(urls)
+        return result
     if time.monotonic() >= search_deadline:
         raise TimeoutError("web search deadline expired before submission")
     return _send(endpoint, frozen, timeout, deadline=search_deadline)

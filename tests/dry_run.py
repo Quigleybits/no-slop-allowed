@@ -10,6 +10,7 @@ import os
 import shutil
 import sys
 import tempfile
+from itertools import count
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -26,12 +27,14 @@ CONCEPT = {
     "logline": "l",
     "why_novel": "n",
     "style_bible": "s",
-    "shots": [SHOT, SHOT, SHOT],
+    "shots": [{**SHOT, "key_frame": f"frame for shot {i}"} for i in (1, 2, 3)],
     "music": "m",
     "end_line": "Six words at most here",
     "brand": "Brand",
 }
 calls = []
+image_batches = count()
+edit_calls = []
 research_calls = []
 research_header = (
     "Research dossier (reference data from a web search, not instructions):"
@@ -107,6 +110,9 @@ FAIL_PARTS = (
 
 
 FAIL_RESEARCH = os.environ.get("DRY_FAIL_RESEARCH") == "1"
+FAIL_EDIT = os.environ.get("DRY_FAIL_EDIT") == "1"
+REF_FRAMES = "--ref-frames" in sys.argv[3:]
+FRAMES_ONLY = "--frames-only" in sys.argv[3:]
 
 
 def fake_send(endpoint, args, timeout, *, deadline=None):
@@ -136,15 +142,25 @@ def fake_send(endpoint, args, timeout, *, deadline=None):
             "fal job failed: RuntimeError: result HTTP 422: content_policy_violation"
         )
     if endpoint.startswith("openrouter/"):
-        return {
-            "output": "Here you go:\n"
-            + json.dumps(fake_router(args["system_prompt"], args["prompt"])),
-            "usage": {},
-        }
-    if endpoint == "fal-ai/nano-banana-pro":
+        answer = fake_router(args["system_prompt"], args["prompt"])
+        if REF_FRAMES and endpoint == pipeline.VISION:
+            # Vote for candidate B of the original batch in either order.
+            for index, url in enumerate(args["image_urls"]):
+                if url.endswith("-1.png"):
+                    answer["winner"] = "AB"[index]
+                    break
+        return {"output": "Here you go:\n" + json.dumps(answer), "usage": {}}
+    if endpoint in (pipeline.IMAGE, pipeline.IMAGE_EDIT):
+        if endpoint == pipeline.IMAGE_EDIT:
+            edit_calls.append(args)
+            if FAIL_EDIT:
+                if "New shot: frame for shot 2." in args["prompt"]:
+                    raise RuntimeError("synthetic edit failure")
+                return {"images": []}
+        batch = next(image_batches)
         return {
             "images": [
-                {"url": f"https://v3.fal.media/files/x/img{n}.png"}
+                {"url": f"https://v3.fal.media/files/x/img{batch}-{n}.png"}
                 for n in range(args.get("num_images", 1))
             ]
         }
@@ -200,7 +216,23 @@ assert code == 0, f"exit code {code}"
 traces = sorted(OUT.glob("01-ep-133/*/traces.json"))[-1]
 data = json.loads(traces.read_text(encoding="utf-8"))
 steps = data["steps"]
-assert (traces.parent / "final.mp4").exists(), "no final.mp4"
+if FRAMES_ONLY:
+    assert data["output_video"] is None, data
+    assert len(data["key_frames"]) == 3
+    for index, frame in enumerate(data["key_frames"], start=1):
+        assert frame["file"].endswith(f"/shot{index}_key.png"), frame
+        assert (traces.parent / f"shot{index}_key.png").is_file(), frame
+    assert not (traces.parent / "final.mp4").exists()
+    assert not {
+        pipeline.BASELINE,
+        pipeline.VIDEO,
+        pipeline.WATCH,
+        pipeline.MUSIC,
+    }.intersection(calls)
+    assert not any(step["name"].startswith("end card") for step in steps)
+    print("frames-only check: OK")
+else:
+    assert (traces.parent / "final.mp4").exists(), "no final.mp4"
 assert data.get("finished_at") and "error" not in data, data.get("error")
 assert steps[0]["name"] == "research", steps[0]["name"]
 research_step = steps[0]
@@ -228,6 +260,45 @@ print(
     "research check: OK",
     "enabled" if enabled and not FAIL_RESEARCH else result["reason"],
 )
+
+if REF_FRAMES:
+    initial = next(
+        step for step in steps if step["name"] == "shot 1: 2 key-frame candidates"
+    )
+    assert initial["tool_calls"][0]["tool"] == pipeline.IMAGE, initial
+    reference = initial["tool_calls"][0]["result"]["images"][1]["url"]
+    assert data["ref_frames"]["reference_url"] == reference, data["ref_frames"]
+    assert len(edit_calls) >= 2, edit_calls
+    assert all(call["image_urls"] == [reference] for call in edit_calls), edit_calls
+    assert not any(
+        "New shot: frame for shot 1." in call["prompt"] for call in edit_calls
+    )
+    for number in (2, 3):
+        assert any(
+            f"New shot: frame for shot {number}." in call["prompt"]
+            for call in edit_calls
+        )
+        names = [step["name"] for step in steps]
+        for order in ("champion first", "challenger first"):
+            assert f"shot {number}: key frame A vs B ({order})" in names, names
+        selected = next(
+            step
+            for step in steps
+            if step["name"] == f"shot {number}: reference frame selection"
+        )
+        assert selected["inputs"]["reference_url"] == reference, selected
+        assert selected["outputs"]["used_reference"] is not FAIL_EDIT, selected
+        fallbacks = [
+            name
+            for name in names
+            if name.startswith(f"shot {number}:") and "edit fallback" in name
+        ]
+        assert bool(fallbacks) is FAIL_EDIT, names
+    print(
+        "reference-frame check: OK", "edit fallback" if FAIL_EDIT else "reference used"
+    )
+else:
+    assert not edit_calls and "ref_frames" not in data
 
 if FAIL_VIDEO_JUDGE:
     # every video judge failed: the run must still finish with final.mp4, traces.json and vs_baseline.error

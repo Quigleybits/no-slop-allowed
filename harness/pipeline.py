@@ -36,7 +36,17 @@ PLANNER = "anthropic/claude-opus-5.5"  # writes; never judges
 JUDGE = "openai/gpt-6-sol"  # judges text
 EYE = "google/gemini-3.8-flash"  # judges images and video
 FALLBACK = "google/gemini-2.5-flash"
-IMAGE = "fal-ai/nano-banana-pro"
+IMAGE = guard.IMAGE
+IMAGE_EDIT = guard.IMAGE_EDIT
+REF_FRAME_PROMPT = (
+    "Make a new image for a different shot of the same film. "
+    "From the reference image keep only the look: the same character or product "
+    "(same shape, features, material, colour and scale), the same visual medium, "
+    "palette and lighting. "
+    "Do not copy the reference's composition, setting or camera position. "
+    "New shot: {key_frame}. Style: {style}. "
+    "16:9 frame that fills the whole image, no text, no watermark."
+)
 VIDEO = "fal-ai/veo3.1/fast/image-to-video"
 BASELINE = "fal-ai/veo3.1/fast"
 MUSIC = "fal-ai/lyria3/pro"
@@ -99,7 +109,7 @@ MUSIC_NEUTRAL = "Warm cinematic instrumental, 100 BPM, soft piano, light percuss
 class Trace:
     """traces.json, saved after every step."""
 
-    def __init__(self, path: Path, brief: str, video: str):
+    def __init__(self, path: Path, brief: str, video: str | None):
         self.path = path
         self.data = {
             "brief": brief,
@@ -291,6 +301,8 @@ class Run:
         expert: str | None = None,
         *,
         research_enabled: bool = True,
+        ref_frames: bool = False,
+        frames_only: bool = False,
     ):
         self.brief_text = brief_path.read_text(encoding="utf-8")
         slug = (
@@ -314,7 +326,7 @@ class Run:
         self.trace = Trace(
             self.dir / "traces.json",
             brief_path.name if brief_path.is_absolute() else brief_path.as_posix(),
-            self.public(self.final),
+            None if frames_only else self.public(self.final),
         )
         self.pool = ThreadPoolExecutor(max_workers=8)
         self.judges = ThreadPoolExecutor(
@@ -324,6 +336,8 @@ class Run:
         self.forced_taste = taste_name
         self.judge_bytes = {}  # judge proxy URL -> bytes, for the per-call size check
         self.research_enabled = research_enabled
+        self.ref_frames = ref_frames
+        self.frames_only = frames_only
         self.card = ""
 
     # --- model calls -------------------------------------------------------
@@ -796,22 +810,61 @@ class Run:
             guard.register_video(url, media.duration(base))
         return url
 
-    def frame(self, i, shot, style):
-        def prompt_for(text):
-            return f"{text}\n\nStyle: {style}\n\n16:9 frame, no text, no watermark."
+    def frame_candidates(self, name, key_frame, style, count, reference_url):
+        args = {
+            "num_images": count,
+            "aspect_ratio": "16:9",
+            "resolution": "2K",
+            "output_format": "png",
+        }
+        if reference_url is not None:
+            try:
+                response = self.media_call(
+                    f"{name} (edit)",
+                    IMAGE_EDIT,
+                    {
+                        **args,
+                        "prompt": REF_FRAME_PROMPT.format(
+                            key_frame=key_frame, style=style
+                        ),
+                        "image_urls": [reference_url],
+                    },
+                )
+                urls = [
+                    url
+                    for url in guard.image_result_urls(response)
+                    if media.is_download_url(url)
+                ]
+                if len(urls) < count:
+                    raise RuntimeError(
+                        f"edit returned fewer than {count} usable images"
+                    )
+                return urls[:count], True
+            except Exception as exc:
+                self.note(
+                    f"{name}: edit fallback",
+                    {"reference_url": reference_url},
+                    {"reason": f"{type(exc).__name__}: {str(exc)[:300]}"},
+                )
 
-        res = self.media_call(
-            f"shot {i + 1}: 2 key-frame candidates",
+        response = self.media_call(
+            name,
             IMAGE,
             {
-                "prompt": prompt_for(shot["key_frame"]),
-                "num_images": 2,
-                "aspect_ratio": "16:9",
-                "resolution": "2K",
-                "output_format": "png",
+                **args,
+                "prompt": f"{key_frame}\n\nStyle: {style}\n\n16:9 frame, no text, no watermark.",
             },
         )
-        urls = [im["url"] for im in res.get("images", [])][:2]
+        return [image["url"] for image in response.get("images", [])][:count], False
+
+    def choose_frame(self, i, shot, style, reference_url):
+        urls, edited = self.frame_candidates(
+            f"shot {i + 1}: 2 key-frame candidates",
+            shot["key_frame"],
+            style,
+            2,
+            reference_url,
+        )
         if not urls:
             raise RuntimeError(f"shot {i + 1}: no key frame")
         brief = f"Shot: {shot['key_frame']}\nStyle: {style}\n\n{self.card}"
@@ -835,20 +888,15 @@ class Run:
                 self.skip(f"shot {i + 1}: key-frame redo", "time budget")
             else:
                 try:  # the redo is optional: a failure keeps the current key frame
-                    redo = self.media_call(
+                    new, redo_edited = self.frame_candidates(
                         f"shot {i + 1}: narrow redo ({verdict.get('weakest_element', '')})",
-                        IMAGE,
-                        {
-                            "prompt": prompt_for(verdict["fix"]),
-                            "num_images": 1,
-                            "aspect_ratio": "16:9",
-                            "resolution": "2K",
-                            "output_format": "png",
-                        },
+                        verdict["fix"],
+                        style,
+                        1,
+                        reference_url if edited else None,
                     )
-                    new = [im["url"] for im in redo.get("images", [])][:1]
                     if new:
-                        champ, _, _ = self.pairwise(
+                        winner, _, _ = self.pairwise(
                             f"shot {i + 1}: champion vs redo",
                             VISION,
                             FRAME_PAIR,
@@ -857,14 +905,55 @@ class Run:
                             new[0],
                             "image",
                         )
+                        if winner != champ:
+                            champ, edited = winner, redo_edited
                 except Exception as exc:
                     self.failed(
                         f"shot {i + 1}: key-frame redo",
                         exc,
                         "the current key frame stays",
                     )
-        media.download(champ, self.dir / f"shot{i + 1}_key.png")
+        return champ, edited
+
+    def frame(self, i, shot, style, reference_url=None):
+        champ, edited = self.choose_frame(i, shot, style, reference_url)
+        dest = self.dir / f"shot{i + 1}_key.png"
+        try:
+            media.download(champ, dest)
+            if edited:
+                with dest.open("rb") as image:
+                    if image.read(8) != b"\x89PNG\r\n\x1a\n":
+                        raise ValueError("edited image did not contain PNG data")
+        except Exception as exc:
+            if not edited:
+                raise
+            self.note(
+                f"shot {i + 1}: edit fallback",
+                {"reference_url": reference_url},
+                {"reason": f"{type(exc).__name__}: {str(exc)[:300]}"},
+            )
+            champ, edited = self.choose_frame(i, shot, style, None)
+            media.download(champ, dest)
+        if reference_url is not None:
+            self.note(
+                f"shot {i + 1}: reference frame selection",
+                {"reference_url": reference_url},
+                {"used_reference": edited, "output_url": champ},
+            )
         return champ
+
+    def key_frames(self, shots, style):
+        if not self.ref_frames:
+            return list(
+                self.pool.map(lambda a: self.frame(a[0], a[1], style), enumerate(shots))
+            )
+        reference_url = self.frame(0, shots[0], style)
+        self.trace.put(ref_frames={"reference_url": reference_url})
+        later = self.pool.map(
+            lambda a: self.frame(a[0], a[1], style, reference_url),
+            enumerate(shots[1:], start=1),
+        )
+        return [reference_url, *later]
 
     def take(self, i, n, motion, key_url):
         res = self.media_call(
@@ -1016,17 +1105,27 @@ class Run:
 
     def go(self):
         dossier = self.research()
-        base_f = self.pool.submit(self.baseline)
+        if not self.frames_only:
+            base_f = self.pool.submit(self.baseline)
         concept = self.plan(dossier)
         self.trace.put(concept=concept)
         self.trace.save()
         style = concept.get("style_bible", "")
         shots = concept["shots"]
+        if self.frames_only:
+            keys = self.key_frames(shots, style)
+            self.trace.put(
+                key_frames=[
+                    {"file": self.public(self.dir / f"shot{i}_key.png"), "url": url}
+                    for i, url in enumerate(keys, start=1)
+                ],
+                finished_at=now(),
+            )
+            self.trace.save()
+            return self.trace.path
         music_f = self.pool.submit(self.music, concept)
         card_f = self.pool.submit(self.end_card, concept)
-        keys = list(
-            self.pool.map(lambda a: self.frame(a[0], a[1], style), enumerate(shots))
-        )
+        keys = self.key_frames(shots, style)
         clips = list(
             self.pool.map(
                 lambda a: self.clip(a[0], a[1], keys[a[0]], style), enumerate(shots)
@@ -1185,6 +1284,16 @@ def main(argv=None) -> int:
     ap.add_argument(
         "--no-research", action="store_true", help="skip the web research stage"
     )
+    ap.add_argument(
+        "--ref-frames",
+        action="store_true",
+        help="use the first key frame as a reference",
+    )
+    ap.add_argument(
+        "--frames-only",
+        action="store_true",
+        help="stop after saving key frames and traces",
+    )
     args = ap.parse_args(argv)
     global PLANNER, JUDGE
     PLANNER = args.planner or PLANNER
@@ -1192,7 +1301,15 @@ def main(argv=None) -> int:
     if args.prompts:
         load_prompt_set(args.prompts)
     runs = [
-        Run(b, args.out, args.taste, args.expert, research_enabled=not args.no_research)
+        Run(
+            b,
+            args.out,
+            args.taste,
+            args.expert,
+            research_enabled=not args.no_research,
+            ref_frames=args.ref_frames,
+            frames_only=args.frames_only,
+        )
         for b in args.briefs
     ]
     for r in runs:
@@ -1206,6 +1323,8 @@ def main(argv=None) -> int:
                 "judge": JUDGE,
                 "budget_min": args.budget_min,
                 "expert": args.expert,
+                "ref_frames": args.ref_frames,
+                "frames_only": args.frames_only,
             },
         )
         r.trace.save()

@@ -63,12 +63,16 @@ def _probe(path: Path, entries: list) -> str:
     return out.stdout.strip()
 
 
-def download(url: str, dest: Path) -> Path:
+def is_download_url(url: str) -> bool:
     parts = urllib.parse.urlparse(url)
     host = parts.hostname or ""
-    if parts.scheme != "https" or not any(
+    return parts.scheme == "https" and any(
         host == h or host.endswith("." + h) for h in ALLOWED_HOSTS
-    ):
+    )
+
+
+def download(url: str, dest: Path) -> Path:
+    if not is_download_url(url):
         raise ValueError("refused a download from a host outside fal storage")
     with urllib.request.urlopen(url, timeout=300) as r, open(dest, "wb") as f:
         shutil.copyfileobj(r, f)
