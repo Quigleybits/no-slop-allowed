@@ -25,9 +25,9 @@ import httpx
 from fal_client import client as _fc
 
 CAP_USD = 100.0  # day ceiling for this harness. HARNESS_CAP_USD can only lower it.
-LEDGER = Path(os.environ.get("HARNESS_LEDGER") or ".harness/spend.jsonl")
+LEDGER = Path(os.environ.get("HARNESS_LEDGER") or ".harness/spend.jsonl").resolve()
 ROUTER_MAX_TOKENS = 4000
-ROUTER_MAX_CHARS = 30_000  # prompt + system prompt; at most 30k input tokens even at one token per character
+ROUTER_MAX_BYTES = 25_000  # prompt + system prompt in UTF-8; a byte-level token is at least one byte, so at most 25k input tokens
 VIDEO_MAX_SECONDS = 60  # total length of the videos in one video-judge call
 MICRO = 1_000_000
 
@@ -65,9 +65,11 @@ def _router(reserve, models, media_key=None, media_max=0):
             )
         if a.get("model") not in models:
             raise Refused("router model not on the allowlist")
-        chars = len(str(a.get("prompt", ""))) + len(str(a.get("system_prompt", "")))
-        if chars > ROUTER_MAX_CHARS:
-            raise Refused(f"router prompt is longer than {ROUTER_MAX_CHARS} characters")
+        size = len(str(a.get("prompt", "")).encode("utf-8")) + len(
+            str(a.get("system_prompt", "")).encode("utf-8")
+        )
+        if size > ROUTER_MAX_BYTES:
+            raise Refused(f"router prompt is longer than {ROUTER_MAX_BYTES} bytes")
         if media_key:
             media = a.get(media_key, [])
             if not isinstance(media, list) or not 1 <= len(media) <= media_max:
@@ -155,14 +157,20 @@ _key = None
 _video_seconds = {}
 
 
-def cap() -> float:
+def _cap_decimal() -> Decimal:
+    """The cap as an exact decimal, parsed from the environment string itself (no float step)."""
+    ceiling = Decimal(str(CAP_USD))
     try:
-        lower = float(os.environ.get("HARNESS_CAP_USD", CAP_USD))
-    except ValueError:
-        lower = CAP_USD
-    if lower != lower:  # NaN
-        lower = CAP_USD
-    return max(0.0, min(CAP_USD, lower))
+        lower = Decimal(os.environ.get("HARNESS_CAP_USD", str(CAP_USD)).strip())
+    except ArithmeticError:
+        return ceiling
+    if not lower.is_finite():
+        return ceiling
+    return max(Decimal(0), min(ceiling, lower))
+
+
+def cap() -> float:
+    return float(_cap_decimal())
 
 
 def _micro(usd: float) -> int:
@@ -226,7 +234,8 @@ class _FileLock:
 
 
 def _lock_path() -> Path:
-    if LEDGER.name.endswith(".lock"):
+    name = LEDGER.name.lower()
+    if name.endswith(".lock") or name != name.rstrip(". "):
         raise Refused("the ledger file name must not end in .lock")
     return LEDGER.with_name(LEDGER.name + ".lock")
 
@@ -254,9 +263,7 @@ def admit(endpoint: str, arguments: dict, run_id: str) -> float:
     price = _micro(float(PRICES[endpoint](arguments)))
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     with _lock, _FileLock(_lock_path()):
-        limit = int(
-            (Decimal(repr(cap())) * MICRO).to_integral_value(rounding=ROUND_FLOOR)
-        )
+        limit = int((_cap_decimal() * MICRO).to_integral_value(rounding=ROUND_FLOOR))
         projected = _spent_micro() + price
         if projected > limit:
             raise Refused(
@@ -289,11 +296,11 @@ def register_video(url: str, seconds: float) -> None:
 
 def _clean(exc: Exception) -> str:
     """An error message with the key removed."""
-    text = f"{type(exc).__name__}: {exc}"[:400]
+    text = f"{type(exc).__name__}: {exc}"
     if _key:
         for part in (_key, *_key.split(":")):
             text = text.replace(part, "[redacted]")
-    return text
+    return text[:400]
 
 
 def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
@@ -342,5 +349,31 @@ def call(endpoint: str, arguments: dict, run_id: str, timeout: float = 900.0) ->
 
 
 def upload(path: Path) -> str:
-    """Upload a local file the harness made to fal storage (no model call) and return its URL."""
-    return _sdk().upload_file(path)
+    """Upload a local file the harness made to fal storage (no model call) and return its URL.
+    The upload uses only the short-lived CDN token, never the key, and has no fallback host."""
+    sdk = _sdk()
+    path = Path(path)
+    ctype = {".mp4": "video/mp4", ".png": "image/png", ".wav": "audio/wav"}.get(
+        path.suffix.lower()
+    )
+    if ctype is None:
+        raise Refused("upload: only .mp4, .png or .wav files")
+    try:
+        token = sdk._token_manager.get_token()
+        headers = {
+            "Authorization": f"{token.token_type} {token.token}",
+            "User-Agent": _fc.USER_AGENT,
+            "Content-Type": ctype,
+            "X-Fal-File-Name": path.name,
+        }
+        with httpx.Client(timeout=300.0) as http:
+            resp = http.post(
+                _fc.CDN_URL + "/files/upload",
+                content=path.read_bytes(),
+                headers=headers,
+            )
+        if resp.status_code >= 400:
+            raise RuntimeError(f"HTTP {resp.status_code}")
+        return resp.json()["access_url"]
+    except Exception as exc:
+        raise RuntimeError(f"upload failed: {_clean(exc)}") from None

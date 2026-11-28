@@ -158,6 +158,22 @@ class GuardTest(unittest.TestCase):
         self.assertNotIn("abc123", msg)
         self.g._key = None
 
+    def test_third_review_cases(self):
+        os.environ["HARNESS_CAP_USD"] = "0.079999999999999999"
+        with self.assertRaises(self.g.Refused):
+            self.g.admit("fal-ai/lyria3/pro", {"prompt": "x"}, "t")
+        self.g._key = "abc123:def456"
+        msg = self.g._clean(RuntimeError("y" * 390 + "abc123:def456"))
+        self.assertNotIn("def4", msg)
+        self.g._key = None
+        for name in ("spend.LOCK", "spend.jsonl.", "spend.jsonl "):
+            os.environ["HARNESS_LEDGER"] = str(self.tmp / name)
+            import harness.guard as guard
+
+            g = importlib.reload(guard)
+            with self.assertRaises(g.Refused):
+                g.admit("fal-ai/lyria3/pro", {"prompt": "x"}, "t")
+
     def test_key_from_env_file_not_environ(self):
         env = self.tmp / "keys.env"
         env.write_text("FAL_KEY_OWN=aaa:bbb\nFAL_KEY=ccc:ddd\n", encoding="utf-8")
