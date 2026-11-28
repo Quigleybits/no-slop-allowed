@@ -438,12 +438,24 @@ class Run:
     def media_call(self, name, endpoint, args, inputs=None):
         t0 = time.time()
         res = guard.call(endpoint, args, self.id)
+        shown = res
+        if (
+            endpoint in (IMAGE, IMAGE_EDIT)
+            and isinstance(res, dict)
+            and "grounding_metadata" in res
+        ):
+            shown = {
+                **res,
+                "grounding_metadata": json.dumps(
+                    res["grounding_metadata"], separators=(",", ":")
+                )[:2000],
+            }
         self.trace.step(
             name,
             endpoint,
             inputs or {},
             args.get("prompt"),
-            [{"tool": endpoint, "arguments": args, "result": res}],
+            [{"tool": endpoint, "arguments": args, "result": shown}],
             {},
             t0,
         )
@@ -811,6 +823,25 @@ class Run:
             guard.register_video(url, media.duration(base))
         return url
 
+    def key_frame_call(self, name, endpoint, args):
+        try:
+            return self.media_call(name, endpoint, {**args, "enable_web_search": True})
+        except RuntimeError as exc:
+            message = str(exc)
+            if not (
+                re.search(r"\bHTTP (?:400|403|422)\b", message)
+                and re.search(
+                    r"\b(?:enable_web_search|web[ _-]+search)\b", message, re.I
+                )
+            ):
+                raise
+            self.note(
+                f"{name}: retry without web search",
+                {"endpoint": endpoint, "enable_web_search": True},
+                {"reason": message[:300]},
+            )
+        return self.media_call(name, endpoint, args)
+
     def frame_candidates(self, name, key_frame, style, count, reference_url):
         args = {
             "num_images": count,
@@ -820,7 +851,7 @@ class Run:
         }
         if reference_url is not None:
             try:
-                response = self.media_call(
+                response = self.key_frame_call(
                     f"{name} (edit)",
                     IMAGE_EDIT,
                     {
@@ -848,7 +879,7 @@ class Run:
                     {"reason": f"{type(exc).__name__}: {str(exc)[:300]}"},
                 )
 
-        response = self.media_call(
+        response = self.key_frame_call(
             name,
             IMAGE,
             {

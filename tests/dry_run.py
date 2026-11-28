@@ -117,7 +117,7 @@ FRAMES_ONLY = "--frames-only" in sys.argv[3:]
 
 def fake_send(endpoint, args, timeout, *, deadline=None):
     calls.append(endpoint)
-    if args.get("enable_web_search") is True:
+    if endpoint == pipeline.ROUTER and args.get("enable_web_search") is True:
         research_calls.append(args)
         assert (
             endpoint == pipeline.ROUTER and 0 < timeout <= 45 and deadline is not None
@@ -151,6 +151,10 @@ def fake_send(endpoint, args, timeout, *, deadline=None):
                     break
         return {"output": "Here you go:\n" + json.dumps(answer), "usage": {}}
     if endpoint in (pipeline.IMAGE, pipeline.IMAGE_EDIT):
+        if args["prompt"].startswith("A minimal end card"):
+            assert "enable_web_search" not in args, args
+        else:
+            assert args["enable_web_search"] is True, args
         if endpoint == pipeline.IMAGE_EDIT:
             edit_calls.append(args)
             if FAIL_EDIT:

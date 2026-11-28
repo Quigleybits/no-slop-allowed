@@ -140,6 +140,7 @@ def _nano_banana(a, *, edit=False):
         "output_format",
         "seed",
         "limit_generations",
+        "enable_web_search",
     }
     if edit:
         allowed.add("image_urls")
@@ -151,6 +152,9 @@ def _nano_banana(a, *, edit=False):
         raise Refused("resolution must be 1K or 2K")
     if a.get("limit_generations", True) is not True:
         raise Refused("limit_generations must stay on")
+    search = "enable_web_search" in a
+    if search and a["enable_web_search"] is not True:
+        raise Refused("enable_web_search must be true when supplied")
     if edit:
         urls = a.get("image_urls")
         if not isinstance(urls, list) or not 1 <= len(urls) <= 2:
@@ -160,7 +164,7 @@ def _nano_banana(a, *, edit=False):
                 raise Refused(
                     "image edit references must come from image results in this process"
                 )
-    return 0.15 * n
+    return (0.15 + (0.015 if search else 0)) * n
 
 
 def _nano_banana_edit(a):
@@ -525,7 +529,11 @@ def call(
             raise Refused("arguments must be a dict")
         frozen["limit_generations"] = True
     search_deadline = None
-    if isinstance(frozen, dict) and frozen.get("enable_web_search") is True:
+    if (
+        endpoint == "openrouter/router"
+        and isinstance(frozen, dict)
+        and frozen.get("enable_web_search") is True
+    ):
         search_deadline = started + timeout
         if deadline is not None:
             search_deadline = min(search_deadline, deadline)
