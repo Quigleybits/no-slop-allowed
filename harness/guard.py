@@ -17,6 +17,7 @@ import json
 import os
 import re
 import threading
+import sys
 import time
 from pathlib import Path
 
@@ -54,9 +55,14 @@ def _only(a, allowed, endpoint):
 
 
 def _router(reserve, models, media_key=None, media_max=0):
-    allowed = {"model", "prompt", "system_prompt", "max_tokens", "temperature", "reasoning"} | (
-        {media_key} if media_key else set()
-    )
+    allowed = {
+        "model",
+        "prompt",
+        "system_prompt",
+        "max_tokens",
+        "temperature",
+        "reasoning",
+    } | ({media_key} if media_key else set())
 
     def price(a):
         _only(a, allowed, "router")
@@ -222,7 +228,12 @@ def _get_key() -> str:
 
 def _http() -> httpx.Client:
     """A key-bearing client for the fal queue only: no retries, no redirects."""
-    return httpx.Client(timeout=120.0, follow_redirects=False, trust_env=False, headers={"Authorization": f"Key {_get_key()}", "User-Agent": USER_AGENT})
+    return httpx.Client(
+        timeout=120.0,
+        follow_redirects=False,
+        trust_env=False,
+        headers={"Authorization": f"Key {_get_key()}", "User-Agent": USER_AGENT},
+    )
 
 
 class _FileLock:
@@ -331,20 +342,39 @@ def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
         with _http() as http:
             resp = http.post(QUEUE + endpoint, json=arguments)
             if resp.status_code >= 400:
-                raise RuntimeError(f"submit HTTP {resp.status_code}: {_redact(resp.text)[:300]}")
+                raise RuntimeError(
+                    f"submit HTTP {resp.status_code}: {_redact(resp.text)[:300]}"
+                )
             data = resp.json()
             status_url, response_url = data["status_url"], data["response_url"]
             if not (status_url.startswith(QUEUE) and response_url.startswith(QUEUE)):
-                raise RuntimeError("the queue answered with a URL outside the queue host")
-            deadline = time.time() + timeout
+                raise RuntimeError(
+                    "the queue answered with a URL outside the queue host"
+                )
+            started = time.time()
+            deadline = started + timeout
+            last_state = None
             while True:
                 if time.time() > deadline:
                     raise TimeoutError(f"job did not finish in {timeout:.0f} s")
                 try:
                     r = http.get(status_url)
-                    if r.status_code < 400 and r.json().get("status") == "COMPLETED":
+                    st = (
+                        r.json()
+                        if r.status_code < 400
+                        else {"status": f"HTTP {r.status_code}"}
+                    )
+                    state = (st.get("status"), st.get("queue_position"))
+                    if state != last_state:
+                        print(
+                            f"[fal] {endpoint} {state[0]} queue={state[1]} t={time.time() - started:.0f}s",
+                            file=sys.stderr,
+                            flush=True,
+                        )
+                        last_state = state
+                    if st.get("status") == "COMPLETED":
                         break
-                except httpx.TransportError:
+                except (httpx.TransportError, ValueError):
                     pass  # a status GET cannot start a job; try again
                 time.sleep(2.0)
             for _ in range(5):
@@ -356,7 +386,9 @@ def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
             else:
                 raise RuntimeError("could not fetch the result")
             if r.status_code >= 400:
-                raise RuntimeError(f"result HTTP {r.status_code}: {_redact(r.text)[:300]}")
+                raise RuntimeError(
+                    f"result HTTP {r.status_code}: {_redact(r.text)[:300]}"
+                )
             return r.json()
     except Exception as exc:
         raise RuntimeError(f"fal job failed: {_clean(exc)}") from None
@@ -381,7 +413,9 @@ def upload(path: Path) -> str:
     The key goes only to the fixed fal token host; the file goes to the fixed CDN with the
     short-lived CDN token. One attempt, no fallback host."""
     path = Path(path)
-    ctype = {".mp4": "video/mp4", ".png": "image/png", ".wav": "audio/wav"}.get(path.suffix.lower())
+    ctype = {".mp4": "video/mp4", ".png": "image/png", ".wav": "audio/wav"}.get(
+        path.suffix.lower()
+    )
     if ctype is None:
         raise Refused("upload: only .mp4, .png or .wav files")
     try:
@@ -390,9 +424,18 @@ def upload(path: Path) -> str:
         if t.status_code >= 400:
             raise RuntimeError(f"token HTTP {t.status_code}")
         tok = t.json()
-        headers = {"Authorization": f"{tok['token_type']} {tok['token']}", "User-Agent": USER_AGENT, "Content-Type": ctype, "X-Fal-File-Name": path.name}
-        with httpx.Client(timeout=300.0, follow_redirects=False, trust_env=False) as http:
-            resp = http.post(CDN + "/files/upload", content=path.read_bytes(), headers=headers)
+        headers = {
+            "Authorization": f"{tok['token_type']} {tok['token']}",
+            "User-Agent": USER_AGENT,
+            "Content-Type": ctype,
+            "X-Fal-File-Name": path.name,
+        }
+        with httpx.Client(
+            timeout=300.0, follow_redirects=False, trust_env=False
+        ) as http:
+            resp = http.post(
+                CDN + "/files/upload", content=path.read_bytes(), headers=headers
+            )
         if resp.status_code >= 400:
             raise RuntimeError(f"upload HTTP {resp.status_code}")
         return resp.json()["access_url"]

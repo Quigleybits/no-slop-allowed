@@ -158,6 +158,10 @@ class Run:
             self.public(self.final),
         )
         self.pool = ThreadPoolExecutor(max_workers=8)
+        self.judges = ThreadPoolExecutor(
+            max_workers=12
+        )  # judge calls only; they never submit work
+        self.deadline = None
         self.forced_taste = taste_name
         self.card = ""
 
@@ -180,10 +184,9 @@ class Run:
         for attempt, m in enumerate((model, model, FALLBACK)):
             if attempt == 1 and skip_retry:
                 continue  # a request error repeats on the same model: go to the fallback
-            thinks = m in (
-                PLANNER,
-                JUDGE,
-            )  # these models need reasoning on; it shares max_tokens
+            thinks = (
+                m != FALLBACK
+            )  # Opus 5.5 and Gemini 3.8 Flash refuse calls without reasoning; it shares max_tokens
             args = {
                 "model": m,
                 "system_prompt": system,
@@ -261,10 +264,12 @@ class Run:
     def pairwise(self, name, endpoint, system, prompt, champion, challenger, kind):
         """A or B, asked twice with the order swapped. The challenger must win both to replace the champion."""
         key = "image_urls" if kind == "image" else "video_urls"
-        votes, first = [], None
-        for order in ((champion, challenger), (challenger, champion)):
+        orders = ((champion, challenger), (challenger, champion))
+
+        def vote(order):
+            label = "champion first" if order[0] == champion else "challenger first"
             r = self.ask(
-                f"{name} ({'champion first' if order[0] == champion else 'challenger first'})",
+                f"{name} ({label})",
                 endpoint,
                 EYE,
                 system,
@@ -273,10 +278,28 @@ class Run:
                 max_tokens=1200,
                 temperature=0.2,
             )
-            first = first or r
-            votes.append(order[0] if side(r.get("winner")) == "A" else order[1])
+            return r, (order[0] if side(r.get("winner")) == "A" else order[1])
+
+        results = list(self.judges.map(vote, orders))  # both orders at once
+        votes = [v for _, v in results]
         winner = challenger if votes == [challenger, challenger] else champion
-        return winner, votes, first
+        return winner, votes, results[0][0]
+
+    def left(self) -> float:
+        """Seconds left in the time budget (infinite without --budget-min)."""
+        return float("inf") if self.deadline is None else self.deadline - time.time()
+
+    def skip(self, name, reason):
+        """Record a step that the time budget skipped, so the trace says what did not run."""
+        self.trace.step(
+            f"skipped: {name}",
+            None,
+            {"seconds_left": round(self.left())},
+            None,
+            [],
+            {"reason": reason},
+            time.time(),
+        )
 
     # --- steps ---------------------------------------------------------------
     def plan(self):
@@ -405,7 +428,13 @@ class Run:
                 urls[1],
                 "image",
             )
-            if verdict.get("good_enough") is False and verdict.get("fix"):
+            if (
+                verdict.get("good_enough") is False
+                and verdict.get("fix")
+                and self.left() < 660
+            ):
+                self.skip(f"shot {i + 1}: key-frame redo", "time budget")
+            elif verdict.get("good_enough") is False and verdict.get("fix"):
                 redo = self.media_call(
                     f"shot {i + 1}: narrow redo ({verdict.get('weakest_element', '')})",
                     IMAGE,
@@ -478,6 +507,9 @@ class Run:
         sound = f" Sound: {shot.get('sound', '')}."
         url, path = self.take(i, 1, f"{shot['motion']}{sound} Style: {style}", key_url)
         brief = f"Shot: {shot['motion']}\nStyle: {style}\n\n{self.card}"
+        if url and self.left() < 480:
+            self.skip(f"shot {i + 1}: clip review and redo", "time budget")
+            return path
         if url:
             review = self.ask(
                 f"shot {i + 1}: review take 1",
@@ -604,7 +636,9 @@ class Run:
             self.trace.data["baseline_error"] = (
                 f"{type(exc).__name__}: {str(exc)[:300]}"
             )
-        if base_url:
+        if base_url and self.left() < 120:
+            self.skip("final vs one-shot baseline", "time budget")
+        elif base_url:
             final_url = guard.upload(self.final)
             guard.register_video(final_url, media.duration(self.final))
             prompt = f"Brief:\n\n{self.brief_text}"
@@ -660,12 +694,39 @@ def main(argv=None) -> int:
         choices=["v2"],
         help="load alternative system prompts from harness/prompts/<stage>_<set>.txt",
     )
+    ap.add_argument(
+        "--planner",
+        choices=sorted(guard.TEXT_MODELS),
+        help="model that writes the rubric, ideas and concepts",
+    )
+    ap.add_argument(
+        "--judge",
+        choices=sorted(guard.TEXT_MODELS),
+        help="model that shortlists and picks concepts",
+    )
+    ap.add_argument(
+        "--budget-min",
+        type=float,
+        help="time budget per run in minutes; optional repair steps are skipped when time runs short",
+    )
     args = ap.parse_args(argv)
+    global PLANNER, JUDGE
+    PLANNER = args.planner or PLANNER
+    JUDGE = args.judge or JUDGE
     if args.prompts:
         load_prompt_set(args.prompts)
     runs = [Run(b, args.out, args.taste) for b in args.briefs]
     for r in runs:
-        r.trace.data["harness"]["prompt_set"] = args.prompts or "v1"
+        if args.budget_min:
+            r.deadline = time.time() + args.budget_min * 60
+        r.trace.data["harness"].update(
+            {
+                "prompt_set": args.prompts or "v1",
+                "planner": PLANNER,
+                "judge": JUDGE,
+                "budget_min": args.budget_min,
+            }
+        )
         r.trace.save()
     with ThreadPoolExecutor(max_workers=len(runs)) as pool:
         futures = {pool.submit(r.go): r for r in runs}
