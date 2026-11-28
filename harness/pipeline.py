@@ -360,7 +360,8 @@ class Run:
         )
         url = (res.get("video") or {}).get("url")
         if url:
-            media.download(url, self.dir / "baseline.mp4")
+            base = media.download(url, self.dir / "baseline.mp4")
+            guard.register_video(url, media.duration(base))
         return url
 
     def frame(self, i, shot, style):
@@ -439,7 +440,9 @@ class Run:
         path = media.download(url, self.dir / f"shot{i + 1}_take{n}.mp4")
         t0 = time.time()
         secs = media.duration(path)
-        ok = secs >= 4.0
+        ok = 4.0 <= secs <= 30.0
+        if ok:
+            guard.register_video(url, secs)
         self.trace.step(
             f"shot {i + 1}: take {n} hard checks (code)",
             None,
@@ -592,6 +595,7 @@ class Run:
             )
         if base_url:
             final_url = guard.upload(self.final)
+            guard.register_video(final_url, media.duration(self.final))
             prompt = f"Brief:\n\n{self.brief_text}"
             winner, votes, first = self.pairwise(
                 "final vs one-shot baseline",

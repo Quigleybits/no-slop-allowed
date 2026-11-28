@@ -56,7 +56,7 @@ class GuardTest(unittest.TestCase):
             with self.assertRaises(self.g.Refused):
                 self.g.admit("openrouter/router", bad, "t")
         self.assertAlmostEqual(
-            self.g.admit("openrouter/router", {"model": "anthropic/claude-opus-5.5", "max_tokens": 2000}, "t"), 0.30
+            self.g.admit("openrouter/router", {"model": "anthropic/claude-opus-5.5", "max_tokens": 2000}, "t"), 0.40
         )
 
     def test_nano_banana_limits(self):
@@ -107,7 +107,7 @@ class GuardTest(unittest.TestCase):
 
     def test_router_models_chars_and_media(self):
         ok = {"model": "openai/gpt-6-sol", "prompt": "x", "max_tokens": 100}
-        self.assertAlmostEqual(self.g.admit("openrouter/router", ok, "t"), 0.30)
+        self.assertAlmostEqual(self.g.admit("openrouter/router", ok, "t"), 0.40)
         for bad in (
             {**ok, "model": "some/expensive-model"},
             {**ok, "prompt": "x" * 50_000},
@@ -121,16 +121,22 @@ class GuardTest(unittest.TestCase):
             self.g.admit("openrouter/router/video", {**vid, "model": "openai/gpt-6-sol", "video_urls": ["u"]}, "t")
         with self.assertRaises(self.g.Refused):
             self.g.admit("openrouter/router/video", {**vid, "video_urls": ["a", "b", "c"]}, "t")
+        with self.assertRaises(self.g.Refused):
+            self.g.admit("openrouter/router/video", {**vid, "video_urls": ["a", "b"]}, "t")
+        self.g.register_video("a", 8.0)
+        self.g.register_video("b", 21.0)
         self.assertAlmostEqual(self.g.admit("openrouter/router/video", {**vid, "video_urls": ["a", "b"]}, "t"), 0.40)
+        with self.assertRaises(self.g.Refused):
+            self.g.register_video("c", 3600)
 
     def test_lock_named_ledger_keeps_bookings(self):
         os.environ["HARNESS_LEDGER"] = str(self.tmp / "spend.lock")
         import harness.guard as guard
 
         g = importlib.reload(guard)
-        g.admit("fal-ai/lyria3/pro", {"prompt": "x"}, "t")
-        g.admit("fal-ai/lyria3/pro", {"prompt": "x"}, "t")
-        self.assertAlmostEqual(g.spent(), 0.16)
+        with self.assertRaises(g.Refused):
+            g.admit("fal-ai/lyria3/pro", {"prompt": "x"}, "t")
+        self.assertEqual(g.spent(), 0.0)
 
     def test_cap_is_exact(self):
         os.environ["HARNESS_CAP_USD"] = "0.0799999995"
@@ -138,6 +144,19 @@ class GuardTest(unittest.TestCase):
             self.g.admit("fal-ai/lyria3/pro", {"prompt": "x"}, "t")
         os.environ["HARNESS_CAP_USD"] = "0.08"
         self.assertAlmostEqual(self.g.admit("fal-ai/lyria3/pro", {"prompt": "x"}, "t"), 0.08)
+
+    def test_edge_cases_from_review(self):
+        os.environ["HARNESS_CAP_USD"] = "0.5599999999999999"
+        for _ in range(6):
+            self.g.admit("fal-ai/lyria3/pro", {"prompt": "x"}, "t")
+        with self.assertRaises(self.g.Refused):
+            self.g.admit("fal-ai/lyria3/pro", {"prompt": "x"}, "t")
+
+        self.g._key = "abc123:def456"
+        msg = self.g._clean(RuntimeError("401 for Key abc123:def456 and def456"))
+        self.assertNotIn("def456", msg)
+        self.assertNotIn("abc123", msg)
+        self.g._key = None
 
     def test_key_from_env_file_not_environ(self):
         env = self.tmp / "keys.env"

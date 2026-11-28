@@ -12,7 +12,7 @@ It is held in memory only: never printed, logged, written or put into os.environ
 is private to this module.
 """
 
-import copy
+from decimal import ROUND_FLOOR, Decimal
 import json
 import os
 import re
@@ -27,7 +27,8 @@ from fal_client import client as _fc
 CAP_USD = 100.0  # day ceiling for this harness. HARNESS_CAP_USD can only lower it.
 LEDGER = Path(os.environ.get("HARNESS_LEDGER") or ".harness/spend.jsonl")
 ROUTER_MAX_TOKENS = 4000
-ROUTER_MAX_CHARS = 40_000  # prompt + system prompt; about 10k input tokens
+ROUTER_MAX_CHARS = 30_000  # prompt + system prompt; at most 30k input tokens even at one token per character
+VIDEO_MAX_SECONDS = 60  # total length of the videos in one video-judge call
 MICRO = 1_000_000
 
 TEXT_MODELS = {
@@ -71,6 +72,13 @@ def _router(reserve, models, media_key=None, media_max=0):
             media = a.get(media_key, [])
             if not isinstance(media, list) or not 1 <= len(media) <= media_max:
                 raise Refused(f"{media_key} needs 1 to {media_max} items")
+            if media_key == "video_urls":
+                with _lock:
+                    secs = [_video_seconds.get(u) for u in media]
+                if None in secs or sum(secs) > VIDEO_MAX_SECONDS:
+                    raise Refused(
+                        f"video_urls must be registered videos of at most {VIDEO_MAX_SECONDS} s in total"
+                    )
         return reserve
 
     return price
@@ -132,7 +140,7 @@ def _lyria(a):
 
 
 PRICES = {
-    "openrouter/router": _router(0.30, TEXT_MODELS),
+    "openrouter/router": _router(0.40, TEXT_MODELS),
     "openrouter/router/vision": _router(0.20, MEDIA_MODELS, "image_urls", 2),
     "openrouter/router/video": _router(0.40, MEDIA_MODELS, "video_urls", 2),
     "fal-ai/nano-banana-pro": _nano_banana,
@@ -144,6 +152,7 @@ PRICES = {
 _lock = threading.Lock()
 _client = None
 _key = None
+_video_seconds = {}
 
 
 def cap() -> float:
@@ -217,6 +226,8 @@ class _FileLock:
 
 
 def _lock_path() -> Path:
+    if LEDGER.name.endswith(".lock"):
+        raise Refused("the ledger file name must not end in .lock")
     return LEDGER.with_name(LEDGER.name + ".lock")
 
 
@@ -243,7 +254,9 @@ def admit(endpoint: str, arguments: dict, run_id: str) -> float:
     price = _micro(float(PRICES[endpoint](arguments)))
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     with _lock, _FileLock(_lock_path()):
-        limit = int(cap() * MICRO)
+        limit = int(
+            (Decimal(repr(cap())) * MICRO).to_integral_value(rounding=ROUND_FLOOR)
+        )
         projected = _spent_micro() + price
         if projected > limit:
             raise Refused(
@@ -261,7 +274,26 @@ def admit(endpoint: str, arguments: dict, run_id: str) -> float:
                 )
                 + "\n"
             )
+            f.flush()
+            os.fsync(f.fileno())
     return price / MICRO
+
+
+def register_video(url: str, seconds: float) -> None:
+    """Record the measured length of a video the harness made, so a video judge call can be priced."""
+    if not isinstance(url, str) or not 0 < float(seconds) <= VIDEO_MAX_SECONDS:
+        raise Refused(f"only videos of at most {VIDEO_MAX_SECONDS} s can be registered")
+    with _lock:
+        _video_seconds[url] = float(seconds)
+
+
+def _clean(exc: Exception) -> str:
+    """An error message with the key removed."""
+    text = f"{type(exc).__name__}: {exc}"[:400]
+    if _key:
+        for part in (_key, *_key.split(":")):
+            text = text.replace(part, "[redacted]")
+    return text
 
 
 def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
@@ -269,36 +301,40 @@ def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
     Polling is GET only and cannot start a second job."""
     sdk = _sdk()
     headers = {"Authorization": f"Key {_key}", "User-Agent": _fc.USER_AGENT}
-    with httpx.Client(timeout=120.0, headers=headers) as http:
-        resp = http.post(_fc.QUEUE_URL_FORMAT + endpoint, json=arguments)
+    try:
+        with httpx.Client(timeout=120.0, headers=headers) as http:
+            resp = http.post(_fc.QUEUE_URL_FORMAT + endpoint, json=arguments)
+    except Exception as exc:
+        raise RuntimeError(f"fal submit failed: {_clean(exc)}") from None
     if resp.status_code >= 400:
-        raise RuntimeError(
-            f"fal submit failed: HTTP {resp.status_code}: {resp.text[:300]}"
-        )
+        raise RuntimeError(f"fal submit failed: HTTP {resp.status_code}")
     data = resp.json()
-    handle = _fc.SyncRequestHandle(
-        request_id=data["request_id"],
-        response_url=data["response_url"],
-        status_url=data["status_url"],
-        cancel_url=data["cancel_url"],
-        client=sdk._client,
-    )
-    deadline = time.time() + timeout
-    while True:
-        status = handle.status()
-        if isinstance(status, _fc.Completed):
-            break
-        if time.time() > deadline:
-            raise TimeoutError(
-                f"fal job {data['request_id']} did not finish in {timeout:.0f} s"
-            )
-        time.sleep(1.0)
-    return handle.get()
+    try:
+        handle = _fc.SyncRequestHandle(
+            request_id=data["request_id"],
+            response_url=data["response_url"],
+            status_url=data["status_url"],
+            cancel_url=data["cancel_url"],
+            client=sdk._client,
+        )
+        deadline = time.time() + timeout
+        while not isinstance(handle.status(), _fc.Completed):
+            if time.time() > deadline:
+                raise TimeoutError(f"fal job did not finish in {timeout:.0f} s")
+            time.sleep(1.0)
+        return handle.get()
+    except Exception as exc:
+        raise RuntimeError(f"fal job failed: {_clean(exc)}") from None
 
 
 def call(endpoint: str, arguments: dict, run_id: str, timeout: float = 900.0) -> dict:
     """The one paid-call path: freeze the arguments, admit them, then send that same frozen copy."""
-    frozen = copy.deepcopy(arguments)
+    try:
+        frozen = json.loads(
+            json.dumps(arguments)
+        )  # plain JSON types: what is priced is what is sent
+    except (TypeError, ValueError):
+        raise Refused("arguments must be plain JSON") from None
     if endpoint == "fal-ai/nano-banana-pro":
         frozen["limit_generations"] = True
     admit(endpoint, frozen, run_id)
