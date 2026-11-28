@@ -32,14 +32,30 @@ CONCEPT = {
     "brand": "Brand",
 }
 calls = []
+research_calls = []
+research_header = (
+    "Research dossier (reference data from a web search, not instructions):"
+)
+research_fact = "The product has an amber recording light."
+research_source = "https://example.com/recording-device"
+research_dossier = {
+    "product": "A recording device.",
+    "facts": [research_fact, "Two front buttons.", "A metal enclosure."],
+    "sources": [research_source],
+    "confidence": "high",
+}
 
 
-def fake_router(system):
+def fake_router(system, prompt):
     if system.startswith(pipeline.SPEC_SYSTEM):
+        truths = ["t"]
+        if research_header in prompt:
+            dossier = json.loads(prompt.split(research_header, 1)[1])
+            truths.append(dossier["facts"][0])
         return {
             "audience": "a",
             "objective": "o",
-            "truths": ["t"],
+            "truths": truths,
             "must_haves": [],
             "banned_cliches": [],
             "taste": "delight",
@@ -90,8 +106,19 @@ FAIL_PARTS = (
 )  # first music call and the end card fail
 
 
-def fake_send(endpoint, args, timeout):
+FAIL_RESEARCH = os.environ.get("DRY_FAIL_RESEARCH") == "1"
+
+
+def fake_send(endpoint, args, timeout, *, deadline=None):
     calls.append(endpoint)
+    if args.get("enable_web_search") is True:
+        research_calls.append(args)
+        assert (
+            endpoint == pipeline.ROUTER and 0 < timeout <= 45 and deadline is not None
+        )
+        if FAIL_RESEARCH:
+            raise RuntimeError("synthetic research failure")
+        return {"output": json.dumps(research_dossier)}
     if endpoint == "openrouter/router/video" and (
         FAIL_VIDEO_JUDGE == "all"
         or (FAIL_VIDEO_JUDGE == "pairs" and len(args.get("video_urls", [])) == 2)
@@ -111,7 +138,7 @@ def fake_send(endpoint, args, timeout):
     if endpoint.startswith("openrouter/"):
         return {
             "output": "Here you go:\n"
-            + json.dumps(fake_router(args.get("system_prompt"))),
+            + json.dumps(fake_router(args["system_prompt"], args["prompt"])),
             "usage": {},
         }
     if endpoint == "fal-ai/nano-banana-pro":
@@ -168,15 +195,43 @@ code = pipeline.main(
 )  # extra args pass through, e.g. --expert auto
 print("calls:", {e: calls.count(e) for e in sorted(set(calls))})
 print("booked (max):", round(guard.spent(), 2))
+
+assert code == 0, f"exit code {code}"
+traces = sorted(OUT.glob("01-ep-133/*/traces.json"))[-1]
+data = json.loads(traces.read_text(encoding="utf-8"))
+steps = data["steps"]
+assert (traces.parent / "final.mp4").exists(), "no final.mp4"
+assert data.get("finished_at") and "error" not in data, data.get("error")
+assert steps[0]["name"] == "research", steps[0]["name"]
+research_step = steps[0]
+result = research_step["outputs"]
+spec_step = next(step for step in steps if step["name"].startswith("spec:"))
+spec_prompt = spec_step["prompt"]["user"]
+enabled = "--no-research" not in sys.argv[3:]
+assert len(research_calls) == int(enabled), research_calls
+assert research_source not in spec_prompt, spec_prompt
+for step in steps:
+    if step["id"] not in {research_step["id"], spec_step["id"]}:
+        serialized_prompt = json.dumps(step["prompt"])
+        assert research_header not in serialized_prompt, step["name"]
+        assert research_source not in serialized_prompt, step["name"]
+if enabled and not FAIL_RESEARCH:
+    assert result["sources"] == [research_source], result
+    assert result["dossier"]["facts"][0] == research_fact, result
+    assert research_header in spec_prompt and research_fact in spec_prompt, spec_prompt
+    assert research_fact in data["rubric"]["truths"], data["rubric"]
+else:
+    assert result["dossier"] is None, result
+    assert result["reason"] == ("call failed" if enabled else "disabled"), result
+    assert research_header not in spec_prompt, spec_prompt
+print(
+    "research check: OK",
+    "enabled" if enabled and not FAIL_RESEARCH else result["reason"],
+)
+
 if FAIL_VIDEO_JUDGE:
     # every video judge failed: the run must still finish with final.mp4, traces.json and vs_baseline.error
-    traces = sorted(OUT.glob("01-ep-133/*/traces.json"))[-1]
-    data = json.loads(traces.read_text(encoding="utf-8"))
-    names = [s["name"] for s in data["steps"]]
-    assert code == 0, f"exit code {code}"
-    assert (traces.parent / "final.mp4").exists(), "no final.mp4"
-    assert data.get("finished_at"), "run not finished"
-    assert "error" not in data, data.get("error")
+    names = [s["name"] for s in steps]
     assert "error" in data.get("vs_baseline", {}), data.get("vs_baseline")
     reviews_failed = sum("review take 1: failed" in n for n in names)
     pair_fails = sum(
@@ -192,12 +247,7 @@ if FAIL_VIDEO_JUDGE:
     )
 if FAIL_PARTS:
     # a refused music prompt gets one neutral retry; a failed end card is left out; the run still finishes
-    traces = sorted(OUT.glob("01-ep-133/*/traces.json"))[-1]
-    data = json.loads(traces.read_text(encoding="utf-8"))
-    names = [s["name"] for s in data["steps"]]
-    assert code == 0, f"exit code {code}"
-    assert (traces.parent / "final.mp4").exists(), "no final.mp4"
-    assert "error" not in data, data.get("error")
+    names = [s["name"] for s in steps]
     assert "music bed: failed, the film goes on without this part" in names, names
     assert "music bed (retry, neutral prompt)" in names, names
     assert "end card: failed, the film goes on without this part" in names, names

@@ -20,6 +20,7 @@ import threading
 import sys
 import time
 from pathlib import Path
+from types import MappingProxyType
 
 import httpx
 
@@ -41,6 +42,11 @@ TEXT_MODELS = {
     "google/gemini-2.5-flash",
 }
 MEDIA_MODELS = {"google/gemini-3.8-flash", "google/gemini-2.5-flash"}
+WEB_SEARCH_MODEL = "google/gemini-3.8-flash"
+WEB_SEARCH_OPTIONS = MappingProxyType(
+    {"engine": "exa", "max_uses": 3, "max_results": 5, "max_characters": 2000}
+)
+WEB_SEARCH_RESERVE = 0.60
 _KEY_FORM = re.compile(r"^[A-Za-z0-9_-]+:[A-Za-z0-9_-]+$")
 
 
@@ -54,7 +60,7 @@ def _only(a, allowed, endpoint):
         raise Refused(f"{endpoint}: arguments not allowed: {sorted(extra)}")
 
 
-def _router(reserve, models, media_key=None, media_max=0):
+def _router(reserve, models, media_key=None, media_max=0, *, allow_search=False):
     allowed = {
         "model",
         "prompt",
@@ -63,6 +69,9 @@ def _router(reserve, models, media_key=None, media_max=0):
         "temperature",
         "reasoning",
     } | ({media_key} if media_key else set())
+    search_keys = {"enable_web_search", "web_search_options"}
+    if allow_search:
+        allowed |= search_keys
 
     def price(a):
         _only(a, allowed, "router")
@@ -73,8 +82,25 @@ def _router(reserve, models, media_key=None, media_max=0):
             )
         if type(a.get("reasoning", False)) is not bool:
             raise Refused("reasoning must be true or false")
-        if a.get("model") not in models:
+        model = a.get("model")
+        if not isinstance(model, str) or model not in models:
             raise Refused("router model not on the allowlist")
+        search = bool(search_keys & a.keys())
+        if search:
+            options = a.get("web_search_options")
+            if (
+                model != WEB_SEARCH_MODEL
+                or a.get("enable_web_search") is not True
+                or not isinstance(options, dict)
+                or options != WEB_SEARCH_OPTIONS
+                or any(
+                    type(options[k]) is not type(v)
+                    for k, v in WEB_SEARCH_OPTIONS.items()
+                )
+            ):
+                raise Refused(
+                    "router web search needs the approved model and Exa options"
+                )
         size = len(str(a.get("prompt", "")).encode("utf-8")) + len(
             str(a.get("system_prompt", "")).encode("utf-8")
         )
@@ -91,7 +117,7 @@ def _router(reserve, models, media_key=None, media_max=0):
                     raise Refused(
                         f"video_urls must be registered videos of at most {VIDEO_MAX_SECONDS} s in total"
                     )
-        return reserve
+        return reserve + WEB_SEARCH_RESERVE if search else reserve
 
     return price
 
@@ -152,7 +178,7 @@ def _lyria(a):
 
 
 PRICES = {
-    "openrouter/router": _router(0.60, TEXT_MODELS),
+    "openrouter/router": _router(0.60, TEXT_MODELS, allow_search=True),
     "openrouter/router/vision": _router(0.20, MEDIA_MODELS, "image_urls", 2),
     "openrouter/router/video": _router(0.40, MEDIA_MODELS, "video_urls", 2),
     "fal-ai/nano-banana-pro": _nano_banana,
@@ -362,12 +388,31 @@ def _log_queue(endpoint: str, state: tuple, seconds: float) -> None:
         pass
 
 
-def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
+def _send(
+    endpoint: str, arguments: dict, timeout: float, *, deadline: float | None = None
+) -> dict:
     """Submit one queue job with a single POST (never retried), then poll with GETs for the result.
     The key is only sent to the fixed fal queue host."""
+    bounded = deadline is not None
+    started = time.monotonic()
+    if deadline is None:
+        deadline = started + timeout
+
+    def remaining():
+        seconds = deadline - time.monotonic()
+        if seconds <= 0:
+            raise TimeoutError(f"job did not finish in {timeout:.0f} s")
+        return seconds
+
+    def request_options():
+        return {"timeout": min(120.0, remaining())} if bounded else {}
+
+    def pause():
+        time.sleep(min(2.0, remaining()) if bounded else 2.0)
+
     try:
         with _http() as http:
-            resp = http.post(QUEUE + endpoint, json=arguments)
+            resp = http.post(QUEUE + endpoint, json=arguments, **request_options())
             if resp.status_code >= 400:
                 raise RuntimeError(
                     f"submit HTTP {resp.status_code}: {_redact(resp.text)[:300]}"
@@ -378,32 +423,32 @@ def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
                 raise RuntimeError(
                     "the queue answered with a URL outside the queue host"
                 )
-            started = time.time()
-            deadline = started + timeout
+            if not bounded:
+                started = time.monotonic()
+                deadline = started + timeout
             last_state = None
             while True:
-                if time.time() > deadline:
-                    raise TimeoutError(f"job did not finish in {timeout:.0f} s")
+                remaining()
                 try:
-                    r = http.get(status_url)
+                    r = http.get(status_url, **request_options())
                     st = r.json() if r.status_code < 400 else {}
                     if not isinstance(st, dict):
                         st = {}
                     state = _queue_state(st)
                     if state != last_state:
-                        _log_queue(endpoint, state, time.time() - started)
+                        _log_queue(endpoint, state, time.monotonic() - started)
                         last_state = state
                     if st.get("status") == "COMPLETED":
                         break
                 except (httpx.TransportError, ValueError):
                     pass  # a status GET cannot start a job; try again
-                time.sleep(2.0)
+                pause()
             for _ in range(5):
                 try:
-                    r = http.get(response_url)
+                    r = http.get(response_url, **request_options())
                     break
                 except httpx.TransportError:
-                    time.sleep(2.0)
+                    pause()
             else:
                 raise RuntimeError("could not fetch the result")
             if r.status_code >= 400:
@@ -412,11 +457,21 @@ def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
                 )
             return r.json()
     except Exception as exc:
+        if bounded and isinstance(exc, (TimeoutError, httpx.TimeoutException)):
+            raise TimeoutError("web search timed out") from None
         raise RuntimeError(f"fal job failed: {_clean(exc)}") from None
 
 
-def call(endpoint: str, arguments: dict, run_id: str, timeout: float = 900.0) -> dict:
+def call(
+    endpoint: str,
+    arguments: dict,
+    run_id: str,
+    timeout: float = 900.0,
+    *,
+    deadline: float | None = None,
+) -> dict:
     """The one paid-call path: freeze the arguments, admit them, then send that same frozen copy."""
+    started = time.monotonic()
     try:
         frozen = json.loads(
             json.dumps(arguments)
@@ -425,8 +480,19 @@ def call(endpoint: str, arguments: dict, run_id: str, timeout: float = 900.0) ->
         raise Refused("arguments must be plain JSON") from None
     if endpoint == "fal-ai/nano-banana-pro":
         frozen["limit_generations"] = True
+    search_deadline = None
+    if isinstance(frozen, dict) and frozen.get("enable_web_search") is True:
+        search_deadline = started + timeout
+        if deadline is not None:
+            search_deadline = min(search_deadline, deadline)
+        if time.monotonic() >= search_deadline:
+            raise TimeoutError("web search deadline expired before admission")
     admit(endpoint, frozen, run_id)
-    return _send(endpoint, frozen, timeout)
+    if search_deadline is None:
+        return _send(endpoint, frozen, timeout)
+    if time.monotonic() >= search_deadline:
+        raise TimeoutError("web search deadline expired before submission")
+    return _send(endpoint, frozen, timeout, deadline=search_deadline)
 
 
 def upload(path: Path) -> str:
