@@ -617,6 +617,24 @@ class Run:
         return self.final
 
 
+PROMPT_STAGES = {
+    "spec": "SPEC_SYSTEM",
+    "shortlist": "SHORTLIST_SYSTEM",
+    "expand": "EXPAND_SYSTEM",
+    "pick": "PICK_SYSTEM",
+}
+
+
+def load_prompt_set(name: str) -> None:
+    """Replace stage system prompts with harness/prompts/<stage>_<name>.txt where such a file exists."""
+    folder = Path(__file__).resolve().parent / "prompts"
+    for stage, const in PROMPT_STAGES.items():
+        f = folder / f"{stage}_{name}.txt"
+        if f.is_file():
+            globals()[const] = f.read_text(encoding="utf-8").strip()
+            print(f"prompt set {name}: {stage} loaded")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Brief in, finished video out.")
     ap.add_argument("briefs", nargs="+", type=Path)
@@ -626,8 +644,18 @@ def main(argv=None) -> int:
         choices=sorted(taste.CARDS),
         help="force a taste card instead of letting the brief choose",
     )
+    ap.add_argument(
+        "--prompts",
+        choices=["v2"],
+        help="load alternative system prompts from harness/prompts/<stage>_<set>.txt",
+    )
     args = ap.parse_args(argv)
+    if args.prompts:
+        load_prompt_set(args.prompts)
     runs = [Run(b, args.out, args.taste) for b in args.briefs]
+    for r in runs:
+        r.trace.data["harness"]["prompt_set"] = args.prompts or "v1"
+        r.trace.save()
     with ThreadPoolExecutor(max_workers=len(runs)) as pool:
         futures = {pool.submit(r.go): r for r in runs}
     code = 0
