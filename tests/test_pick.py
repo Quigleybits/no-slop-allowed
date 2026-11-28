@@ -95,6 +95,33 @@ class PickTest(unittest.TestCase):
             got["expert"], "product-cinema"
         )  # the pick's own expert, ranking not read
 
+    def test_failed_judge_vote_keeps_the_champion(self):
+        run = pipeline.Run(self.brief, Path(tempfile.mkdtemp(dir=self.tmp)), None)
+
+        def ask(name, *a, **k):
+            if "challenger first" in name:
+                raise RuntimeError(
+                    "result HTTP 422: Request body exceeds the provider maximum size"
+                )
+            return {"winner": "B", "reason": "r"}  # champion first: B is the challenger
+
+        run.ask = ask
+        try:
+            winner, votes, verdict = run.pairwise(
+                "p", "e", "s", "x", "champ", "chall", "video"
+            )
+            self.assertEqual(winner, "champ")
+            self.assertEqual(votes, ["chall", None])
+            self.assertEqual(verdict, {"winner": "B", "reason": "r"})
+            run.ask = lambda *a, **k: (_ for _ in ()).throw(
+                pipeline.guard.Refused("cap")
+            )
+            with self.assertRaises(pipeline.guard.Refused):
+                run.pairwise("p", "e", "s", "x", "champ", "chall", "video")
+        finally:
+            run.pool.shutdown()
+            run.judges.shutdown()
+
     def test_budget_min_must_be_finite_and_positive(self):
         for bad in ("nan", "inf", "-inf", "0", "-1", "x"):
             with self.assertRaises(SystemExit, msg=bad):

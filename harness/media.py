@@ -156,3 +156,41 @@ def mix_music(video: Path, music: Path, out: Path, music_level: float = 0.6) -> 
         ]
     )
     return out
+
+
+PROXY_W, PROXY_H = 640, 360
+
+
+def proxy(video: Path, out: Path) -> Path:
+    """A small copy of a video for a video judge: 640x360, about 600 kbps video, mono 64 kbps audio.
+    Two full 1080p takes in one judge call can pass the 20 MB request limit of the judge's provider.
+    The film itself is never replaced by a proxy."""
+    vf = f"scale={PROXY_W}:{PROXY_H}:force_original_aspect_ratio=decrease,pad={PROXY_W}:{PROXY_H}:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p"
+    _ffmpeg(
+        [
+            "-i",
+            str(video),
+            "-vf",
+            vf,
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-b:v",
+            "600k",
+            "-maxrate",
+            "600k",
+            "-bufsize",
+            "1200k",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "64k",
+            "-ac",
+            "1",
+            "-movflags",
+            "+faststart",
+            str(out),
+        ]
+    )
+    return out

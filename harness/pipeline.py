@@ -303,17 +303,24 @@ class Run:
 
         def vote(order):
             label = "champion first" if order[0] == champion else "challenger first"
-            r = self.ask(
-                f"{name} ({label})",
-                endpoint,
-                EYE,
-                system,
-                prompt,
-                extra={key: list(order)},
-                max_tokens=1200,
-                temperature=0.2,
-            )
-            return r, (order[0] if side(r.get("winner")) == "A" else order[1])
+            try:
+                r = self.ask(
+                    f"{name} ({label})",
+                    endpoint,
+                    EYE,
+                    system,
+                    prompt,
+                    extra={key: list(order)},
+                    max_tokens=1200,
+                    temperature=0.2,
+                )
+                return r, (order[0] if side(r.get("winner")) == "A" else order[1])
+            except guard.Refused:
+                raise
+            except Exception:
+                # a failed judge (for example a 422 for a body over 20 MB) is no vote:
+                # the champion stays and the run goes on; ask() has traced the failed attempts
+                return {}, None
 
         results = list(self.judges.map(vote, orders))  # both orders at once
         votes = [v for _, v in results]
@@ -322,6 +329,46 @@ class Run:
             (r for r, _ in results if r), results[0][0]
         )  # first non-empty verdict
         return winner, votes, verdict
+
+    def judge_copy(self, video: Path) -> str:
+        """Upload a small proxy of a local video for a video judge and register its real length.
+        Full 1080p takes can pass the judge provider's 20 MB request limit; the film stays full quality."""
+        t0 = time.time()
+        small = media.proxy(video, video.with_name(f"{video.stem}_judge.mp4"))
+        url = guard.upload(small)
+        guard.register_video(url, media.duration(video))
+        self.trace.step(
+            f"judge copy of {video.name} (ffmpeg, local)",
+            None,
+            {"file": video.name},
+            None,
+            [
+                {
+                    "tool": "ffmpeg",
+                    "arguments": {
+                        "size": f"{media.PROXY_W}x{media.PROXY_H}",
+                        "video_kbps": 600,
+                        "audio": "mono 64 kbps",
+                    },
+                    "result": {"file": small.name, "bytes": small.stat().st_size},
+                }
+            ],
+            {},
+            t0,
+        )
+        return url
+
+    def judge_failed(self, name, exc):
+        """Record a judge step that failed. The run keeps the champion and goes on."""
+        self.trace.step(
+            f"{name}: judge failed, the champion stays",
+            None,
+            {},
+            None,
+            [],
+            {"error": f"{type(exc).__name__}: {str(exc)[:300]}"},
+            time.time(),
+        )
 
     def left(self) -> float:
         """Seconds left in the time budget (infinite without --budget-min)."""
@@ -577,17 +624,26 @@ class Run:
             self.skip(f"shot {i + 1}: clip review and redo", "time budget")
             return path
         if url:
-            review = self.ask(
-                f"shot {i + 1}: review take 1",
-                WATCH,
-                EYE,
-                CLIP_REVIEW,
-                brief,
-                extra={"video_urls": [url]},
-                max_tokens=1000,
-                temperature=0.2,
-            )
-            if review.get("good_enough") is not False or not review.get("fix"):
+            try:
+                judge1 = self.judge_copy(path)
+                review = self.ask(
+                    f"shot {i + 1}: review take 1",
+                    WATCH,
+                    EYE,
+                    CLIP_REVIEW,
+                    brief,
+                    extra={"video_urls": [judge1]},
+                    max_tokens=1000,
+                    temperature=0.2,
+                )
+            except Exception as exc:  # a failed review keeps take 1
+                self.judge_failed(f"shot {i + 1}: review take 1", exc)
+                return path
+            if (
+                not isinstance(review, dict)
+                or review.get("good_enough") is not False
+                or not review.get("fix")
+            ):
                 return path
             fix = review["fix"]
         else:
@@ -599,16 +655,21 @@ class Run:
             raise RuntimeError(f"shot {i + 1}: no usable take")
         if not url:
             return path2
-        winner, _, _ = self.pairwise(
-            f"shot {i + 1}: take 1 vs take 2",
-            WATCH,
-            CLIP_PAIR,
-            brief,
-            url,
-            url2,
-            "video",
-        )
-        return path2 if winner == url2 else path
+        try:
+            judge2 = self.judge_copy(path2)
+            winner, _, _ = self.pairwise(
+                f"shot {i + 1}: take 1 vs take 2",
+                WATCH,
+                CLIP_PAIR,
+                brief,
+                judge1,
+                judge2,
+                "video",
+            )
+        except Exception as exc:  # a failed comparison keeps take 1
+            self.judge_failed(f"shot {i + 1}: take 1 vs take 2", exc)
+            return path
+        return path2 if winner == judge2 else path
 
     def music(self, concept):
         res = self.media_call(
@@ -703,26 +764,34 @@ class Run:
         if base_url and self.left() < 120:
             self.skip("final vs one-shot baseline", "time budget")
         elif base_url:
-            final_url = guard.upload(self.final)
-            guard.register_video(final_url, media.duration(self.final))
-            prompt = f"Brief:\n\n{self.brief_text}"
-            winner, votes, first = self.pairwise(
-                "final vs one-shot baseline",
-                WATCH,
-                FINAL_PAIR,
-                prompt,
-                base_url,
-                final_url,
-                "video",
-            )
-            self.trace.put(
-                vs_baseline={
-                    "final_won_both_orders": winner == final_url,
-                    "votes_for_final": sum(v == final_url for v in votes),
-                    "of": len(votes),
-                    "reason": first.get("reason", ""),
-                }
-            )
+            try:  # a failed judge never costs the run its final.mp4 and traces.json
+                base_judge = self.judge_copy(self.dir / "baseline.mp4")
+                final_judge = self.judge_copy(self.final)
+                prompt = f"Brief:\n\n{self.brief_text}"
+                winner, votes, first = self.pairwise(
+                    "final vs one-shot baseline",
+                    WATCH,
+                    FINAL_PAIR,
+                    prompt,
+                    base_judge,
+                    final_judge,
+                    "video",
+                )
+                counted = [v for v in votes if v is not None]
+                if not counted:
+                    raise RuntimeError("no judge vote came back")
+                self.trace.put(
+                    vs_baseline={
+                        "final_won_both_orders": winner == final_judge,
+                        "votes_for_final": sum(v == final_judge for v in counted),
+                        "of": len(counted),
+                        "reason": first.get("reason", ""),
+                    }
+                )
+            except Exception as exc:
+                self.trace.put(
+                    vs_baseline={"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
+                )
         self.trace.put(finished_at=now())
         self.trace.save()
         return self.final

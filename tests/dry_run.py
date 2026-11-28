@@ -51,7 +51,13 @@ def fake_router(system):
     if system.startswith(pipeline.SHORTLIST_SYSTEM):
         return {"keep": [1, 5, 9], "why": ["a", "b", "c"]}
     if system.startswith(pipeline.EXPAND_SYSTEM):
-        return {"concepts": [{**CONCEPT, "expert": "graphic-set"}, {**CONCEPT, "expert": "surreal-metaphor"}, CONCEPT]}
+        return {
+            "concepts": [
+                {**CONCEPT, "expert": "graphic-set"},
+                {**CONCEPT, "expert": "surreal-metaphor"},
+                CONCEPT,
+            ]
+        }
     if system.startswith(pipeline.PICK_SYSTEM):
         return {"ranking": [2, 0, 1], "reason": "r", "concept": CONCEPT}
     if system.startswith(pipeline.FRAME_PAIR):
@@ -76,8 +82,19 @@ def fake_router(system):
     raise AssertionError("unknown system prompt")
 
 
+FAIL_VIDEO_JUDGE = os.environ.get("DRY_FAIL_VIDEO_JUDGE")  # "all": every video judge fails; "pairs": only 2-video calls fail
+
+
 def fake_send(endpoint, args, timeout):
     calls.append(endpoint)
+    if endpoint == "openrouter/router/video" and (
+        FAIL_VIDEO_JUDGE == "all"
+        or (FAIL_VIDEO_JUDGE == "pairs" and len(args.get("video_urls", [])) == 2)
+    ):
+        # what the judge provider answered when two 1080p takes passed its 20 MB request limit
+        raise RuntimeError(
+            "fal job failed: RuntimeError: result HTTP 422: Request body exceeds the provider maximum size"
+        )
     if endpoint.startswith("openrouter/"):
         return {
             "output": "Here you go:\n"
@@ -117,7 +134,7 @@ def fake_download(url, dest):
 
 
 guard._send = fake_send
-guard.upload = lambda path: "https://v3.fal.media/files/x/final.mp4"
+guard.upload = lambda path: f"https://v3.fal.media/files/x/up-{Path(path).name}"
 media.download = fake_download
 
 # the real download check must refuse other hosts
@@ -133,7 +150,28 @@ for bad in (
         pass
 
 OUT.mkdir(parents=True, exist_ok=True)
-code = pipeline.main(["briefs/01-ep-133.md", "--out", str(OUT), *sys.argv[3:]])  # extra args pass through, e.g. --expert auto
+code = pipeline.main(
+    ["briefs/01-ep-133.md", "--out", str(OUT), *sys.argv[3:]]
+)  # extra args pass through, e.g. --expert auto
 print("calls:", {e: calls.count(e) for e in sorted(set(calls))})
 print("booked (max):", round(guard.spent(), 2))
+if FAIL_VIDEO_JUDGE:
+    # every video judge failed: the run must still finish with final.mp4, traces.json and vs_baseline.error
+    traces = sorted(OUT.glob("01-ep-133/*/traces.json"))[-1]
+    data = json.loads(traces.read_text(encoding="utf-8"))
+    names = [s["name"] for s in data["steps"]]
+    assert code == 0, f"exit code {code}"
+    assert (traces.parent / "final.mp4").exists(), "no final.mp4"
+    assert data.get("finished_at"), "run not finished"
+    assert "error" not in data, data.get("error")
+    assert "error" in data.get("vs_baseline", {}), data.get("vs_baseline")
+    reviews_failed = sum("review take 1: judge failed" in n for n in names)
+    pair_fails = sum(n.startswith("shot") and "take 1 vs take 2" in n and "failed" in n for n in names)
+    if FAIL_VIDEO_JUDGE == "all":
+        assert reviews_failed == 3, names
+    else:
+        assert reviews_failed == 0 and pair_fails >= 3, names
+    print(
+        "judge-failure check: OK (final.mp4 made, vs_baseline.error recorded, take 1 kept)"
+    )
 sys.exit(code)
