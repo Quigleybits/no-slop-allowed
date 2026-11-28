@@ -108,7 +108,7 @@ class PickTest(unittest.TestCase):
         run.ask = ask
         try:
             winner, votes, verdict = run.pairwise(
-                "p", "e", "s", "x", "champ", "chall", "video"
+                "p", "e", "s", "x", "champ", "chall", "image"
             )
             self.assertEqual(winner, "champ")
             self.assertEqual(votes, ["chall", None])
@@ -117,7 +117,7 @@ class PickTest(unittest.TestCase):
                 pipeline.guard.Refused("cap")
             )
             with self.assertRaises(pipeline.guard.Refused):
-                run.pairwise("p", "e", "s", "x", "champ", "chall", "video")
+                run.pairwise("p", "e", "s", "x", "champ", "chall", "image")
         finally:
             run.pool.shutdown()
             run.judges.shutdown()

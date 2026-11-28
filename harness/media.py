@@ -159,17 +159,30 @@ def mix_music(video: Path, music: Path, out: Path, music_level: float = 0.6) -> 
 
 
 PROXY_W, PROXY_H = 640, 360
+# all proxies in one judge call together; base64 adds a third, so this stays well under the 20 MB body limit
+PROXY_MAX_BYTES = 12_000_000
 
 
 def proxy(video: Path, out: Path) -> Path:
     """A small copy of a video for a video judge: 640x360, about 600 kbps video, mono 64 kbps audio.
     Two full 1080p takes in one judge call can pass the 20 MB request limit of the judge's provider.
-    The film itself is never replaced by a proxy."""
+    Only the first video and audio streams are kept, with no metadata, chapters, subtitles or data,
+    so nothing from the source can grow the file past the bitrate. The film itself is never replaced."""
     vf = f"scale={PROXY_W}:{PROXY_H}:force_original_aspect_ratio=decrease,pad={PROXY_W}:{PROXY_H}:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p"
     _ffmpeg(
         [
             "-i",
             str(video),
+            "-map",
+            "0:v:0",
+            "-map",
+            "0:a:0?",
+            "-map_metadata",
+            "-1",
+            "-map_chapters",
+            "-1",
+            "-sn",
+            "-dn",
             "-vf",
             vf,
             "-c:v",

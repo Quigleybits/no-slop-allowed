@@ -159,8 +159,12 @@ def top_index(ranking, n: int) -> int:
     return 0
 
 
-def side(value) -> str:
-    return "B" if str(value).strip().upper().startswith("B") else "A"
+def side(value) -> str | None:
+    """A judge's ballot: "A" or "B" (a trailing full stop is allowed), else None, which is no vote."""
+    if not isinstance(value, str):
+        return None
+    m = re.fullmatch(r"\s*([AB])\s*\.?\s*", value.upper())
+    return m.group(1) if m else None
 
 
 class Run:
@@ -201,6 +205,7 @@ class Run:
         )  # judge calls only; they never submit work
         self.deadline = None
         self.forced_taste = taste_name
+        self.judge_bytes = {}  # judge proxy URL -> bytes, for the per-call size check
         self.card = ""
 
     # --- model calls -------------------------------------------------------
@@ -302,6 +307,12 @@ class Run:
     def pairwise(self, name, endpoint, system, prompt, champion, challenger, kind):
         """A or B, asked twice with the order swapped. The challenger must win both to replace the champion."""
         key = "image_urls" if kind == "image" else "video_urls"
+        if kind == "video":
+            sizes = [self.judge_bytes.get(u) for u in (champion, challenger)]
+            if None in sizes or sum(sizes) > media.PROXY_MAX_BYTES:
+                raise RuntimeError(
+                    f"{name}: the judge proxies are {sizes} bytes; at most {media.PROXY_MAX_BYTES} together"
+                )
         orders = ((champion, challenger), (challenger, champion))
 
         def vote(order):
@@ -317,7 +328,10 @@ class Run:
                     max_tokens=1200,
                     temperature=0.2,
                 )
-                return r, (order[0] if side(r.get("winner")) == "A" else order[1])
+                ballot = side(r.get("winner")) if isinstance(r, dict) else None
+                if ballot is None:  # a missing or invalid winner is no vote
+                    return r if isinstance(r, dict) else {}, None
+                return r, (order[0] if ballot == "A" else order[1])
             except guard.Refused:
                 raise
             except Exception:
@@ -328,9 +342,12 @@ class Run:
         results = list(self.judges.map(vote, orders))  # both orders at once
         votes = [v for _, v in results]
         winner = challenger if votes == [challenger, challenger] else champion
-        verdict = next(
-            (r for r, _ in results if r), results[0][0]
-        )  # first non-empty verdict
+        verdict = (
+            next(  # the first verdict with a valid vote, else the first non-empty one
+                (r for r, v in results if v is not None),
+                next((r for r, _ in results if r), {}),
+            )
+        )
         return winner, votes, verdict
 
     def judge_copy(self, video: Path) -> str:
@@ -338,8 +355,16 @@ class Run:
         Full 1080p takes can pass the judge provider's 20 MB request limit; the film stays full quality."""
         t0 = time.time()
         small = media.proxy(video, video.with_name(f"{video.stem}_judge.mp4"))
+        size = small.stat().st_size
+        if size > media.PROXY_MAX_BYTES:
+            raise RuntimeError(
+                f"judge proxy of {video.name} is {size} bytes, over {media.PROXY_MAX_BYTES}"
+            )
         url = guard.upload(small)
-        guard.register_video(url, media.duration(video))
+        guard.register_video(
+            url, media.duration(small)
+        )  # the length of the file the judge gets
+        self.judge_bytes[url] = size
         self.trace.step(
             f"judge copy of {video.name} (ffmpeg, local)",
             None,
@@ -353,7 +378,7 @@ class Run:
                         "video_kbps": 600,
                         "audio": "mono 64 kbps",
                     },
-                    "result": {"file": small.name, "bytes": small.stat().st_size},
+                    "result": {"file": small.name, "bytes": size},
                 }
             ],
             {},
@@ -361,16 +386,23 @@ class Run:
         )
         return url
 
+    def note(self, name, inputs, outputs):
+        """Record a skip or an optional failure. Never raises: if the trace cannot be saved now, the
+        step stays in memory and the next successful save writes it, with a warning."""
+        try:
+            self.trace.step(name, None, inputs, None, [], outputs, time.time())
+        except Exception as exc:
+            with self.trace._lock:
+                self.trace.data.setdefault("warnings", []).append(
+                    f"trace save failed after '{name}': {type(exc).__name__}"
+                )
+
     def failed(self, name, exc, outcome):
         """Record an optional step that failed (a judge, the music, the end card). The run goes on."""
-        self.trace.step(
+        self.note(
             f"{name}: failed, {outcome}",
-            None,
             {},
-            None,
-            [],
             {"error": f"{type(exc).__name__}: {str(exc)[:300]}"},
-            time.time(),
         )
 
     def left(self) -> float:
@@ -381,14 +413,14 @@ class Run:
 
     def skip(self, name, reason):
         """Record a step that the time budget skipped, so the trace says what did not run."""
-        self.trace.step(
+        self.note(
             f"skipped: {name}",
-            None,
-            {"seconds_left": round(self.left())},
-            None,
-            [],
+            {
+                "seconds_left": round(left)
+                if math.isfinite(left := self.left())
+                else None
+            },
             {"reason": reason},
-            time.time(),
         )
 
     # --- steps ---------------------------------------------------------------
@@ -534,44 +566,52 @@ class Run:
             raise RuntimeError(f"shot {i + 1}: no key frame")
         brief = f"Shot: {shot['key_frame']}\nStyle: {style}\n\n{self.card}"
         champ = urls[0]
+        verdict = {}
         if len(urls) == 2:
-            champ, _, verdict = self.pairwise(
-                f"shot {i + 1}: key frame A vs B",
-                VISION,
-                FRAME_PAIR,
-                brief,
-                urls[0],
-                urls[1],
-                "image",
-            )
-            if (
-                verdict.get("good_enough") is False
-                and verdict.get("fix")
-                and self.left() < 660
-            ):
-                self.skip(f"shot {i + 1}: key-frame redo", "time budget")
-            elif verdict.get("good_enough") is False and verdict.get("fix"):
-                redo = self.media_call(
-                    f"shot {i + 1}: narrow redo ({verdict.get('weakest_element', '')})",
-                    IMAGE,
-                    {
-                        "prompt": prompt_for(verdict["fix"]),
-                        "num_images": 1,
-                        "aspect_ratio": "16:9",
-                        "resolution": "2K",
-                        "output_format": "png",
-                    },
+            try:  # the judge is optional: a refusal or failure keeps candidate A
+                champ, _, verdict = self.pairwise(
+                    f"shot {i + 1}: key frame A vs B",
+                    VISION,
+                    FRAME_PAIR,
+                    brief,
+                    urls[0],
+                    urls[1],
+                    "image",
                 )
-                new = [im["url"] for im in redo.get("images", [])][:1]
-                if new:
-                    champ, _, _ = self.pairwise(
-                        f"shot {i + 1}: champion vs redo",
-                        VISION,
-                        FRAME_PAIR,
-                        brief,
-                        champ,
-                        new[0],
-                        "image",
+            except Exception as exc:
+                self.failed(f"shot {i + 1}: key frame A vs B", exc, "candidate A stays")
+        if verdict.get("good_enough") is False and verdict.get("fix"):
+            if self.left() < 660:
+                self.skip(f"shot {i + 1}: key-frame redo", "time budget")
+            else:
+                try:  # the redo is optional: a failure keeps the current key frame
+                    redo = self.media_call(
+                        f"shot {i + 1}: narrow redo ({verdict.get('weakest_element', '')})",
+                        IMAGE,
+                        {
+                            "prompt": prompt_for(verdict["fix"]),
+                            "num_images": 1,
+                            "aspect_ratio": "16:9",
+                            "resolution": "2K",
+                            "output_format": "png",
+                        },
+                    )
+                    new = [im["url"] for im in redo.get("images", [])][:1]
+                    if new:
+                        champ, _, _ = self.pairwise(
+                            f"shot {i + 1}: champion vs redo",
+                            VISION,
+                            FRAME_PAIR,
+                            brief,
+                            champ,
+                            new[0],
+                            "image",
+                        )
+                except Exception as exc:
+                    self.failed(
+                        f"shot {i + 1}: key-frame redo",
+                        exc,
+                        "the current key frame stays",
                     )
         media.download(champ, self.dir / f"shot{i + 1}_key.png")
         return champ
