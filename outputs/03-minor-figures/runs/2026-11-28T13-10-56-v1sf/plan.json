@@ -1,0 +1,122 @@
+{
+  "title": "Stubbornly Flat",
+  "format": "honest_ad",
+  "aspect": "9:16",
+  "cast": [
+    {
+      "name": "Maya",
+      "description": "32, London graphic designer and home-espresso obsessive. Shoulder-length dark hair loosely clipped, thin gold hoops, faded charcoal crewneck with sleeves pushed up, no visible makeup. Dry, deadpan energy that is warm rather than smug, like a friend who has tested everything."
+    }
+  ],
+  "narrator_voice": "Lily",
+  "vo_style": "Dry, understated London deadpan. Low and close-mic, no hype, with a slight smile in the voice.",
+  "music": {
+    "prompt": "Minimal lo-fi instrumental at 82 BPM: muted Rhodes chords, soft brushed snare, warm upright bass. Unbothered and cool, with room for the steam-wand hiss.",
+    "volume": 0.2
+  },
+  "captions": "tiktok",
+  "look": "Handheld phone-native realism with a subtle Portra 400 grade, soft morning window light, gentle grain, 26mm-equivalent phone lens and slightly lifted blacks.",
+  "type_style": {
+    "bg": "#efecf0",
+    "fg": "#20124d",
+    "accent": "#2932fc",
+    "font": "mono"
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "type": "talking",
+      "duration_s": 6,
+      "keyframe_prompt": "Phone selfie framing, chest-up, of Maya at a cluttered small London kitchen counter at 8am. A chrome Lelit-style espresso machine sits beside her with a knock box, a scattered tamper and used cups. She reads off her phone with a deadpan look in soft side window light. No text or logos in frame.",
+      "motion_prompt": "She reads from her phone, pauses, then looks up into the lens with a dry half-smile. There is slight handheld sway.",
+      "dialogue": "'The oat milk remained stubbornly flat.' Yeah. In a handheld frother, it will.",
+      "speaker": "Maya",
+      "vo": "",
+      "on_screen_text": "",
+      "uses_product_photo": false,
+      "product_image_index": 0
+    },
+    {
+      "id": "s2",
+      "type": "talking",
+      "duration_s": 4,
+      "keyframe_prompt": "Same kitchen in a tighter selfie framing on Maya, phone in one hand, nodding thoughtfully. The espresso machine is soft-focus behind her and morning light rakes across the counter. No text or logos.",
+      "motion_prompt": "She scrolls her phone, reads, then gives a small, sincere shrug and nod to camera.",
+      "dialogue": "Others said 'like water.' Honestly? Fair.",
+      "speaker": "Maya",
+      "vo": "",
+      "on_screen_text": "",
+      "uses_product_photo": false,
+      "product_image_index": 0
+    },
+    {
+      "id": "s3",
+      "type": "type",
+      "duration_s": 2,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "speaker": "",
+      "vo": "",
+      "on_screen_text": "HANDHELD FROTHER: NO. NESPRESSO: ALSO NO.",
+      "uses_product_photo": false,
+      "product_image_index": 0
+    },
+    {
+      "id": "s4",
+      "type": "broll",
+      "duration_s": 5,
+      "keyframe_prompt": "Close handheld phone shot of a stainless steel milk jug under a home espresso machine's steam wand. A vortex of oat milk spins inside and fine vapour rises. Hard morning window light glints on the steel and a damp cloth sits on the drip tray. No text or logos.",
+      "motion_prompt": "The steam wand roars and the milk swirls. The jug lowers away and settles on the counter, revealing thick, glossy microfoam with a gentle tap and swirl.",
+      "dialogue": "",
+      "speaker": "",
+      "vo": "",
+      "on_screen_text": "",
+      "uses_product_photo": false,
+      "product_image_index": 0
+    },
+    {
+      "id": "s5",
+      "type": "talking",
+      "duration_s": 6,
+      "keyframe_prompt": "Selfie framing of Maya holding a small ceramic cup of flat white near her chin, the steamed jug blurred behind her. She has a calm, satisfied, deadpan expression in warm window light. No text or logos.",
+      "motion_prompt": "She takes a small sip, lowers the cup and speaks plainly to camera with a slight eyebrow raise.",
+      "dialogue": "It's built for this. Thin is the point. No cereal aftertaste.",
+      "speaker": "Maya",
+      "vo": "",
+      "on_screen_text": "",
+      "uses_product_photo": false,
+      "product_image_index": 0
+    },
+    {
+      "id": "s6",
+      "type": "product",
+      "duration_s": 4,
+      "keyframe_prompt": "The Original Barista Oat 1L carton centred on a flat off-white field with a soft contact shadow and clean studio light.",
+      "motion_prompt": "The carton rotates slowly by a few degrees with a gentle push-in.",
+      "dialogue": "",
+      "speaker": "",
+      "vo": "Minor Figures Barista Oat.",
+      "on_screen_text": "",
+      "uses_product_photo": true,
+      "product_image_index": 2
+    },
+    {
+      "id": "s7",
+      "type": "type",
+      "duration_s": 3,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "speaker": "",
+      "vo": "",
+      "on_screen_text": "BUILT FOR STEAM WANDS. NOT FOR EVERYONE.",
+      "uses_product_photo": false,
+      "product_image_index": 0
+    }
+  ],
+  "end_card": {
+    "line": "Minor Figures Barista Oat. Made for coffee.",
+    "cta": "Steam it properly. minorfigures.com"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "title": "Replying to @dead_battery_dan: \"No rechargeable battery?\"",
+  "format": "reply_to_comment",
+  "aspect": "9:16",
+  "cast": [
+    {
+      "name": "Theo",
+      "description": "29, travelling beatmaker. Lean build, short dark curly hair, two-day stubble, thin silver hoop in one ear. Wears an olive canvas chore jacket over a washed-out grey crewneck, black relaxed trousers and beat-up white low-top sneakers. A matte black carry-on backpack is slung on one shoulder, with over-ear headphones resting around his neck. Completely deadpan delivery and dry eye contact. He never smiles at his own jokes and is mildly unbothered by everything."
+    }
+  ],
+  "narrator_voice": "Liam",
+  "vo_style": "Theo's own voice, close-mic'd and flat, the same deadpan as on camera. Unhurried, slightly bored, matter-of-fact, never salesy. Small dry pauses after each short sentence. [sighs] lightly before 'without battery anxiety'.",
+  "music": {
+    "prompt": "Minimal lo-fi boom-bap instrumental at 88 BPM. Dusty crunchy sampled kick, clicky rimshot snare, short chopped vocal-ish stab and a muted sub bass. Feels like a raw sketch made on a pocket sampler. Dry, playful and understated, with no build and no drops. Instrumental.",
+    "volume": 0.2
+  },
+  "captions": "tiktok",
+  "look": "Handheld smartphone realism in a cool neutral grade that leans toward light grey and charcoal. Natural available light, 26mm-equivalent phone lens, faint digital grain, slightly crushed but neutral blacks, no purple/blue LED glow, no cinematic polish.",
+  "type_style": {
+    "bg": "#121114",
+    "fg": "#c5c6cd",
+    "accent": "#ed2024",
+    "font": "mono"
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "type": "talking",
+      "duration_s": 4,
+      "keyframe_prompt": "Vertical phone-selfie framing, chest-up, of a 29-year-old man with short dark curly hair and stubble. He wears an olive canvas chore jacket over a grey crewneck, with headphones around his neck and a black backpack strap on his shoulder. He stands on an overcast suburban train platform and looks straight into the lens with a flat, unimpressed expression. The background is a soft out-of-focus concrete platform edge and a plain grey tiled wall with no signage. Diffuse daylight, 26mm phone lens, slight handheld tilt. The upper third of the frame is left as clean overcast sky and wall for an overlay. No text, signs or logos anywhere.",
+      "motion_prompt": "Subtle handheld selfie sway. He delivers the line dead still, with one slow blink. Late in the shot a commuter train slides into the background, out of focus, and its motion blur passes behind his head.",
+      "dialogue": "Correct. That's the feature.",
+      "speaker": "Theo",
+      "vo": "",
+      "on_screen_text": "$329 and NO rechargeable battery?? in 2026??",
+      "uses_product_photo": false,
+      "product_image_index": 0
+    },
+    {
+      "id": "s2",
+      "type": "broll",
+      "duration_s": 5,
+      "keyframe_prompt": "Handheld phone photo, wide shot, of a small airport convenience kiosk at night. Bright fluorescent overhead light falls on a wall rack of battery blister packs alongside gum, chargers and travel pillows, with the packaging soft and out of focus so nothing is legible. Glossy floor reflections and an empty terminal concourse behind. Slight green-cyan fluorescent cast pulled toward neutral grey. No people's hands in frame, no readable text, signage or logos.",
+      "motion_prompt": "Slow lateral handheld drift left to right past the battery rack, as if someone is walking by filming casually. Gentle bob, no zoom.",
+      "dialogue": "",
+      "speaker": "",
+      "vo": "Four AAAs. Every airport, every corner shop sells them.",
+      "on_screen_text": "",
+      "uses_product_photo": false,
+      "product_image_index": 0
+    },
+    {
+      "id": "s3",
+      "type": "product",
+      "duration_s": 5,
+      "keyframe_prompt": "The real studio photo of the EP–133 K.O. II underside lying flat on a dark charcoal-to-grey gradient sweep, low angle and soft top light, with the battery hatch cutout, outlined K.O.II lettering and orange katakana visible exactly as photographed. Nothing added or altered.",
+      "motion_prompt": "Slow push-in with a gentle low-angle drift. The outlined 'K.O.II' lettering and orange katakana glide through frame, and the move settles on the battery hatch cutout. All printed text stays exactly as in the photo and none is generated or changed. Lighting stays fixed.",
+      "dialogue": "",
+      "speaker": "",
+      "vo": "No charging brick. No cable to forget. Or just USB-C.",
+      "on_screen_text": "",
+      "uses_product_photo": true,
+      "product_image_index": 0
+    },
+    {
+      "id": "s4",
+      "type": "broll",
+      "duration_s": 3,
+      "keyframe_prompt": "Phone photo, wide shot, in a plain lived-in apartment living room. The same 29-year-old man in the olive chore jacket and grey crewneck sits awkwardly cross-legged on the bare wooden floor, hunched right up against a white wall outlet, a short white charging cable stretched taut from the outlet to something just out of frame on his lap. He has a mildly miserable expression. A comfortable grey couch sits empty across the room in the background. Flat overcast window light, slightly messy floor with a mug and a tote bag. No text or logos.",
+      "motion_prompt": "Static handheld with a tiny wobble. He shifts uncomfortably and the cable stays taut, then he exhales.",
+      "dialogue": "",
+      "speaker": "",
+      "vo": "Owners call it noodling on the couch",
+      "on_screen_text": "",
+      "uses_product_photo": false,
+      "product_image_index": 0
+    },
+    {
+      "id": "s5",
+      "type": "broll",
+      "duration_s": 3,
+      "keyframe_prompt": "Same apartment and the same window light, matching the previous frame. Hard contrast: the same man is now sprawled sideways across the grey couch, feet up, headphones on, head tilted back, totally relaxed. No cables anywhere and the wall outlet across the room is empty. Wide phone shot showing his whole body, with a throw blanket half off the couch and a mug on the side table. No text or logos.",
+      "motion_prompt": "Locked-off handheld. He nods his head slightly to an unheard beat and taps one foot in the air.",
+      "dialogue": "",
+      "speaker": "",
+      "vo": "[sighs] without battery anxiety.",
+      "on_screen_text": "",
+      "uses_product_photo": false,
+      "product_image_index": 0
+    },
+    {
+      "id": "s6",
+      "type": "type",
+      "duration_s": 3,
+      "keyframe_prompt": "",
+      "motion_prompt": "Text types on in thin mono characters. The second line appears with 'anxiety' in red-orange, and a small segment-display-style counter beside it ticks down from 9 to 0.",
+      "dialogue": "",
+      "speaker": "",
+      "vo": "",
+      "on_screen_text": "4× AAA or USB-C. battery anxiety: 0",
+      "uses_product_photo": false,
+      "product_image_index": 0
+    },
+    {
+      "id": "s7",
+      "type": "talking",
+      "duration_s": 4,
+      "keyframe_prompt": "Vertical handheld phone framing, waist-up, of the same 29-year-old man in the olive chore jacket with backpack and headphones around his neck. He stands just inside an open commuter train doorway and has turned back to face the lens on the platform. Train interior behind him is softly lit, with grey seats and grab poles, out of focus. Overcast daylight on his face, door edges framing him. Flat deadpan expression. No text, signage, route maps or logos visible.",
+      "motion_prompt": "He delivers the line flatly with a ti"
+    }
+  ]
+}

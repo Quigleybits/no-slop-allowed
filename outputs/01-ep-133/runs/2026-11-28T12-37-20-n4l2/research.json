@@ -1,0 +1,115 @@
+{
+  "brand": "Teenage Engineering",
+  "product": "EP–133 K.O. II, the 128 MB sampler composer (current $329 hardware revision running OS 2.5)",
+  "one_liner": "A calculator-sized sampler, sequencer and composer for $329. It runs on four AAA batteries, has a mic and speaker built in, and is meant to take you from idea to track before the train reaches your stop.",
+  "category": "Portable hardware sampler / groovebox",
+  "truths": [
+    "$329 for the 128 MB model, launched January 2026. That doubles the original 64 MB, which forum users called 'really a joke in 2023'. The original sold at $299.",
+    "Runs on 4x AAA batteries or USB-C. It has no rechargeable battery, which is why owners say they can noodle on the couch 'without battery anxiety'.",
+    "Built-in microphone and speaker, with a hands-free sampling key combination. You can sample a kettle, a guitar or your own voice without plugging anything in.",
+    "12 pressure-sensitive pads (TE says pressure and velocity). They are vintage calculator-style keys, laser engraved, with 50 gf operating force, 3.20 mm total travel, PA66 polyamide housing and a 4-layer immersion-gold PCB.",
+    "Sequencer: 9 projects with 80,000 notes each. Each project has 4 groups of 99 patterns, 12 tracks per pattern, and patterns of 1–99 bars.",
+    "Song mode chains scenes into 99 positions. Because each position can last up to 99 bars, a song can run to 9,801 bars.",
+    "COMMIT button: 'freeze a point in time and move on.' Instant commit lets you build verses and breaks in real time while the beat keeps playing.",
+    "Punch-in FX 2.0 respond to pressure. There are also 6 built-in send FX, a master compressor and a note-triggered sidechain.",
+    "Audio: 46.875 kHz / 16-bit sampling, which users mock as a 'daft number'. Internal signal chain is 32-bit float with 24-bit ADC/DAC. 16 mono / 12 stereo voices.",
+    "Connections: 3.5 mm audio in/out, MIDI in/out, sync in/out (8th, 16th or SYNC24) and USB-C. Since OS 2.5 (June 2026) it also does USB audio in/out, adding reverse, an arpeggiator and a new auto-chop.",
+    "Lineage: it grew out of the PO-33 K.O! and borrows its loop mode from the OB-4. TE markets it as a boxing champion, with Muhammad Ali quotes and Neil Leifer fight photography.",
+    "Called the 'world's first super segment hybrid display'. That same screen gets described by users as 'brutal to look at' and 'somewhat cryptic'."
+  ],
+  "audience_segments": [
+    {
+      "name": "The PO-33 graduate",
+      "who": "A 22–30 year old who has worn out a Pocket Operator K.O!. They make beats on the bus and have hit the ceiling of 16 slots and one tiny speaker.",
+      "desire": "More sampling time, real song structure and MIDI, while keeping the toy-like immediacy that hooked them in the first place.",
+      "setting": "Commute, bedroom, and scrolling TikTok/YouTube gear content late at night"
+    },
+    {
+      "name": "The MPC veteran's sketchpad",
+      "who": "A 35–50 year old producer who owns an MPC (sold the Live 2, kept the XSE) and calls this 'a mini MPC2000XL'. Has been making beats since the '90s.",
+      "desire": "Catch an idea without powering on the studio. They want a 'ruff and ready little dirty sampler' that is 'really fun and raw'.",
+      "setting": "Sofa with the built-in speaker, hotel room, then dumping the idea to the main rig via EP-sample-tool"
+    },
+    {
+      "name": "The travelling beatmaker",
+      "who": "Someone who wants 'beats on the plane, airport and hotel' and will 'chuck it in a bag' for a long train ride.",
+      "desire": "A whole studio that fits in a tray-table footprint and runs on AAAs they can buy at any kiosk.",
+      "setting": "Seat-back tray, airport gate, subway sketches, park sampling in summer"
+    },
+    {
+      "name": "The design-led collector",
+      "who": "Already owns 'five samplers' and admits 'if it's only about features I have other better equipment'. Some bought the $398 Supreme white edition.",
+      "desire": "An object worth leaving on the desk. Industrial design as identity.",
+      "setting": "Desk shelf, Instagram flat-lays, StockX/Grailed watchlists"
+    },
+    {
+      "name": "The SP-404 cross-shopper",
+      "who": "A lo-fi / boom-bap producer weighing it against the Roland SP-404MKII (on Thomann, 10% of K.O. II viewers buy the 404 instead).",
+      "desire": "'Kinda what I wanted the 404mk2 to be': faster workflow and a cheaper ticket.",
+      "setting": "Comparison videos, Gearspace threads, store demo tables"
+    }
+  ],
+  "customer_voice": [
+    "has virtually no latency, so everything feels incredibly immediate",
+    "love just sitting on the couch and noodling without battery anxiety",
+    "a little ruff and ready little dirty sampler.. really fun and raw",
+    "Kinda what I wanted the 404mk2 to be",
+    "My fader was dead right out the box... But damn is this thing fun",
+    "When one gets into it deeper, it is easy to fall in love with it",
+    "its clicky buttons are too satisfying to play with",
+    "beats on the plane, airport and hotel",
+    "quick stupid sketches",
+    "chuck in a bag with me on a flight or long train ride",
+    "80s tax consultant's best friend lookalike",
+    "It is an amazing musical … toy"
+  ],
+  "objections": [
+    "'Fader-gate'. Launch units arrived with dead faders or snapped them when the cap was pushed on, and some faders drift over time ('numbers would jump or never get to zero'). Owners fix it themselves with silicone grease.",
+    "Build feels cheap: 'every bit of its price', 'a not-so-accurate 3D print'.",
+    "Only one punch-in effect works at a time across the whole machine, so you can't distort drums while putting reverb on keys. Some call the punch-in FX 'gimmicky'.",
+    "The segment screen is 'brutal to look at' and 'cryptic', so there's a learning curve.",
+    "Memory was 64 MB until 2026. The 128 MB model fixes this, but people still compare it with SD-card samplers.",
+    "Step entry takes more presses than an MPC (roughly 3x for a 16-step break).",
+    "Holding FX while playing pads is awkward for live performance.",
+    "Voice stealing with long stereo samples or chords.",
+    "'Toy' perception, plus the feeling that 'repair videos appeared days after release'.",
+    "Buyers distrust feature-by-firmware-update after the launch period's 'horror show'.",
+    "$329 is 'still 300 bucks', and there's no rechargeable battery."
+  ],
+  "category_cliches": [
+    "A producer in headphones bobbing their head in a dim studio lit with purple/blue LEDs",
+    "Slow-motion macro of fingers tapping glowing rubber pads",
+    "'Unleash your creativity' / 'Make music anywhere' taglines",
+    "Spec-sheet montages with sweeping 3D product spins and bass-drop transitions",
+    "A famous producer cameo saying it's 'in my workflow now'",
+    "Rooftop or neon-city-at-night beatmaking b-roll",
+    "Waveform graphics and spectrum-analyzer overlays",
+    "A 'from bedroom to stage' hero story arc",
+    "A dark studio desk with monitors, a plant and an Akai/Roland look-alike vibe"
+  ],
+  "tone_words": [
+    "punchy",
+    "deadpan",
+    "retro-athletic",
+    "precise",
+    "irreverent"
+  ],
+  "palette": [
+    "#c5c6cd",
+    "#ed2024",
+    "#121114",
+    "#231f20"
+  ],
+  "visual_identity": "Swiss/Japanese engineering-manual graphics crossed with 1970s boxing fight-poster bombast. Type is lowercase or all-caps geometric sans in thin outline strokes (the hollow 'K.O.II' letterforms). Hardware gets segment-display numerals, katakana subtitles ('サンプラー'), barcodes, hatched diagonal stripes, dot-matrix grids and technical callouts numbered ((1)) ((2)). Colour is near-black and cool light grey with one hot signal red-orange (#ed2024) used sparingly for a single label or LED. Product photography is a lone object on a dark charcoal-to-grey gradient sweep with soft top light, low angle and lots of negative space. The campaign layer adds archival Neil Leifer boxing photography, a scrolling 'ONLY $329 BUY NOW!' marquee like a cheap fight-night ad, and Muhammad Ali quotes. The joke is the 'no. 1 champion' framing set against the clinical industrial design.",
+  "product_appearance": "A flat, rectangular, calculator-like slab, roughly the footprint of a hardcover notebook (about 26 cm wide) and only about 2 cm thick. It has a light cool-grey (#c5c6cd) matte plastic body with a slightly raised tray edge. Top face: a long horizontal segment display in the upper area with segmented numerals and icons; a single short vertical/horizontal fader with a small cap; two small knobs; and a row of small function keys. The lower two thirds is a 3x4 grid of 12 large square calculator-style keys in dark grey with laser-engraved white numerals (7 8 9 / 4 5 6 / 1 2 3 / . 0 ENTER style), with chunky vintage mechanical-key profiles. Further function keys sit around the grid, and a few keys carry red-orange (#ed2024) accents, including the record key. A small dot-matrix speaker grille and pinhole mic. Thin black sans-serif labels throughout, 'EP–133' wordmark with orange 'EP'. Underside: off-white plate printed with huge outlined 'K.O.II', orange katakana 'サンプラー', '128 MB SAMPLER COMPOSER', 'NEW UPDATE 2.0 FULFILLING THE PROMISE', I/O legend bar (OUTPUT, orange INPUT, MIDI, SYNC, USB) with hatched stripes, a dot-grid speaker pattern, a barcode, round recessed rubber-foot wells, and a hatch for the 4 AAA battery bay. Ports along the top edge: 3.5 mm jacks and USB-C.",
+  "images": [
+    {
+      "url": "https://v3b.fal.media/files/b/0ab44780/IOsQdVlWebEae0qxRfxI1_1795869441341.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T12-37-20-n4l2/research/img-0.jpg",
+      "kind": "product",
+      "description": "Low-angle studio shot of the EP–133 K.O. II's printed white underside, lying flat on a dark charcoal-to-grey gradient. Visible: outlined 'K.O.II' lettering, orange 'サンプラー' katakana, '128 MB SAMPLER COMPOSER', 'NEW UPDATE 2.0 FULFILLING THE PROMISE', orange 'EP' in the EP–133 logo, TE logo top right, I/O legend bar (OUTPUT / INPUT in orange / MIDI / SYNC / USB) with hatched stripes, a dot-matrix speaker grid, a barcode, round foot recesses, a battery hatch cutout and a small red-orange dot. Minimal, clinical hero lighting."
+    }
+  ],
+  "logo": null,
+  "customer_voice_raw": "# Teenage Engineering EP-133 K.O. II: what buyers and critics actually say\n\n**Where this comes from:** Most of the buyer quotes below are from Gearspace, Elektronauts, MPC-Forums and Thomann reviews. My searches didn't pull up any Reddit, YouTube or TikTok comment threads. The Reddit point of view only shows up second-hand, through forum posters describing what they'd seen there.\n\n## 1. What people say, in their own words\n\n**Positive**\n- Battery and speed: it \"has virtually no latency, so everything feels incredibly immediate.\" Another user said they \"love just sitting on the couch and noodling without battery anxiety.\" (Gearspace) \n- \"It is more of a little ruff and ready little dirty sampler.. really fun and raw.\" (Gearspace, from a user who sold an MPC Live 2 for it) \n- \"Kinda what I wanted the 404mk2 to be.\" (Gearspace) \n- \"My fader was dead right out the box... But damn is this thing fun. And the workflow is super smooth.\" (Elektronauts) \n- \"When one gets into it deeper, it is easy to fall in love with it.\" (Thomann buyer who has made music since 1992) \n- \"its clicky buttons are too satisfying to play with\" (Sinesquares review) \n\n**Negative**\n- \"Build quality is....cheap, it's every bit of it's price.\" The same post also called the punch-in FX \"gimmicky\" and the screen \"somewhat cryptic.\" (Gearspace) \n- \"Memory: 64Mb of storage memory in 2023 is really a joke.\" (MPC-Forums) \n- \"damn the screen on this thing is brutal to look at.\" (Gearspace) \n- \"Right now this thing is a horror show\" (Gearspace, launch period) \n- \"300 bucks is still 300 bucks.\" (Elektronauts, telling people not to keep broken units) \n- \"The whole enclosure made the impression of a not-so-accurate 3D print somehow.\" (Elektronauts) \n- \"It is an amazing musical … toy.\" (Gearspace) \n\n## 2. Where and when people use it\n- **On the couch**, with the built-in speaker and batteries. \"Couch jams\" is a stock phrase in buyer checklists. \n- **Flights, trains and holidays**: \"beats on the plane, airport and hotel.\"  Another user wanted to \"chuck in a bag with me on a flight or long train ride.\" \n- **The subway**, for \"quick stupid sketches.\" \n- **Outdoors**: one would-be buyer planned to sample in a park all summer. He held off because of the quality reports. \n- **Sampling around the house** through the built-in mic: \"sampling my guitar through the mic\"  or \"(kitchen?) stuff.\" \n- **As an effects box (newer use)**: since OS 2.5, users set USB to monitor mode and run outside audio through it, \"using the EP-133 like a send effect.\" The official guide doesn't mention this. \n\n## 3. Objections, doubts and running jokes\n- **\"Fader-gate.\"** At launch, faders arrived dead or broke when owners pushed the cap on.  One Swiss shop told a buyer he was the third of 10 buyers to return a faulty unit. That's one shop's anecdote, not real data.  A home fix spread: a dab of silicone grease so the knob slides on.  Sound On Sound noted the fader reports, but its review unit was fine. \n- **Faders drifting over time**: \"a slider bad-hair-day where the numbers would jump or never get to zero.\" \n- **One effect for the whole machine**: \"not being able to use distortion to crunch up drums while using reverb on melodies is holding me back.\" \n- **Step entry is slow**: one MPC user says programming a 16-step break takes three times the presses. \n- **Hard to play live**: holding FX while pressing pads is awkward. \n- **Voice stealing** with long stereo samples or chords. \n- **Odd sample rate**: users mock the \"daft number\" 46.89… kHz. \n- **Jokes**: Bad Gear called it an \"80s tax consultant's best friend lookalike,\" and complained that \"how to repair it\" videos appeared days after release.  Gearspace said it has \"the star bucks beat maker in mind.\"  A Thomann buyer compared it to the desk calculator his father had in the eighties. \n- **Disputed fact: are the pads velocity-sensitive?** Reviewers disagree. Internet Tattoo says they aren't , while Sound On Sound lists \"velocity‑sensitive keys.\"  Check this yourself before using it in any copy.\n\n## 4. Who buys it\n- **People upgrading from the PO-33 K.O.** \n- **Experienced MPC users** who want a portable sketchpad and keep their main rig. One \"sold my mpc live 2\" but \"still have my xse.\"  Another calls it a mini MPC2000XL clone. \n- **Gear collectors with lots of samplers already**: \"I already have five samplers.\" \n- **People who buy it for the design** rather than the features: \"If it's only about features i have a lot of other 'better' equipment.\" \n- **Shoppers comparing it to the SP-404MKII**: on Thomann, 52% of people who viewed it bought it, 10% bought the SP-404MKII, and 7% bought the PO-33. \n- **Streetwear and hype buyers**: since the Supreme collaboration, units resell on StockX and Grailed. \n- **Mechanical-keyboard fans**: Sound On Sound joked that the keys are \"a favourite among gamers and hipster typists.\" \n\n## 5. Product facts\n- **Original model**: $299; 6 stereo / 12 mono voices; 64MB; 46 kHz/16-bit; 3.5mm stereo in/out, sync and MIDI; USB-C; runs on 4 AAA batteries or USB.  It has 999 sample slots and a sequencer with 4 groups × 12 patterns.  No rechargeable battery. \n- **Projects**: nine, with up to 80,000 notes each. \n- **128MB model (January 2026)**: double the memory , $329/€329 at launch.  Thomann lists it at $319 / £289 / €333. \n- **Price in Japan**: mid-50,000 yen range as of July 2026. \n- **Size and weight**: 10.24 × 10.24 × 1.18 inches packaged, 0.73 kg (Amazon). \n- **Ratings**: Thomann gives it 4.3/5 from 63 ratings (33 five-star, 2 one-star). \n- **Sample rates (OS 2.5)**: 46.875 kHz plus new 26.25 and 32 kHz options; mono samples up to 40 seconds. \n\n## 6. News in 2025–2026\n- **January 27, 2026**: the 128MB hardware version goes on pre-order. \n- **March 12, 2026**: Supreme × Teenage Engineering EP-133 in white, $398 / £358 / €418. \n- **June 24, 2026**: free OS 2.5 update, with a 2.5.1 fix on July 3.  It adds USB audio in/out, reverse, an arpeggiator and a new auto-chop.  One outlet said this lets it \"finally leave the drawer.\"  The 2.5.1 fix included choppy USB audio on Android phones such as the Pixel 9. \n- **EP-35 K.O. AMP**: Dubspot mentions a new 35-watt battery amp and USB interface made for the K.O. II.  I only saw this in passing and couldn't confirm details.\n- **Earlier firmware**: 2.0 \"Champions\" added song mode , and resampling was added later as well.  At launch, users had complained about depending on future updates for missing features. \n\n**Overall:** Buyers love how fast it is, the battery life, the couch-and-train portability and how it looks. They complain about the faders, the cheap-feeling plastic, the single global effect and the small memory. The 2026 updates (128MB, USB audio) fix the most common feature complaints, but not the build-quality ones."
+}

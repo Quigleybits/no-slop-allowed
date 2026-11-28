@@ -1,0 +1,33 @@
+{
+  "name": "no-slop-allowed",
+  "version": "1.0.0",
+  "description": "**36 Labs \u00d7 fal** Ramen Space, Saturday 28 November 2026",
+  "scripts": {
+    "make": "node src/run.ts",
+    "batch": "node src/batch.ts",
+    "hidden": "node src/batch.ts briefs/hidden-*.md",
+    "viewer": "python3 -m http.server 8765 --bind 127.0.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Quigleybits/no-slop-allowed.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Quigleybits/no-slop-allowed/issues"
+  },
+  "homepage": "https://github.com/Quigleybits/no-slop-allowed#readme",
+  "dependencies": {
+    "@fal-ai/client": "^1.11.0",
+    "@remotion/bundler": "^4.0.547",
+    "@remotion/renderer": "^4.0.547",
+    "playwright-core": "^1.65.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.547",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "private": true
+}

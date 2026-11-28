@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>No Slop run viewer</title>
+<style>
+  :root { --bg:#0e0e10; --panel:#17171a; --line:#2a2a2f; --fg:#ececf1; --mute:#9a9aa6; --acc:#ff5a36; --ok:#3ccf7a; --bad:#ff4d4d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:rgba(14,14,16,.92); backdrop-filter: blur(8px); border-bottom:1px solid var(--line); padding:12px 20px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; letter-spacing:.02em; }
+  header select { background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  .pill { font-size:12px; padding:3px 8px; border-radius:99px; border:1px solid var(--line); color:var(--mute); }
+  .pill.live { color:var(--acc); border-color:var(--acc); }
+  .pill.done { color:var(--ok); border-color:var(--ok); }
+  main { padding:20px; display:grid; gap:18px; max-width:1500px; margin:0 auto; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  section h2 { margin:0 0 12px; font-size:13px; text-transform:uppercase; letter-spacing:.12em; color:var(--mute); font-weight:600; }
+  .steps { display:flex; flex-wrap:wrap; gap:6px; }
+  .step { font-size:12px; padding:4px 8px; border-radius:6px; background:#202025; border:1px solid var(--line); }
+  .step.run { border-color:var(--acc); color:var(--acc); }
+  .step.err { border-color:var(--bad); color:var(--bad); }
+  .grid { display:grid; gap:12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .card { background:#1d1d21; border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .card.win { border-color:var(--acc); box-shadow:0 0 0 1px var(--acc) inset; }
+  .card h3 { margin:0 0 6px; font-size:14px; }
+  .fmt { font-size:11px; color:var(--acc); text-transform:uppercase; letter-spacing:.08em; }
+  .mute { color:var(--mute); font-size:12.5px; }
+  .score { font-variant-numeric: tabular-nums; font-weight:700; font-size:18px; }
+  .bars { display:grid; grid-template-columns: 80px 1fr 28px; gap:3px 8px; font-size:11.5px; color:var(--mute); margin-top:8px; align-items:center; }
+  .bar { height:5px; background:#2a2a2f; border-radius:3px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--acc); }
+  .media { display:grid; gap:10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .media figure { margin:0; } .media img, .media video { width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:8px; background:#000; border:1px solid var(--line); }
+  .media figure.chosen img { outline:2px solid var(--acc); }
+  figcaption { font-size:11.5px; color:var(--mute); margin-top:4px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; } td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--mute); font-weight:500; }
+  .final { display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start; } .final video { width:340px; max-width:100%; aspect-ratio:9/16; border-radius:12px; background:#000; }
+  .notes { font-size:12px; color:var(--mute); max-height:260px; overflow:auto; white-space:pre-wrap; font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>NO SLOP · run viewer</h1>
+  <select id="pick"></select>
+  <span id="status" class="pill">loading</span>
+  <span id="elapsed" class="pill"></span>
+  <span id="concept" class="mute"></span>
+</header>
+<main id="app"></main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const rel = (p) => (p ? (p.includes("/outputs/") ? "/outputs/" + p.split("/outputs/").pop() : "/" + p.replace(/^\/+/, "")) : "");
+let current = new URLSearchParams(location.search).get("trace");
+
+async function loadIndex() {
+  try {
+    const idx = await (await fetch("/outputs/runs-index.json?ts=" + Date.now())).json();
+    const sel = $("#pick");
+    const val = current || idx[0]?.trace;
+    sel.innerHTML = idx.map((r) => `<option value="${esc(r.trace)}" ${r.trace === val ? "selected" : ""}>${esc(r.slug)} · ${esc(r.run_id)}</option>`).join("");
+    sel.onchange = () => { current = sel.value; history.replaceState(null, "", "?trace=" + encodeURIComponent(current)); render(); };
+    if (!current) current = val;
+  } catch { /* no index yet */ }
+}
+
+function falImages(step) {
+  const out = [];
+  for (const c of step.tool_calls || []) {
+    const r = c.result || {};
+    for (const im of r.images || []) if (im?.url) out.push(im.url);
+    if (r.image?.url) out.push(r.image.url);
+  }
+  return out;
+}
+
+function scoreBars(s) {
+  const keys = ["attention", "insight", "originality", "feasibility", "brand_fit"];
+  return `<div class="bars">${keys.map((k) => `<span>${k.replace("_", " ")}</span><span class="bar"><i style="width:${(s[k] || 0) * 10}%"></i></span><span>${s[k] ?? ""}</span>`).join("")}</div>`;
+}
+
+async function render() {
+  if (!current) return;
+  let t;
+  try { t = await (await fetch("/" + current.replace(/^\/+/, "") + "?ts=" + Date.now())).json(); } catch { return; }
+  const steps = t.steps || [];
+  const done = !!t.finished_at;
+  $("#status").textContent = t.error ? "failed" : done ? "done" : "running";
+  $("#status").className = "pill " + (t.error ? "" : done ? "done" : "live");
+  const end = done ? new Date(t.finished_at) : new Date();
+  $("#elapsed").textContent = Math.round((end - new Date(t.started_at)) / 1000) + "s";
+  $("#concept").textContent = t.concepts?.chosen ? "▶ " + t.concepts.chosen : "";
+
+  const html = [];
+  html.push(`<section><h2>Pipeline</h2><div class="steps">${steps.map((s) => `<span class="step ${s.error ? "err" : s.duration_ms == null ? "run" : ""}">${esc(s.name)}${s.duration_ms != null ? " · " + Math.round(s.duration_ms / 1000) + "s" : " …"}</span>`).join("")}</div></section>`);
+
+  const sheet = steps.find((s) => s.name === "synthesise-brand-sheet")?.outputs;
+  if (sheet?.one_liner) {
+    html.push(`<section><h2>Research</h2><p><b>${esc(sheet.brand)}</b> · ${esc(sheet.one_liner)}</p>
+      <div class="grid">
+        <div class="card"><h3>Truths</h3><div class="mute">${(sheet.truths || []).slice(0, 6).map(esc).join("<br>")}</div></div>
+        <div class="card"><h3>Customer voice</h3><div class="mute">${(sheet.customer_voice || []).slice(0, 6).map((x) => "“" + esc(x) + "”").join("<br>")}</div></div>
+        <div class="card"><h3>Clichés to avoid</h3><div class="mute">${(sheet.category_cliches || []).slice(0, 6).map(esc).join("<br>")}</div></div>
+      </div>
+      <div class="media" style="margin-top:12px">${(sheet.images || []).slice(0, 8).map((im) => `<figure><img src="${esc(im.url)}"><figcaption>${esc(im.kind)}</figcaption></figure>`).join("")}</div></section>`);
+  }
+
+  const verdicts = t.concepts?.verdicts || steps.filter((s) => s.name.startsWith("judge-concepts")).map((s) => s.outputs).filter((v) => v?.scores);
+  const candidates = t.concepts?.candidates || steps.filter((s) => s.name.startsWith("write-concepts")).flatMap((s) => (Array.isArray(s.outputs) ? s.outputs : []));
+  if (candidates.length) {
+    const last = verdicts[verdicts.length - 1];
+    html.push(`<section><h2>Concepts → judge ${verdicts.length ? `(${verdicts.length} round${verdicts.length > 1 ? "s" : ""})` : ""}</h2><div class="grid">${candidates.map((c) => {
+      const sc = last?.scores?.find((s) => s.title === c.title);
+      return `<div class="card ${last?.winner === c.title ? "win" : ""}"><div class="fmt">${esc(c.format)} · round ${c.round ?? 1}</div><h3>${esc(c.title)}</h3><div class="mute"><b>Hook:</b> ${esc(c.hook)}</div>
+        ${sc ? `<div style="margin-top:8px"><span class="score">${sc.overall}</span> <span class="mute">${esc(sc.critique)}</span></div>${scoreBars(sc)}` : ""}</div>`;
+    }).join("")}</div>${last?.notes_for_writers ? `<p class="mute"><b>Judge notes:</b> ${esc(last.notes_for_writers)}</p>` : ""}</section>`);
+  }
+
+  const plan = t.plan?.final;
+  if (plan) {
+    const pv = t.plan.verdicts || [];
+    html.push(`<section><h2>Shot plan · ${esc(plan.look_id || "")} · judge ${pv.map((v) => v.score).join(" → ")}</h2><p class="mute">${esc(plan.look)}</p><table><tr><th>#</th><th>type</th><th>s</th><th>on screen / said</th></tr>${plan.shots.map((s) => `<tr><td>${s.id}</td><td>${s.type}</td><td>${s.duration_s}</td><td>${esc(s.dialogue || s.vo || s.on_screen_text || s.keyframe_prompt)}</td></tr>`).join("")}</table></section>`);
+  }
+
+  const look = steps.find((s) => s.name === "look-frame")?.outputs;
+  if (look?.candidates) html.push(`<section><h2>Look frames (images first)</h2><div class="media">${look.candidates.map((u) => `<figure class="${u === look.chosen ? "chosen" : ""}"><img src="${esc(u)}"><figcaption>${u === look.chosen ? "chosen" : "option"}</figcaption></figure>`).join("")}</div></section>`);
+
+  const shotSteps = steps.filter((s) => s.name.startsWith("shot-") || s.name.startsWith("cast-"));
+  if (shotSteps.length) {
+    html.push(`<section><h2>Shots: options → pick → animate → QC</h2><div class="media">${shotSteps.map((s) => {
+      const o = s.outputs || {};
+      const imgs = falImages(s);
+      const clip = o.clip;
+      return `<figure>${clip ? `<video src="${esc(clip)}" muted loop autoplay playsinline></video>` : imgs.length || o.keyframe || o.portrait ? `<img src="${esc(o.keyframe || o.portrait || imgs[imgs.length - 1])}">` : `<img alt="">`}<figcaption>${esc(s.name)}${o.fallback ? " · still fallback" : ""}${s.duration_ms == null ? " · working…" : ""}<br>${imgs.length} image option${imgs.length === 1 ? "" : "s"}</figcaption></figure>`;
+    }).join("")}</div></section>`);
+  }
+
+  const reviews = steps.filter((s) => s.name.startsWith("final-review")).map((s) => ({ name: s.name, ...(s.outputs || {}) }));
+  const video = t.run_video || steps.filter((s) => s.name === "compose-remotion" || s.name === "assemble").map((s) => s.outputs?.file).filter(Boolean).pop();
+  if (video || reviews.length) {
+    html.push(`<section><h2>Cut + video-model review</h2><div class="final">${video ? `<video src="${esc(rel(video))}?v=${encodeURIComponent(t.finished_at || "")}" controls playsinline></video>` : ""}<div>${reviews.map((r) => `<div class="card" style="margin-bottom:10px"><div class="fmt">${esc(r.name)}</div><span class="score">${r.score ?? "?"}</span> <span class="mute">hook ${r.hook ?? "?"} · craft ${r.craft ?? "?"} · weakest ${esc(r.weakest_shot)}</span><p class="mute">${esc(r.summary)}</p>${(r.slop_artifacts || []).length ? `<p class="mute"><b>Slop spotted:</b> ${r.slop_artifacts.map(esc).join("; ")}</p>` : ""}</div>`).join("")}</div></div></section>`);
+  }
+
+  const notes = steps.flatMap((s) => (s.notes || []).map((n) => `${s.name}: ${n}`));
+  if (notes.length) html.push(`<section><h2>Decisions log</h2><div class="notes">${notes.slice(-60).map(esc).join("\n")}</div></section>`);
+
+  const y = scrollY;
+  $("#app").innerHTML = html.join("");
+  scrollTo(0, y);
+}
+
+(async () => { await loadIndex(); await render(); setInterval(async () => { await loadIndex(); await render(); }, 4000); })();
+</script>
+</body>
+</html>

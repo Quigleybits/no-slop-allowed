@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "04-granola",
+    "title": "Granola",
+    "run_id": "2026-11-28T13-23-19-josu",
+    "trace": "outputs/04-granola/runs/2026-11-28T13-23-19-josu/traces.json",
+    "started": "2026-11-28T13:23:19.457Z"
+  },
+  {
+    "slug": "03-minor-figures",
+    "title": "Minor Figures",
+    "run_id": "2026-11-28T13-10-56-v1sf",
+    "trace": "outputs/03-minor-figures/runs/2026-11-28T13-10-56-v1sf/traces.json",
+    "started": ""
+  }
+]

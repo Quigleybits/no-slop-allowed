@@ -1,0 +1,153 @@
+// Primary assembly path: Remotion (code-driven motion design) + whisper word timings + beat sync + product cutouts.
+// Falls back to the ffmpeg assembler in assemble.ts if anything here throws.
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { Trace, note } from "../lib/trace.ts";
+import { transcribeWords, detectBeats, cutout } from "../lib/pytools.ts";
+import { renderRemotion, type RenderProps, type RenderShot, type RenderWord } from "./render-remotion.ts";
+import type { Plan } from "./plan.ts";
+import type { Assets } from "./generate.ts";
+import type { Research } from "./research.ts";
+
+const END_S = 2.5;
+
+function ff(args: string[], cwd: string) {
+  execFileSync("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", ...args], { cwd, stdio: ["ignore", "ignore", "pipe"] });
+}
+
+function hex(h: string | undefined, d: string) {
+  return /^#[0-9a-fA-F]{6}$/.test(h ?? "") ? h! : d;
+}
+
+/** Speech (on-camera dialogue + voiceover) on one bus; music ducks under it; -14 LUFS. */
+function mixAudio(plan: Plan, a: Assets, starts: number[], total: number, dir: string, out: string) {
+  const inputs: string[] = ["-f", "lavfi", "-t", String(total), "-i", "anullsrc=r=48000:cl=stereo"];
+  const parts: string[] = [];
+  const speech: string[] = ["[0:a]"];
+  let n = 1;
+  a.shots.forEach((sa, i) => {
+    const d = sa.shot.duration_s;
+    const at = Math.round(starts[i] * 1000);
+    if (sa.shot.type === "talking" && sa.clip?.hasAudio && !sa.fallback) {
+      inputs.push("-i", sa.clip.local);
+      parts.push(`[${n}:a]aresample=48000,atrim=0:${d},afade=t=out:st=${Math.max(0, d - 0.08)}:d=0.08,adelay=${at}:all=1[t${n}]`);
+      speech.push(`[t${n}]`);
+      n++;
+    }
+    if (sa.vo) {
+      inputs.push("-i", sa.vo.local);
+      parts.push(`[${n}:a]aresample=48000,adelay=${at + 150}:all=1,volume=1.15[v${n}]`);
+      speech.push(`[v${n}]`);
+      n++;
+    }
+  });
+  parts.push(`${speech.join("")}amix=inputs=${speech.length}:normalize=0:duration=first[speech]`);
+  let last = "[speech]";
+  if (a.music) {
+    inputs.push("-i", a.music.local);
+    const hasSpeech = speech.length > 1;
+    const vol = hasSpeech ? Math.min(0.6, Math.max(0.12, plan.music?.volume ?? 0.25)) : 0.9;
+    parts.push(`[speech]asplit=2[sp1][sp2]`);
+    parts.push(`[${n}:a]aresample=48000,atrim=0:${total},afade=t=out:st=${Math.max(0, total - 1.2)}:d=1.2,volume=${vol}[mus]`);
+    parts.push(`[mus][sp2]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350[duck]`);
+    parts.push(`[sp1][duck]amix=inputs=2:normalize=0:duration=first[mix]`);
+    last = "[mix]";
+  }
+  parts.push(`${last}loudnorm=I=-14:TP=-1.5:LRA=11[aout]`);
+  ff([...inputs, "-filter_complex", parts.join(";"), "-map", "[aout]", "-t", String(total), "-c:a", "aac", "-b:a", "192k", out], dir);
+}
+
+/** Words that were actually spoken, timed on the final timeline. Falls back to evenly spread script words. */
+async function captionWords(a: Assets, starts: number[]): Promise<RenderWord[]> {
+  const jobs = a.shots.flatMap((sa, i) => {
+    const s0 = starts[i], d = sa.shot.duration_s;
+    const out: Promise<RenderWord[]>[] = [];
+    if (sa.shot.type === "talking" && sa.shot.dialogue) {
+      out.push(
+        (sa.clip?.hasAudio && !sa.fallback ? transcribeWords(sa.clip.local) : Promise.resolve([])).then((w) =>
+          w.length ? w.filter((x) => x.start < d).map((x) => ({ text: x.text.trim(), start: s0 + x.start, end: s0 + Math.min(x.end, d) })) : spread(sa.shot.dialogue!, s0 + 0.3, s0 + Math.min(d - 0.2, 0.3 + sa.shot.dialogue!.split(/\s+/).length / 2.6)),
+        ),
+      );
+    }
+    if (sa.vo && sa.shot.vo) {
+      const off = s0 + 0.15;
+      out.push(transcribeWords(sa.vo.local).then((w) => (w.length ? w.map((x) => ({ text: x.text.trim(), start: off + x.start, end: off + x.end })) : spread(sa.shot.vo!, off, off + sa.vo!.duration))));
+    }
+    return out;
+  });
+  return (await Promise.all(jobs)).flat().filter((w) => w.text).sort((p, q) => p.start - q.start);
+}
+
+function spread(text: string, from: number, to: number): RenderWord[] {
+  const words = text.replace(/\[[^\]]+\]/g, "").split(/\s+/).filter(Boolean);
+  const step = (to - from) / Math.max(1, words.length);
+  return words.map((t, i) => ({ text: t, start: from + i * step, end: from + (i + 1) * step }));
+}
+
+export async function compose(plan: Plan, a: Assets, r: Research, trace: Trace, workDir: string, outFile: string): Promise<string> {
+  return trace.step("compose-remotion", { phase: "assemble", model: "remotion + whisper + librosa + rembg" }, async (st) => {
+    const assetsDir = path.join(workDir, "assets");
+    const dir = path.join(workDir, "edit");
+    fs.mkdirSync(dir, { recursive: true });
+    const starts: number[] = [];
+    let t = 0;
+    for (const sa of a.shots) {
+      starts.push(t);
+      t += sa.shot.duration_s;
+    }
+    const total = t + END_S;
+
+    // Stage files Remotion will serve (everything must live inside assetsDir).
+    const stage = (file: string | undefined, name: string) => {
+      if (!file || !fs.existsSync(file)) return undefined;
+      const dest = path.join(assetsDir, name);
+      if (path.resolve(file) !== path.resolve(dest)) fs.copyFileSync(file, dest);
+      return name;
+    };
+
+    const [words, beats, cutouts] = await Promise.all([
+      plan.captions === "none" ? Promise.resolve([] as RenderWord[]) : captionWords(a, starts),
+      a.music ? detectBeats(a.music.local) : Promise.resolve({ bpm: 0, beats: [] as number[], onsets: [] as number[] }),
+      Promise.all(
+        a.shots.map((sa) => (sa.shot.type === "product" && sa.keyframe && sa.realPhoto ? cutout(sa.keyframe.local, path.join(assetsDir, `${sa.shot.id}-cut.png`)) : Promise.resolve(null))),
+      ),
+    ]);
+    note(`captions: ${words.length} words; beats: ${beats.beats.length} (bpm ${Math.round(beats.bpm)}); cutouts: ${cutouts.filter(Boolean).length}`);
+
+    const shots: RenderShot[] = a.shots.map((sa, i) => {
+      const s = sa.shot;
+      const base = { id: s.id, start: starts[i], duration: s.duration_s, overlayText: s.type !== "type" ? s.on_screen_text || undefined : undefined };
+      if (s.type === "type" || (!sa.clip && !sa.keyframe)) return { ...base, kind: "type", text: s.on_screen_text || s.vo || "" };
+      if (sa.clip && !sa.fallback) return { ...base, kind: "video", src: stage(sa.clip.local, `${s.id}-clip.mp4`) };
+      const still = stage(sa.keyframe!.local, `${s.id}-still${path.extname(sa.keyframe!.local) || ".jpg"}`);
+      const cut = cutouts[i] ? path.basename(cutouts[i]!) : undefined;
+      const plate = sa.plate ? stage(sa.plate.local, `${s.id}-plate.jpg`) : undefined;
+      return { ...base, kind: s.type === "product" ? "product" : "still", src: still, cutout: cut, plate, motion: s.motion ?? (s.type === "product" ? "parallax" : "push-in") };
+    });
+
+    const ty = plan.type_style ?? ({} as Plan["type_style"]);
+    const props: RenderProps = {
+      fps: 30, width: 1080, height: 1920, durationSec: total,
+      brand: {
+        name: r.brand, line: plan.end_card?.line ?? "", cta: plan.end_card?.cta ?? "",
+        bg: hex(ty.bg, "#111111"), fg: hex(ty.fg, "#ffffff"), accent: hex(ty.accent, "#ffcc00"),
+        fontFile: stage(r.brand_font_file, `brand-font${path.extname(r.brand_font_file ?? "") || ".woff2"}`),
+        fontFamily: r.brand_font_family,
+      },
+      captions: { style: plan.captions, words },
+      beats: beats.beats,
+      shots,
+      endCard: { start: t, duration: END_S },
+      grain: !["studio_product"].includes(plan.look_id),
+    };
+    fs.writeFileSync(path.join(dir, "props.json"), JSON.stringify(props, null, 2));
+
+    const audio = path.join(dir, "mix.m4a");
+    const silent = path.join(dir, "silent.mp4");
+    await Promise.all([Promise.resolve().then(() => mixAudio(plan, a, starts, total, dir, audio)), renderRemotion(props, assetsDir, silent)]);
+    ff(["-i", silent, "-i", audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-shortest", "-movflags", "+faststart", path.resolve(outFile)], dir);
+    st.outputs = { file: outFile, duration_s: total, words: words.length, beats: beats.beats.length, cutouts: cutouts.filter(Boolean).length, props: path.join(dir, "props.json") };
+    return outFile;
+  });
+}

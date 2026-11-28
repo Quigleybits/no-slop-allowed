@@ -1,0 +1,14 @@
+// Cinematic look library. The plan picks one; the look stage turns it into a hero "look frame"
+// that every keyframe uses as its grade/lighting/texture reference, so the whole film feels shot on one camera.
+export const LOOKS: { id: string; name: string; recipe: string; fits: string }[] = [
+  { id: "portra_daylight", name: "Portra daylight", recipe: "shot on 35mm Kodak Portra 400, soft overcast daylight, gentle warm skin tones, fine grain, slightly lifted blacks, natural colour", fits: "lifestyle, food, coffee, everyday warmth" },
+  { id: "cinestill_night", name: "CineStill night", recipe: "shot on CineStill 800T at night, tungsten street light, red halation around highlights, deep teal shadows, visible grain, wet reflective surfaces", fits: "city, nightlife, music, moody product" },
+  { id: "super16_doc", name: "Super 16 documentary", recipe: "Super 16mm documentary footage, handheld, available light, muted earthy palette, heavy organic grain, slight gate weave, honest framing", fits: "mockumentary, authentic UGC-adjacent, craft" },
+  { id: "flash_y2k", name: "Direct flash snapshot", recipe: "direct on-camera flash snapshot, hard shadow behind subject, punchy saturated colour, slight motion blur, point-and-shoot digital texture, candid", fits: "youth culture, streetwear, nightlife, chaos" },
+  { id: "studio_product", name: "Graphic studio", recipe: "high-end studio product photography, one hard key light and a coloured gel rim, seamless coloured backdrop, crisp specular highlights, minimal composition, medium format clarity", fits: "hardware, design objects, launches" },
+  { id: "golden_hour_sport", name: "Golden hour sport", recipe: "telephoto golden hour backlight, flare and dust in the air, compressed background, sweat and texture detail, high shutter frozen motion, rich warm contrast", fits: "sport, running, performance" },
+  { id: "phone_real", name: "Real phone footage", recipe: "genuine smartphone front-camera footage, mixed indoor lighting, slight overexposure from a window, real room clutter, no colour grade, natural skin texture", fits: "UGC, replies, testimonials" },
+  { id: "pastel_symmetry", name: "Pastel symmetry", recipe: "centred symmetrical composition, flat pastel palette, soft even light, tidy production design, gentle film grain, deadpan stillness", fits: "quirky, comedic, product-narrates" },
+  { id: "noir_macro", name: "Macro chiaroscuro", recipe: "extreme macro, single raking light from the side, deep black background, glossy textures, shallow depth of field, slow-motion particles", fits: "product details, drinks, texture, tactile" },
+  { id: "office_fluoro", name: "Fluorescent office", recipe: "flat fluorescent office light, slightly green cast, beige and grey palette, wide lens, mundane real-world detail, observational stillness", fits: "work software, productivity, meetings" },
+];

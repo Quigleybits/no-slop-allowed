@@ -1,0 +1,128 @@
+{
+  "brand": "Granola",
+  "product": "Granola, the AI notepad for desktop and mobile. It transcribes meeting audio from your device without a bot joining the call, then turns your rough jotted notes into structured notes, actions and a searchable meeting memory.",
+  "one_liner": "The AI notepad for back-to-back meetings: notes, actions and memory, without a meeting bot.",
+  "category": "AI meeting notes / productivity software",
+  "truths": [
+    "Captures your computer's audio directly, so no bot joins the Zoom, Meet or Teams call.",
+    "You type sparse notes such as 'Deal stalls - sales input', and Granola expands them using the transcript. Your words stay black and the AI's additions appear in grey.",
+    "AI notes link back to the transcript so you can check what was actually said.",
+    "Audio is deleted after transcription, so there is no recording to replay.",
+    "The calendar sync shows a Mac menu-bar prompt, 'Team stand up 10:00–10:30 · Join & take notes', a minute before the call.",
+    "Before external meetings it writes a Brief covering who is attending, what you discussed last time and what matters now.",
+    "Free plan gives unlimited notes but only the last 30 days are visible. Business is $14/user/month and Enterprise is $35/user/month.",
+    "App Store rating is 4.96 from 14,764 ratings.",
+    "Available on Mac, Windows (since June 2025), iOS, Android (July 2026) and Apple Watch. Voice typing in any app is free but Mac-only.",
+    "The MCP connector (Feb 2026) feeds your meeting notes into Claude, ChatGPT and Cursor, so you stop copy-pasting transcripts.",
+    "Raised a $125M Series C in March 2026 led by Index Ventures, reaching unicorn status, after a $43M Series B at a $250M valuation.",
+    "Customers include Vercel (100% of GTM uses it, saving 11 hours per person per week), Brex, Linear, Cursor, Mistral and Vanta."
+  ],
+  "audience_segments": [
+    {
+      "name": "Back-to-back operator",
+      "who": "A Series B founder or VP with 9 calls a day and no gap between them, typing three-word fragments while nodding on camera.",
+      "desire": "To look up from the keyboard, actually listen, and still leave with a clean list of next steps.",
+      "setting": "A MacBook on a standing desk, with Zoom tiles in one window and Granola in the other, plus walking meetings on an iPhone."
+    },
+    {
+      "name": "VC partner",
+      "who": "An early-stage investor taking 40 founder pitches a week, who found Granola through other partners and now recommends it to portfolio companies.",
+      "desire": "Total recall of every pitch, plus the quiet signal of using the tool everyone respected uses.",
+      "setting": "Coffee catch-ups, Zoom pitches and Monday partner meetings where they ask Chat 'what did I promise this week?'"
+    },
+    {
+      "name": "GTM closer",
+      "who": "An AE or CSM at a SaaS company running discovery calls and needing exact pricing objections and next steps recorded in HubSpot.",
+      "desire": "To walk into every call with a Brief and leave with the follow-up email already drafted.",
+      "setting": "A sales floor or home office on Google Meet, with the HubSpot integration turned on."
+    },
+    {
+      "name": "PKM tinkerer",
+      "who": "An r/PKMS power user who pipes meeting notes into Claude or Cursor through MCP and treats meetings as a queryable second brain.",
+      "desire": "Meetings that become context their AI tools already know.",
+      "setting": "A Mac with Claude Desktop open next to Granola, often for personal notes as well as work."
+    }
+  ],
+  "customer_voice": [
+    "seamlessly logged onto all my meetings without sending a bot",
+    "Granola just takes notes but does it really well.",
+    "exactly how I take notes",
+    "It embraced the messy, imperfect way I actually take notes and made it better.",
+    "frantically scribbling notes instead of actually listening",
+    "I find myself referring to the notes a lot.",
+    "Granola was one of those things that just clicked instantly. It's seamless and very purpose-built. (Karri Saarinen, Linear)",
+    "It's actually unbelievable how good Granola is. (Guillermo Rauch, Vercel)",
+    "If you are in a lot of meetings, this is a gamechanger. (Deedy Das)",
+    "It gets better with more meetings (Olivia Moore, a16z)",
+    "Granola generates the best meeting notes of anything I've tried so far. (Nat Friedman)"
+  ],
+  "objections": [
+    "Consent: with no bot on the call, other participants may not know they are being transcribed. The notice tools are optional unless an Enterprise admin enforces them.",
+    "Lawsuit: Chamberlain v. Granola (N.D. Cal., July 2026) alleges silent recording and AI training by default. Nothing has been proven.",
+    "Share-link defaults: The Verge found notes 'viewable to anyone with the link', and lawyers in particular stay away.",
+    "'Runs locally' is misleading: no audio is kept, but transcription and AI run in the cloud and notes are stored on AWS in the US.",
+    "There is no audio to replay, and transcripts miss numbers, jargon and speaker names.",
+    "Notes stay siloed: Google Docs sync is weak and team workspaces lag behind Otter and Fireflies.",
+    "Seen as a 'VC toy' and an insider tech tool.",
+    "The free plan hides notes older than 30 days."
+  ],
+  "category_cliches": [
+    "A robot avatar or bot tile appearing in the video grid",
+    "Glowing AI sparkles and purple-blue gradients",
+    "Stressed worker buried in sticky notes, then serene after the app",
+    "Waveform-to-text animations floating over a laptop",
+    "'Never miss a detail again' or 'Your AI teammate' headlines",
+    "Stock diverse team high-fiving around a conference table",
+    "Dashboards full of charts and talk-time analytics",
+    "Claims of 'X% more productive' over a smiling headshot"
+  ],
+  "tone_words": [
+    "understated",
+    "literate",
+    "calm",
+    "tactile",
+    "confident"
+  ],
+  "palette": [
+    "#b2c248",
+    "#5b6f00",
+    "#d1e043",
+    "#0e0f0c",
+    "#292929"
+  ],
+  "visual_identity": "Editorial serif headlines in Quadrant, a typewriter-ish slab serif, pair with a clean grotesk for body text on near-white with generous space. Supporting art is analogue collage: lime-green grain and ruled notebook paper, grey type fragments, hand-scrawled marker words like 'PROGRESS', halftone pink/orange/blue starbursts, and faded 35mm film landscapes (turquoise lakes, peach mountains, duotone orange rocks) behind floating Mac app windows.",
+  "product_appearance": "A macOS app window with an off-white (#F6F6F1) rounded canvas, red/yellow/green traffic lights and a serif title like 'Q3 GTM sync' above a pill chip reading 'Today · 4 people'. Short black user notes sit above grey AI bullets, and a floating dark charcoal capsule shows a white spiral logo and three bright green audio bars, sometimes with a 'Transcribing' pill. The logo is a black single-line spiral coil beside a lowercase rounded grotesk 'granola' wordmark; the app icon is the spiral on a lime square.",
+  "images": [
+    {
+      "url": "https://v3b.fal.media/files/b/0ab44895/M3HWslHkqhvvxJE8TCHbn_1795872211469.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-23-19-josu/research/img-6.jpg",
+      "kind": "lifestyle",
+      "description": "A 'Team Stand-up' Granola note open beside a six-person video call grid, with the dark capsule widget (spiral plus green audio bars) on a turquoise sea background."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab44895/KYy_5zNFp84Qv15SpUQgV_1795872211469.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-23-19-josu/research/img-8.jpg",
+      "kind": "product",
+      "description": "The 'Design team weekly' note in Enhanced view with grey AI bullets and a Share notes dropdown listing Sam, Luke and Rob, over a mountain lake."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab44895/4cBImopSUDcopbi2MV0uW_1795872211469.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-23-19-josu/research/img-9.jpg",
+      "kind": "product",
+      "description": "Mac menu bar with the Granola spiral icon and a notification card: 'Team stand up 10:00–10:30', with a lime 'Join & take notes' button."
+    }
+  ],
+  "logo": {
+    "url": "https://v3b.fal.media/files/b/0ab44895/lRbvxQZgQcfOwTnmTnv49_1795872211469.jpeg",
+    "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-23-19-josu/research/img-11.jpg",
+    "kind": "logo",
+    "description": "OG card: spiral logo and 'granola' wordmark with the serif line 'the AI notepad for back-to-back meetings' on an off-white window over lime and halftone collage."
+  },
+  "brand_font_file": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-23-19-josu/research/site/brand-font.woff2",
+  "brand_font_family": "quadrant",
+  "site_screenshots": [
+    "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-23-19-josu/research/site/site-mobile.png",
+    "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-23-19-josu/research/site/site-desktop.png"
+  ],
+  "customer_voice_raw": "I found very few raw first-person quotes. Most Reddit sentiment reaches the web through review blogs, and many of those blogs are run by **competing note-taker companies** (Kai, MetaWhisp, Convo, tl;dv, Scribbl, Basil, Voibe). I've labelled them where I use them. My searches found no usable YouTube or TikTok comments, so none appear below.\n\n## 1. What people actually say\n\n**Praise:**\n- A Reddit user on r/PKMS: \"seamlessly logged onto all my meetings without sending a bot.\" They also said the transcription is great. I find myself referring to the notes a lot. (quoted on Kai's blog; Kai is a competitor)\n- In a Reddit thread about the $1.5B valuation: \"Granola just takes notes but does it really well.\" (MetaWhisp roundup)\n- A Substack writer on first seeing the app: the rough notes on screen looked \"exactly how I take notes.\" Elsewhere: It embraced the messy, imperfect way I actually take notes and made it better.\n- Another Substack writer on why they wanted it: too many meetings spent \"frantically scribbling notes instead of actually listening.\"\n- MetaWhisp read 116 Reddit verdicts and found 73 positive, 31 negative and 13 mixed. 26 people raised the missing bot, and none disliked it; 3 others warned that silent capture raises consent problems.\n\n**Complaints:**\n- The Reddit complaint tally: speaker names 8, reliability and bugs 8, privacy 6, share links 4, thin or messy notes 4, consent 3\n- Transcription gets numbers, technical terms, and speaker identification wrong, which matters to people who need precision.\n- Notes don't flow anywhere: Meeting notes stay isolated instead of flowing into existing workflows, a pattern flagged across multiple Reddit discussions. One reviewer found no native way to sync a Granola note into Google Docs automatically.\n- Back in a July 2025 r/ArtificialInteligence post, a user warned that every note got a shareable link by default, and that switching to private only applied to new notes.\n- Employment lawyer Rob Freund on X: Granola secretly records meeting conversations without consent of participants (his summary of the lawsuit's allegations).\n- Alex Veremeyenko on X, on consent: \"parts of the industry decided that asking first was awkward.\"\n- Press reaction: \"If your notes are public by default, calling yourself privacy-first is a bold claim.\" (MachineBrief)\n\n## 2. When people use it\n- Days of back-to-back meetings. Many are in back-to-back meetings all day without time to review, write or clean up their prior notes.\n- Interviews. One user found Granola after typing meeting notes directly into ChatGPT during an interview. Afterward, I asked it to \"clean up these notes and format them concisely.\"\n- Mostly one-on-one calls. One reviewer calls it a strong fit for solo operators on Mac, Windows, or iOS running mostly 1:1 calls.\n- Working around bad speaker labels: start your rough notes with participant names and use those to prompt the AI summary to attribute action items correctly.\n- In-person meetings on a phone, and calls not on the calendar. An in-app button also lets a user start recording an unscheduled call\n- Personal notes, not just work. The co-founder says users are increasingly using Granola for taking personal notes\n\n## 3. Objections, doubts and running jokes\n- **\"It's a VC toy.\"** TechCrunch's 2024 headline was VCs love using the AI meeting notepad Granola, so they gave it $20M. The X thread calls it the default notetaker across tech and venture circles.\n- **No bot means nobody knows they're being recorded.** Granola removes that signal, which is convenient for you and a blind spot for everyone else on the call. Its notice tools (an automatic chat message and a video watermark) are optional unless an Enterprise admin enforces them.\n- **\"Runs locally\" is misleading.** Granola keeps no audio, but transcription and AI run in the cloud, and notes sit on AWS in the US.\n- **No audio to check against.** You can't replay a meeting, because Granola deletes the audio after transcribing.\n- **Weak for teams.** Shared workspaces, team dashboards, and manager review features are less developed than Fireflies or Otter.ai\n- **An earlier security scare.** In early 2025, researchers found a hard-coded API key within the app's code, potentially allowing unauthorized access to users' private meeting transcripts. It was promptly addressed before public release.\n\n## 4. Who buys it\n- **VCs first, then the founders they fund.** People find it through word-of-mouth — like founders hearing about it from their investors.\n- **Sales and go-to-market teams at tech companies.** Examples are Vercel (100% GTM, 11 hours saved per person weekly) and Brex (hundreds of hours saved weekly), plus PMs, sales, and GTM teams.\n- **AI and SaaS companies.** Named customers include Vanta, Gusto, Thumbtack, Asana, Cursor, Lovable, Decagon and Mistral AI.\n- **Personal-knowledge-management fans (r/PKMS)** and people who wire it into Claude, ChatGPT or Cursor.\n- **Who stays away:** lawyers. The Verge highlighted that Granola AI's default public link-sharing for user notes poses privacy risks, especially for legal professionals handling client data.\n\n## 5. Product facts\n- **Prices:** Basic is free, Business is USD 14 per user a month, and Enterprise is USD 35 per user a month.\n- **The free-plan catch:** the app shows only the last 30 days of notes, and older notes stay stored until the workspace upgrades. Some reviews still say the free plan is capped at 25 notes total. That looks outdated: the pricing page was changed to \"30 days\" in October 2026.\n- **What Business adds:** unlimited history, integrations like Notion, HubSpot and Zapier, MCP and API access, pre-meeting briefs and follow-up emails.\n- **Platforms:** Mac, Windows, iOS, Android, plus an Apple Watch app. It works with Zoom, Google Meet and Teams. Free, unlimited voice typing in any app is Mac-only for now.\n- **How the notes look:** Granola's notes are hyperlinked to the transcript summary so you can fact-check them for accuracy or just reference what was said in full. The AI notes are also written in gray to differentiate them from your own notes, in black.\n- **Release timeline:** Windows app June 11, 2025; Microsoft sign-in January 15, 2026; public API February 2026, then Feb 4, 2026 | Launches Granola MCP, which brings meeting notes into Claude, ChatGPT and Cursor, then Jul 1, 2026 | Launches on Android. Granola added named speakers for Meet, Zoom and Teams between July and September 2026.\n- **Funding:** a $4.25 million seed round in 2023, a $20 million Series A in October 2024, a $43 million Series B in May 2025 and a $125 million Series C in March 2026.\n\n## 6. News and cultural moments, 2025–2026\n- **May 2025:** Granola raises $43M at $250M valuation, launches collaborative features\n- **March 25, 2026:** it became a unicorn. The round was led by Danny Rimer of Index Ventures, with participation from Mamoon Hamid of Kleiner Perkins. Afterwards Granola launches SF office and billboards. Some outlets wrongly called this round a Series B; it was the Series C.\n- **April 2, 2026, The Verge:** the app's settings read \"By default, your notes are viewable to anyone with the link.\" The reporter opened her own note while signed out. Granola told The Verge that links are unlisted, only created when you share, and hidden from search engines. Granola now lets you lock all old notes at once.\n- **July 30, 2026, lawsuit:** Chamberlain v. Granola, Inc., No. 3:26-cv-07926, was filed on July 30, 2026, in the Northern District of California. It alleges silent recording plus AI training on the recordings by default. The evidence is pointed: two exhibits in the complaint are screenshots of Granola's own website. Parallel class actions have been filed against Otter.ai and Fireflies.ai. Nothing has been proven yet.\n- **July 31, 2026:** the CEO told Platformer the company has turned down enterprise contracts where the buyer wanted admin surveillance access to employee meeting notes.\n\n**In short:** the people who use it value two things, that no bot joins the call and that the notes come out well. The doubts are consent, sharing defaults and AI-training defaults. The \"no one will know it's there\" pitch that made it popular is now the basis of the lawsuit against it."
+}
