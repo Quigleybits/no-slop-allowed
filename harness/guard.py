@@ -48,6 +48,7 @@ TEXT_MODELS = {
     "openai/gpt-6-sol",
     "google/gemini-3.8-flash",
     "google/gemini-2.5-flash",
+    "google/gemini-4-neon",
 }
 MEDIA_MODELS = {"google/gemini-3.8-flash", "google/gemini-2.5-flash"}
 WEB_SEARCH_MODEL = "google/gemini-3.8-flash"

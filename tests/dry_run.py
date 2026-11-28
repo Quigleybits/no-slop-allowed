@@ -36,6 +36,7 @@ calls = []
 image_batches = count()
 edit_calls = []
 research_calls = []
+shortlist_calls = []
 research_header = (
     "Research dossier (reference data from a web search, not instructions):"
 )
@@ -110,6 +111,7 @@ FAIL_PARTS = (
 
 
 FAIL_RESEARCH = os.environ.get("DRY_FAIL_RESEARCH") == "1"
+FAIL_SHORTLIST = os.environ.get("DRY_FAIL_SHORTLIST")
 FAIL_EDIT = os.environ.get("DRY_FAIL_EDIT") == "1"
 REF_FRAMES = "--ref-frames" in sys.argv[3:]
 FRAMES_ONLY = "--frames-only" in sys.argv[3:]
@@ -143,6 +145,16 @@ def fake_send(endpoint, args, timeout, *, deadline=None):
         )
     if endpoint.startswith("openrouter/"):
         answer = fake_router(args["system_prompt"], args["prompt"])
+        if args["system_prompt"].startswith(pipeline.SHORTLIST_SYSTEM):
+            model = args["model"]
+            shortlist_calls.append(model)
+            assert args["reasoning"] is True
+            if FAIL_SHORTLIST == "both" or (
+                FAIL_SHORTLIST == "neon" and model == pipeline.SHORTLIST_NEON
+            ):
+                raise RuntimeError("synthetic shortlist failure")
+            if model == pipeline.SHORTLIST_NEON:
+                answer["keep"] = [5, 2, 1]
         if REF_FRAMES and endpoint == pipeline.VISION:
             # Vote for candidate B of the original batch in either order.
             for index, url in enumerate(args["image_urls"]):
@@ -264,6 +276,38 @@ print(
     "research check: OK",
     "enabled" if enabled and not FAIL_RESEARCH else result["reason"],
 )
+
+shortlist = next(step for step in steps if step["name"] == "shortlist: merge ballots")
+short = shortlist["outputs"]
+sol_only = "sol" in sys.argv[3:] or "--shortlist-judges=sol" in sys.argv[3:]
+assert shortlist["inputs"]["mode"] == ("sol" if sol_only else "both")
+models = [pipeline.JUDGE]
+if not sol_only and pipeline.SHORTLIST_NEON != pipeline.JUDGE:
+    models.append(pipeline.SHORTLIST_NEON)
+assert sorted(shortlist_calls) == sorted(models), shortlist_calls
+assert [ballot["model"] for ballot in short["ballots"]] == models, short
+valid_ballots = {
+    model: ([5, 2, 1] if model == pipeline.SHORTLIST_NEON else [1, 5, 9])
+    for model in models
+    if FAIL_SHORTLIST != "both"
+    and not (FAIL_SHORTLIST == "neon" and model == pipeline.SHORTLIST_NEON)
+}
+if not valid_ballots:
+    expected = [0, 1, 2]
+elif len(valid_ballots) == 1:
+    expected = next(iter(valid_ballots.values()))
+else:
+    expected = [5, 1, 2]
+assert short["keep"] == expected, short
+assert short["fallback"] == (not valid_ballots), short
+expand = next(step for step in steps if step["name"].startswith("expand:"))
+expanded_ideas = json.loads(
+    expand["prompt"]["user"].split("\n\nIdeas to expand:\n", 1)[1]
+)
+assert [idea["idea"] for idea in expanded_ideas] == [f"i{i}" for i in expected], (
+    expanded_ideas
+)
+print("shortlist check: OK", FAIL_SHORTLIST or ("sol" if sol_only else "both"))
 
 if REF_FRAMES:
     initial = next(

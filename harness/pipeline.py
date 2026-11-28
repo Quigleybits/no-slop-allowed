@@ -33,7 +33,8 @@ from urllib.parse import urlsplit
 from . import experts, guard, media, taste
 
 PLANNER = "anthropic/claude-opus-5.5"  # writes; never judges
-JUDGE = "openai/gpt-6-sol"  # judges text
+JUDGE = "openai/gpt-6-sol"  # primary text judge
+SHORTLIST_NEON = "google/gemini-4-neon"
 EYE = "google/gemini-3.8-flash"  # judges images and video
 FALLBACK = "google/gemini-2.5-flash"
 IMAGE = guard.IMAGE
@@ -304,6 +305,7 @@ class Run:
         research_enabled: bool = True,
         ref_frames: bool = False,
         frames_only: bool = False,
+        shortlist_judges: str = "both",
     ):
         self.brief_text = brief_path.read_text(encoding="utf-8")
         slug = (
@@ -339,6 +341,7 @@ class Run:
         self.research_enabled = research_enabled
         self.ref_frames = ref_frames
         self.frames_only = frames_only
+        self.shortlist_judges = shortlist_judges
         self.card = ""
 
     # --- model calls -------------------------------------------------------
@@ -354,12 +357,14 @@ class Run:
         temperature=0.9,
         inputs=None,
         limit=STAGE_MAX_TOKENS,
+        *,
+        retry=True,
     ):
-        """One language-model call through the guard, parsed as JSON. One retry, then the fallback model.
-        `limit` caps the output tokens, reasoning included: 8000 for every stage, 16000 for expand."""
+        """Ask through the guard, normally with one retry and a fallback model."""
         last = None
         skip_retry = False
-        for attempt, m in enumerate((model, model, FALLBACK)):
+        models = (model, model, FALLBACK) if retry else (model,)
+        for attempt, m in enumerate(models):
             if attempt == 1 and skip_retry:
                 continue  # a request error repeats on the same model: go to the fallback
             thinks = (
@@ -675,6 +680,69 @@ class Run:
         )
         return dossier
 
+    def shortlist(self, context, ideas):
+        t0 = time.time()
+        user = f"{context}\n\nIdeas:\n{json.dumps(ideas, indent=1, ensure_ascii=False)}"
+        models = (JUDGE,)
+        if self.shortlist_judges == "both" and JUDGE != SHORTLIST_NEON:
+            models += (SHORTLIST_NEON,)
+
+        def vote(model):
+            try:
+                answer = self.ask(
+                    f"shortlist: keep 3 of 12 ideas ({model})",
+                    ROUTER,
+                    model,
+                    SHORTLIST_SYSTEM,
+                    user,
+                    temperature=0.3,
+                    retry=False,
+                )
+            except Exception as exc:
+                return {
+                    "model": model,
+                    "keep": None,
+                    "error": f"{type(exc).__name__}: {str(exc)[:300]}",
+                }
+            keep = answer.get("keep") if isinstance(answer, dict) else None
+            if (
+                not isinstance(keep, list)
+                or len(keep) != 3
+                or any(type(i) is not int or not 0 <= i < len(ideas) for i in keep)
+                or len(set(keep)) != 3
+            ):
+                return {
+                    "model": model,
+                    "keep": None,
+                    "error": "invalid ranked keep list",
+                }
+            return {"model": model, "keep": keep}
+
+        ballots = list(self.judges.map(vote, models))
+        points = {}
+        for ballot in ballots:
+            for index, score in zip(ballot["keep"] or [], (3, 2, 1)):
+                points[index] = points.get(index, 0) + score
+        # The stable sort preserves the primary ballot's order on ties.
+        keep = sorted(points, key=points.__getitem__, reverse=True)[:3]
+        if not keep:
+            keep = list(range(min(3, len(ideas))))
+        self.trace.step(
+            "shortlist: merge ballots",
+            None,
+            {"mode": self.shortlist_judges},
+            None,
+            [],
+            {
+                "ballots": ballots,
+                "points": points,
+                "keep": keep,
+                "fallback": not points,
+            },
+            t0,
+        )
+        return [ideas[i] for i in keep]
+
     def plan(self, dossier=None):
         user = f"Brief:\n\n{self.brief_text}"
         system = SPEC_SYSTEM + (
@@ -744,19 +812,7 @@ class Run:
         )
         ideas = spec.get("ideas", [])[:12]
         context = f"Brief:\n\n{self.brief_text}\n\nRubric:\n{json.dumps(rubric, ensure_ascii=False)}\n\n{self.card}"
-        short = self.ask(
-            "shortlist: keep 3 of 12 ideas",
-            ROUTER,
-            JUDGE,
-            SHORTLIST_SYSTEM,
-            f"{context}\n\nIdeas:\n{json.dumps(ideas, indent=1, ensure_ascii=False)}",
-            temperature=0.3,
-        )
-        keep = [
-            ideas[i]
-            for i in short.get("keep", [])
-            if isinstance(i, int) and 0 <= i < len(ideas)
-        ][:3] or ideas[:3]
+        keep = self.shortlist(context, ideas)
         full = self.ask(
             "expand: 3 full concepts",
             ROUTER,
@@ -1326,6 +1382,12 @@ def main(argv=None) -> int:
         action="store_true",
         help="stop after saving key frames and traces",
     )
+    ap.add_argument(
+        "--shortlist-judges",
+        choices=("both", "sol"),
+        default="both",
+        help="use the primary judge and Neon, or just the primary judge",
+    )
     args = ap.parse_args(argv)
     global PLANNER, JUDGE
     PLANNER = args.planner or PLANNER
@@ -1341,6 +1403,7 @@ def main(argv=None) -> int:
             research_enabled=not args.no_research,
             ref_frames=args.ref_frames,
             frames_only=args.frames_only,
+            shortlist_judges=args.shortlist_judges,
         )
         for b in args.briefs
     ]
@@ -1357,6 +1420,7 @@ def main(argv=None) -> int:
                 "expert": args.expert,
                 "ref_frames": args.ref_frames,
                 "frames_only": args.frames_only,
+                "shortlist_judges": args.shortlist_judges,
             },
         )
         r.trace.save()

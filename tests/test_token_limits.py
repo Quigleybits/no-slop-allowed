@@ -60,6 +60,7 @@ class GuardBlocks(unittest.TestCase):
             "openai/gpt-6-sol": (2e-6, 10e-6),
             "google/gemini-3.8-flash": (0.825e-6, 4.125e-6),
             "google/gemini-2.5-flash": (0.3e-6, 2.5e-6),
+            "google/gemini-4-neon": (3e-6, 15e-6),
         }
         self.assertEqual(set(prices), guard.TEXT_MODELS)
         for model, (p_in, p_out) in prices.items():
