@@ -220,7 +220,7 @@ def _get_key() -> str:
 
 def _http() -> httpx.Client:
     """A key-bearing client for the fal queue only: no retries, no redirects."""
-    return httpx.Client(timeout=120.0, follow_redirects=False, headers={"Authorization": f"Key {_get_key()}", "User-Agent": USER_AGENT})
+    return httpx.Client(timeout=120.0, follow_redirects=False, trust_env=False, headers={"Authorization": f"Key {_get_key()}", "User-Agent": USER_AGENT})
 
 
 class _FileLock:
@@ -309,13 +309,17 @@ def register_video(url: str, seconds: float) -> None:
         _video_seconds[url] = float(seconds)
 
 
-def _clean(exc: Exception) -> str:
-    """An error message with the key removed."""
-    text = f"{type(exc).__name__}: {exc}"
+def _redact(text: str) -> str:
+    """Remove the key and both of its halves from text. Always redact before cutting text short."""
     if _key:
         for part in (_key, *_key.split(":")):
             text = text.replace(part, "[redacted]")
-    return text[:400]
+    return text
+
+
+def _clean(exc: Exception) -> str:
+    """An error message with the key removed."""
+    return _redact(f"{type(exc).__name__}: {exc}")[:400]
 
 
 def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
@@ -325,7 +329,7 @@ def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
         with _http() as http:
             resp = http.post(QUEUE + endpoint, json=arguments)
             if resp.status_code >= 400:
-                raise RuntimeError(f"submit HTTP {resp.status_code}: {resp.text[:300]}")
+                raise RuntimeError(f"submit HTTP {resp.status_code}: {_redact(resp.text)[:300]}")
             data = resp.json()
             status_url, response_url = data["status_url"], data["response_url"]
             if not (status_url.startswith(QUEUE) and response_url.startswith(QUEUE)):
@@ -350,7 +354,7 @@ def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
             else:
                 raise RuntimeError("could not fetch the result")
             if r.status_code >= 400:
-                raise RuntimeError(f"result HTTP {r.status_code}: {r.text[:300]}")
+                raise RuntimeError(f"result HTTP {r.status_code}: {_redact(r.text)[:300]}")
             return r.json()
     except Exception as exc:
         raise RuntimeError(f"fal job failed: {_clean(exc)}") from None
@@ -385,7 +389,7 @@ def upload(path: Path) -> str:
             raise RuntimeError(f"token HTTP {t.status_code}")
         tok = t.json()
         headers = {"Authorization": f"{tok['token_type']} {tok['token']}", "User-Agent": USER_AGENT, "Content-Type": ctype, "X-Fal-File-Name": path.name}
-        with httpx.Client(timeout=300.0, follow_redirects=False) as http:
+        with httpx.Client(timeout=300.0, follow_redirects=False, trust_env=False) as http:
             resp = http.post(CDN + "/files/upload", content=path.read_bytes(), headers=headers)
         if resp.status_code >= 400:
             raise RuntimeError(f"upload HTTP {resp.status_code}")
