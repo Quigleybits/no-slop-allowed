@@ -24,7 +24,7 @@ from types import MappingProxyType
 
 import httpx
 
-CAP_USD = 130.0  # day ceiling for this harness. HARNESS_CAP_USD can only lower it.
+CAP_USD = 145.0  # day ceiling for this harness. HARNESS_CAP_USD can only lower it.
 LEDGER = Path(os.environ.get("HARNESS_LEDGER") or ".harness/spend.jsonl").resolve()
 ROUTER_MAX_TOKENS = 16000  # output tokens, reasoning included; only the expand stage asks for more than 8000
 # A router reserve covers one block of 8000 output tokens; a call books it once per block it may use.
