@@ -18,7 +18,7 @@ OPTIONS = {
 }
 SEARCH = {
     "model": "google/gemini-3.8-flash",
-    "max_tokens": 3000,
+    "max_tokens": 8000,
     "reasoning": True,
     "enable_web_search": True,
     "web_search_options": OPTIONS,

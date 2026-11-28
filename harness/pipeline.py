@@ -192,6 +192,29 @@ DOSSIER_LIST_LIMITS = {
 }
 
 
+DOSSIER_KEYS = {"product", "facts", "confidence"}
+
+
+def last_dossier_json(text: str) -> dict:
+    """The last complete JSON object in the answer that has the dossier keys. The research model can
+    think aloud in its answer and restate the schema first, so the first { to the last } is not enough.
+    A restated template is caught later by the sanitizer (its confidence is not high or medium)."""
+    decoder = json.JSONDecoder()
+    found = None
+    i = text.find("{")
+    while i >= 0:
+        try:
+            obj, _ = decoder.raw_decode(text, i)
+        except ValueError:
+            obj = None
+        if isinstance(obj, dict) and DOSSIER_KEYS <= obj.keys():
+            found = obj
+        i = text.find("{", i + 1)
+    if found is None:
+        raise ValueError("no JSON object with the dossier keys in the answer")
+    return found
+
+
 def raw_text(value, limit: int = 2000) -> str:
     """A model answer for the trace when it held no valid JSON: the first 2000 characters, with
     control, format and surrogate characters removed (new lines and tabs stay)."""
@@ -601,7 +624,7 @@ class Run:
         prompt = {"system": RESEARCH, "user": user}
         options = {
             "model": guard.WEB_SEARCH_MODEL,
-            "max_tokens": 3000,
+            "max_tokens": 8000,  # room to think aloud and still end with the JSON; one reserve block
             "temperature": 0.2,
             "reasoning": True,
             "enable_web_search": True,
@@ -635,8 +658,8 @@ class Run:
                     output = response["output"]
                     if not isinstance(output, str):
                         raise TypeError("the answer is not text")
-                    # parse_json, as for every other router answer: fenced JSON is common
-                    result = sanitize_dossier(parse_json(output))
+                    # the last complete object with the dossier keys: the model may restate the schema first
+                    result = sanitize_dossier(last_dossier_json(output))
                 except (KeyError, TypeError, ValueError, RecursionError):
                     result = (None, [], "invalid JSON")
                     raw_answer.append(

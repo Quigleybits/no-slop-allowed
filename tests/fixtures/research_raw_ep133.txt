@@ -1,0 +1,31 @@
+Let's review the required format and fields:
+{
+  "product": "one sentence: what it is",
+  "facts": ["at most 6 specific facts"],
+  "brand_look": ["at most 4: signature colours, materials, design language, photo or illustration style"],
+  "new": ["at most 3: what is new for this product or brand, with its date"],
+  "culture_now": ["at most 3: what is current in the audience's world, with its date"],
+  "category_cliches": ["at most 5: what ads in this category usually show"],
+  "sources": ["at most 8 URLs"],
+  "confidence": "high|medium|low"
+}
+
+Constraints:
+- Answer with JSON only: Start with { and end with }. No code fences, no text before or after, no links or citation marks inside strings.
+- Report only what the pages say. Do not guess specs, prices, or claims.
+- Prefer facts a camera or a microphone can capture: materials, shapes, colours, sounds, rituals of use.
+- Give a date for every item in "new" and "culture_now", and leave out anything older than 12 months (between November 28, 2025 and November 28, 2026).
+
+Let's check the items for `new`:
+- May 7, 2026: Teenage Engineering introduced the K.O.–SIDEKICK.
+- November 20, 2026: Teenage Engineering launched the EP/BC–1, an exposed spinning CD player initiating its broadcast series.
+
+For `culture_now`:
+What is happening in the audience's world within the last 12 months (2026)?
+Wait, if the pages don't answer `culture_now` with specific dated items from the last 12 months, "If the pages do not answer a field, leave its list empty." That is explicit! "If the pages do not answer a field, leave its list empty."
+
+Let's verify facts from the pages:
+- Plastic chassis shaped like a calculator with mechanical keyboard-style pressure-sensitive keys, a fader, and a built-in microphone and mesh speaker grille.
+- Features a custom segmented/dot-matrix display showing pixel art icons, BPM, and waveforms.
+- Offers 16 mono or 12 stereo voice polyphony, 9 projects of 80,000 notes, and 4 groups each holding 99 patterns.
+- Powered b
