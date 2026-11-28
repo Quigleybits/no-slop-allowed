@@ -116,7 +116,9 @@ class Trace:
     def save(self):
         with self._lock:
             tmp = self.path.with_suffix(".tmp")
-            tmp.write_text(json.dumps(self.data, indent=2, ensure_ascii=False), encoding="utf-8")
+            tmp.write_text(
+                json.dumps(self.data, indent=2, ensure_ascii=False), encoding="utf-8"
+            )
             tmp.replace(self.path)
 
 
@@ -147,9 +149,13 @@ class Run:
         self.dir.mkdir(parents=True, exist_ok=False)
         self.id = f"{slug}-{stamp}"
         self.final = self.dir / "final.mp4"
-        self.public = lambda f: f"{out_root.name}/{f.relative_to(out_root).as_posix()}"  # no local paths in traces
+        self.public = lambda f: (
+            f"{out_root.name}/{f.relative_to(out_root).as_posix()}"
+        )  # no local paths in traces
         self.trace = Trace(
-            self.dir / "traces.json", brief_path.name if brief_path.is_absolute() else brief_path.as_posix(), self.public(self.final)
+            self.dir / "traces.json",
+            brief_path.name if brief_path.is_absolute() else brief_path.as_posix(),
+            self.public(self.final),
         )
         self.pool = ThreadPoolExecutor(max_workers=8)
         self.forced_taste = taste_name
@@ -192,7 +198,7 @@ class Run:
                     name,
                     f"{endpoint} ({m})",
                     inputs or {},
-                    prompt,
+                    {"system": system, "user": prompt},
                     [
                         {
                             "tool": endpoint,
@@ -307,6 +313,7 @@ class Run:
             PLANNER,
             EXPAND_SYSTEM,
             f"{context}\n\nIdeas to expand:\n{json.dumps(keep, indent=1, ensure_ascii=False)}",
+            max_tokens=4000,
         )
         concepts = [
             c
@@ -344,7 +351,7 @@ class Run:
             "baseline: one-shot text-to-video",
             BASELINE,
             {
-                "prompt": f"A promotional video for this brief:\n\n{self.brief_text}",
+                "prompt": f"A promotional video for this brief:\n\n{self.brief_text[:1500]}",
                 "duration": "8s",
                 "resolution": "1080p",
                 "aspect_ratio": "16:9",
@@ -358,7 +365,7 @@ class Run:
 
     def frame(self, i, shot, style):
         def prompt_for(text):
-            return f"{text}\n\nStyle: {style}\n\n{self.card}\n\nCinematic 16:9 film still, no text, no watermark."
+            return f"{text}\n\nStyle: {style}\n\nCinematic 16:9 film still, no text, no watermark."
 
         res = self.media_call(
             f"shot {i + 1}: 2 key-frame candidates",
