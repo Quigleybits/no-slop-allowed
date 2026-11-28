@@ -71,6 +71,7 @@ You are the internal creative judge. Your job is to stop slop from being made. S
 - originality: unlike the category clichés and unlike previous runs?
 - feasibility: can our toolkit make it look good, avoiding AI weak spots (hands with small objects, product text, logos)?
 overall = weighted (attention 30%, insight 25%, originality 20%, feasibility 15%, brand_fit 10%).
+Tie-break: a believable person talking to camera is the most captivating format in a feed. When a talking-head concept is within 0.5 of the top score, pick it.
 Pick a winner. pass = true only if the winner's overall >= ${BUDGET.passScore} and you'd genuinely be proud to ship it.
 If pass is false, write concrete notes_for_writers: what to push, what to cut.
 
@@ -96,10 +97,12 @@ export async function concepts(
 
   // Always include one creator-led format, then fill with others. Fresh formats first.
   const shuffle = <T,>(a: T[]) => a.map((x) => [opts.rnd(), x] as const).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
-  const faceLed = (f: Format) => f.shots.includes("talking") || f.shots.includes("reaction");
-  const creatorLed = shuffle(FORMATS.filter((f) => faceLed(f) && !recent.includes(f.id)));
-  const others = shuffle(FORMATS.filter((f) => !faceLed(f) && !recent.includes(f.id)));
-  let picked = [creatorLed[0], ...others.slice(0, 2), creatorLed[1]].filter(Boolean).slice(0, 4) as Format[];
+  // A real-feeling person talking to camera is the most captivating thing in a feed, so every run pitches
+  // at least two talking-head formats; silent UGC and the rest compete for the remaining slots.
+  const talkers = shuffle(FORMATS.filter((f) => f.shots.includes("talking") && !recent.includes(f.id)));
+  const talkersAny = talkers.length >= 2 ? talkers : shuffle(FORMATS.filter((f) => f.shots.includes("talking")));
+  const others = shuffle(FORMATS.filter((f) => !f.shots.includes("talking") && !recent.includes(f.id)));
+  let picked = [talkersAny[0], talkersAny[1], ...others.slice(0, 2)].filter(Boolean).slice(0, 4) as Format[];
   if (picked.length < 3) picked = shuffle(FORMATS).slice(0, 4);
   const forced = FORMATS.find((f) => f.id === process.env.FORMAT);
   if (forced) picked = [forced]; // FORMAT=<id> pins the format (testing, or a client who wants one format)

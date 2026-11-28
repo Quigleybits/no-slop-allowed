@@ -82,6 +82,28 @@ export const StillShot: React.FC<ShotProps> = ({ shot, beats }) => {
 export const ProductShot: React.FC<ShotProps> = (props) => {
   const { shot, brand, beats } = props;
   const { frame, fps, p, tAbs } = useShotClock(shot);
+  if (shot.screen && shot.src) {
+    // Software product: the real UI, large and sharp, like a screen recording pushed in on a desk of brand colour.
+    const enter = spring({ frame, fps, config: { damping: 15, stiffness: 120 } });
+    const zoom = interpolate(p, [0, 1], [1, 1.12]);
+    return (
+      <AbsoluteFill style={{ backgroundColor: brand.bg, alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+        <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 45%, ${withAlpha(brand.accent, 0.3)} 0%, transparent 60%)` }} />
+        <Img
+          src={staticFile(shot.src)}
+          style={{
+            width: 960,
+            maxHeight: 1300,
+            objectFit: "contain",
+            borderRadius: 26,
+            boxShadow: "0 40px 90px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.08)",
+            transform: `translateY(${interpolate(enter, [0, 1], [80, -40])}px) scale(${interpolate(enter, [0, 1], [0.92, 1]) * zoom})`,
+            opacity: interpolate(enter, [0, 0.4], [0, 1], { extrapolateRight: "clamp" }),
+          }}
+        />
+      </AbsoluteFill>
+    );
+  }
   if (!shot.cutout) return <StillShot {...props} />;
   const t = frame / fps;
   const pulse = beatPulse(tAbs, beats);
@@ -276,6 +298,35 @@ export const OverlayLabel: React.FC<{ text: string; brand: Brand }> = ({ text, b
           boxShadow: "0 18px 40px rgba(0,0,0,0.35)",
           opacity: interpolate(s, [0, 0.3], [0, 1], { extrapolateRight: "clamp" }),
           transform: `translateY(${interpolate(s, [0, 1], [-40, 0])}px) scale(${interpolate(s, [0, 1], [0.8, 1])}) rotate(-1.5deg)`,
+        }}
+      >
+        {text}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * TikTok-native text hook (silent UGC): plain white text with a thin dark outline, in the creator's own
+ * casing, sitting in the upper third from the very first frame. No entrance animation: it is "already there".
+ */
+export const HookText: React.FC<{ text: string }> = ({ text }) => {
+  const len = text.length;
+  const fontSize = len < 40 ? 66 : len < 70 ? 58 : 50;
+  const o = "rgba(0,0,0,0.9)";
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", top: 470 }}>
+      <div
+        style={{
+          maxWidth: 900,
+          padding: "0 40px",
+          color: "#ffffff",
+          fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+          fontWeight: 700,
+          fontSize,
+          lineHeight: 1.22,
+          textAlign: "center",
+          textShadow: `-2px -2px 0 ${o}, 2px -2px 0 ${o}, -2px 2px 0 ${o}, 2px 2px 0 ${o}, 0 3px 10px rgba(0,0,0,0.5)`,
         }}
       >
         {text}

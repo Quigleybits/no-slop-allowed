@@ -16,6 +16,17 @@ function ff(args: string[], cwd: string) {
   execFileSync("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", ...args], { cwd, stdio: ["ignore", "ignore", "pipe"] });
 }
 
+function lum(h: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+/** WCAG contrast; if the plan's text colour is hard to read on its background, use black or white instead. */
+function readableFg(fg: string, bg: string) {
+  const [a, b] = [lum(fg), lum(bg)];
+  const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  return ratio >= 4.5 ? fg : lum(bg) > 0.4 ? "#0a0a0a" : "#ffffff";
+}
+
 function hex(h: string | undefined, d: string) {
   return /^#[0-9a-fA-F]{6}$/.test(h ?? "") ? h! : d;
 }
@@ -47,7 +58,9 @@ function mixAudio(plan: Plan, a: Assets, starts: number[], total: number, dir: s
   if (a.music) {
     inputs.push("-i", a.music.local);
     const hasSpeech = speech.length > 1;
-    const vol = hasSpeech ? Math.min(0.6, Math.max(0.12, plan.music?.volume ?? 0.25)) : 0.9;
+    const talkingHead = a.shots.some((x) => x.shot.type === "talking" && x.clip?.hasAudio && !x.fallback);
+    // Under a creator talking, music sits way back like a sound picked in-app; otherwise it carries the piece.
+    const vol = talkingHead ? Math.min(0.18, plan.music?.volume ?? 0.15) : hasSpeech ? Math.min(0.5, Math.max(0.12, plan.music?.volume ?? 0.25)) : 0.9;
     parts.push(`[speech]asplit=2[sp1][sp2]`);
     parts.push(`[${n}:a]aresample=48000,atrim=0:${total},afade=t=out:st=${Math.max(0, total - 1.2)}:d=1.2,volume=${vol}[mus]`);
     parts.push(`[mus][sp2]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350[duck]`);
@@ -106,24 +119,31 @@ export async function compose(plan: Plan, a: Assets, r: Research, trace: Trace, 
       return name;
     };
 
+    // Software products: screenshots of a UI must not be "cut out" (rembg turns them to haze); show them as screens.
+    const software = /\b(app|software|saas|platform|notepad|notes|ai tool|web ?app|extension|api|dashboard|tool)\b/i.test(`${r.category} ${r.product}`);
     const [words, beats, cutouts] = await Promise.all([
       plan.captions === "none" ? Promise.resolve([] as RenderWord[]) : captionWords(a, starts),
       a.music ? detectBeats(a.music.local) : Promise.resolve({ bpm: 0, beats: [] as number[], onsets: [] as number[] }),
       Promise.all(
-        a.shots.map((sa) => (sa.shot.type === "product" && sa.keyframe && sa.realPhoto ? cutout(sa.keyframe.local, path.join(assetsDir, `${sa.shot.id}-cut.png`)) : Promise.resolve(null))),
+        a.shots.map((sa) => (!software && sa.shot.type === "product" && sa.keyframe && sa.realPhoto ? cutout(sa.keyframe.local, path.join(assetsDir, `${sa.shot.id}-cut.png`)) : Promise.resolve(null))),
       ),
     ]);
     note(`captions: ${words.length} words; beats: ${beats.beats.length} (bpm ${Math.round(beats.bpm)}); cutouts: ${cutouts.filter(Boolean).length}`);
 
     const shots: RenderShot[] = a.shots.map((sa, i) => {
       const s = sa.shot;
-      const base = { id: s.id, start: starts[i], duration: s.duration_s, overlayText: s.type !== "type" ? s.on_screen_text || undefined : undefined };
+      const hookStyle = plan.format === "silent_ugc" || s.type === "reaction";
+      const base = {
+        id: s.id, start: starts[i], duration: s.duration_s,
+        overlayText: s.type !== "type" ? s.on_screen_text || undefined : undefined,
+        overlayStyle: (hookStyle ? "hook" : "label") as "hook" | "label",
+      };
       if (s.type === "type" || (!sa.clip && !sa.keyframe)) return { ...base, kind: "type", text: s.on_screen_text || s.vo || "" };
       if (sa.clip && !sa.fallback) return { ...base, kind: "video", src: stage(sa.clip.local, `${s.id}-clip.mp4`) };
       const still = stage(sa.keyframe!.local, `${s.id}-still${path.extname(sa.keyframe!.local) || ".jpg"}`);
       const cut = cutouts[i] ? path.basename(cutouts[i]!) : undefined;
       const plate = sa.plate ? stage(sa.plate.local, `${s.id}-plate.jpg`) : undefined;
-      return { ...base, kind: s.type === "product" ? "product" : "still", src: still, cutout: cut, plate, motion: s.motion ?? (s.type === "product" ? "parallax" : "push-in") };
+      return { ...base, kind: s.type === "product" ? "product" : "still", src: still, cutout: cut, plate, screen: software && s.type === "product" && !!sa.realPhoto, motion: s.motion ?? (s.type === "product" ? "parallax" : "push-in") };
     });
 
     const ty = plan.type_style ?? ({} as Plan["type_style"]);
@@ -131,7 +151,7 @@ export async function compose(plan: Plan, a: Assets, r: Research, trace: Trace, 
       fps: 30, width: 1080, height: 1920, durationSec: total,
       brand: {
         name: r.brand, line: plan.end_card?.line ?? "", cta: plan.end_card?.cta ?? "",
-        bg: hex(ty.bg, "#111111"), fg: hex(ty.fg, "#ffffff"), accent: hex(ty.accent, "#ffcc00"),
+        bg: hex(ty.bg, "#111111"), fg: readableFg(hex(ty.fg, "#ffffff"), hex(ty.bg, "#111111")), accent: hex(ty.accent, "#ffcc00"),
         fontFile: stage(r.brand_font_file, `brand-font${path.extname(r.brand_font_file ?? "") || ".woff2"}`),
         fontFamily: r.brand_font_family,
       },

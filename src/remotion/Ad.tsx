@@ -3,7 +3,7 @@ import { AbsoluteFill, Sequence, continueRender, delayRender, staticFile, useVid
 import type { RenderProps, RenderShot } from "../phases/render-remotion.ts";
 import { BRAND_FONT_NAME } from "./util.ts";
 import type { Brand } from "./util.ts";
-import { OverlayLabel, ProductShot, StillShot, TypeCard, VideoShot } from "./Shots.tsx";
+import { HookText, OverlayLabel, ProductShot, StillShot, TypeCard, VideoShot } from "./Shots.tsx";
 import { Captions, EndCard, Flash, Grain } from "./Overlays.tsx";
 
 function useBrandFont(fontFile?: string) {
@@ -55,7 +55,9 @@ export const Ad: React.FC<RenderProps> = (props) => {
         return (
           <Sequence key={shot.id} from={from} durationInFrames={dur} name={`${shot.kind}:${shot.id}`}>
             <ShotView shot={shot} brand={brand} beats={beats} />
-            {shot.overlayText && shot.kind !== "type" ? <OverlayLabel text={shot.overlayText} brand={brand} /> : null}
+            {shot.overlayText && shot.kind !== "type" ? (
+              shot.overlayStyle === "hook" ? <HookText text={shot.overlayText} /> : <OverlayLabel text={shot.overlayText} brand={brand} />
+            ) : null}
           </Sequence>
         );
       })}

@@ -1,0 +1,28 @@
+{
+  "recut_of": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-52-33-q6p3",
+  "started_at": "2026-11-28T14:04:15.608Z",
+  "steps": [
+    {
+      "id": "step-1",
+      "name": "compose-remotion",
+      "phase": "assemble",
+      "model": "remotion + whisper + librosa + rembg",
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "file": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-52-33-q6p3/recut.mp4",
+        "duration_s": 21.5,
+        "words": 0,
+        "beats": 27,
+        "cutouts": 0,
+        "props": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-52-33-q6p3/edit/props.json"
+      },
+      "started_at": "2026-11-28T14:04:15.609Z",
+      "notes": [
+        "captions: 0 words; beats: 27 (bpm 78); cutouts: 0"
+      ],
+      "duration_ms": 67032
+    }
+  ]
+}

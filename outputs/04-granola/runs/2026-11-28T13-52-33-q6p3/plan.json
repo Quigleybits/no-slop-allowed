@@ -1,0 +1,122 @@
+{
+  "shots": [
+    {
+      "type": "broll",
+      "duration_s": 3,
+      "keyframe_prompt": "Handheld phone photo over the shoulder of a 31-year-old South Asian woman in a navy oxford shirt, mid-sentence and gesturing with one hand at an open laptop in a glass-walled meeting room. The laptop screen is fully out of focus as a soft bright blur that casts a gentle glow on her cheek. A coffee cup and tangled charger sit on the table under overexposed window light, with no text or logos.",
+      "motion_prompt": "Slightly shaky handheld hold behind her shoulder as she talks with her hands and nods at the blurred screen. The screen stays soft and unreadable throughout.",
+      "dialogue": "",
+      "on_screen_text": "vc said he takes ai notes. no bot ever joined the call. then he sent me THIS??",
+      "id": "s1",
+      "speaker": "",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "reaction",
+      "duration_s": 4,
+      "keyframe_prompt": "Front-camera selfie at arm's length of Priya, 31, navy oxford shirt with sleeves pushed up, sitting alone in a glass-walled meeting room. Behind her are a blurred whiteboard with smudged marker, a grey chair and bright overexposed window light from the left. Natural skin texture, no grade, no text or logos.",
+      "motion_prompt": "She reads the screen and her eyes widen slightly. Her free hand comes up large and simple to cover her mouth, she lets out one quiet exhale, then holds still.",
+      "dialogue": "",
+      "on_screen_text": "he typed like 6 words the whole call",
+      "id": "s2",
+      "speaker": "Priya",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "product",
+      "duration_s": 4,
+      "keyframe_prompt": "Clean handheld phone photo of the product screen from the provided product photo, held steady in a glass-walled meeting room under flat, slightly overexposed window light. The product is the clear focus and the background is softly blurred, with no extra text or logos.",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "he sent me this. the gray part = granola",
+      "id": "s3",
+      "speaker": "",
+      "vo": "",
+      "uses_product_photo": true,
+      "product_image_index": 1,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "type",
+      "duration_s": 3,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "his notes: deal stalls - sales input",
+      "id": "s4",
+      "speaker": "",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "type",
+      "duration_s": 2,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "me, 4 min later: what are you using??",
+      "id": "s5",
+      "speaker": "",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "product",
+      "duration_s": 3,
+      "keyframe_prompt": "Clean handheld phone photo of the product from the provided product photo, resting on a table in a glass-walled meeting room under flat, slightly overexposed window light. The product is the clear focus and the background is softly blurred, with no extra text or logos.",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "it's called granola. i'm using it now.",
+      "id": "s6",
+      "speaker": "",
+      "vo": "",
+      "uses_product_photo": true,
+      "product_image_index": 2,
+      "motion": "push-in",
+      "scene_prompt": ""
+    }
+  ],
+  "cast": [
+    {
+      "name": "Priya",
+      "description": "Series A founder, 31, South Asian, dark hair in a loose low bun, washed-navy oxford shirt with sleeves pushed up, chapstick only. Tired but sharp, eight meetings into the day."
+    }
+  ],
+  "narrator_voice": "Rachel",
+  "vo_style": "",
+  "captions": "none",
+  "look_id": "phone_real",
+  "look": "Raw iPhone footage in a glass-walled meeting room with flat, slightly blown afternoon window light and ungraded skin, cut against clean off-white and lime serif cards.",
+  "type_style": {
+    "bg": "#f7f7f2",
+    "fg": "#0e0f0c",
+    "accent": "#b2c248",
+    "font": "serif"
+  },
+  "end_card": {
+    "line": "the AI notepad for back-to-back meetings",
+    "cta": "Free to start"
+  },
+  "title": "No Third Tile",
+  "format": "silent_ugc",
+  "aspect": "9:16",
+  "music": {
+    "prompt": "unhurried lo-fi instrumental, 78 bpm, soft Rhodes chords, brushed snare, warm tape hiss, dry and understated, no drops",
+    "volume": 0.22
+  }
+}

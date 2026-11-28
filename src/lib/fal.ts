@@ -76,12 +76,23 @@ export async function upload(file: string): Promise<string> {
   return url;
 }
 
+/** Download with retries: a network blip must never throw away a clip we already paid for. */
 export async function download(url: string, dest: string): Promise<string> {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`download ${r.status} ${url}`);
-  fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.writeFileSync(dest, Buffer.from(await r.arrayBuffer()));
-  return dest;
+  let last: unknown;
+  for (let i = 0; i < 5; i++) {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+      if (!r.ok) throw new Error(`download ${r.status} ${url}`);
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, Buffer.from(await r.arrayBuffer()));
+      return dest;
+    } catch (e) {
+      last = e;
+      note(`download retry ${i + 1}/5 (${String((e as any)?.message ?? e).slice(0, 80)})`);
+      await sleep(1000 * (i + 1));
+    }
+  }
+  throw last;
 }
 
 /** Pull the first media URL out of any fal response shape. */

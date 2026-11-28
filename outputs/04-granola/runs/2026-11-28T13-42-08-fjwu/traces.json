@@ -1,0 +1,833 @@
+{
+  "brief": "briefs/04-granola.md",
+  "run_id": "2026-11-28T13-42-08-fjwu",
+  "seed": 874125966,
+  "models": {
+    "llm": {
+      "brain": "anthropic/claude-opus-5.5",
+      "fast": "anthropic/claude-sonnet-5.5",
+      "video": "google/gemini-3.1-pro-preview"
+    },
+    "fal": {
+      "textToImage": "bytedance/seedream/v5.5/text-to-image",
+      "editImage": "fal-ai/nano-banana-pro/edit",
+      "talking": "fal-ai/veo3.1/fast/image-to-video",
+      "broll": "fal-ai/veo3.1/fast/image-to-video",
+      "tts": "fal-ai/elevenlabs/tts/eleven-v3",
+      "music": "elevenlabs/music/v2.5"
+    }
+  },
+  "budget": {
+    "runMinutes": 14,
+    "conceptRounds": 2,
+    "planRounds": 2,
+    "keyframeOptions": 1,
+    "lookOptions": 3,
+    "maxMotionShots": 4,
+    "passScore": 7.5,
+    "redoBelow": 6.5
+  },
+  "pipeline": [
+    "research",
+    "concepts (write N formats → judge → loop)",
+    "plan (write → judge → loop)",
+    "generate (options → vision pick → animate → QC)",
+    "assemble",
+    "final review (watch video → redo weakest shot → keep the better cut)"
+  ],
+  "started_at": "2026-11-28T13:42:08.846Z",
+  "steps": [
+    {
+      "id": "step-1",
+      "name": "scrape-site",
+      "phase": "research",
+      "model": null,
+      "inputs": {
+        "url": "https://www.granola.ai"
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "chrome:capture",
+          "arguments": {
+            "url": "https://www.granola.ai"
+          },
+          "result": {
+            "source": "browser+fetch",
+            "title": "Granola — The AI Notepad for back-to-back meetings",
+            "images": 21,
+            "logos": [
+              "https://www.granola.ai/nav-icon-notes-rebrand.png",
+              "https://www.granola.ai/nav-icon-chat-rebrand.png",
+              "https://www.granola.ai/nav-icon-mobile-rebrand.png",
+              "https://www.granola.ai/connectors/figma.svg",
+              "https://www.granola.ai/connectors/openai.svg",
+              "https://www.granola.ai/connectors/claude.svg"
+            ],
+            "text_chars": 5746
+          }
+        }
+      ],
+      "outputs": {
+        "title": "Granola — The AI Notepad for back-to-back meetings",
+        "meta_description": "The AI notepad for back-to-back meetings. Notes, actions and memory. Without a meeting bot.",
+        "images": [
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffloating-items%2Fgrey.jpg&w=3840&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffloating-items%2Fexplosion.jpg&w=3840&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Fpricing-bg.jpg&w=3840&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffloating-items%2Fgreen-poster.jpg&w=3840&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Fhow-it-works%2Fnature-2.png&w=3840&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Fhow-it-works%2Fnature-3.png&w=3840&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffeatures%2Ffeature-humans.webp&w=3840&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffeatures%2Fmeeting-apps%2Fbg.webp&w=3840&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffeatures%2Ffeature-private.webp&w=3840&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffeatures%2Ffeature-calendar.webp&w=3840&q=75",
+          "https://www.granola.ai/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Frock-art.b36409f7.webp&w=3840&q=75",
+          "https://www.granola.ai/og-image.png",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffeatures%2Ffeature-mobile-right.webp&w=3840&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffeatures%2Ffeature-mobile-left.webp&w=3840&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ftestimonials%2Fkarri-saarinen.png&w=1200&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ftestimonials%2Folivia-moore.png&w=1200&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ftestimonials%2Fguillermo-rauch.png&w=1200&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ftestimonials%2Fdeedy-das.png&w=1200&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ftestimonials%2Fnat-friedman.png&w=1200&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ftestimonials%2Fmenlo-ventures.png&w=640&q=75",
+          "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffeatures%2Fmeeting-apps%2Fzoom.png&w=750&q=75"
+        ],
+        "logos": [
+          "https://www.granola.ai/nav-icon-notes-rebrand.png",
+          "https://www.granola.ai/nav-icon-chat-rebrand.png",
+          "https://www.granola.ai/nav-icon-mobile-rebrand.png",
+          "https://www.granola.ai/connectors/figma.svg",
+          "https://www.granola.ai/connectors/openai.svg",
+          "https://www.granola.ai/connectors/claude.svg"
+        ],
+        "colors": [
+          "#292929",
+          "#ffffff",
+          "#b2c248",
+          "#0e0f0c",
+          "#72726e",
+          "#e3e3e3",
+          "#5b6f00",
+          "#9e9e99",
+          "#000000",
+          "#1e1e1e",
+          "#d1e043",
+          "#dedede"
+        ],
+        "fonts": [
+          {
+            "family": "quadrant",
+            "url": "https://www.granola.ai/_next/static/media/c7f97008bd38275e-s.p.woff2",
+            "weight": "400"
+          },
+          {
+            "family": "melange",
+            "url": "https://www.granola.ai/_next/static/media/468f6ca7592b58d2-s.p.woff2",
+            "weight": "300"
+          },
+          {
+            "family": "melange",
+            "url": "https://www.granola.ai/_next/static/media/20e854a24a032470-s.p.woff2",
+            "weight": "400"
+          },
+          {
+            "family": "melange",
+            "url": "https://www.granola.ai/_next/static/media/5b7dea13d8cb4b8a-s.p.woff2",
+            "weight": "500"
+          },
+          {
+            "family": "melange",
+            "url": "https://www.granola.ai/_next/static/media/24ab849dc6206ce6-s.p.woff2",
+            "weight": "600"
+          },
+          {
+            "family": "melange",
+            "url": "https://www.granola.ai/_next/static/media/cf3c2d32f7e0e5c5-s.p.woff2",
+            "weight": "400"
+          }
+        ],
+        "font_family": "quadrant",
+        "font_file": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/site/brand-font.woff2",
+        "screenshots": [
+          "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/site/site-mobile.png",
+          "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/site/site-desktop.png"
+        ]
+      },
+      "started_at": "2026-11-28T13:42:08.847Z",
+      "duration_ms": 8595
+    },
+    {
+      "id": "step-2",
+      "name": "customer-voice-search",
+      "phase": "research",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {},
+      "prompt": "Research what REAL people say about \"Granola\" (https://www.granola.ai). An AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\nSearch reviews, Reddit threads, forum posts, YouTube/TikTok comments and press. Report, with no marketing gloss:\n1. 10-15 verbatim or near-verbatim phrases real customers use (love AND complaints), with where they came from.\n2. The specific moments/situations people use it in.\n3. Honest objections, doubts and running jokes.\n4. Who actually buys it (be specific: jobs, scenes, subcultures).\n5. Concrete product facts: specs, prices, features, numbers.\n6. Recent news or cultural moments around it (2025-2026).\nBe concrete. Quote people. No generic adjectives.",
+      "tool_calls": [
+        {
+          "tool": "fal:openrouter/router",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "Research what REAL people say about \"Granola\" (https://www.granola.ai). An AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\nSearch reviews, Reddit threads, forum posts, YouTube/TikTok comments and press. Report, with no marketing gloss:\n1. 10-15 verbatim or near-verbatim phrases real customers use (love AND complaints), with where they came from.\n2. The specific moments/situations people use it in.\n3. Honest objections, doubts and running jokes.\n4. Who actually buys it (be specific: jobs, scenes, subcultures).\n5. Concrete product facts: specs, prices, features, numbers.\n6. Recent news or cultural moments around it (2025-2026).\nBe concrete. Quote people. No generic adjectives.",
+            "system_prompt": "You are a sharp consumer-insight researcher. You report what people actually say, not what brands say.",
+            "enable_web_search": true,
+            "reasoning": true,
+            "max_tokens": 6000,
+            "temperature": 0.4
+          },
+          "result": {
+            "output": "# Granola: what users, critics and reporters say (as of late November 2026)\n\n**Caveat about the sources:** Most of the in-depth \"Granola reviews\" online come from competing products: tl;dv, Kai, Convo, HappyScribe, MetaWhisp, Voibe and Basil all sell rival note-takers. Their complaints are probably real, but they have a reason to push them. I note this wherever it matters. My searches didn't turn up any usable TikTok or YouTube comments, and I could only find about 10 direct quotes from users, fewer than the 10–15 you asked for. I haven't padded the list.\n\n## 1. What people actually say\n\n**Positive**\n- \"I use Granola on my Mac and love it. It has seamlessly logged onto all my meetings without sending a bot.\" (Reddit, r/PKMS, quoted by Kai, a competitor) \n- The same user: \"And the transcription is great. I find myself referring to the notes a lot.\"\n- In a Reddit thread about the $1.5B valuation: \"Granola just takes notes but does it really well.\"\n- A Substack writer on the first time they saw the app: \"The notes on the left looked so low-fidelity—it was exactly how I take notes.\"\n- The same writer: \"It embraced the messy, imperfect way I actually take notes and made it better.\" Before Granola, they began typing meeting notes directly into ChatGPT during an interview. Afterward, I asked it to \"clean up these notes and format them concisely.\"\n- Kai, the competitor whose post is titled \"Why We Left,\" still wrote: \"$14/month is fair\" for unlimited meeting transcription with no bot.\n\n**Complaints**\n- HappyScribe (a competitor) tested it on a call where two account owners came up, Megan Walsh and Meghan Wells, and Granola never picked up \"Meghan\". Their headline: \"Pretty Notes That Are Hard to Trust.\"\n- The same reviewer on why there's no fix: \"This is where the missing recording starts to hurt.\" Granola doesn't record or save audio or video.\n- Convo (a competitor) on the free-plan history limit: \"this is the limit that surprised me most.\"\n- The Verge's reporter after testing a shared note: \"I got access to my notes using a public link — no account required.\"\n- Reddit warned about sharing long before the press did: a July 2025 r/ArtificialInteligence post said every note got a shareable link by default, and switching to private only covered new notes.\n\n**Overall Reddit count:** MetaWhisp (a competitor) read 43 threads. 116 people gave a clear verdict: 73 positive, 31 negative and 13 mixed. Kai's roundup of Reddit found integration gaps are the most common complaint: meeting notes stay isolated instead of flowing into existing workflows. It also found that accuracy problems with numbers, technical terms, and speaker identification frustrate users who rely on precision.\n\n## 2. When people use it\n- **Back-to-back meeting days.** The founders say many are in back-to-back meetings all day without time to review, write or clean up their prior notes.\n- **Sales calls, client meetings and interviews.** One reviewer says these are the whole reason Granola exists, because no bot tips off the other side.\n- **In person, on the Apple Watch:** walking one-on-ones, whiteboard brainstorms, and casual coffee chats.\n- **After the meeting, with pre-built \"Recipes\" prompts:** drafting PRDs from brainstorms, prepping for meetings with past context, design-critique feedback, 1:1 coaching, and analyzing sales calls.\n- **A common workaround for speaker labels:** start your rough notes with participant names and use those to prompt the AI to attribute action items correctly.\n\n## 3. Objections, doubts and jokes\n- **Consent is the big one.** Leaving the bot out is the selling point, and it's also the legal risk. As one critic put it: Otter and Fireflies \"get sued for bots that join without asking. Granola gets sued for no bot at all.\" Granola does have a consent message and a watermark, but they're off until each user turns them on; only Enterprise admins can enforce them.\n- **\"Runs locally\" is misleading.** Granola keeps no audio, but transcription and AI run …[+4153 chars]",
+            "reasoning": null,
+            "partial": false,
+            "error": null,
+            "usage": {
+              "prompt_tokens": 74811,
+              "completion_tokens": 5679,
+              "total_tokens": 80490,
+              "cost": 0.462824,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a22264-78c8-7c71-aab0-4ec5d1389063",
+            "queued_ms": 415294,
+            "run_ms": 48433
+          },
+          "duration_ms": 463727
+        }
+      ],
+      "outputs": "",
+      "started_at": "2026-11-28T13:42:17.442Z",
+      "notes": [
+        "web research skipped after 120s"
+      ],
+      "duration_ms": 120003
+    },
+    {
+      "id": "step-3",
+      "name": "collect-product-images",
+      "phase": "research",
+      "model": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "logo-0.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44905/g_BBJWbMhkJxAU6OHG-zS_1795873339512.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-7.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44905/G48EKpVCEHqglx4LhLY2s_1795873339511.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "logo-1.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44906/54RmJ3CeS-_rNc-sraYug_1795873339512.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-3.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44905/Jg5J0jPsIMlICXtwDPB0m_1795873339512.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-8.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44905/gaqXPJGPJ-se5f0AS1KpO_1795873339512.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-0.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44905/8XPzHDb8eO931gz2rtAQl_1795873339511.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-11.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44905/g7y3L9fGr7vN4UVFHJyEz_1795873339512.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-6.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44905/1wcyxkArspGzSS8owqJiU_1795873339512.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-5.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44906/wbLbu4XC8egHq7ifOzqnp_1795873339512.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-4.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44905/X-eQbPOwWqVzKmRc0AMCg_1795873339512.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-10.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44905/7cmIArFxNo3Om8SOwluKj_1795873339512.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-9.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44905/jrdgR1JlPtuqr5Gy3Nth1_1795873339512.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-2.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44905/LrwkuMmLdaF-UmQ2rC83g_1795873339512.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-1.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44906/FNEJFUgXzPY8gN5sakGZO_1795873339511.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "site-mobile.png"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44906/ii4TL9Qiawujxw3ssytzl_1795873341295.png"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "site-desktop.png"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44906/noxTKZFaj9vnnaGtCEH7V_1795873341296.png"
+          }
+        }
+      ],
+      "outputs": {
+        "downloaded": 14,
+        "uploaded": [
+          {
+            "src": "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffeatures%2Fmeeting-apps%2Fbg.webp&w=3840&q=75",
+            "url": "https://v3b.fal.media/files/b/0ab44905/G48EKpVCEHqglx4LhLY2s_1795873339511.jpeg",
+            "w": 1600,
+            "h": 658
+          },
+          {
+            "src": "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffloating-items%2Fgrey.jpg&w=3840&q=75",
+            "url": "https://v3b.fal.media/files/b/0ab44905/8XPzHDb8eO931gz2rtAQl_1795873339511.jpeg",
+            "w": 576,
+            "h": 1024
+          },
+          {
+            "src": "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffloating-items%2Fexplosion.jpg&w=3840&q=75",
+            "url": "https://v3b.fal.media/files/b/0ab44906/FNEJFUgXzPY8gN5sakGZO_1795873339511.jpeg",
+            "w": 819,
+            "h": 1024
+          },
+          {
+            "src": "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Fpricing-bg.jpg&w=3840&q=75",
+            "url": "https://v3b.fal.media/files/b/0ab44905/LrwkuMmLdaF-UmQ2rC83g_1795873339512.jpeg",
+            "w": 1564,
+            "h": 838
+          },
+          {
+            "src": "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffloating-items%2Fgreen-poster.jpg&w=3840&q=75",
+            "url": "https://v3b.fal.media/files/b/0ab44905/Jg5J0jPsIMlICXtwDPB0m_1795873339512.jpeg",
+            "w": 563,
+            "h": 1024
+          },
+          {
+            "src": "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Fhow-it-works%2Fnature-2.png&w=3840&q=75",
+            "url": "https://v3b.fal.media/files/b/0ab44905/X-eQbPOwWqVzKmRc0AMCg_1795873339512.jpeg",
+            "w": 1024,
+            "h": 682
+          },
+          {
+            "src": "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Fhow-it-works%2Fnature-3.png&w=3840&q=75",
+            "url": "https://v3b.fal.media/files/b/0ab44906/wbLbu4XC8egHq7ifOzqnp_1795873339512.jpeg",
+            "w": 1024,
+            "h": 682
+          },
+          {
+            "src": "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffeatures%2Ffeature-humans.webp&w=3840&q=75",
+            "url": "https://v3b.fal.media/files/b/0ab44905/1wcyxkArspGzSS8owqJiU_1795873339512.jpeg",
+            "w": 1600,
+            "h": 658
+          },
+          {
+            "src": "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffeatures%2Ffeature-private.webp&w=3840&q=75",
+            "url": "https://v3b.fal.media/files/b/0ab44905/gaqXPJGPJ-se5f0AS1KpO_1795873339512.jpeg",
+            "w": 1600,
+            "h": 658
+          },
+          {
+            "src": "https://www.granola.ai/_next/image?url=%2FhomepageAssets%2Ffeatures%2Ffeature-calendar.webp&w=3840&q=75",
+            "url": "https://v3b.fal.media/files/b/0ab44905/jrdgR1JlPtuqr5Gy3Nth1_1795873339512.jpeg",
+            "w": 1600,
+            "h": 658
+          },
+          {
+            "src": "https://www.granola.ai/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Frock-art.b36409f7.webp&w=3840&q=75",
+            "url": "https://v3b.fal.media/files/b/0ab44905/7cmIArFxNo3Om8SOwluKj_1795873339512.jpeg",
+            "w": 1600,
+            "h": 1600
+          },
+          {
+            "src": "https://www.granola.ai/og-image.png",
+            "url": "https://v3b.fal.media/files/b/0ab44905/g7y3L9fGr7vN4UVFHJyEz_1795873339512.jpeg",
+            "w": 1024,
+            "h": 538
+          },
+          {
+            "src": "https://www.granola.ai/nav-icon-notes-rebrand.png",
+            "url": "https://v3b.fal.media/files/b/0ab44905/g_BBJWbMhkJxAU6OHG-zS_1795873339512.jpeg",
+            "w": 414,
+            "h": 414
+          },
+          {
+            "src": "https://www.granola.ai/nav-icon-chat-rebrand.png",
+            "url": "https://v3b.fal.media/files/b/0ab44906/54RmJ3CeS-_rNc-sraYug_1795873339512.jpeg",
+            "w": 414,
+            "h": 414
+          }
+        ],
+        "screenshots": [
+          {
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/site/site-mobile.png",
+            "url": "https://v3b.fal.media/files/b/0ab44906/ii4TL9Qiawujxw3ssytzl_1795873341295.png"
+          },
+          {
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/site/site-desktop.png",
+            "url": "https://v3b.fal.media/files/b/0ab44906/noxTKZFaj9vnnaGtCEH7V_1795873341296.png"
+          }
+        ]
+      },
+      "started_at": "2026-11-28T13:42:17.442Z",
+      "duration_ms": 5106
+    },
+    {
+      "id": "step-4",
+      "name": "synthesise-brand-sheet",
+      "phase": "research",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {},
+      "prompt": "BRIEF:\n# Granola\n\nURL: https://www.granola.ai\n\nAn AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\n\nWEBSITE (Granola — The AI Notepad for back-to-back meetings):\nmeta: {\"viewport\":\"width=device-width, initial-scale=1\",\"next-size-adjust\":\"\",\"apple-itunes-app\":\"app-id=6739429409\",\"theme-color\":\"#ffffff\",\"description\":\"The AI notepad for back-to-back meetings. Notes, actions and memory. Without a meeting bot.\",\"robots\":\"index, follow\",\"googlebot\":\"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1\",\"sentry-trace\":\"6fb64829e4b74bd0981980e76731db59-aaa9a6c434be96f0-0\",\"baggage\":\"sentry-environment=vercel-production,sentry-release=24f78b2a8027552514870f49af995d2e4777e16e,sentry-public_key=52cfb921b4c29a142972c19448181de3,sentry-trace_id=6fb64829e4b74bd0981980e76731db59,sentry-org_id=4506028222513152,sentry-sampled=false,sentry-sample_rand=0.6499996831742928,sentry-sample_rate=0.02\",\"og:title\":\"Granola — The AI Notepad for back-to-back meetings\",\"og:description\":\"The AI notepad for back-to-back meetings. Notes, actions and memory. Without a meeting bot.\",\"og:url\":\"https://www.granola.ai\",\"og:site_name\":\"Granola\",\"og:locale\":\"en_US\",\"og:image\":\"https://www.granola.ai/og-image.png\",\"og:image:width\":\"1024\",\"og:image:height\":\"537\",\"og:image:alt\":\"Granola — The AI Notepad for back-to-back meetings\",\"og:type\":\"website\",\"twitter:card\":\"summary_large_image\",\"twitter:title\":\"Granola — The AI Notepad for back-to-back meetings\",\"twitter:description\":\"The AI notepad for back-to-back meetings. Notes, actions and memory. Without a meeting bot.\",\"twitter:image\":\"https://www.granola.ai/og-image.png\"}\ncolours found in css: #292929, #ffffff, #b2c248, #0e0f0c, #72726e, #e3e3e3, #5b6f00, #9e9e99, #000000, #1e1e1e, #d1e043, #dedede\nweb fonts in use: quadrant (headings); all: quadrant, melange\npage text: Features\nNotepad\nThe AI notepad for people in back-to-back meetings\nChat\nAI chat that already knows what you're working on\nMobile & Watch\nMeeting notes on the go and for your phone calls\nMCP\nUse meeting context across all your tools and agents\nVoice typing by Granola\nNew\nFree for all Granola users. Learn more →\nEnterprise\nPricing\nBlog\nCareers\nTalk to sales\nDownload\nNew\nVoice typing by Granola\nThe AI notepad for back-to-back meetings\nNotes, actions and memory.\nWithout a meeting bot.\nDownload for free\nAvailable for macOS, Windows, iOS, Android\nEffortless notes, enhanced instantly.\nUses your computer audio, so doesn’t invite a bot\nPrivate by default, easy to share if you choose\nWorks with Zoom, Google Meet, Teams and every other meeting app.\nQ3 GTM sync\nToday\n4\nconfirm ICP alignment\nDeal stalls - sales input\nQ3 messaging rollout, are teams ready??\nICP Alignment Confirmation\n• Agreed to narrow Q3 focus to mid-market finance and ops buyers\n– SMB deprioritised for the quarter\n– Paid campaigns paused until ICP doc is confirmed\nDeal Stalls: Sales Input\n• Jack flagged deals stalling at business case stage\n– Marketing to build a business case template\n– CS to share proof points from successful onboardings\n• Follow-up scheduled for Tuesday\nQ3 Messaging Rollout\n• Sales and CS do not yet feel briefed on new messaging\n– Lunch and learn session agreed\nNext Steps\n• Tanya: Update ICP doc and pause paid campaigns\n• Rob: Scope business case template by Tuesday\n• Jack: Collate CS proof points by Tuesday\nTranscribing\nFor the doers\nTrusted by teams we admire\nGranola helps you before, during and after your meetings.\nBefore the meeting\nIn the meeting\nAfter the meeting\nStart your meeting prepared\nGranola syncs with your calendar and preps a Brief before every external meeting: who’s attending, what you discussed last time, and what matters now.\nNorthwind Sync\nToday\n2\nWrite notes...\nYour Brief\nAlex Park’s (VP at Northwind) team pushed back on pricing overnight, bringing a counter-proposal to today’s call.\n•\nAlex email this morning notes the push-back is team-driven, not executive-level.\n•\nQ3 implementation is a hard constraint on Northwind’s side, flagged in prior syncs. Last delivery timeline mentioned targets August 2026.\n•\nEU data residency is still open from the procurement intro two weeks ago; no update from Alex’s side since.\nGive your full attention\nDon’t choose between listening and taking good notes. Write down as much or as little as you like - Granola uses meeting context to write clear notes, personal to you.\nNorthwind Sync\nToday\n2\nWrite notes...\nPost-meeting admin, done\nNotes, action items, and follow-ups are ready the moment the meeting ends, so you can move things forward.\nNorthwind Sync\nToday\n2\nQ3 roadmap check-in\n• Walked through priorities for the quarter\n• Two initiatives pulled forward from Q4\n• One project deprioritized pending more research\nDesign system rollout\n• Phase 1 shipping next week\n• Blocked on documentation site\n• Tanya offered to pair on the doc structure\nOnboarding improvements\n• Brainstormed ways to improve new-user onboarding\n• Three angles: in-app tour, intro video, sample data\n• Jack to spec out the in-app tour direction\nNext steps\n• Sam to draft doc outline by Friday\n• Jess to set up the A/B test plan\n• Sync again Friday\nList actions\nWrite follow-up email\nDraft project plan\nGranola Chat\nPerfect\nmeeting\nmemory\nWhat did I promise to do in my meetings this week?\nTeam stand-ups\nHelping busy people through busy days\n4.96 out of 5 from 14,764 ratings on the App Store\n“\nGranola was one of those things that just clicked instantly. It’s seamless and very purpose-built.”\nKarri Saarinen\nCEO of Linear\n“\nIt’s the easiest AI notetaker to start using “out of the box,” and it gets better with more meetings”\nOlivia Moore\nPartner at Andreessen Horowitz\n“\nIt’s actually unbelievable how good Granola is.”\nGuillermo Rauch\nCEO of Vercel\n“\nIf you are in a lot of meetings, this is a gamechanger.”\nDeedy Das\nPartner at Menlo Ventures\n“\nGranola generates the best meeting notes of anything I’ve tried so far.”\nNat Friedman\nFeatures\nWorks everywhere you do, how you do\nDownload for free\nHumans in the room, not bots\nGranola doesn’t join your meeting. Instead, it transcribes in the background while you stay present\nWorks with all meeting apps\nZoom, Meet, Teams, Huddles, in-person, on-the-go: capture conversations wherever you have them.\nPrivate by default, ready to share\nYour notes are just for you. Search them, polish them, analyze them, then send them as you like.\nMade for in-person meetings too\nWalking meetings, conferences or coffee catchups - use the iPhone or Android app to take notes anywhere.\nDownload for mobile\nSyncs with your calendar\nGranola integrates with your calendar and automatically detects upcoming meetings. One click, and you’ll have every conversation captured and easy to find.\nGranola MCP Connector\nUse your meeting notes anywhere\nDownload for free\nNo more copy-pasting meeting transcripts into AI tools.\nConnect Granola in a few clicks and your AI apps become aware of your meeting notes. So you can power what you’re working on with what you talked about.\nUnlimited meeting notes for free\nTake as many notes as you’d like. Upgrade to view and work with notes older than 30 days.\nDownload for free\nView pricing\nFeatures\nNotepad\nChat\nVoice typing\nMCP\nMobile\nProduct\nPricing\nEnterprise\nIntegrations\nAI notepad vs notetaker\nAI meeting assistant\nFor sales\nFor product management\nExplore more…\nCompany\nCustomers\nCareers\nPress\nEvents\nStartup program\nStudent program\nNonprofit program\nResources\nBlog\nSecurity\nTrust Center\nTransparency\nHelp Center\nAPI / Developers\nStatus\nAffiliates\nContact us\nTerms\nPrivacy\nLicense\n© Granola, Inc. 2026\nMade with ♥ in Shoreditch\n\nCUSTOMER VOICE RESEARCH:\nunavailable\n\nATTACHED: 14 images scraped from the site, in order (index 0..13).\nThe LAST 2 attached images (index 14..15) are screenshots of the brand's website (mobile, then desktop). Classify them as \"junk\" for product purposes, but use them to describe visual_identity (layout, type, colour, photography style).\n\nBuild the brand sheet a top creative director would want before writing a single idea. Be ruthlessly specific; anything that could describe any brand in the category is worthless.\nFor each attached image, classify it: \"product\" (clean shot of the actual product), \"lifestyle\" (product in use), \"logo\", or \"junk\" (unrelated, UI chrome, people-only stock, banners with lots of text).\n\nReturn JSON:\n{\n \"brand\": \"\", \"product\": \"the specific thing being promoted\", \"one_liner\": \"\", \"category\": \"\",\n \"truths\": [\"8-12 specific facts, numbers, features, rituals\"],\n \"audience_segments\": [{\"name\":\"\", \"who\":\"very specific person\", \"desire\":\"what they really want\", \"setting\":\"where they'd watch/use\"}],\n \"customer_voice\": [\"8-12 real phrases from the research\"],\n \"objections\": [\"honest doubts/complaints\"],\n \"category_cliches\": [\"6-10 things every ad in this category does that we must avoid\"],\n \"tone_words\": [\"5 words\"], \"palette\": [\"#hex brand colours, 2-5\"],\n \"visual_identity\": \"how the brand looks: type, colour, photography style\",\n \"product_appearance\": \"precise physical description of the product so an image model can draw it faithfully (shape, colours, materials, markings, scale)\",\n \"images\": [{\"index\":0, \"kind\":\"product|lifestyle|logo|junk\", \"description\":\"what it shows\"}]\n}",
+      "tool_calls": [
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "BRIEF:\n# Granola\n\nURL: https://www.granola.ai\n\nAn AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\n\nWEBSITE (Granola — The AI Notepad for back-to-back meetings):\nmeta: {\"viewport\":\"width=device-width, initial-scale=1\",\"next-size-adjust\":\"\",\"apple-itunes-app\":\"app-id=6739429409\",\"theme-color\":\"#ffffff\",\"description\":\"The AI notepad for back-to-back meetings. Notes, actions and memory. Without a meeting bot.\",\"robots\":\"index, follow\",\"googlebot\":\"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1\",\"sentry-trace\":\"6fb64829e4b74bd0981980e76731db59-aaa9a6c434be96f0-0\",\"baggage\":\"sentry-environment=vercel-production,sentry-release=24f78b2a8027552514870f49af995d2e4777e16e,sentry-public_key=52cfb921b4c29a142972c19448181de3,sentry-trace_id=6fb64829e4b74bd0981980e76731db59,sentry-org_id=4506028222513152,sentry-sampled=false,sentry-sample_rand=0.6499996831742928,sentry-sample_rate=0.02\",\"og:title\":\"Granola — The AI Notepad for back-to-back meetings\",\"og:description\":\"The AI notepad for back-to-back meetings. Notes, actions and memory. Without a meeting bot.\",\"og:url\":\"https://www.granola.ai\",\"og:site_name\":\"Granola\",\"og:locale\":\"en_US\",\"og:image\":\"https://www.granola.ai/og-image.png\",\"og:image:width\":\"1024\",\"og:image:height\":\"537\",\"og:image:alt\":\"Granola — The AI Notepad for back-to-back meetings\",\"og:type\":\"website\",\"twitter:card\":\"summary_large_image\",\"twitter:title\":\"Granola — The AI Notepad for back-to-back meetings\",\"twitter:description\":\"The AI notepad for back-to-back meetings. Notes, actions and memory. Without a meeting bot.\",\"twitter:image\":\"https://www.granola.ai/og-image.png\"}\ncolours found in css: #292929, #ffffff, #b2c248, #0e0f0c, #72726e, #e3e3e3, #5b6f00, #9e9e99, #000000, #1e1e1e, #d1e043, #dedede\nweb fonts in use: quadrant (headings); all: quadrant, melange\npage text: Features\nNotepad\nThe AI notepad for people in back-to-back meetings\nChat\nAI chat that already knows what you're working on\nMobile & Watch\nMeeting notes on the go and for your phone calls\nMCP\nUse meeting context across all your tools and agents\nVoice typing by Granola\nNew\nFree for all Granola users. Learn more →\nEnterprise\nPricing\nBlog\nCareers\nTalk to sales\nDownload\nNew\nVoice typing by Granola\nThe AI notepad for back-to-back meetings\nNotes, actions and memory.\nWithout a meeting bot.\nDownload for free\nAvailable for macOS, Windows, iOS, Android\nEffortless notes, enhanced instantly.\nUses your computer audio, so doesn’t invite a bot\nPrivate by default, easy to share if you choose\nWorks with Zoom, Google Meet, Teams and every other meeting app.\nQ3 GTM sync\nToday\n4\nconfirm ICP alignment\nDeal stalls - sales input\nQ3 messaging rollout, are teams ready??\nICP Alignment Confirmation\n• Agreed to narrow Q3 focus to mid-market finance and ops buyers\n– SMB deprioritised for the quarter\n– Paid campaigns paused until ICP doc is confirmed\nDeal Stalls: Sales Input\n• Jack flagged deals stalling at business case stage\n– Marketing to build a business case template\n– CS to share proof points from successful onboardings\n• Follow-up scheduled for Tuesday\nQ3 Messaging Rollout\n• Sales and CS do not yet feel briefed on new messaging\n– Lunch and learn session agreed\nNext Steps\n• Tanya: Update ICP doc and pause paid campaigns\n• Rob: Scope business case template by Tuesday\n• Jack: Collate CS proof points by Tuesday\nTranscribing\nFor the doers\nTrusted by teams we admire\nGranola helps you before, during and after your meetings.\nBefore the meeting\nIn the meeting\nAfter the meeting\nStart your meeting prepared\nGranola syncs with your calendar and preps a Brief before every external meeting: who’s attending, what you discussed last time, and what matters now.\nNorthwind Sync\nToday\n2\nWrite notes...\nYour Brief\nAlex Park’s (VP at Northwind) team pushed back on pricing overnight, bringing a counter-prop…[+5566 chars]",
+            "max_tokens": 10000,
+            "temperature": 0.4,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44905/G48EKpVCEHqglx4LhLY2s_1795873339511.jpeg",
+              "https://v3b.fal.media/files/b/0ab44905/8XPzHDb8eO931gz2rtAQl_1795873339511.jpeg",
+              "https://v3b.fal.media/files/b/0ab44906/FNEJFUgXzPY8gN5sakGZO_1795873339511.jpeg",
+              "https://v3b.fal.media/files/b/0ab44905/LrwkuMmLdaF-UmQ2rC83g_1795873339512.jpeg",
+              "https://v3b.fal.media/files/b/0ab44905/Jg5J0jPsIMlICXtwDPB0m_1795873339512.jpeg",
+              "https://v3b.fal.media/files/b/0ab44905/X-eQbPOwWqVzKmRc0AMCg_1795873339512.jpeg",
+              "https://v3b.fal.media/files/b/0ab44906/wbLbu4XC8egHq7ifOzqnp_1795873339512.jpeg",
+              "https://v3b.fal.media/files/b/0ab44905/1wcyxkArspGzSS8owqJiU_1795873339512.jpeg",
+              "https://v3b.fal.media/files/b/0ab44905/gaqXPJGPJ-se5f0AS1KpO_1795873339512.jpeg",
+              "https://v3b.fal.media/files/b/0ab44905/jrdgR1JlPtuqr5Gy3Nth1_1795873339512.jpeg",
+              "https://v3b.fal.media/files/b/0ab44905/7cmIArFxNo3Om8SOwluKj_1795873339512.jpeg",
+              "https://v3b.fal.media/files/b/0ab44905/g7y3L9fGr7vN4UVFHJyEz_1795873339512.jpeg",
+              "https://v3b.fal.media/files/b/0ab44905/g_BBJWbMhkJxAU6OHG-zS_1795873339512.jpeg",
+              "https://v3b.fal.media/files/b/0ab44906/54RmJ3CeS-_rNc-sraYug_1795873339512.jpeg",
+              "https://v3b.fal.media/files/b/0ab44906/ii4TL9Qiawujxw3ssytzl_1795873341295.png",
+              "https://v3b.fal.media/files/b/0ab44906/noxTKZFaj9vnnaGtCEH7V_1795873341296.png"
+            ]
+          },
+          "result": {
+            "output": "{\n  \"brand\": \"Granola\",\n  \"product\": \"Granola, the AI notepad for desktop (macOS/Windows) and mobile. It captures meeting audio from your own device with no bot in the call, then turns your rough jotted notes into structured notes with action items you can chat with later.\",\n  \"one_liner\": \"The AI notepad for back-to-back meetings: notes, actions and memory, without a meeting bot.\",\n  \"category\": \"AI meeting notes / productivity software\",\n  \"truths\": [\n    \"No bot joins the call. Granola transcribes from your computer's audio in the background, so the participant grid stays human.\",\n    \"You type a few fragments (e.g. 'confirm ICP alignment', 'Deal stalls - sales input'), and Granola expands them into headed sections, sub-bullets and 'Next Steps' with named owners and deadlines.\",\n    \"Rated 4.96 out of 5 from 14,764 ratings on the App Store.\",\n    \"Unlimited meeting notes are free. You pay to view and work with notes older than 30 days.\",\n    \"A macOS menu-bar spiral icon and a calendar-aware pop-up ('Team stand up 10:00–10:30 / Join & take notes') start capture in one click.\",\n    \"Before external meetings it writes a 'Brief': who's attending, what you discussed last time, and what's changed since.\",\n    \"A small black floating pill with the white spiral and three green bars shows it's listening. Inside the note, a 'Transcribing' pill does the same.\",\n    \"Granola Chat answers questions across all your meetings, e.g. 'What did I promise to do in my meetings this week?'\",\n    \"An MCP connector pipes meeting context into other AI tools and agents, ending the copy-pasting of transcripts.\",\n    \"Works with Zoom, Meet, Teams, Slack Huddles and in-person meetings. Available on macOS, Windows, iOS and Android, plus Watch and phone calls.\",\n    \"Notes are private by default. An explicit 'Share' button sends them to internal participants.\",\n    \"Endorsed by the CEOs of Linear (Karri Saarinen) and Vercel (Guillermo Rauch) and by Nat Friedman. 'Made with ♥ in Shoreditch'.\"\n  ],\n  \"audience_segments\": [\n    {\n      \"name\": \"The calendar-maxed founder/operator\",\n      \"who\": \"Series A–C startup CEO or Head of Ops with eight-plus 30-minute blocks a day and no gap between them.\",\n      \"desire\": \"To walk into meeting #7 remembering what was promised in meeting #2, without spending evenings writing up notes.\",\n      \"setting\": \"Laptop on a standing desk between Zoom calls; phone in hand at a coffee catch-up in Shoreditch.\"\n    },\n    {\n      \"name\": \"The account executive mid-deal\",\n      \"who\": \"Mid-market SaaS AE running discovery and negotiation calls with procurement and VPs.\",\n      \"desire\": \"To hold eye contact on the pricing pushback instead of typing, and still send a sharp follow-up email within minutes.\",\n      \"setting\": \"External Google Meet calls where an 'AI Notetaker' tile in the grid would make the buyer clam up.\"\n    },\n    {\n      \"name\": \"The PM in ritual meetings\",\n      \"who\": \"Product manager drowning in stand-ups, design weeklies, roadmap check-ins and stakeholder syncs.\",\n      \"desire\": \"Decisions and owners captured accurately, and the ability to ask 'what did we decide about onboarding?' weeks later.\",\n      \"setting\": \"Slack Huddles and Teams calls, often with Linear or Notion open alongside.\"\n    },\n    {\n      \"name\": \"The investor / partner\",\n      \"who\": \"VC partner taking twenty founder pitches a week, half of them in person.\",\n      \"desire\": \"Perfect recall across hundreds of conversations without a bot announcing itself to founders.\",\n      \"setting\": \"Walking meetings and conference corridors, using the iPhone app or Watch.\"\n    }\n  ],\n  \"customer_voice\": [\n    \"Granola was one of those things that just clicked instantly.\",\n    \"It's seamless and very purpose-built.\",\n    \"It's the easiest AI notetaker to start using 'out of the box'\",\n    \"it gets better with more meetings\",\n    \"It's actually unbelievable how good Granola is.\",\n    \"If you are in a lot of meetings, this is a gamechanger.\",\n    \"Grano…[+5672 chars]",
+            "usage": {
+              "prompt_tokens": 24543,
+              "completion_tokens": 4998,
+              "total_tokens": 29541,
+              "cost": 0.198132,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a22266-456e-7cc1-82e9-ac99ef0ece7a",
+            "queued_ms": 346913,
+            "run_ms": 60447
+          },
+          "duration_ms": 407360
+        }
+      ],
+      "outputs": {
+        "brand": "Granola",
+        "product": "Granola, the AI notepad for desktop (macOS/Windows) and mobile. It captures meeting audio from your own device with no bot in the call, then turns your rough jotted notes into structured notes with action items you can chat with later.",
+        "one_liner": "The AI notepad for back-to-back meetings: notes, actions and memory, without a meeting bot.",
+        "category": "AI meeting notes / productivity software",
+        "truths": [
+          "No bot joins the call. Granola transcribes from your computer's audio in the background, so the participant grid stays human.",
+          "You type a few fragments (e.g. 'confirm ICP alignment', 'Deal stalls - sales input'), and Granola expands them into headed sections, sub-bullets and 'Next Steps' with named owners and deadlines.",
+          "Rated 4.96 out of 5 from 14,764 ratings on the App Store.",
+          "Unlimited meeting notes are free. You pay to view and work with notes older than 30 days.",
+          "A macOS menu-bar spiral icon and a calendar-aware pop-up ('Team stand up 10:00–10:30 / Join & take notes') start capture in one click.",
+          "Before external meetings it writes a 'Brief': who's attending, what you discussed last time, and what's changed since.",
+          "A small black floating pill with the white spiral and three green bars shows it's listening. Inside the note, a 'Transcribing' pill does the same.",
+          "Granola Chat answers questions across all your meetings, e.g. 'What did I promise to do in my meetings this week?'",
+          "An MCP connector pipes meeting context into other AI tools and agents, ending the copy-pasting of transcripts.",
+          "Works with Zoom, Meet, Teams, Slack Huddles and in-person meetings. Available on macOS, Windows, iOS and Android, plus Watch and phone calls.",
+          "Notes are private by default. An explicit 'Share' button sends them to internal participants.",
+          "Endorsed by the CEOs of Linear (Karri Saarinen) and Vercel (Guillermo Rauch) and by Nat Friedman. 'Made with ♥ in Shoreditch'."
+        ],
+        "audience_segments": [
+          {
+            "name": "The calendar-maxed founder/operator",
+            "who": "Series A–C startup CEO or Head of Ops with eight-plus 30-minute blocks a day and no gap between them.",
+            "desire": "To walk into meeting #7 remembering what was promised in meeting #2, without spending evenings writing up notes.",
+            "setting": "Laptop on a standing desk between Zoom calls; phone in hand at a coffee catch-up in Shoreditch."
+          },
+          {
+            "name": "The account executive mid-deal",
+            "who": "Mid-market SaaS AE running discovery and negotiation calls with procurement and VPs.",
+            "desire": "To hold eye contact on the pricing pushback instead of typing, and still send a sharp follow-up email within minutes.",
+            "setting": "External Google Meet calls where an 'AI Notetaker' tile in the grid would make the buyer clam up."
+          },
+          {
+            "name": "The PM in ritual meetings",
+            "who": "Product manager drowning in stand-ups, design weeklies, roadmap check-ins and stakeholder syncs.",
+            "desire": "Decisions and owners captured accurately, and the ability to ask 'what did we decide about onboarding?' weeks later.",
+            "setting": "Slack Huddles and Teams calls, often with Linear or Notion open alongside."
+          },
+          {
+            "name": "The investor / partner",
+            "who": "VC partner taking twenty founder pitches a week, half of them in person.",
+            "desire": "Perfect recall across hundreds of conversations without a bot announcing itself to founders.",
+            "setting": "Walking meetings and conference corridors, using the iPhone app or Watch."
+          }
+        ],
+        "customer_voice": [
+          "Granola was one of those things that just clicked instantly.",
+          "It's seamless and very purpose-built.",
+          "It's the easiest AI notetaker to start using 'out of the box'",
+          "it gets better with more meetings",
+          "It's actually unbelievable how good Granola is.",
+          "If you are in a lot of meetings, this is a gamechanger.",
+          "Granola generates the best meeting notes of anything I've tried so far.",
+          "For the doers",
+          "Humans in the room, not bots",
+          "Don't choose between listening and taking good notes."
+        ],
+        "objections": [
+          "No visible bot means other participants may not know they're being transcribed, which raises consent and etiquette worries.",
+          "Will the AI invent action items or misattribute who said what?",
+          "Free notes vanish behind a paywall after 30 days, so the 'memory' promise needs a subscription.",
+          "IT and security teams may block yet another tool that listens to computer audio.",
+          "I already have Zoom/Teams/Gemini built-in summaries. Why add another app?",
+          "Sending meeting content to an AI provider feels risky for sensitive client or HR conversations."
+        ],
+        "category_cliches": [
+          "Robot or bot mascots and the 'AI Notetaker' tile sitting in a video grid",
+          "Purple-blue glowing gradients, sparkles and neural-net particle swirls",
+          "The frazzled worker buried in sticky notes who becomes serene after the product appears",
+          "Glass-walled conference rooms full of smiling stock-photo teams",
+          "Hologram audio waveforms floating over a laptop",
+          "'Never miss a moment' / '10x your productivity' headline stats",
+          "Split-screen before/after dashboards crammed with UI",
+          "Speed-ramped montages of calendars filling up"
+        ],
+        "tone_words": [
+          "unhurried",
+          "literate",
+          "warm",
+          "understated",
+          "human"
+        ],
+        "palette": [
+          "#d1e043",
+          "#5b6f00",
+          "#b2c248",
+          "#0e0f0c",
+          "#ffffff"
+        ],
+        "visual_identity": "Editorial and analogue, not techy. Huge Quadrant serif headlines in near-black on white or off-white, with Melange sans for UI and body text and pill-shaped buttons (olive #5b6f00 primary CTA, lime #d1e043 'New' tags). Supporting art is tactile collage: lime ruled-notebook paper, rotated typography, handwritten scrawls ('PROGRESS'), line numbers, grainy halftone explosions in pink/orange/blue, duotone red rocks, and faded 35mm film photos of turquoise alpine lakes and water used behind app windows.",
+        "product_appearance": "A macOS app window with an off-white (#f7f7f3) background, generous rounded corners and red/yellow/green traffic lights top-left. The meeting title sits in a large black serif (e.g. 'Q3 GTM sync'), above a grey outlined pill chip reading 'Today 👥 4' and short sans-serif note lines with a blinking cursor. A rounded white 'Transcribing' pill with three black vertical bars sits at the bottom centre, beside a small floating Zoom tile. The brand mark is a single-stroke black spiral (like a curled 6) next to the lowercase bold sans word 'granola'; the app icon is a lime-green rounded square with a black spiral, and the floating recorder is a black vertical capsule with a white spiral and three green audio bars.",
+        "images": [
+          {
+            "url": "https://v3b.fal.media/files/b/0ab44905/1wcyxkArspGzSS8owqJiU_1795873339512.jpeg",
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/img-6.jpg",
+            "kind": "lifestyle",
+            "description": "Granola 'Team Stand-up' note window beside a six-person video call grid, with the black floating recorder pill (spiral plus green bars) on a turquoise water background."
+          },
+          {
+            "url": "https://v3b.fal.media/files/b/0ab44905/gaqXPJGPJ-se5f0AS1KpO_1795873339512.jpeg",
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/img-8.jpg",
+            "kind": "product",
+            "description": "'Design team weekly' note in Enhanced mode, with structured bullets and an open Share panel listing Sam, Luke and Rob, over a mountain-lake photo."
+          },
+          {
+            "url": "https://v3b.fal.media/files/b/0ab44905/jrdgR1JlPtuqr5Gy3Nth1_1795873339512.jpeg",
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/img-9.jpg",
+            "kind": "product",
+            "description": "macOS menu bar with the Granola spiral icon and a calendar pop-up 'Team stand up 10:00–10:30 · Join & take notes' with the lime app icon."
+          }
+        ],
+        "logo": {
+          "url": "https://v3b.fal.media/files/b/0ab44905/g7y3L9fGr7vN4UVFHJyEz_1795873339512.jpeg",
+          "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/img-11.jpg",
+          "kind": "logo",
+          "description": "OG card showing the spiral 'granola' wordmark and the serif line 'the AI notepad for back-to-back meetings' on an off-white window over lime and halftone collage."
+        },
+        "brand_font_file": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/site/brand-font.woff2",
+        "brand_font_family": "quadrant",
+        "site_screenshots": [
+          "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/site/site-mobile.png",
+          "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/site/site-desktop.png"
+        ]
+      },
+      "started_at": "2026-11-28T13:44:17.445Z",
+      "notes": [
+        "brand-sheet: 407s"
+      ],
+      "duration_ms": 407368
+    },
+    {
+      "id": "step-5",
+      "name": "write-concepts-round-1",
+      "phase": "concepts",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {
+        "formats": [
+          "silent_ugc"
+        ],
+        "feedback": ""
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "claude-cli:opus",
+          "arguments": {
+            "label": "concepts:r1"
+          },
+          "error": "claude cli: Failed to authenticate: OAuth session expired and could not be refreshed",
+          "duration_ms": 2820
+        },
+        {
+          "tool": "fal:openrouter/router",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "BRIEF: # Granola\n\nURL: https://www.granola.ai\n\nAn AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\n\nBRAND SHEET:\n{\n \"brand\": \"Granola\",\n \"product\": \"Granola, the AI notepad for desktop (macOS/Windows) and mobile. It captures meeting audio from your own device with no bot in the call, then turns your rough jotted notes into structured notes with action items you can chat with later.\",\n \"one_liner\": \"The AI notepad for back-to-back meetings: notes, actions and memory, without a meeting bot.\",\n \"category\": \"AI meeting notes / productivity software\",\n \"truths\": [\n  \"No bot joins the call. Granola transcribes from your computer's audio in the background, so the participant grid stays human.\",\n  \"You type a few fragments (e.g. 'confirm ICP alignment', 'Deal stalls - sales input'), and Granola expands them into headed sections, sub-bullets and 'Next Steps' with named owners and deadlines.\",\n  \"Rated 4.96 out of 5 from 14,764 ratings on the App Store.\",\n  \"Unlimited meeting notes are free. You pay to view and work with notes older than 30 days.\",\n  \"A macOS menu-bar spiral icon and a calendar-aware pop-up ('Team stand up 10:00–10:30 / Join & take notes') start capture in one click.\",\n  \"Before external meetings it writes a 'Brief': who's attending, what you discussed last time, and what's changed since.\",\n  \"A small black floating pill with the white spiral and three green bars shows it's listening. Inside the note, a 'Transcribing' pill does the same.\",\n  \"Granola Chat answers questions across all your meetings, e.g. 'What did I promise to do in my meetings this week?'\",\n  \"An MCP connector pipes meeting context into other AI tools and agents, ending the copy-pasting of transcripts.\",\n  \"Works with Zoom, Meet, Teams, Slack Huddles and in-person meetings. Available on macOS, Windows, iOS and Android, plus Watch and phone calls.\",\n  \"Notes are private by default. An explicit 'Share' button sends them to internal participants.\",\n  \"Endorsed by the CEOs of Linear (Karri Saarinen) and Vercel (Guillermo Rauch) and by Nat Friedman. 'Made with ♥ in Shoreditch'.\"\n ],\n \"audience_segments\": [\n  {\n   \"name\": \"The calendar-maxed founder/operator\",\n   \"who\": \"Series A–C startup CEO or Head of Ops with eight-plus 30-minute blocks a day and no gap between them.\",\n   \"desire\": \"To walk into meeting #7 remembering what was promised in meeting #2, without spending evenings writing up notes.\",\n   \"setting\": \"Laptop on a standing desk between Zoom calls; phone in hand at a coffee catch-up in Shoreditch.\"\n  },\n  {\n   \"name\": \"The account executive mid-deal\",\n   \"who\": \"Mid-market SaaS AE running discovery and negotiation calls with procurement and VPs.\",\n   \"desire\": \"To hold eye contact on the pricing pushback instead of typing, and still send a sharp follow-up email within minutes.\",\n   \"setting\": \"External Google Meet calls where an 'AI Notetaker' tile in the grid would make the buyer clam up.\"\n  },\n  {\n   \"name\": \"The PM in ritual meetings\",\n   \"who\": \"Product manager drowning in stand-ups, design weeklies, roadmap check-ins and stakeholder syncs.\",\n   \"desire\": \"Decisions and owners captured accurately, and the ability to ask 'what did we decide about onboarding?' weeks later.\",\n   \"setting\": \"Slack Huddles and Teams calls, often with Linear or Notion open alongside.\"\n  },\n  {\n   \"name\": \"The investor / partner\",\n   \"who\": \"VC partner taking twenty founder pitches a week, half of them in person.\",\n   \"desire\": \"Perfect recall across hundreds of conversations without a bot announcing itself to founders.\",\n   \"setting\": \"Walking meetings and conference corridors, using the iPhone app or Watch.\"\n  }\n ],\n \"customer_voice\": [\n  \"Granola was one of those things that just clicked instantly.\",\n  \"It's seamless and very purpose-built.\",\n  \"It's the easiest AI notetaker to start using 'out…[+6666 chars]",
+            "max_tokens": 8000,
+            "temperature": 1,
+            "reasoning": true
+          },
+          "result": {
+            "output": "{\"concepts\":[{\"format\":\"silent_ugc\",\"title\":\"Wait Where Is The Bot\",\"logline\":\"A mid-market AE stares at camera in quiet disbelief after realising her notes got written without an 'AI Notetaker' tile spooking her buyer, then we see the real Granola window doing it from her own laptop.\",\"hook\":\"Frame 1: a woman at a home-office desk, headset pushed down around her neck, slowly turning from her laptop to the camera with her mouth slightly open. Lowercase text on screen reads 'wait… it takes the notes and DOESN'T join the call as a bot??' Audio is only faint room tone and a chair creak.\",\"audience_segment\":\"The account executive mid-deal\",\"insight\":\"No bot joins the call. Granola transcribes from your own computer's audio, so the participant grid stays human and the buyer doesn't clam up.\",\"beats\":[\"reaction (0-3s): AE looks from laptop to camera, blinks twice, small disbelieving head tilt, slightly off-centre phone framing; hook text holds on screen\",\"product (3-6s): real brand image of the 'Team Stand-up' note beside the six-person video grid with the black floating pill (white spiral, green bars), slow push-in; overlay 'just my laptop listening. six humans in the grid.'\",\"product (6-8.5s): real 'Design team weekly' note in Enhanced mode with structured bullets, gentle drift; overlay 'i typed like 4 words. it wrote the next steps.'\",\"reaction (8.5-11s): back to the AE, a slow nod and a quiet exhale-laugh as she pulls her headset back on for the next call; overlay 'granola. the buyer never knew to be weird about it.'\"],\"why_it_works\":\"The hook voices the exact thing an AE dreads (a bot tile killing the vibe on a pricing call), and her silent double-take makes the 'no bot' claim feel discovered, not advertised.\"}]}",
+            "reasoning": null,
+            "partial": false,
+            "error": null,
+            "usage": {
+              "prompt_tokens": 4119,
+              "completion_tokens": 1218,
+              "total_tokens": 5337,
+              "cost": 0.040836,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a2226c-87b7-75e0-9fb8-5ae653a2eb2b",
+            "queued_ms": 19573,
+            "run_ms": 16068
+          },
+          "duration_ms": 35642
+        }
+      ],
+      "outputs": [
+        {
+          "format": "silent_ugc",
+          "title": "Wait Where Is The Bot",
+          "logline": "A mid-market AE stares at camera in quiet disbelief after realising her notes got written without an 'AI Notetaker' tile spooking her buyer, then we see the real Granola window doing it from her own laptop.",
+          "hook": "Frame 1: a woman at a home-office desk, headset pushed down around her neck, slowly turning from her laptop to the camera with her mouth slightly open. Lowercase text on screen reads 'wait… it takes the notes and DOESN'T join the call as a bot??' Audio is only faint room tone and a chair creak.",
+          "audience_segment": "The account executive mid-deal",
+          "insight": "No bot joins the call. Granola transcribes from your own computer's audio, so the participant grid stays human and the buyer doesn't clam up.",
+          "beats": [
+            "reaction (0-3s): AE looks from laptop to camera, blinks twice, small disbelieving head tilt, slightly off-centre phone framing; hook text holds on screen",
+            "product (3-6s): real brand image of the 'Team Stand-up' note beside the six-person video grid with the black floating pill (white spiral, green bars), slow push-in; overlay 'just my laptop listening. six humans in the grid.'",
+            "product (6-8.5s): real 'Design team weekly' note in Enhanced mode with structured bullets, gentle drift; overlay 'i typed like 4 words. it wrote the next steps.'",
+            "reaction (8.5-11s): back to the AE, a slow nod and a quiet exhale-laugh as she pulls her headset back on for the next call; overlay 'granola. the buyer never knew to be weird about it.'"
+          ],
+          "why_it_works": "The hook voices the exact thing an AE dreads (a bot tile killing the vibe on a pricing call), and her silent double-take makes the 'no bot' claim feel discovered, not advertised.",
+          "round": 1
+        }
+      ],
+      "started_at": "2026-11-28T13:51:04.815Z",
+      "notes": [
+        "claude cli unavailable for concepts:r1 (claude cli: Failed to authenticate: OAuth session expired and could not be refreshed), using fal",
+        "concepts:r1: 36s"
+      ],
+      "duration_ms": 38464
+    },
+    {
+      "id": "step-6",
+      "name": "judge-concepts-round-1",
+      "phase": "judge",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {
+        "candidates": [
+          "Wait Where Is The Bot"
+        ]
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:openrouter/router",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "BRIEF: # Granola\n\nURL: https://www.granola.ai\n\nAn AI notepad for people in back-to-back meetings. It transcribes audio straight from your device without joining the call as a bot, then expands your rough jotted notes into structured meeting summaries you can query later.\n\n\nBRAND SHEET:\n{\n \"brand\": \"Granola\",\n \"product\": \"Granola, the AI notepad for desktop (macOS/Windows) and mobile. It captures meeting audio from your own device with no bot in the call, then turns your rough jotted notes into structured notes with action items you can chat with later.\",\n \"one_liner\": \"The AI notepad for back-to-back meetings: notes, actions and memory, without a meeting bot.\",\n \"category\": \"AI meeting notes / productivity software\",\n \"truths\": [\n  \"No bot joins the call. Granola transcribes from your computer's audio in the background, so the participant grid stays human.\",\n  \"You type a few fragments (e.g. 'confirm ICP alignment', 'Deal stalls - sales input'), and Granola expands them into headed sections, sub-bullets and 'Next Steps' with named owners and deadlines.\",\n  \"Rated 4.96 out of 5 from 14,764 ratings on the App Store.\",\n  \"Unlimited meeting notes are free. You pay to view and work with notes older than 30 days.\",\n  \"A macOS menu-bar spiral icon and a calendar-aware pop-up ('Team stand up 10:00–10:30 / Join & take notes') start capture in one click.\",\n  \"Before external meetings it writes a 'Brief': who's attending, what you discussed last time, and what's changed since.\",\n  \"A small black floating pill with the white spiral and three green bars shows it's listening. Inside the note, a 'Transcribing' pill does the same.\",\n  \"Granola Chat answers questions across all your meetings, e.g. 'What did I promise to do in my meetings this week?'\",\n  \"An MCP connector pipes meeting context into other AI tools and agents, ending the copy-pasting of transcripts.\",\n  \"Works with Zoom, Meet, Teams, Slack Huddles and in-person meetings. Available on macOS, Windows, iOS and Android, plus Watch and phone calls.\",\n  \"Notes are private by default. An explicit 'Share' button sends them to internal participants.\",\n  \"Endorsed by the CEOs of Linear (Karri Saarinen) and Vercel (Guillermo Rauch) and by Nat Friedman. 'Made with ♥ in Shoreditch'.\"\n ],\n \"audience_segments\": [\n  {\n   \"name\": \"The calendar-maxed founder/operator\",\n   \"who\": \"Series A–C startup CEO or Head of Ops with eight-plus 30-minute blocks a day and no gap between them.\",\n   \"desire\": \"To walk into meeting #7 remembering what was promised in meeting #2, without spending evenings writing up notes.\",\n   \"setting\": \"Laptop on a standing desk between Zoom calls; phone in hand at a coffee catch-up in Shoreditch.\"\n  },\n  {\n   \"name\": \"The account executive mid-deal\",\n   \"who\": \"Mid-market SaaS AE running discovery and negotiation calls with procurement and VPs.\",\n   \"desire\": \"To hold eye contact on the pricing pushback instead of typing, and still send a sharp follow-up email within minutes.\",\n   \"setting\": \"External Google Meet calls where an 'AI Notetaker' tile in the grid would make the buyer clam up.\"\n  },\n  {\n   \"name\": \"The PM in ritual meetings\",\n   \"who\": \"Product manager drowning in stand-ups, design weeklies, roadmap check-ins and stakeholder syncs.\",\n   \"desire\": \"Decisions and owners captured accurately, and the ability to ask 'what did we decide about onboarding?' weeks later.\",\n   \"setting\": \"Slack Huddles and Teams calls, often with Linear or Notion open alongside.\"\n  },\n  {\n   \"name\": \"The investor / partner\",\n   \"who\": \"VC partner taking twenty founder pitches a week, half of them in person.\",\n   \"desire\": \"Perfect recall across hundreds of conversations without a bot announcing itself to founders.\",\n   \"setting\": \"Walking meetings and conference corridors, using the iPhone app or Watch.\"\n  }\n ],\n \"customer_voice\": [\n  \"Granola was one of those things that just clicked instantly.\",\n  \"It's seamless and very purpose-built.\",\n  \"It's the easiest AI notetaker to start using 'out…[+8035 chars]",
+            "system_prompt": "You are a famously demanding creative director at a top agency, and an expert in what captures human attention in short-form video. You reward specificity and surprise and punish anything generic.",
+            "max_tokens": 6000,
+            "temperature": 0.3,
+            "reasoning": true
+          },
+          "result": {
+            "output": "{\"scores\":[{\"title\":\"Wait Where Is The Bot\",\"attention\":6,\"insight\":8,\"brand_fit\":5,\"originality\":5,\"feasibility\":7,\"overall\":6.4,\"critique\":\"The insight is right: a bot tile poisoning a pricing call is a real AE fear. But the jaw-drop 'wait…??' reaction is the most worn-out silent-UGC template on TikTok, and the closing line 'the buyer never knew to be weird about it' walks straight into the covert-recording consent objection.\"}],\"winner\":\"Wait Where Is The Bot\",\"pass\":false,\"notes_for_writers\":\"Keep the AE and the no-bot truth, but kill the open-mouthed double-take and the meme lowercase. Granola is unhurried and literate, so earn the hook with a specific moment instead. Open on the buyer's face mid-pricing pushback, then show the AE's hands resting still, off the keyboard, holding eye contact. Cut every line implying the other side was kept in the dark. Reframe the payoff as presence ('I was actually listening'), not stealth. Fix the asset mismatch: the 'Team Stand-up' image is an internal call, so either use it honestly or make the turn about a different moment. End on a concrete artefact, such as the follow-up email sent four minutes after the call, rather than a generic 'it wrote the next steps'. Don't depend on hands handling the headset, and keep overlays off the real UI.\"}",
+            "reasoning": null,
+            "partial": false,
+            "error": null,
+            "usage": {
+              "prompt_tokens": 4723,
+              "completion_tokens": 946,
+              "total_tokens": 5669,
+              "cost": 0.037812,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a2226d-12f6-7ee1-ad41-11fa05173f43",
+            "queued_ms": 9856,
+            "run_ms": 13452
+          },
+          "duration_ms": 23308
+        }
+      ],
+      "outputs": {
+        "scores": [
+          {
+            "title": "Wait Where Is The Bot",
+            "attention": 6,
+            "insight": 8,
+            "brand_fit": 5,
+            "originality": 5,
+            "feasibility": 7,
+            "overall": 6.4,
+            "critique": "The insight is right: a bot tile poisoning a pricing call is a real AE fear. But the jaw-drop 'wait…??' reaction is the most worn-out silent-UGC template on TikTok, and the closing line 'the buyer never knew to be weird about it' walks straight into the covert-recording consent objection."
+          }
+        ],
+        "winner": "Wait Where Is The Bot",
+        "pass": false,
+        "notes_for_writers": "Keep the AE and the no-bot truth, but kill the open-mouthed double-take and the meme lowercase. Granola is unhurried and literate, so earn the hook with a specific moment instead. Open on the buyer's face mid-pricing pushback, then show the AE's hands resting still, off the keyboard, holding eye contact. Cut every line implying the other side was kept in the dark. Reframe the payoff as presence ('I was actually listening'), not stealth. Fix the asset mismatch: the 'Team Stand-up' image is an internal call, so either use it honestly or make the turn about a different moment. End on a concrete artefact, such as the follow-up email sent four minutes after the call, rather than a generic 'it wrote the next steps'. Don't depend on hands handling the headset, and keep overlays off the real UI."
+      },
+      "started_at": "2026-11-28T13:51:43.279Z",
+      "notes": [
+        "judge:concepts: 23s"
+      ],
+      "duration_ms": 23310
+    }
+  ],
+  "concepts": {
+    "candidates": [
+      {
+        "format": "silent_ugc",
+        "title": "Wait Where Is The Bot",
+        "logline": "A mid-market AE stares at camera in quiet disbelief after realising her notes got written without an 'AI Notetaker' tile spooking her buyer, then we see the real Granola window doing it from her own laptop.",
+        "hook": "Frame 1: a woman at a home-office desk, headset pushed down around her neck, slowly turning from her laptop to the camera with her mouth slightly open. Lowercase text on screen reads 'wait… it takes the notes and DOESN'T join the call as a bot??' Audio is only faint room tone and a chair creak.",
+        "audience_segment": "The account executive mid-deal",
+        "insight": "No bot joins the call. Granola transcribes from your own computer's audio, so the participant grid stays human and the buyer doesn't clam up.",
+        "beats": [
+          "reaction (0-3s): AE looks from laptop to camera, blinks twice, small disbelieving head tilt, slightly off-centre phone framing; hook text holds on screen",
+          "product (3-6s): real brand image of the 'Team Stand-up' note beside the six-person video grid with the black floating pill (white spiral, green bars), slow push-in; overlay 'just my laptop listening. six humans in the grid.'",
+          "product (6-8.5s): real 'Design team weekly' note in Enhanced mode with structured bullets, gentle drift; overlay 'i typed like 4 words. it wrote the next steps.'",
+          "reaction (8.5-11s): back to the AE, a slow nod and a quiet exhale-laugh as she pulls her headset back on for the next call; overlay 'granola. the buyer never knew to be weird about it.'"
+        ],
+        "why_it_works": "The hook voices the exact thing an AE dreads (a bot tile killing the vibe on a pricing call), and her silent double-take makes the 'no bot' claim feel discovered, not advertised.",
+        "round": 1
+      }
+    ],
+    "verdicts": [
+      {
+        "scores": [
+          {
+            "title": "Wait Where Is The Bot",
+            "attention": 6,
+            "insight": 8,
+            "brand_fit": 5,
+            "originality": 5,
+            "feasibility": 7,
+            "overall": 6.4,
+            "critique": "The insight is right: a bot tile poisoning a pricing call is a real AE fear. But the jaw-drop 'wait…??' reaction is the most worn-out silent-UGC template on TikTok, and the closing line 'the buyer never knew to be weird about it' walks straight into the covert-recording consent objection."
+          }
+        ],
+        "winner": "Wait Where Is The Bot",
+        "pass": false,
+        "notes_for_writers": "Keep the AE and the no-bot truth, but kill the open-mouthed double-take and the meme lowercase. Granola is unhurried and literate, so earn the hook with a specific moment instead. Open on the buyer's face mid-pricing pushback, then show the AE's hands resting still, off the keyboard, holding eye contact. Cut every line implying the other side was kept in the dark. Reframe the payoff as presence ('I was actually listening'), not stealth. Fix the asset mismatch: the 'Team Stand-up' image is an internal call, so either use it honestly or make the turn about a different moment. End on a concrete artefact, such as the follow-up email sent four minutes after the call, rather than a generic 'it wrote the next steps'. Don't depend on hands handling the headset, and keep overlays off the real UI."
+      }
+    ],
+    "chosen": "Wait Where Is The Bot"
+  }
+}

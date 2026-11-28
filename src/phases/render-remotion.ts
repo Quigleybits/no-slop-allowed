@@ -17,7 +17,9 @@ export type RenderShot = {
   plate?: string; // generated background scene (no product) behind a product cutout
   cutout?: string; // optional transparent PNG of the product (relative to assetsDir), for "product"
   text?: string; // big text for "type" cards. Wrap one word in *asterisks* to pick the accent word.
-  overlayText?: string; // short label shown on top of video/still/product shots
+  overlayText?: string;
+  screen?: boolean; // software/UI product: show the real screenshot big and crisp (no cutout)
+  overlayStyle?: "label" | "hook"; // hook = TikTok-native on-screen text from frame 1 (silent UGC) // short label shown on top of video/still/product shots
   motion?: "push-in" | "pull-out" | "pan-left" | "pan-right" | "parallax" | "drop";
   clipDurationSec?: number; // filled in by renderRemotion via ffprobe (video shots); used to freeze the last frame
 };

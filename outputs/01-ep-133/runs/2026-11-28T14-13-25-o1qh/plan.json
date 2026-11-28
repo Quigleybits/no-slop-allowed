@@ -1,0 +1,149 @@
+{
+  "shots": [
+    {
+      "type": "talking",
+      "duration_s": 4,
+      "keyframe_prompt": "Extreme close-up from a low angle on a 27-year-old man in a beanie with headphones round his neck, mid-exhale, eyes flicking up to the sky. A black foam-windscreen interview mic with no logo looms out of focus in the lower foreground. A busy sidewalk is behind him with blurred pedestrians, and low golden-hour sun rakes across his cheek with flare from a shopfront window. 16mm, 25mm lens, heavy grain.",
+      "motion_prompt": "Handheld push-in already moving as he exhales and squints, then the mic jolts slightly as he laughs at his own answer.",
+      "dialogue": "Like three hundred and forty. All called final_v2.",
+      "on_screen_text": "HOW MANY UNFINISHED SONGS DO YOU HAVE?",
+      "id": "s1",
+      "speaker": "Dev",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "talking",
+      "duration_s": 4,
+      "keyframe_prompt": "Medium-wide high-angle shot looking down at a 31-year-old woman with box braids and an oversized denim jacket on a weathered wooden park bench. An iced coffee sits beside her, earbuds trail down her front and the black foam mic edges in from the top of frame. Late sun filters through plane trees, leaving dappled light on her face. Out-of-focus leaves fill the foreground. 16mm, natural grain.",
+      "motion_prompt": "Handheld drift down to her eye line as she stares straight into the lens. She says her line without blinking, then slowly sips her coffee.",
+      "dialogue": "Finished? None. But I have amazing intros.",
+      "on_screen_text": "",
+      "id": "s2",
+      "speaker": "Marisol",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "talking",
+      "duration_s": 6,
+      "keyframe_prompt": "Over-the-shoulder close-up at eye level on a 34-year-old man with wire glasses and a cream overshirt, standing outside a café with a canvas tote on his shoulder. The interviewer's blurred shoulder fills the left foreground. He is framed off-centre right, and warm sunlight bounces off the café's glass window behind him onto his face. Chairs and passers-by blur in the background. 16mm, muted palette.",
+      "motion_prompt": "Slight handheld sway. He answers politely, pauses, then gives a small genuine shrug and glances down at his tote.",
+      "dialogue": "I don't make music. I buy things that look like they make music.",
+      "on_screen_text": "",
+      "id": "s3",
+      "speaker": "Theo",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "broll",
+      "duration_s": 3,
+      "keyframe_prompt": "Wide POV walking shot across a stone city square at golden hour. A hand holding the black foam interview mic swings down at the edge of frame, with long shadows, pigeons lifting and a low sun flaring straight into the lens. People cross in silhouette with no signage visible. 16mm, gate weave, warm grain.",
+      "motion_prompt": "Handheld walk forward with a natural bob. The mic hand dips out of frame, then a fast whip pan right into the sun flare.",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s4",
+      "speaker": "",
+      "vo": "[sighs] So we found the button for that.",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "pan-right",
+      "scene_prompt": ""
+    },
+    {
+      "type": "product",
+      "duration_s": 4,
+      "keyframe_prompt": "Close-up of the K.O. II on weathered wooden park bench slats in late golden-hour sun, its orange COMMIT key the only true orange in the frame against muted earth tones. 16mm, heavy grain, shallow depth of field.",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s5",
+      "speaker": "",
+      "vo": "The orange one's COMMIT. Lock the loop. Move on.",
+      "uses_product_photo": true,
+      "product_image_index": 5,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "product",
+      "duration_s": 3,
+      "keyframe_prompt": "The K.O. II centred on weathered wooden park bench slats with soft dappled tree shadows and warm golden-hour light, with open space around it. 16mm, heavy grain, muted earth tones.",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s6",
+      "speaker": "",
+      "vo": "K.O. II. Finish one.",
+      "uses_product_photo": true,
+      "product_image_index": 3,
+      "motion": "pull-out",
+      "scene_prompt": "Weathered wooden park bench slats in late golden-hour sun with soft dappled tree shadows and an empty space in the centre of the frame."
+    },
+    {
+      "type": "type",
+      "duration_s": 2,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "340 unfinished. 1 finished.",
+      "id": "s7",
+      "speaker": "",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "drop",
+      "scene_prompt": ""
+    }
+  ],
+  "cast": [
+    {
+      "name": "Dev",
+      "description": "27, lo-fi beatmaker, curly hair under a beanie, over-ear headphones round his neck, faded black hoodie with a laptop sticker-bombed backpack strap, tired-but-amused energy, laughs at himself"
+    },
+    {
+      "name": "Marisol",
+      "description": "31, boom-bap producer, box braids, oversized thrifted denim jacket, wired earbuds trailing, iced coffee beside her on a park bench, bone-dry deadpan delivery"
+    },
+    {
+      "name": "Theo",
+      "description": "34, design-object collector, neat cropped hair, thin wire glasses, cream overshirt, canvas tote with a rolled magazine poking out, polite and unbothered, genuinely shrugs"
+    }
+  ],
+  "narrator_voice": "Chris",
+  "vo_style": "Off-camera street interviewer, dry and deadpan, slightly amused, like he's holding back a laugh; [sighs] before the button reveal, flat confident delivery on the last line.",
+  "captions": "tiktok",
+  "look_id": "super16_doc",
+  "look": "Super 16 vox pop: handheld 16mm with heavy grain and slight gate weave, late golden-hour sun and warm city stone, muted earth tones, so the only true orange in the film is the COMMIT key.",
+  "type_style": {
+    "bg": "#0f0e12",
+    "fg": "#f9faf9",
+    "accent": "#ff5000",
+    "font": "bold"
+  },
+  "end_card": {
+    "line": "K.O. II. Finish one.",
+    "cta": "$329 at teenage.engineering"
+  },
+  "title": "How Many Unfinished Songs",
+  "format": "street_interview",
+  "aspect": "9:16",
+  "music": {
+    "prompt": "Dusty lo-fi boom-bap at 88 BPM, swung drums, crushed low-sample-rate Rhodes chop, vinyl crackle, short muted bass; sounds like a bedroom 8-bar loop left unfinished; instrumental",
+    "volume": 0.14
+  },
+  "post": {
+    "caption": "asked strangers how many unfinished songs they have. the numbers got worse. the orange button is the fix #ko2 #beatmaking #ep133",
+    "sound_suggestion": "Add a trending dusty lo-fi boom-bap loop (~88 BPM) at very low volume under the voices. It matches the 'unfinished 8-bar loop' joke and the park-sampling crowd, and it doesn't fight the dialogue."
+  }
+}

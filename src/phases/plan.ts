@@ -64,6 +64,7 @@ export type Plan = {
   type_style: { bg: string; fg: string; accent: string; font: "bold" | "serif" | "mono" | "rounded" };
   shots: Shot[];
   end_card: { line: string; cta: string };
+  post?: { caption: string; sound_suggestion: string };
 };
 
 type PlanVerdict = { score: number; pass: boolean; problems: string[]; fixes: string };
@@ -88,8 +89,19 @@ const SHOT_RULES = `SHOT TYPES:
 - product: the REAL product photo, cut out and composited in code, 2-4s. Set uses_product_photo=true + product_image_index (pick the cleanest packshot), "motion" (push-in, pull-out, pan-left, pan-right, parallax, drop), and optionally "scene_prompt": an empty background scene to place it in (e.g. "a cluttered bedroom desk at night, warm lamp, empty space in the centre of the frame"); leave scene_prompt empty for a clean brand-colour background. This is the ONLY way the product appears on screen.
 PRODUCT RULE: never describe the product in keyframe_prompt for talking, reaction or broll shots. Keep it out of frame or out of focus; the real product only appears in product shots.
 - type: typography card, 1-4s, on_screen_text required (max 7 words), no keyframe needed.
+CINEMATOGRAPHY (this is what separates an ad from slop; follow it):
+- Shot 1 is the most visually arresting frame in the film: an extreme close-up, an unusual angle, motion already happening, or a striking light source. Never open on a static medium shot.
+- Every cut changes shot size AND angle from the previous shot (ECU / close / medium / wide; eye-level / low / high / top-down / over-the-shoulder / POV). No two consecutive shots alike.
+- Build depth: something in the foreground (out of focus), the subject, a lit background. Name the light source in every keyframe_prompt (window at golden hour, neon sign, laptop glow, practical lamp, car headlights, overhead sun through trees).
+- Motivated camera movement, written into motion_prompt: slow push-in on a reveal, handheld follow while walking, whip pan into the next beat, rack focus from foreground to subject, top-down hands. Never "camera stays still".
+- Insert shots of hands, textures and small details make it feel filmed by a person.
+- Talking heads: the creator is somewhere with character (driver's seat of a parked car, kitchen counter at night, walking down a street, gym floor, cluttered bedroom desk, train), framed slightly off-centre, phone at arm's length just above eye level, natural light on their face. Never a blank wall or a generic office.
+- Banned: stock-photo smiles, people posing for camera, sterile offices, symmetrical centred medium shots back to back, empty corporate interiors.
+
 BUDGET: at most 4 generated motion shots (talking + reaction + broll combined). Use product and type shots for the rest: they render instantly. Short punchy shots beat long ones.
 Rules: total 15-30s. First shot IS the hook. Last shot leads into the end card. keyframe prompts must be concrete photography (lens, light, setting, wardrobe, mess) with no text, signage or logos in frame. Product must never carry invented text. vo lines must fit their shot (about 2.5 words per second).
+MUSIC: it must feel like a sound a creator picked on TikTok, not commissioned ad music. Base it on the brand sheet's trending_sounds. Talking-head formats: music is optional and very low (volume 0.12-0.18) or null; real creators often post talking videos with no music. Silent and beat formats: music carries the piece (volume 0.5-0.8).
+
 LOOKS (pick the one that best fits this concept and brand, and say why in "look"):
 ${LOOKS.map((l) => `- ${l.id}: ${l.name}: ${l.recipe} (fits: ${l.fits})`).join("\n")}
 Narrator voices available: ${ELEVEN_VOICES.join(", ")}. vo_style may use ElevenLabs v3 audio tags like [whispers], [laughs], [sighs], [excited].`;
@@ -106,7 +118,8 @@ Return JSON:
 {"title":"", "format":"${c.format}", "aspect":"9:16",
  "cast":[{"name":"", "description":"age, look, wardrobe, energy: specific and real, cast from the audience segment"}],
  "narrator_voice":"one of the voice names", "vo_style":"",
- "music": {"prompt":"genre, tempo, instrumentation, mood; instrumental", "volume":0.25} or null,
+ "music": {"prompt":"in the style of one of the brand sheet's trending_sounds: genre, tempo, instrumentation, texture; instrumental", "volume":0.25} or null,
+ "post": {"caption":"the TikTok/IG caption in the buyer's voice, lowercase, max 150 chars, 2-3 niche hashtags at the end", "sound_suggestion":"which trending sound to add in-app when posting, and why"},
  "captions":"${f.captions}",
  "look_id":"one of the LOOKS ids",
  "look":"one line adapting that look to this film (palette, lens, texture)",
@@ -139,7 +152,8 @@ You are the internal quality judge. Read the plan as if you were watching the fi
 3. Do word counts fit the shot durations? Total length 15-30s?
 4. Will any shot hit AI weak spots (hands with small objects, readable text, logos, crowds of faces)?
 5. Is it specific to this brand and true to the concept's insight, with a clear payoff?
-6. Finally ask yourself: "What makes this script so obviously AI generated?" Name any remaining tells (same-length sentences, punchy kickers, rhetorical questions answered at once, "not X but Y", generic positive endings) and put the fixes in "fixes".
+6. Cinematography: does shot 1 arrest the eye? Does every cut change shot size and angle? Is there depth, a named light source and motivated movement in each shot? Is any setting generic or sterile? A visually boring plan cannot score above 6.
+7. Finally ask yourself: "What makes this script so obviously AI generated?" Name any remaining tells (same-length sentences, punchy kickers, rhetorical questions answered at once, "not X but Y", generic positive endings) and put the fixes in "fixes".
 ${lint.length ? `AUTOMATIC WRITING LINT FOUND (each must be fixed):\n- ${lint.join("\n- ")}\n` : ""}
 Score 1-10 (5 = forgettable average ad, 7 = solid work you'd ship, 8 = genuinely scroll-stopping, 9+ = award-level). pass = score >= ${BUDGET.passScore}. Keep problems to the 3-5 that matter most.
 Return JSON: {"score":0, "pass":true, "problems":["..."], "fixes":"concrete rewrite instructions"}`;
@@ -173,7 +187,7 @@ function sanitize(p: Plan, r: Research): Plan {
   return p;
 }
 
-export async function plan(brief: Brief, r: Research, c: Concept, trace: Trace, deadline: number): Promise<{ plan: Plan; verdicts: PlanVerdict[] }> {
+export async function plan(brief: Brief, r: Research, c: Concept, trace: Trace, deadline: number, onDraft?: (p: Plan) => void): Promise<{ plan: Plan; verdicts: PlanVerdict[] }> {
   const verdicts: PlanVerdict[] = [];
   let fixes = "";
   let best: { p: Plan; score: number } | null = null;
@@ -190,6 +204,7 @@ export async function plan(brief: Brief, r: Research, c: Concept, trace: Trace, 
       const ok = PlanZ.safeParse(draft);
       return sanitize((ok.success ? ok.data : draft) as Plan, r);
     });
+    if (round === 1) onDraft?.(p); // lets image work start while the judge reads the plan
     const v = await trace.step(`judge-plan-round-${round}`, { phase: "judge", model: MODELS.brain }, () => judgePlan(brief, r, c, p));
     verdicts.push(v);
     note(`plan round ${round}: score ${v.score} pass=${v.pass}`);

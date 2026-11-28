@@ -8,6 +8,7 @@ import { parseBrief, research } from "./phases/research.ts";
 import { concepts } from "./phases/concepts.ts";
 import { plan as makePlan } from "./phases/plan.ts";
 import { generate, generateShot } from "./phases/generate.ts";
+import * as lookMod from "./phases/look.ts";
 import { assemble } from "./phases/assemble.ts";
 
 // Remotion compositor is the primary path; ffmpeg assembly is the safety net.
@@ -92,11 +93,15 @@ try {
   trace.set("concepts", { candidates: c.all, verdicts: c.verdicts, chosen: c.winner.title });
   log(`concept: [${c.winner.format}] ${c.winner.title}`);
 
-  const p = await makePlan(brief, r, c.winner, trace, deadline);
+  let early: { lookId: string; look: Promise<any> } | undefined;
+  const p = await makePlan(brief, r, c.winner, trace, deadline, (draft) => {
+    const { lookFrame } = lookMod;
+    early = { lookId: draft.look_id, look: lookFrame(draft, r, trace, path.join(workDir, "assets")) };
+  });
   fs.writeFileSync(path.join(workDir, "plan.json"), JSON.stringify(p.plan, null, 2));
   trace.set("plan", { final: p.plan, verdicts: p.verdicts });
 
-  const { assets, castRefs } = await generate(p.plan, r, trace, workDir, deadline);
+  const { assets, castRefs } = await generate(p.plan, r, trace, workDir, deadline, early);
   const v1 = path.join(workDir, "cut-1.mp4");
   await cut(p.plan, assets, r, trace, workDir, v1);
   const cuts: { file: string; review: Review | null }[] = [{ file: v1, review: null }];
@@ -136,6 +141,10 @@ try {
     duration_s: Math.round((Date.now() - started) / 1000),
   });
   fs.copyFileSync(finalFile, path.join(briefDir, "final.mp4"));
+  // Ready-to-post notes: caption + which trending sound to add in-app.
+  const post = `# ${brief.title}: post notes\n\n**Video:** final.mp4 (1080×1920)\n\n**Caption:** ${p.plan.post?.caption ?? ""}\n\n**Sound:** ${p.plan.post?.sound_suggestion ?? ""}\n\n**Trending sound styles found in research:**\n${(r.trending_sounds ?? []).map((x) => `- ${x}`).join("\n")}\n`;
+  fs.writeFileSync(path.join(briefDir, "post.md"), post);
+  fs.writeFileSync(path.join(workDir, "post.md"), post);
   fs.copyFileSync(trace.file, path.join(briefDir, "traces.json"));
 
   history[brief.slug] = [...past, { run_id: runId, format: c.winner.format, title: c.winner.title }];

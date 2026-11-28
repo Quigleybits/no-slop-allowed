@@ -13,7 +13,7 @@ export const Captions: React.FC<{ captions: RenderProps["captions"]; brand: Bran
   const { fps } = useVideoConfig();
   const style = captions.style;
   const groups = useMemo(
-    () => groupWords(captions.words ?? [], style === "tiktok" ? 3 : style === "doc" ? 7 : 5),
+    () => groupWords(captions.words ?? [], style === "tiktok" ? 4 : style === "doc" ? 7 : 5),
     [captions.words, style],
   );
   if (style === "none" || frame >= hideFrom) return null;

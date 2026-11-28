@@ -1,0 +1,152 @@
+{
+  "brand": "teenage engineering",
+  "product": "EP–133 K.O. II, the 128 MB sampler composer (the 2026 hardware revision, $329 / £299)",
+  "one_liner": "A calculator-shaped sampler with a built-in mic, built-in speaker and pressure-sensitive pads that runs on 4 AAA batteries and takes you from idea to track in one sitting.",
+  "category": "Portable hardware sampler / groovebox / beat maker",
+  "truths": [
+    "It is the big brother of the PO-33 K.O!, the most popular Pocket Operator. The campaign is a boxing knockout told through Neil Leifer's photo of Ali standing over Liston.",
+    "The 2026 revision doubles memory to 128 MB at $329, up from $299. The 64 MB version is discontinued.",
+    "It has 12 pressure- and velocity-sensitive pads on vintage-style mechanical keys: 50gf operating force, 3.20 mm travel, PA66 housing, a pressure film and an immersion-gold 4-layer PCB.",
+    "A built-in mic and speaker plus 4 AAA batteries let you sample, sequence and play anywhere with no computer.",
+    "The orange COMMIT button freezes the current moment so you can move on to a verse or break, live and without stopping.",
+    "It holds 9 projects of 80,000 notes each, with 4 groups x 99 patterns, 12 tracks per pattern and song mode chaining up to 99 positions.",
+    "Punch-in FX 2.0 is pressure sensitive. There are also 6 send FX, a master compressor and note-triggered sidechain.",
+    "It samples in stereo or mono at 46.875 kHz / 16-bit, runs a 32-bit float signal chain and uses a 24-bit ADC/DAC.",
+    "The 'super segment hybrid' display mixes segment digits with tiny icons, including a cartoon boxer for swing.",
+    "The I/O is all 3.5 mm: audio in and out, sync in and out, MIDI in and out, plus USB-C. OS 2.5 (June 2026, free) added USB audio, reverse playback, adjustable sample rate and an arpeggiator.",
+    "Updates have kept coming free. OS 2.0 'Champions' (April 2025) added resampling, and the box itself reads 'NEW UPDATE 2.0 FULFILLING THE PROMISE'.",
+    "It ships in a 10\" record-sized paper-pulp box (the 'EP format') that works as an everyday carry case."
+  ],
+  "audience_segments": [
+    {
+      "name": "PO graduates",
+      "who": "A 22-30-year-old who wore out a PO-33 on the bus and now hits its 16-step and memory ceiling every session.",
+      "desire": "Real songs (scenes, song mode, sidechain) without giving up the toy-like immediacy.",
+      "setting": "Commutes, bedroom desk, scrolling gear TikTok at night."
+    },
+    {
+      "name": "Laptop-fatigued beatmakers",
+      "who": "A lo-fi or boom-bap producer who stares at an Ableton session full of unfinished 8-bar loops.",
+      "desire": "To finish ideas away from the screen, using COMMIT to force decisions.",
+      "setting": "Park benches, couch with headphones, a sampling walk through the city."
+    },
+    {
+      "name": "Gear-forum veterans",
+      "who": "An Elektronauts or ModWiggler regular with a Digitakt or SP-404 MKII who remembers the OP-Z encoder fiasco.",
+      "desire": "A cheap, fast sketchpad and clock that plays well over MIDI and sync, plus proof that TE's build quality has grown up.",
+      "setting": "Studio desk next to other gear, reading release notes."
+    },
+    {
+      "name": "Design-object collectors",
+      "who": "An OB-4 owner who buys TE for the industrial design and the merch drops.",
+      "desire": "A beautiful object that also justifies itself by turning them into someone who makes music.",
+      "setting": "Instagram flat-lays, the shelf, a café table."
+    }
+  ],
+  "customer_voice": [
+    "But damn is this thing fun. And the workflow is super smooth.",
+    "Poly AT calculator buttons are pretty rad, punch-in effects are so much fun.",
+    "Price vs fun 10 out of 10. All it needs is 4 AAA batteries, no other supporting tech.",
+    "clicky buttons are too satisfying to play with",
+    "looks very much like my next musical impulse buy",
+    "from clever toy to finishing tool",
+    "It stays at 50% and does nothing... What a waste of time and money",
+    "It'll probably happen right as the warranty period expires lol.",
+    "a repeat of the OP-Z situation",
+    "80s tax consultant's best friend lookalike",
+    "Only 30$ more for a whopping 64mb extra. Feeling generous guys?",
+    "I'm already tired of the effects."
+  ],
+  "objections": [
+    "'Fadergate': many launch units arrived with dead faders. People used hairdryers and 3D-printed fixes, though TE replaced affected units and later batches seem clean.",
+    "Build-quality distrust carried over from the OP-Z (warping case, encoders fixed with plumber tape). Some ask whether it will survive a backpack.",
+    "Voice stealing with long stereo samples or chords on limited polyphony.",
+    "The price rose $30 for 64 MB, and there is still no SD card slot.",
+    "Effects fatigue: punch-in FX can sound samey and gimmicky.",
+    "Some feel the SP-404 MKII is more versatile.",
+    "Minor key-travel and alignment inconsistencies, and a stiff power switch.",
+    "The KO II must be tempo leader to use some punch-in FX, because they change the clock."
+  ],
+  "category_cliches": [
+    "Dim studio with RGB LED strips and a producer nodding in headphones",
+    "Slow-motion macro of a finger hitting a backlit pad",
+    "Spec-sheet text slamming on screen over a trap beat",
+    "'Unleash your creativity' / 'make music anywhere' voiceover",
+    "Influencer finishing a 'beat in 60 seconds' with a timer overlay",
+    "Moody blue-and-purple gradient product renders",
+    "Sampling a coffee cup clink as the only portable-sampling idea",
+    "Side-by-side comparison charts against competitors"
+  ],
+  "tone_words": [
+    "pugilistic",
+    "deadpan",
+    "tactile",
+    "cheeky",
+    "engineered"
+  ],
+  "palette": [
+    "#ff5000",
+    "#0f0e12",
+    "#c5c6cd",
+    "#f9faf9",
+    "#989fa5"
+  ],
+  "visual_identity": "The site goes full-bleed with Neil Leifer's 1965 Ali-over-Liston photo, overlaid with a giant outlined 'K.O. II' in TE's own te-20 geometric sans, orange katakana 'サンプラー' and '128 MB SAMPLER COMPOSER'. Hand-drawn line-icon navigation sits over the photo, and a black ticker crawls 'ONLY $329 BUY NOW!' in fight-poster style. Product photography is clinical, front-on and shadowless on off-white, with orange used sparingly as the single accent. Merch and stickers add retro boxing-comic cartoons ('HEY!!', 'POW!', a swinging boxer).",
+  "trending_sounds": [
+    "Verified as trending, KO II link inferred: found-sound house built on voice memos, with chopped phone recordings and street noise over a 4/4 house kick (~120-125 BPM tempo unverified). Used for 'I sampled my day' turn-mundane-audio-into-a-track content; no example track confirmed.",
+    "Inferred, not sourced: dusty lo-fi / boom-bap at ~85-92 BPM with swung drums, deliberately crushed sample rate and vinyl crackle. Used for 'park sampling session' and chill beat-making POV videos.",
+    "Inferred, not sourced: punchy breakbeat or jersey-club flips at ~140-150 BPM, built from stutter, repeat and filter punch-ins on chopped vocals. Used for 'live finger-drumming performance' clips and fast 'idea to track' edits."
+  ],
+  "product_appearance": "A flat, portrait-oriented rectangular slab about the size of a large calculator or paperback, thin with sharp corners and a warm light-grey matte plastic body. The top strip carries port tabs labelled OUTPUT (white), INPUT (orange), SYNC/MIDI (black), USB (grey) and POWER, plus a tiny orange power slider on the top edge. Below it sits an off-white label panel reading 'K.O. II', orange 'サンプラー' and '128 MB SAMPLER COMPOSER', with a perforated grey speaker grille at its right. A wide glossy black display band shows segmented digits (e.g. '19.3') and small coloured icons. The lower half holds a white volume knob, a short vertical fader, an orange BPM/gain knob, a black metronome/swing knob, and a 4x3 grid of chunky square mechanical keys: light-grey A-D, black 0-9 and ENTER. Orange keys are COMMIT, SAMPLE and RECORD, and PLAY is dark grey. Function keys are two-tone (black over grey) with small white uppercase labels.",
+  "images": [
+    {
+      "url": "https://v3b.fal.media/files/b/0ab449c1/iQHTRJ_sHfvQHkdIMSGj-_1795875218476.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/research/img-2.jpg",
+      "kind": "product",
+      "description": "Front-on render of the EP-133 K.O. II with the display off, on white, showing the full 128 MB layout."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab449c1/t51I58daGU0cPPis0kM9m_1795875218476.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/research/img-4.jpg",
+      "kind": "product",
+      "description": "Off-white paper-pulp 10\" packaging tray printed with outlined K.O. II, 'NEW UPDATE 2.0 FULFILLING THE PROMISE' and EP-133 graphics."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab449c1/fqryoQL_ntlgDnXOGivt8_1795875218477.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/research/img-8.jpg",
+      "kind": "product",
+      "description": "Exploded view of one key: black '8' keycap, orange cross-stem switch, clear housing, spring and copper pressure-sensitive PCB film."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab449c1/v2dYLZMuSfKsGRkiDYDGb_1795875218477.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/research/img-12.jpg",
+      "kind": "product",
+      "description": "K.O. II with lit display, next to a frosted clear protective sleeve, with a cartoon 'K.O!' boxer charm hanging from the corner."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab449c1/EFk73KUXBdiff59lZeK0g_1795875218477.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/research/img-17.jpg",
+      "kind": "product",
+      "description": "K.O. II + OB-4 combo pak: the sampler in front of a grey OB-4 radio speaker, with a boxed 3.5 mm stereo audio cable."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab449c1/egmNTRLL3RXXs_m0LbB27_1795875218477.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/research/img-18.jpg",
+      "kind": "product",
+      "description": "Clean front-on render of the K.O. II with the display lit (19.3 BPM, FX, swing boxer icon, red LED indicators)."
+    }
+  ],
+  "logo": {
+    "url": "https://v3b.fal.media/files/b/0ab449c1/jmQv_F7HSd1_nB3jo7JDe_1795875218477.jpeg",
+    "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/research/img-19.jpg",
+    "kind": "logo",
+    "description": "Retro comic sticker of a shadow-boxing man with red rotation arrows, the swing icon and brand mascot artwork."
+  },
+  "brand_font_file": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/research/site/brand-font.woff2",
+  "brand_font_family": "te-20",
+  "site_screenshots": [
+    "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/research/site/site-mobile.png",
+    "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/research/site/site-desktop.png"
+  ],
+  "customer_voice_raw": "# Teenage Engineering EP-133 K.O. II: what owners and critics actually say\n\n**About the sources:** Most of the voices below come from synth forums (Elektronauts, ModWiggler, Gearspace, OP Forums), comment sections and press. My searches didn't return Reddit threads or TikTok and YouTube comments directly. The only Reddit item I found is a fader poll linked from OP Forums. Many of the complaints date from the first batch of units in late 2023.\n\n## 1. What people say, in their own words\n\n**Love:**\n- \"But damn is this thing fun. And the workflow is super smooth.\" This came from an Elektronauts user who was sending a broken unit back.\n- \"Poly AT calculator buttons are pretty rad, punch-in effects are so much fun.\" (Gearspace)\n- \"Price vs fun 10 out of 10. All it needs is 4 AAA batteries, no other supporting tech.\" (eBay buyer review, September 2025)\n- Reviewer: its \"clicky buttons are too satisfying to play with\" (Sinesquares)\n- TechRadar writer: it \"looks very much like my next musical impulse buy\"\n- Press verdict on the June 2026 update: it moves the KO II \"from clever toy to finishing tool\" (Time To House)\n\n**Complaints:**\n- \"Mine arrived yesterday but unfortunately with the fader problem right out of the box... It stays at 50% and does nothing... What a waste of time and money\" (ModWiggler)\n- An owner waiting for theirs to fail: \"It'll probably happen right as the warranty period expires lol.\" (ModWiggler)\n- On Elektronauts, one user predicted \"a repeat of the OP-Z situation\". Another wrote that there is no way all these fader issues are because of \"freight damage\" - or if it is, the fader is way too fragile.\n- A Gearspace user (paraphrased): for $300 you should at the very least get decent build quality for the thing to survive a backpack on a hike or travel. The same post said they'd rather TE added an sd slot and charged double.\n- Effects fatigue, from someone who has only heard it: \"I'm already tired of the effects.\"\n- On the 2026 memory bump: \"Only 30$ more for a whopping 64mb extra. Feeling generous guys?\" (Synthtopia comment)\n- Smaller build gripes: the bottom buttons/rows had a lil less travel than the the top; one row of his buttons is misaligned and touching the case when pressed; the power-button was very hard to turn on.\n\n## 2. When and where people use it\n- **Sampling outdoors:** One person planned to use at a park I like to sample in throughout the summer months.\n- **Making beats away from a computer:** batteries and headphones only. One buyer said sound quality is great through headphones. You only begin to appreciate how much it can do after playing with it for a while.\n- **As the clock for other gear:** Owners report the KO-II must be the tempo leader if you want to use the punch in fx, because certain fx will actually change the tempo/midi clock.\n- **Feeding a computer (since mid-2026):** USB audio means the KO II can now take audio over USB, which moves it closer to a compact production hub than a simple sketchpad.\n- **Deliberately degraded \"lo-fi\" sound:** adjustable sample-rate recording also opens the door to deliberate degradation.\n\n## 3. Objections, doubts and running jokes\n- **\"Fadergate\" / \"Slidergate\":** At launch, many faders were dead out of the box. OP Forums linked a Reddit \"Slidergate poll\". People's workarounds included used a hairdryer to 'soften' the knob, and some didn't install it all after they saw all the complaints and there were even some 3D printing designs online. A fairer note: one reviewer says Teenage Engineering replaced all damaged units and he saw no complaints about later batches.\n- **The look:** YouTube's Bad Gear called it an \"80s tax consultant's best friend lookalike\". The same episode joked about having \"how to repair it\" videos come out only days after its release.\n- **Voice limits:** when you start sampling longer stereo samples or playing chords with your synth samples you'll probably run into voice stealing.\n- **Distrust from earlier TE products:** Elektronauts users bring up the OP-Z's warping case and popping encoders. One wrote: \"Recall the popping encoders that we all fixed with plumber tape?\"\n- **Compared with the SP-404 MKII:** One Gearspace user thinks the MKII is more versatile.\n\n## 4. Who buys it\n- **Pocket Operator owners moving up.** It's a bigger and upgraded version of the most popular P.O. model, the PO-33 KO.\n- **Gear-forum regulars:** Elektron owners (people who mention their Digitakt), modular-synth people on ModWiggler, and SP-404 users comparing the two.\n- **Design-object collectors.** The TechRadar writer was following up on the company's OB-4 radio, which is one of my favorite possessions.\n- **Non-musicians.** TE designs it to be accessible to non-musicians.\n- **Streetwear buyers and resellers.** The Supreme collab sold out in UK 0:33 (33 seconds) but now resells below retail (see section 6).\n- **My inference, not sourced:** lo-fi and boom-bap bedroom beatmakers, and gear YouTubers and TikTokers.\n\n## 5. Product facts\n- **Price:** memory upgraded to 128mb, now priced at $329 USD, vs the $299 of the original. The 64MB version is officially discontinued. The EU price is $329/329€, and Equipboard tracks new units from $179.00.\n- **Specs:** 6 Stereo Voices / 12 Mono, 46 kHz / 16-Bit, Stereo Input and Output (3.5mm TRS), Sync I/O and MIDI I/O (3.5mm) + USB-C, Powered By 4 x AAA or USB. It has 999 sample slots, and the sequencer works in 4 groups x 12 patterns.\n- **OS 2.0 \"Champions\" (April 2025, free):** added resampling. You process it through the internal effects, and re-sample it to make a new sound.\n- **OS 2.5 (24 June 2026, free):** USB audio recording and monitoring, reverse sample playback, adjustable sample-rate recording, longer mono samples, equal-length auto-chop, plus an arpeggiator, 40-second recording.\n\n## 6. News and cultural moments, 2025–2026\n- **April 2025:** OS 2.0 adds resampling.\n- **January–February 2026:** The 128MB hardware revision ships at $329.\n- **March 12, 2026:** Supreme collab at retail price of $398. On StockX the last sale was $300, a Price Premium Last Sale: -25%, with only 4 sales in three months. The hype hasn't held up on resale.\n- **June 2026:** OS 2.5 adds USB audio.\n- Dubspot also mentions accessories built around the KO II, including an a 35-watt battery amp and USB interface built for the K.O. I haven't verified these further.\n\n## 7. Sounds trending on TikTok and Reels\n**How much is verified:** The charts confirm that these tracks are trending this month. Linking them to KO II and beatmaking content is my own reading, and I haven't checked tempos for these specific tracks.\n\n1. **Found-sound house built on voice memos."
+}

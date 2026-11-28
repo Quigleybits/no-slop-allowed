@@ -1,0 +1,125 @@
+{
+  "brand": "Granola",
+  "product": "Granola, the AI notepad for desktop (macOS/Windows) and mobile. It captures meeting audio from your own device with no bot in the call, then turns your rough jotted notes into structured notes with action items you can chat with later.",
+  "one_liner": "The AI notepad for back-to-back meetings: notes, actions and memory, without a meeting bot.",
+  "category": "AI meeting notes / productivity software",
+  "truths": [
+    "No bot joins the call. Granola transcribes from your computer's audio in the background, so the participant grid stays human.",
+    "You type a few fragments (e.g. 'confirm ICP alignment', 'Deal stalls - sales input'), and Granola expands them into headed sections, sub-bullets and 'Next Steps' with named owners and deadlines.",
+    "Rated 4.96 out of 5 from 14,764 ratings on the App Store.",
+    "Unlimited meeting notes are free. You pay to view and work with notes older than 30 days.",
+    "A macOS menu-bar spiral icon and a calendar-aware pop-up ('Team stand up 10:00–10:30 / Join & take notes') start capture in one click.",
+    "Before external meetings it writes a 'Brief': who's attending, what you discussed last time, and what's changed since.",
+    "A small black floating pill with the white spiral and three green bars shows it's listening. Inside the note, a 'Transcribing' pill does the same.",
+    "Granola Chat answers questions across all your meetings, e.g. 'What did I promise to do in my meetings this week?'",
+    "An MCP connector pipes meeting context into other AI tools and agents, ending the copy-pasting of transcripts.",
+    "Works with Zoom, Meet, Teams, Slack Huddles and in-person meetings. Available on macOS, Windows, iOS and Android, plus Watch and phone calls.",
+    "Notes are private by default. An explicit 'Share' button sends them to internal participants.",
+    "Endorsed by the CEOs of Linear (Karri Saarinen) and Vercel (Guillermo Rauch) and by Nat Friedman. 'Made with ♥ in Shoreditch'."
+  ],
+  "audience_segments": [
+    {
+      "name": "The calendar-maxed founder/operator",
+      "who": "Series A–C startup CEO or Head of Ops with eight-plus 30-minute blocks a day and no gap between them.",
+      "desire": "To walk into meeting #7 remembering what was promised in meeting #2, without spending evenings writing up notes.",
+      "setting": "Laptop on a standing desk between Zoom calls; phone in hand at a coffee catch-up in Shoreditch."
+    },
+    {
+      "name": "The account executive mid-deal",
+      "who": "Mid-market SaaS AE running discovery and negotiation calls with procurement and VPs.",
+      "desire": "To hold eye contact on the pricing pushback instead of typing, and still send a sharp follow-up email within minutes.",
+      "setting": "External Google Meet calls where an 'AI Notetaker' tile in the grid would make the buyer clam up."
+    },
+    {
+      "name": "The PM in ritual meetings",
+      "who": "Product manager drowning in stand-ups, design weeklies, roadmap check-ins and stakeholder syncs.",
+      "desire": "Decisions and owners captured accurately, and the ability to ask 'what did we decide about onboarding?' weeks later.",
+      "setting": "Slack Huddles and Teams calls, often with Linear or Notion open alongside."
+    },
+    {
+      "name": "The investor / partner",
+      "who": "VC partner taking twenty founder pitches a week, half of them in person.",
+      "desire": "Perfect recall across hundreds of conversations without a bot announcing itself to founders.",
+      "setting": "Walking meetings and conference corridors, using the iPhone app or Watch."
+    }
+  ],
+  "customer_voice": [
+    "Granola was one of those things that just clicked instantly.",
+    "It's seamless and very purpose-built.",
+    "It's the easiest AI notetaker to start using 'out of the box'",
+    "it gets better with more meetings",
+    "It's actually unbelievable how good Granola is.",
+    "If you are in a lot of meetings, this is a gamechanger.",
+    "Granola generates the best meeting notes of anything I've tried so far.",
+    "For the doers",
+    "Humans in the room, not bots",
+    "Don't choose between listening and taking good notes."
+  ],
+  "objections": [
+    "No visible bot means other participants may not know they're being transcribed, which raises consent and etiquette worries.",
+    "Will the AI invent action items or misattribute who said what?",
+    "Free notes vanish behind a paywall after 30 days, so the 'memory' promise needs a subscription.",
+    "IT and security teams may block yet another tool that listens to computer audio.",
+    "I already have Zoom/Teams/Gemini built-in summaries. Why add another app?",
+    "Sending meeting content to an AI provider feels risky for sensitive client or HR conversations."
+  ],
+  "category_cliches": [
+    "Robot or bot mascots and the 'AI Notetaker' tile sitting in a video grid",
+    "Purple-blue glowing gradients, sparkles and neural-net particle swirls",
+    "The frazzled worker buried in sticky notes who becomes serene after the product appears",
+    "Glass-walled conference rooms full of smiling stock-photo teams",
+    "Hologram audio waveforms floating over a laptop",
+    "'Never miss a moment' / '10x your productivity' headline stats",
+    "Split-screen before/after dashboards crammed with UI",
+    "Speed-ramped montages of calendars filling up"
+  ],
+  "tone_words": [
+    "unhurried",
+    "literate",
+    "warm",
+    "understated",
+    "human"
+  ],
+  "palette": [
+    "#d1e043",
+    "#5b6f00",
+    "#b2c248",
+    "#0e0f0c",
+    "#ffffff"
+  ],
+  "visual_identity": "Editorial and analogue, not techy. Huge Quadrant serif headlines in near-black on white or off-white, with Melange sans for UI and body text and pill-shaped buttons (olive #5b6f00 primary CTA, lime #d1e043 'New' tags). Supporting art is tactile collage: lime ruled-notebook paper, rotated typography, handwritten scrawls ('PROGRESS'), line numbers, grainy halftone explosions in pink/orange/blue, duotone red rocks, and faded 35mm film photos of turquoise alpine lakes and water used behind app windows.",
+  "product_appearance": "A macOS app window with an off-white (#f7f7f3) background, generous rounded corners and red/yellow/green traffic lights top-left. The meeting title sits in a large black serif (e.g. 'Q3 GTM sync'), above a grey outlined pill chip reading 'Today 👥 4' and short sans-serif note lines with a blinking cursor. A rounded white 'Transcribing' pill with three black vertical bars sits at the bottom centre, beside a small floating Zoom tile. The brand mark is a single-stroke black spiral (like a curled 6) next to the lowercase bold sans word 'granola'; the app icon is a lime-green rounded square with a black spiral, and the floating recorder is a black vertical capsule with a white spiral and three green audio bars.",
+  "images": [
+    {
+      "url": "https://v3b.fal.media/files/b/0ab44905/1wcyxkArspGzSS8owqJiU_1795873339512.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/img-6.jpg",
+      "kind": "lifestyle",
+      "description": "Granola 'Team Stand-up' note window beside a six-person video call grid, with the black floating recorder pill (spiral plus green bars) on a turquoise water background."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab44905/gaqXPJGPJ-se5f0AS1KpO_1795873339512.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/img-8.jpg",
+      "kind": "product",
+      "description": "'Design team weekly' note in Enhanced mode, with structured bullets and an open Share panel listing Sam, Luke and Rob, over a mountain-lake photo."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab44905/jrdgR1JlPtuqr5Gy3Nth1_1795873339512.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/img-9.jpg",
+      "kind": "product",
+      "description": "macOS menu bar with the Granola spiral icon and a calendar pop-up 'Team stand up 10:00–10:30 · Join & take notes' with the lime app icon."
+    }
+  ],
+  "logo": {
+    "url": "https://v3b.fal.media/files/b/0ab44905/g7y3L9fGr7vN4UVFHJyEz_1795873339512.jpeg",
+    "local": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/img-11.jpg",
+    "kind": "logo",
+    "description": "OG card showing the spiral 'granola' wordmark and the serif line 'the AI notepad for back-to-back meetings' on an off-white window over lime and halftone collage."
+  },
+  "brand_font_file": "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/site/brand-font.woff2",
+  "brand_font_family": "quadrant",
+  "site_screenshots": [
+    "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/site/site-mobile.png",
+    "/Users/zak/Work/no-slop-allowed/outputs/04-granola/runs/2026-11-28T13-42-08-fjwu/research/site/site-desktop.png"
+  ],
+  "customer_voice_raw": ""
+}

@@ -81,6 +81,7 @@ export class Trace {
       started_at: new Date().toISOString(),
     };
     this.data.steps.push(s);
+    this.save(); // so the live viewer shows a step the moment it starts
     const t0 = Date.now();
     log(`▶ ${s.id} ${name}`);
     try {

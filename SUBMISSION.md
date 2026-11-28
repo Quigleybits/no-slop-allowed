@@ -10,34 +10,36 @@ Fill this in before the submission deadline and submit your fork link through th
 
 ## How it works
 
-A creative-director loop, not a prompt-to-video wrapper. Every stage writes options, an internal judge scores them, and weak work gets sent back before any expensive generation happens.
+A creative-director loop, not a prompt-to-video wrapper. Every stage makes options, an internal judge scores them, and weak work is sent back before money is spent on generation. Input is a brief file or one plain sentence; output is a post-ready 1080×1920 video plus `traces.json`.
 
-1. **Research.** It scrapes the brief's site for copy, colours, product photos and the logo. A web-grounded search pulls what real customers say (reviews, Reddit, comments), and Claude turns it all into a brand sheet: specific truths, audience segments, verbatim customer phrases, honest objections, category clichés to avoid, and a precise physical description of the product.
-2. **Concepts.** It samples 4 formats from a menu of 8. One is always creator-led UGC, and formats used in recent runs of the same brief are skipped. It writes one concept per format in parallel.
-3. **Judge, then loop.** A separate "demanding creative director" judge scores each concept on attention in the first 2 seconds, insight, originality, feasibility and brand fit. Below 7.5/10, its notes go back to the writers for another round.
-4. **Plan, then judge.** The winner becomes a timed shot plan (talking / broll / product / type shots, dialogue, VO, music, look, captions). A second judge checks the hook, word counts, ad-speak and AI weak spots, and sends it back if needed.
-5. **Generate with options.** Each keyframe gets 2 candidates and a vision judge picks the stronger one or rejects both. Talking shots use Veo 3.1 with native lip-synced dialogue, with one cast portrait reused so the face stays consistent. B-roll and product shots use Kling 4 from real brand photos. VO comes from ElevenLabs v3 and the music bed from ElevenLabs Music. Every clip is frame-checked for AI artifacts and regenerated once if it fails. Anything that still fails falls back to an animated still, so a run never dies.
-6. **Assemble.** ffmpeg renders 1080×1920 with captions and typography drawn in code (never generated text), music ducked under speech, loudness at -14 LUFS, and a brand end card.
-7. **Final review, then loop.** A video model watches the cut with sound, scores the hook, craft and slop artifacts, and names the weakest shot. That shot is regenerated with the fix and recut, and the system keeps whichever cut scored higher.
+1. **Research.** Headless Chrome (Playwright) captures the brand site: real product photos, computed brand colours, the brand's own heading font and screenshots. A web-grounded search pulls what real customers say. Claude turns it into a brand sheet: specific truths, audience segments, verbatim customer phrases, honest objections, category clichés to avoid.
+2. **Concepts → judge → loop.** 4 of 9 formats are written in one pass (always at least one face-led: talking UGC, silent UGC reaction, reply-to-comment, honest ad, street interview; plus product-narrates, mockumentary, beat piece, kinetic type). Formats used in recent runs of the same brief are skipped. A "demanding creative director" judge scores attention, insight, originality, feasibility and brand fit; below 6.5 the notes go back for another round.
+3. **Plan → lint → judge → loop.** The winner becomes a timed shot plan, schema-checked with zod. An instant "AI tells" lint (ported from our NoteSurge writing evals) and a judge that asks "what makes this obviously AI-written?" send it back for a revision of the same draft.
+4. **Images first.** The plan picks one of 10 cinematic looks (Portra daylight, CineStill night, Super 16 doc, direct flash…). 3 candidate look frames are generated, a vision judge picks one, and every keyframe uses it as a style reference, so the film feels shot on one camera.
+5. **Generate.** Keyframes keep cast identity across shots; Veo 3.1 Fast animates talking shots (native lip-synced dialogue), silent reactions and b-roll; ElevenLabs makes VO and music. **The product is never drawn by a model**: product beats use the brand's real photo, cut out locally with rembg and composited in code, optionally over a generated empty scene. Every clip is frame-checked for AI artifacts and redone once; failures fall back to an animated still, so a run never dies.
+6. **Compose in Remotion.** Code-drawn kinetic type, product motion, captions timed to the words actually spoken (local whisper), cuts and flashes on the music's beats (librosa), film grain, brand font, end card; speech-ducked music at -14 LUFS. ffmpeg is the fallback editor.
+7. **Watch → redo → choose.** A video model watches the cut with sound, scores hook, craft and slop artifacts, and names the weakest shot. That shot is regenerated and the system keeps whichever cut scored higher.
 
-Everything (prompts, every model call, judge scores, rejected concepts, picks, timings) is logged to `traces.json`.
+Every prompt, model call, judge score, rejected concept, pick and timing is in `traces.json`. `viewer/` is a live page that shows each run unfolding (`npm run viewer`, then open `localhost:8765/viewer/`).
 
 ## How to run
 
-Node 24, ffmpeg with libass. One key (`FAL_KEY`) covers all models, including Claude via fal's OpenRouter endpoint.
+Node 24, ffmpeg (libass), Google Chrome, `uv` (Python tools install themselves on first run).
 
 ```bash
 npm install
-node src/run.ts briefs/01-ep-133.md        # one brief
-node src/batch.ts briefs/hidden-*.md       # several in parallel
+node src/run.ts briefs/01-ep-133.md                      # a brief file
+node src/run.ts "promote X's new thing https://x.com"    # or a plain-text prompt
+FORMAT=silent_ugc node src/run.ts briefs/04-granola.md   # pin a format
+node src/batch.ts briefs/hidden-*.md                     # several in parallel
 ```
 
-Output: `outputs/<brief>/final.mp4` + `outputs/<brief>/traces.json` (latest run), and every run kept under `outputs/<brief>/runs/<run-id>/`.
+Output: `outputs/<brief>/final.mp4` + `outputs/<brief>/traces.json` (latest run); every run is kept under `outputs/<brief>/runs/<run-id>/`.
 
 Required environment variables (names only, no keys):
 - `FAL_KEY`
 
-Optional: `RUN_MINUTES` (time budget per run, default 14), `BRAIN_MODEL`, `VIDEO_JUDGE_MODEL`, `FAL_CONCURRENCY`.
+Optional: `FAL_SLOTS` (account concurrency, default 2), `RUN_MINUTES` (time budget, default 14), `FORMAT`, `BRAIN_MODEL`, `VIDEO_JUDGE_MODEL`, `LLM_BACKEND=fal` (skip the local Claude CLI).
 
 ## Outputs
 

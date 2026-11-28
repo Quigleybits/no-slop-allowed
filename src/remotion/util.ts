@@ -64,7 +64,10 @@ export function groupWords(words: RenderWord[], maxWords: number, maxGap = 0.45)
   for (let i = 0; i < sorted.length; i++) {
     const w = sorted[i];
     const prev = cur[cur.length - 1];
-    if (prev && (w.start - prev.end > maxGap || cur.length >= maxWords)) flush();
+    const dangling = prev && /^(a|an|the|to|of|on|in|at|for|with|and|or|but|my|your|it|is|i|you|we|this|that|so|just|no|not)$/i.test(prev.text.replace(/[^a-z']/gi, ""));
+    // Let a group run one word long rather than strand a sentence's last word ("THEM.") or end on "the"/"to".
+    const closes = /[.!?]$/.test(w.text.trim());
+    if (prev && (w.start - prev.end > maxGap || (cur.length >= maxWords && !((dangling || closes) && cur.length < maxWords + 1)))) flush();
     cur.push(w);
     const endsSentence = /[.!?,;:]$/.test(w.text.trim());
     const charCount = cur.reduce((n, x) => n + x.text.length + 1, 0);

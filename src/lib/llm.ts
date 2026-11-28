@@ -3,6 +3,43 @@ import { falRun } from "./fal.ts";
 import { falSlots, sleep, isConcurrencyError } from "./limit.ts";
 import { MODELS } from "../config.ts";
 import "./env.ts";
+import { spawn } from "node:child_process";
+import os from "node:os";
+import { Limit } from "./limit.ts";
+
+// Text-only LLM calls go through the local Claude Code CLI (your Claude subscription) when it's signed in,
+// so they don't use one of fal's 2 account slots. Vision calls and any CLI failure fall back to fal.
+const cliLimit = new Limit(Number(process.env.CLI_CONCURRENCY ?? 4));
+let cliBroken = process.env.LLM_BACKEND === "fal";
+function cliModel(model: string) {
+  return /opus/.test(model) ? "opus" : /haiku/.test(model) ? "haiku" : "sonnet";
+}
+function claudeCli(model: string, system: string | undefined, user: string, timeoutMs = 240_000): Promise<string> {
+  return cliLimit.run(
+    () =>
+      new Promise<string>((resolve, reject) => {
+        const args = ["-p", "--model", cliModel(model), "--output-format", "json", "--no-session-persistence", "--tools", "", "--system-prompt", system ?? "You are a precise creative assistant. Follow the requested output format exactly."];
+        const p = spawn(process.env.CLAUDE_BIN ?? "claude", args, { cwd: os.tmpdir(), stdio: ["pipe", "pipe", "pipe"] });
+        let out = "";
+        let err = "";
+        const timer = setTimeout(() => (p.kill("SIGKILL"), reject(new Error("claude cli timeout"))), timeoutMs);
+        p.stdout.on("data", (d) => (out += d));
+        p.stderr.on("data", (d) => (err += d));
+        p.on("error", (e) => (clearTimeout(timer), reject(e)));
+        p.on("close", () => {
+          clearTimeout(timer);
+          try {
+            const d = JSON.parse(out);
+            if (d.is_error || !d.result) return reject(new Error(`claude cli: ${String(d.result ?? d.terminal_reason).slice(0, 200)}`));
+            resolve(d.result);
+          } catch {
+            reject(new Error(`claude cli bad output: ${(out || err).slice(0, 200)}`));
+          }
+        });
+        p.stdin.end(user);
+      }),
+  );
+}
 
 const CHAT_URL = "https://fal.run/openrouter/router/openai/v1/chat/completions";
 
@@ -35,52 +72,54 @@ class CapError extends Error {}
 
 export async function chat(o: ChatOpts): Promise<string> {
   const model = o.model ?? MODELS.brain;
+  if (!cliBroken && !o.images?.length) {
+    const t0 = Date.now();
+    try {
+      const text = await claudeCli(model, o.system, o.user);
+      recordCall({ tool: `claude-cli:${cliModel(model)}`, arguments: { label: o.label, system: o.system, user: o.user }, result: { text }, duration_ms: Date.now() - t0 });
+      return text;
+    } catch (e: any) {
+      const msg = String(e?.message ?? e);
+      recordCall({ tool: `claude-cli:${cliModel(model)}`, arguments: { label: o.label }, error: msg, duration_ms: Date.now() - t0 });
+      if (/authenticate|login|OAuth|ENOENT|not found/i.test(msg)) cliBroken = true; // don't keep trying a signed-out CLI
+      note(`claude cli unavailable for ${o.label} (${msg.slice(0, 120)}), using fal`);
+    }
+  }
   const content: any[] = [{ type: "text", text: o.user }];
   for (const url of o.images ?? []) content.push({ type: "image_url", image_url: { url } });
   let maxTokens = o.maxTokens ?? 6000;
 
+  // Through fal's QUEUE (not the instant endpoint): when the account's slots are busy, queued calls wait
+  // their turn instead of being rejected and starved by other queued jobs on the same key.
+  const endpoint = o.images?.length ? "openrouter/router/vision" : "openrouter/router";
   for (let attempt = 0; attempt < 3; attempt++) {
-    const body = {
-      model,
-      max_tokens: maxTokens,
-      temperature: o.temperature ?? 1,
-      messages: [
-        ...(o.system ? [{ role: "system", content: o.system }] : []),
-        { role: "user", content: o.images?.length ? content : o.user },
-      ],
-    };
     const t0 = Date.now();
     try {
-      const d: any = await withCapRetry(o.label ?? "llm", async () => {
-        const r = await fetch(CHAT_URL, {
-          method: "POST",
-          headers: { Authorization: `Key ${process.env.FAL_KEY}`, "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-          signal: AbortSignal.timeout(240_000),
-        });
-        const j: any = await r.json();
-        if (isConcurrencyError(j)) throw new CapError(JSON.stringify(j));
-        return j;
-      });
-      const choice = d?.choices?.[0];
-      const text = choice?.message?.content;
-      if (!text) throw new Error(`no content: ${JSON.stringify(d).slice(0, 400)}`);
+      const d: any = await falRun(
+        endpoint,
+        {
+          model,
+          prompt: o.user,
+          system_prompt: o.system,
+          max_tokens: maxTokens,
+          temperature: o.temperature ?? 1,
+          reasoning: true, // mandatory on the queued router endpoints
+          ...(o.images?.length ? { image_urls: o.images } : {}),
+        },
+        { timeoutMs: 300_000, retries: 0 },
+      );
+      const text: string = d?.output ?? "";
+      if (!text.trim()) throw new Error(`empty output: ${JSON.stringify(d).slice(0, 300)}`);
+      const used = d?.usage?.completion_tokens ?? 0;
       // A reply cut off at the token cap is broken JSON; retry with more room instead of "repairing" it.
-      if (choice.finish_reason === "length" && attempt < 2) {
-        recordCall({ tool: `llm:${model}`, arguments: { label: o.label, max_tokens: maxTokens }, error: "truncated at max_tokens, retrying with 2x", duration_ms: Date.now() - t0 });
+      if (used >= maxTokens - 8 && attempt < 2) {
         note(`${o.label}: reply hit max_tokens (${maxTokens}), retrying with ${maxTokens * 2}`);
         maxTokens *= 2;
         continue;
       }
-      recordCall({
-        tool: `llm:${model}`,
-        arguments: { label: o.label, system: o.system, user: o.user, images: o.images, max_tokens: maxTokens },
-        result: { text, usage: d.usage, finish_reason: choice.finish_reason },
-        duration_ms: Date.now() - t0,
-      });
+      note(`${o.label ?? "llm"}: ${Math.round((Date.now() - t0) / 1000)}s`);
       return text;
     } catch (e: any) {
-      recordCall({ tool: `llm:${model}`, arguments: { label: o.label, user: o.user }, error: String(e?.message ?? e), duration_ms: Date.now() - t0 });
       note(`llm ${o.label ?? ""} failed (attempt ${attempt + 1}): ${String(e?.message ?? e).slice(0, 200)}`);
       if (attempt === 2) throw e;
       await sleep(1500);

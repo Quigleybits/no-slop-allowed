@@ -112,7 +112,7 @@ async function animate(shot: Shot, plan: Plan, key: { url: string }, dir: string
     d = await falRun(FAL.talking, { prompt, image_url: key.url, aspect_ratio: "9:16", duration: shot.duration_s <= 4 ? "4s" : shot.duration_s <= 6 ? "6s" : "8s", generate_audio: false, resolution: "720p" }, { timeoutMs: 360_000, retries: 1 });
   } else if (shot.type === "talking") {
     const person = plan.cast.find((c) => c.name === shot.speaker) ?? plan.cast[0];
-    const prompt = `${shot.motion_prompt}. The person (${person?.description ?? "on camera"}) looks into the phone camera and says, naturally and conversationally: "${shot.dialogue}". Handheld phone footage, slight natural movement, real room tone. No subtitles, no on-screen text, no background music. ${extra}`;
+    const prompt = `${shot.motion_prompt}. The person (${person?.description ?? "on camera"}) talks straight into their phone camera, casually, like telling a friend, with natural pauses, small head movements, hand gestures and real expressions: "${shot.dialogue}". Selfie-style handheld phone footage held at arm's length, subtle natural sway, real ambient sound of the location. No subtitles, no on-screen text, no background music. ${extra}`;
     d = await falRun(FAL.talking, { prompt, image_url: key.url, aspect_ratio: "9:16", duration: `${shot.duration_s}s`, generate_audio: true, resolution: "720p" }, { timeoutMs: 360_000, retries: 1 });
   } else {
     const prompt = `${shot.motion_prompt}. ${plan.look}. Smooth, physically plausible motion. The product keeps its exact shape and markings. No text appears. ${extra}`;
@@ -207,13 +207,17 @@ export async function generateShot(sa: ShotAssets, plan: Plan, r: Research, dir:
   return sa;
 }
 
-export async function generate(plan: Plan, r: Research, trace: Trace, workDir: string, deadline: number): Promise<{ assets: Assets; castRefs: Map<string, Promise<string | null>> }> {
+export async function generate(
+  plan: Plan, r: Research, trace: Trace, workDir: string, deadline: number,
+  early?: { lookId: string; look: Promise<import("./look.ts").LookFrame | null> },
+): Promise<{ assets: Assets; castRefs: Map<string, Promise<string | null>> }> {
   const dir = path.join(workDir, "assets");
   fs.mkdirSync(dir, { recursive: true });
   const shots: ShotAssets[] = plan.shots.map((shot) => ({ shot }));
 
   // Images first: lock the film's look before generating any shot.
-  const look = await lookFrame(plan, r, trace, dir);
+  // Reuse the look frame started during plan judging, unless the revision switched to a different look.
+  const look = early && early.lookId === plan.look_id ? await early.look : await lookFrame(plan, r, trace, dir);
   if (look) plan.look_frame_url = look.url;
 
   // One reference portrait per speaking cast member, so the same face appears in every talking shot.
@@ -240,7 +244,7 @@ export async function generate(plan: Plan, r: Research, trace: Trace, workDir: s
     const [vos, music] = await Promise.all([
       Promise.all(shots.map(async (sa) => (sa.vo = await voiceover(sa.shot, plan, dir).catch((e) => (note(`vo ${sa.shot.id} failed: ${e.message}`), undefined))))),
       plan.music
-        ? falRun(FAL.music, { prompt: plan.music.prompt, music_length_ms: Math.round(total * 1000) + 1000, force_instrumental: true }, { timeoutMs: 240_000 })
+        ? falRun(FAL.music, { prompt: `${plan.music.prompt}. Should sound like a trending TikTok/Reels audio a creator picked, slightly lo-fi and raw, a clear hook from the first second, no corporate build-ups, no stock-ad polish, no vocals.`, music_length_ms: Math.round(total * 1000) + 1000, force_instrumental: true }, { timeoutMs: 240_000 })
             .then((d) => download(mediaUrl(d), path.join(dir, "music.mp3")))
             .catch((e) => (note(`music failed: ${e.message}`), undefined))
         : Promise.resolve(undefined),
