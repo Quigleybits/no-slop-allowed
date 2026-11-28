@@ -1,0 +1,163 @@
+{
+  "brand": "36 Labs x fal",
+  "product": "No Slop Allowed, a free one-day creative-harness hackathon on Saturday 28 November at Ramen Space, Dalston. Teams build AI systems that turn a brief into a finished, self-critiqued video.",
+  "one_liner": "A hackathon against AI slop, built on the same models that make it: brief in, critique loop, a video worth watching out.",
+  "category": "Creative AI hackathon / developer community event",
+  "truths": [
+    "Saturday 28 November, 9:00–18:00 at Ramen Space, Unit 6, Sledge Tower, Dalston Square, London E8 3GP. Free entry, host approval required.",
+    "Build starts 10:45. Hidden briefs drop at 15:40 and code freezes at 16:00, leaving 20 minutes for the real test.",
+    "Judges pick 8 finalists, and each gets a 2-minute demo.",
+    "The official portal lists a $4,000 prize pool. Other listings say £1,500 and a LinkedIn post says £2,500.",
+    "Each team submits the finished video plus traces.json, a log of every step, prompt and tool call.",
+    "The challenge is to build a harness that explores ideas, chooses an execution, critiques its own output and revises.",
+    "One team's real test run made an EP-133 ad in 146s for about $0.29, of which $0.22 was fal spend.",
+    "Models in use include FLUX schnell, Nano Banana 2 and minimax image-to-video, all through fal's single API.",
+    "Prizes include fast-track interviews at 36 Labs, a roughly ten-person seed-stage lab 'teaching machines what wins human attention'.",
+    "The Luma page shows 142 going and 'Featured in London'. Food and drink are provided; bring your own laptop and charger.",
+    "Teams test on real brand briefs: Brompton C Line, Letterboxd, Who Gives A Crap, Hidden London, parkrun, EP-133 and Granola."
+  ],
+  "audience_segments": [
+    {
+      "name": "Agent engineers",
+      "who": "London Python dev who already wires up multi-agent pipelines, evals, FFmpeg and MCP servers, and forked Sakana's AI-Scientist for fun.",
+      "desire": "To prove their critique-and-revise loop produces taste, not the model's average.",
+      "setting": "X/LinkedIn on the commute, GitHub on the laptop at a coworking desk."
+    },
+    {
+      "name": "Job-hunting builders",
+      "who": "Mid-level backend engineer in London eyeing 36 Labs' £65K–£85K roles, tired of applications into the void.",
+      "desire": "To skip the CV pile by shipping something judges watch live.",
+      "setting": "LinkedIn feed, hackathon listing sites, late-night side projects."
+    },
+    {
+      "name": "East London founders",
+      "who": "Ramen Club / Dalston coworking founder building a creative or marketing tool on generative media.",
+      "desire": "To find collaborators and a pipeline that makes on-brand ads cheaply without slop.",
+      "setting": "Ramen Space desks, founder WhatsApp groups, Luma 'Featured in London'."
+    },
+    {
+      "name": "Slop-weary creatives",
+      "who": "Designer or video editor who likes the anti-AI art posts but secretly wonders if AI can be steered.",
+      "desire": "To see AI held to a human creative standard rather than replacing them.",
+      "setting": "TikTok and Instagram Reels, evenings."
+    }
+  ],
+  "customer_voice": [
+    "I'm tired of seeing AI slop on my feed.",
+    "AI can't be creative. Prove us wrong for £2500.",
+    "The main risk is that models like slop.",
+    "Slop is the model's average.",
+    "Nano Banana moved and recoloured controls.",
+    "One brief (or a dropped clip) in, a reference-grounded vertical film out, with a critique and a targeted revision.",
+    "Cooking up some fresh AI slop",
+    "Maybe it's bots watching bot slop.",
+    "It's absurd; it's brain rot",
+    "The number of likes for the AI backlash comments far exceeds the original post.",
+    "We can use it to our advantage, but we can't let it take over the industry",
+    "With Kling I can get clips with dialogue that are indistinguishable from real video."
+  ],
+  "objections": [
+    "The prize keeps changing (£1,500 vs £2,500 vs $4,000), so people will ask which is real.",
+    "Is it just a hiring funnel for 36 Labs? The fast-track interviews and job-ad timing suggest so.",
+    "It's ironic: an anti-slop event running on the models that make slop.",
+    "fal spend adds up, and Kling-style tools have low hit rates and expiring credits.",
+    "Approval is required, so it can feel gated.",
+    "The roles are London-only with no visa sponsorship, which limits the job upside.",
+    "Twenty minutes for hidden briefs could reward speed over taste."
+  ],
+  "category_cliches": [
+    "Hoodie-and-energy-drink 'built this in 24 hours' phonk montage",
+    "Glowing neural-brain or Matrix code b-roll",
+    "Robot hand touching human hand",
+    "Sweeping AI-generated cinematic landscapes as proof of 'creativity'",
+    "Sponsor logo wall and giant prize number",
+    "Crowd clapping at the demo with a confetti cut",
+    "'The future of creativity is here' voiceover",
+    "Pizza boxes and laptop stickers establishing shot",
+    "Screen-recording scroll of a terminal with no payoff"
+  ],
+  "tone_words": [
+    "defiant",
+    "wry",
+    "exacting",
+    "nocturnal",
+    "London"
+  ],
+  "palette": [
+    "#151515",
+    "#ff5f6d",
+    "#ffc371",
+    "#f98dbe",
+    "#2c0011"
+  ],
+  "visual_identity": "Pure black field cut by a fluid halftone-dot gradient wave running orange to red to magenta to violet, with soft white glowing edges like a heat-map or print-screened aura. A white wide-set geometric '36' wordmark sits beside fal's chunky octagonal-ring mark and bold sans 'fal', joined by a thin '×'. Small clean white sans captions; Luma wraps it in grainy maroon-to-magenta. No photography, all graphic.",
+  "taste": "stop-the-scroll",
+  "taste_reason": "The brief is an argument against the feed, so the content has to win the feed it's criticising.",
+  "stories": [
+    {
+      "why": "From doom-scrolling a feed where one in three TikToks is AI slop to proving a machine can make something worth stopping for.",
+      "what": "A builder thumbs past fruit-drama slop on their phone, sets it face down and opens the laptop at a Ramen Space desk as the brief appears.",
+      "proof_moment": "Split screen: the harness's first draft (the 'model's average') next to its post-critique revision, with the traces.json critique line highlighted between them.",
+      "hook_seed": "I'm tired of seeing AI slop on my feed.",
+      "evidence": "Kartashov's LinkedIn quote; Kapwing's 'one in three TikToks is AI slop'; Joe Tidy noting backlash likes beat the AI posts; @drugony's #StopAI video at 2.1M views.",
+      "rank_reason": "The anti-slop backlash is the biggest proven emotion in the feed, and nobody ties it to a fix; the before/after revision is visible proof."
+    },
+    {
+      "why": "From 'AI can't be creative' smugness to watching it answer a brief nobody saw coming.",
+      "what": "At 15:40 the hidden brief drops on the room's screen and teams have 20 minutes until code freeze.",
+      "proof_moment": "A wall clock ticking from 15:40 to 16:00 intercut with the harness generating, critiquing and rendering, ending on the finished vertical film playing at freeze.",
+      "hook_seed": "AI can't be creative. Prove us wrong.",
+      "evidence": "Zakay's 'Prove us wrong for £2500' post; the event schedule; human-vs-AI challenge formats like the #StopAI art comments.",
+      "rank_reason": "A built-in countdown is native tension and filmable on the day, but it is less feed-proven than raw slop disgust."
+    },
+    {
+      "why": "From laughing at AI glitches to building the critic that catches them.",
+      "what": "A builder's harness generates an EP-133 product shot and the AI judge rejects it.",
+      "proof_moment": "A frame where Nano Banana moved and recoloured the EP-133's buttons gets a red 'REJECT: moved controls' tag, and the FLUX version with correct buttons gets approved.",
+      "hook_seed": "Nano Banana moved and recoloured the controls.",
+      "evidence": "ethan-elstein's build notes; the glitch-parody genre (Mu Tianran, @shlatfish_ fruit costumes) proves the feed loves pointing at AI mistakes.",
+      "rank_reason": "It rides the proven glitch-parody format with a precise visual, but it needs a nerdy product-fidelity setup."
+    },
+    {
+      "why": "From burning credits on low-hit-rate clip lotteries to a finished brand ad for pocket change.",
+      "what": "A team types an EP-133 brief into their CLI and walks off to grab coffee.",
+      "proof_moment": "The terminal prints '146s · $0.29 (fal $0.22)' beside the finished EP-133 ad auto-playing.",
+      "hook_seed": "Kling has a low hit rate and my credits expired.",
+      "evidence": "Reddit complaints about Kling's hit rate and credits; the team's logged EP-133 run; the $150 budget wrapper.",
+      "rank_reason": "Concrete numbers are strong proof, but the cost pain lives in a narrower builder audience."
+    },
+    {
+      "why": "From sending CVs into the void to a fast-track interview earned by shipping in public.",
+      "what": "An engineer pushes the final commit to GitHub at 15:59, then walks on stage for a 2-minute finalist demo.",
+      "proof_moment": "GitHub commit timestamp 15:59, cut to the demo video playing for judges and a '36 Labs fast-track' card.",
+      "hook_seed": "I'd rather show them what I built than send another CV.",
+      "evidence": "The fast-track interview prize, 36 Labs' builder-challenge recruiting and £65K–£85K listings; no viral proof found.",
+      "rank_reason": "It's a real motive but has no feed evidence and plays into the 'hiring funnel' objection."
+    }
+  ],
+  "validated_hooks": [
+    "#StopAI talking head plus artist's own work by @drugony, 16 (2.1M views, 500K+ likes, TikTok talking head)",
+    "'Cooking up some fresh AI slop' (viral, views unverified, TikTok skit with a human face rising from goo)",
+    "Fruit Love Island AI series (3.3M followers, TikTok AI drama account, half its videos later removed)",
+    "'Sorry I can't hang out today, I gotta see what's happening with choclatina and strawberto' by Zara Larsson (views unverified, text-overlay joke, deleted after backlash)",
+    "@shlatfish_ humans acting out AI fruit drama in fuzzy costumes (views unverified, parody skit series)"
+  ],
+  "trending_sounds": [
+    "Ironic library-music muzak: cheap synth strings around 90 BPM, deliberately 'stock', used over AI-slop compilations and 'it's so over' posts (unverified, check UK Creative Center).",
+    "Drift phonk: 130–150 BPM, cowbell, distorted 808s, used for 'built this in 24 hours' fast-cut demo montages (unverified, and a cliché to subvert).",
+    "Sparse lo-fi piano or ambient: 70–80 BPM, warm tape hiss, used under 'the AI couldn't do this' human-art posts and quiet build-in-public screen recordings (unverified)."
+  ],
+  "product_appearance": "There is no physical product; the event's face is a square key art. A matte black background has a wavy horizontal band of halftone dots grading orange (#ffc371) to coral-red (#ff5f6d) to hot magenta to violet, with soft white-pink glowing edges. Centred white logos read '36' (wide rounded geometric numerals) '×' and fal's octagonal ring with notches plus bold lowercase 'fal', with a small white caption 'No Slop Allowed · Sat 28 Nov · Ramen Space, Dalston' at the bottom.",
+  "images": [],
+  "logo": {
+    "url": "https://v3b.fal.media/files/b/0ab44bbd/bhlkArVOjk7bakNoWOV_a_1795880292340.jpeg",
+    "local": "/Users/zak/Work/no-slop-allowed/outputs/hidden-02-no-slop-allowed/runs/2026-11-28T15-37-59-f64h/research/img-0.jpg",
+    "kind": "logo",
+    "description": "Square event key art: 36 × fal co-brand lockup in white on a halftone orange-red-magenta-violet wave over black, with an event caption."
+  },
+  "site_screenshots": [
+    "/Users/zak/Work/no-slop-allowed/outputs/hidden-02-no-slop-allowed/runs/2026-11-28T15-37-59-f64h/research/site/site-mobile.png",
+    "/Users/zak/Work/no-slop-allowed/outputs/hidden-02-no-slop-allowed/runs/2026-11-28T15-37-59-f64h/research/site/site-desktop.png"
+  ],
+  "customer_voice_raw": "I couldn't find any customer reviews of this event. It's happening today (Sat 28 Nov 2026), so there are no Reddit threads, press write-ups or attendee recaps yet. What does exist: posts from the organizers, the GitHub repos teams are pushing to during the event, and the wider argument about AI slop that the event plays on. I've labelled every source by who's talking, so you can tell builders from organizers.\n\n## 1. Phrases people use (with who's saying them)\n\n**People involved in the event (not customers, but real people):**\n- 36 Labs (LinkedIn, Alexander Kartashov): \"I'm tired of seeing AI slop on my feed.\" In the same thread, Alexander Zakay pitched it as \"AI can't be creative. Prove us wrong for £2500.\"\n- A team's design doc on GitHub (GeorgeWingg): \"The main risk is that models like slop.\" Their short definition of slop is that it's \"the model's average.\"\n- A builder's notes (ethan-elstein): the AI judge chose FLUX over Nano Banana \"because Nano Banana moved and recoloured controls\". That's a complaint about the image model changing the product's look.\n- A builder's pitch (karanmrn, \"Cut36\"): \"One brief (or a dropped clip) in, a reference-grounded vertical film out, with a critique and a targeted revision.\"\n\n**The wider audience's view of AI video (the mood the event is reacting to):**\n- An AI-video creator's viral TikTok caption, used playfully: \"Cooking up some fresh AI slop\"\n- Critics call AI creators' work \"grifting\" and \"garbage.\"\n- A commenter on Fruit Love Island: \"Maybe it's bots watching bot slop.\"\n- A CBC headline: 'It's absurd; it's brain rot'\n- The BBC's Joe Tidy, quoted by Kapwing: \"the number of likes for the AI backlash comments far exceeds the original [AI-generated] post.\"\n- A Filipino artist in the #StopAI movement: \"We can use it [AI] to our advantage, but we can't let it take over the industry\"\n- A Reddit user praising Kling: \"with Kling I can get clips with dialogue that are indistinguishable from real video\". The most common Reddit complaint about Kling is a low hit rate and credits that expire.\n\n## 2. When people use it\n- **Saturday 08:30–18:00.** Build starts at 10:45, then \"15:40 Hidden briefs released, 16:00 Code freeze\". Judges pick 8 finalists, who each get a 2-minute demo. The hidden briefs released 20 minutes before freeze are the real test.\n- **Treating it as a job interview.** The prize includes \"fast-track interviews at 36 Labs\", and 36 Labs runs builder challenges and recruitment events to find engineers.\n- **Making ads for real brands.** One team's test briefs are Brompton C Line, Letterboxd, Who Gives A Crap, Hidden London, Be My Eyes, parkrun. Others tested on the EP-133 (Teenage Engineering's sampler) and Granola.\n\n## 3. Objections, doubts and running jokes\n- **The prize amount keeps changing:** £1,500 on event listings (allai.events, aisa.to), £2,500 in Zakay's LinkedIn post, and $4,000 prize pool on the official portal. Expect someone to ask about it.\n- **Is it really a hiring funnel?** The fast-track interviews and the timing of the job ads suggest so. 36 Labs has been profitable since it started operating. The team is about ten people.\n- **Small turnout:** one listing estimated an estimated turnout of around 10 participants. That looks auto-generated, so treat it with caution.\n- **The main joke:** a hackathon against slop, run on the same models that produce slop. The builders say it themselves (\"models like slop\").\n- **Watching costs closely:** one team budgeted $150 of fal spend, with a wrapper that refuses calls that would eat into the reserve.\n\n## 4. Who's actually taking part\n- **AI and agent engineers** who are comfortable with Python, multi-agent pipelines and evals. Teams forked Sakana's AI-Scientist-v3 and connected FFmpeg, Blender and MCP servers.\n- **East London founders and coworkers.** Ramen Space is a founder coworking space in Dalston that runs hackathons. It's part of Ramen Club.\n- **People looking for jobs at 36 Labs.** Backend roles are listed at £65K - £85K, and roles are London-based only, with no visa sponsorship.\n\n## 5. Facts and numbers\n- Free entry; bring your own laptop and charger. Address: Unit 6, Sledge Tower, Dalston Square, E8 3GP.\n- Each team submits the finished video plus a traces.json log of every step, prompt and tool call.\n- Real cost from one team's test run: EP-133 standard run (seed 34): 146s, about $0.29 (fal $0.22)\n- Models teams are using: FLUX schnell, Nano Banana 2, and minimax for turning images into video.\n- 36 Labs describes itself as a research lab teaching machines what wins human attention.\n\n## 6. Recent context (2026)\n- **Fruit Love Island (March):** the account accruing 3.3 million TikTok followers, after which \"half\" of its videos removed.\n- **Kapwing study (July):** One in Three TikToks a New User Sees Is AI Slop\n- **Kling 4.0 (October)** runs on fal. You can make a 30-second AI video with stereo sound and lip sync for about $3.30. Commentators are already predicting agent-led video production, where an AI agent writes the brief. That's what this hackathon is building.\n\n## 8. Hooks (built around the anti-slop desire, not the category)\nI couldn't check exact opening lines or view counts for most of these. Only what the sources show:\n1. **\"Cooking up some fresh AI slop\"**: a skit where a human face rises out of a pot of real goo. Viral on TikTok; no view count given.\n2. **#StopAI art video (@drugony, a 16-year-old):** more than 500,000 likes and 2.1 million views. A talking head plus the artist's own work, and the comments filled up with other people's art.\n3. **Zara Larsson:** \"Sorry I can't hang out today, I gotta see what's happening with choclatina and strawberto.\" A text-overlay joke that drew backlash and was deleted.\n4. **Love Island alums react to Fruit Love Island:** a reaction duet.\n5. **Humans acting out AI fruit drama:** @shlatfish_ acts them out wearing fuzzy fruit costumes, and @lasting.lemons voices fruit with faces drawn in Sharpie. A parody skit series.\n6. **Mu Tianran (Rednote):** acts out weird skits that mimic AI slop. Humans copying AI glitches.\n\nThe format that works: **real human craft set against AI output**, or **parody of AI glitches**. No \"how I built an AI video agent\" storytime I found had verifiable view counts.\n\n## 7. Sound\nI didn't verify what's trending on TikTok or Reels this week, so these are common patterns from what I already know, not checked data:\n1. **Dreamy library-music muzak** (cheap synth strings, about 90 BPM, deliberately \"stock\"). Used ironically over AI-slop compilations and \"it's so over\" posts.\n2. **Phonk / drift phonk** (about 130–150 BPM, cowbell, distorted 808s). Used for \"built this in 24 hours\" montages and fast cuts of demo screens.\n3. **Sparse lo-fi piano or ambient** (about 70–80 BPM, warm and tape-hissy). Used under \"the AI couldn't do this\" posts showing human-made art, and under quiet build-in-public screen recordings.\n\nCheck TikTok Creative Center's trending sounds for the UK before you commit to any of these.\n\nThe main takeaway: the honest material right now is the builders' own words in the GitHub repos and the strong dislike of slop online. Attendee reactions will probably show up on LinkedIn and X from tomorrow."
+}

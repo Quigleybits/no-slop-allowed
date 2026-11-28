@@ -1,0 +1,157 @@
+{
+  "shots": [
+    {
+      "type": "talking",
+      "duration_s": 4,
+      "keyframe_prompt": "Extreme close-up front-camera phone selfie from slightly above eye level, woman 29 in oversized grey sweatshirt leaning in off-centre left, face half-lit cold blue by an open laptop out of focus in the foreground, warm kitchen bulb behind her, three tangled charging cables and a stained mug blurred in the foreground, 1am kitchen table clutter, no text or logos in frame",
+      "motion_prompt": "Handheld sway as she lifts the phone slightly and leans closer, rack focus from the foreground cables onto her eyes",
+      "dialogue": "The fix wasn't a better model.",
+      "on_screen_text": "the fix for ai slop wasn't a better model",
+      "id": "s1",
+      "speaker": "Priya",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "talking",
+      "duration_s": 6,
+      "keyframe_prompt": "Wider handheld phone selfie at arm's length, low angle looking up, same woman seated sideways at a cluttered kitchen table, laptop glow rimming her jaw, dirty hob and a dish rack behind her, laundry on a chair in the soft background, kitchen bulb overhead, no text or logos in frame",
+      "motion_prompt": "Arm extends so the frame widens, slight dip and recover, she gestures once off-screen with her free hand",
+      "dialogue": "It was telling it no. Fine is just the average.",
+      "on_screen_text": "the fix for ai slop wasn't a better model",
+      "id": "s2",
+      "speaker": "Priya",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "broll",
+      "duration_s": 3,
+      "keyframe_prompt": "Photoreal, one impossible element: an endless gallery corridor built entirely of thousands of identical grey framed pictures receding to a vanishing point, all the same dull image, a single frame deep in the grid lit by one hard warm spotlight, dust in the beam, polished concrete floor, ordinary gallery otherwise, no text or logos",
+      "motion_prompt": "Slow dolly push straight down the corridor towards the one lit frame, the grey repetition sliding past in the foreground",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s3",
+      "speaker": "",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "talking",
+      "duration_s": 6,
+      "keyframe_prompt": "Medium close phone selfie, camera held low and tilted, woman now standing at the kitchen counter, hip against the drawer, cold laptop light spilling from behind her onto the splashback, warm bulb flare top of frame, kettle and open crisp packet out of focus in the foreground, no text or logos in frame",
+      "motion_prompt": "Handheld drift as she shifts weight, small laugh-shrug, phone tips and corrects",
+      "dialogue": "So I made it write a reject line about itself.",
+      "on_screen_text": "",
+      "id": "s4",
+      "speaker": "Priya",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "type",
+      "duration_s": 2,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "REJECT: moved the controls",
+      "id": "s5",
+      "speaker": "",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "product",
+      "duration_s": 3,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "draft one vs draft two",
+      "id": "s6",
+      "speaker": "",
+      "vo": "Then it revised itself. Draft two was not fine.",
+      "uses_product_photo": true,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": "a cluttered 1am kitchen table lit by one warm bulb and cold laptop glow, mug ring stains and coiled cables at the edges, empty space in the centre of the frame"
+    },
+    {
+      "type": "product",
+      "duration_s": 2,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s7",
+      "speaker": "",
+      "vo": "One day. Hidden brief. Twenty minutes.",
+      "uses_product_photo": true,
+      "product_image_index": 0,
+      "motion": "pull-out",
+      "scene_prompt": ""
+    },
+    {
+      "type": "type",
+      "duration_s": 3,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "36 x fal · Sat 28 Nov · Dalston",
+      "id": "s8",
+      "speaker": "",
+      "vo": "Brief in. A video worth watching out.",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    }
+  ],
+  "cast": [
+    {
+      "name": "Priya",
+      "description": "Female, 29, British Indian backend engineer; messy bun, oversized grey sweatshirt with a stretched collar, no makeup, reading glasses pushed up; dry, wired, 1am energy.",
+      "voice": "Rachel"
+    }
+  ],
+  "narrator_voice": "Charlotte",
+  "vo_style": "Flat, wry London delivery, close to the mic, like talking to one friend at 1am. [sighs] on the first line, no selling.",
+  "captions": "tiktok",
+  "look_id": "phone_real",
+  "look": "Genuine front-camera phone footage, no grade: kitchen bulb plus cold laptop glow on one cheek, slight window-free overexposure on the wall, real crumbs and cable mess, natural skin texture.",
+  "type_style": {
+    "bg": "#151515",
+    "fg": "#ffffff",
+    "accent": "#ff5f6d",
+    "font": "mono"
+  },
+  "end_card": {
+    "line": "No Slop Allowed. Brief in, critique loop, something worth watching out.",
+    "cta": "Build with us — Sat 28 Nov, Ramen Space"
+  },
+  "title": "I made the machine insult itself",
+  "format": "ugc_creator",
+  "aspect": "9:16",
+  "music": {
+    "prompt": "Ironic stock library muzak: cheap synth strings and tinny electric piano at 90 BPM, deliberately bland lift-lobby loop, slight tape wobble, instrumental.",
+    "volume": 0.14
+  },
+  "post": {
+    "caption": "i'm tired of seeing ai slop on my feed so i built a critic that rejects its own work. hackathon sat, dalston. #aislop #agents #londontech",
+    "sound_suggestion": "Add the ironic cheap-library-muzak sound used over AI slop compilations: it undercuts the engineering flex and signals you're in on the joke."
+  }
+}

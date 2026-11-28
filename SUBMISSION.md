@@ -47,9 +47,10 @@ Include the final video (repo path or public link) and `traces.json` path for ea
 
 | Brief | Final video | Trace |
 |---|---|---|
-| Hidden brief 1 | | |
-| Hidden brief 2 | | |
+| hidden-01-louis-vuitton | [outputs/hidden-01-louis-vuitton/final.mp4](outputs/hidden-01-louis-vuitton/final.mp4) (25.9 MB, 24.9s) | [outputs/hidden-01-louis-vuitton/traces.json](outputs/hidden-01-louis-vuitton/traces.json) |
+| hidden-02-no-slop-allowed | [outputs/hidden-02-no-slop-allowed/final.mp4](outputs/hidden-02-no-slop-allowed/final.mp4) (29.3 MB, 25.8s) | [outputs/hidden-02-no-slop-allowed/traces.json](outputs/hidden-02-no-slop-allowed/traces.json) |
+| hidden-03-drake | [outputs/hidden-03-drake/final.mp4](outputs/hidden-03-drake/final.mp4) (16.0 MB, 22.5s) | [outputs/hidden-03-drake/traces.json](outputs/hidden-03-drake/traces.json) |
 
 ## Notes for judges
 
-Anything worth flagging about what worked, what broke or what you would build next.
+Hidden runs: the three videos above ran in parallel across two fal keys on a lean 12-minute budget per brief (one look frame, at most 3 generated clips), which skipped the second concept round, plan revisions, clip QC and the redo loop that our starter-brief runs used. No Slop Allowed's original run stalled in the shared key's queue; the harness resumed it from its saved plan on the other key (`src/resume.ts`), so its trace carries research, concepts and plan from the first run and generation from the resumed one. Our better starter-brief runs (Minor Figures "Named For The Wand", Nike) are in `outputs/` with their traces and a one-shot baseline for comparison. The live run viewer (`npm run viewer`, `viewer/`) shows every decision.

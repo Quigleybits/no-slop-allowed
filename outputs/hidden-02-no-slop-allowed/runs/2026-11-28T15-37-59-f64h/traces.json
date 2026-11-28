@@ -1,0 +1,1572 @@
+{
+  "brief": "briefs/hidden-02-no-slop-allowed.md",
+  "run_id": "2026-11-28T15-37-59-f64h",
+  "seed": 880826561,
+  "models": {
+    "llm": {
+      "brain": "anthropic/claude-opus-5.5",
+      "fast": "anthropic/claude-sonnet-5.5",
+      "video": "google/gemini-3.1-pro-preview"
+    },
+    "fal": {
+      "textToImage": "bytedance/seedream/v5.5/text-to-image",
+      "editImage": "fal-ai/nano-banana-pro/edit",
+      "talking": "fal-ai/veo3.1/fast/image-to-video",
+      "broll": "fal-ai/veo3.1/fast/image-to-video",
+      "tts": "fal-ai/elevenlabs/tts/eleven-v3",
+      "avatar": "heygen/avatar-6/turbo/image-to-video",
+      "music": "elevenlabs/music/v2.5"
+    }
+  },
+  "budget": {
+    "runMinutes": 12,
+    "conceptRounds": 2,
+    "planRounds": 2,
+    "keyframeOptions": 1,
+    "lookOptions": 1,
+    "maxMotionShots": 3,
+    "passScore": 7.5,
+    "redoBelow": 6.5
+  },
+  "pipeline": [
+    "research",
+    "concepts (write N formats → judge → loop)",
+    "plan (write → judge → loop)",
+    "generate (options → vision pick → animate → QC)",
+    "assemble",
+    "final review (watch video → redo weakest shot → keep the better cut)"
+  ],
+  "started_at": "2026-11-28T15:37:59.978Z",
+  "steps": [
+    {
+      "id": "step-1",
+      "name": "scrape-site",
+      "phase": "research",
+      "model": null,
+      "inputs": {
+        "url": "https://luma.com/x0qhqiyl"
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "chrome:capture",
+          "arguments": {
+            "url": "https://luma.com/x0qhqiyl"
+          },
+          "result": {
+            "source": "browser+fetch",
+            "title": "No Slop Allowed: A Creative Harness Hackathon by 36 Labs X fal · Luma",
+            "images": 3,
+            "logos": [
+              "https://luma.com/favicon.ico",
+              "https://luma.com/apple-touch-icon.png"
+            ],
+            "text_chars": 1848
+          }
+        }
+      ],
+      "outputs": {
+        "title": "No Slop Allowed: A Creative Harness Hackathon by 36 Labs X fal · Luma",
+        "meta_description": "36 Labs has partnered with fal for No Slop Allowed - a full day of building at the frontier of creative AI.\nfal is the generative media platform trusted by…",
+        "images": [
+          "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=2,background=white,quality=75,width=400,height=400/uploads/xh/bcdbccdb-f374-479f-a8bb-896d104e978b.png",
+          "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/ny/456d9450-2e42-4310-b7a6-f18dffc653f7.png",
+          "https://luma.com/height=400/uploads/xh/bcdbccdb-f374-479f-a8bb-896d104e978b.png"
+        ],
+        "logos": [
+          "https://luma.com/favicon.ico",
+          "https://luma.com/apple-touch-icon.png"
+        ],
+        "colors": [
+          "#ffffff",
+          "#341720",
+          "#ffe8ed",
+          "#151515",
+          "#777374",
+          "#f98dbe",
+          "#2c0011",
+          "#ffecf0",
+          "#ff5f6d",
+          "#ffc371",
+          "#4ca1af",
+          "#c4e0e5"
+        ],
+        "fonts": [],
+        "screenshots": [
+          "/Users/zak/Work/no-slop-allowed/outputs/hidden-02-no-slop-allowed/runs/2026-11-28T15-37-59-f64h/research/site/site-mobile.png",
+          "/Users/zak/Work/no-slop-allowed/outputs/hidden-02-no-slop-allowed/runs/2026-11-28T15-37-59-f64h/research/site/site-desktop.png"
+        ]
+      },
+      "started_at": "2026-11-28T15:37:59.979Z",
+      "duration_ms": 11804
+    },
+    {
+      "id": "step-2",
+      "name": "customer-voice-search",
+      "phase": "research",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {},
+      "prompt": "Research what REAL people say about \"No Slop Allowed\" (https://luma.com/x0qhqiyl). A one-day creative AI hackathon from 36 Labs and fal at Ramen Space in Dalston, London. Teams build systems that turn briefs into finished videos and compete for $4,000 in prizes.\n\nSearch reviews, Reddit threads, forum posts, YouTube/TikTok comments and press. Report, with no marketing gloss:\n1. 10-15 verbatim or near-verbatim phrases real customers use (love AND complaints), with where they came from.\n2. The specific moments/situations people use it in.\n3. Honest objections, doubts and running jokes.\n4. Who actually buys it (be specific: jobs, scenes, subcultures).\n5. Concrete product facts: specs, prices, features, numbers.\n6. Recent news or cultural moments around it (2025-2026).\n8. HOOK HUNT: for the reasons people want this kind of product, find the top-performing short-form videos (TikTok, Reels, YouTube Shorts) around that desire, not around the product category: storytimes, \"how I…\", \"POV\", apartment tours, confessions. List 6-10 hooks verbatim (the first line said or shown), with view counts if you can see them and the container (talking head storytime, tour, series, skit, screen recording).\n7. SOUND: what audio is trending on TikTok and Instagram Reels right now under content in this category or for this audience? Describe 3 trending sound styles concretely (genre, tempo, instrumentation, texture, and the trend/meme format each belongs to, e.g. \"sped-up nostalgic R&B used for 'POV you finally found…' reveals\"). Name example tracks if you know them.\nBe concrete. Quote people. No generic adjectives.",
+      "tool_calls": [
+        {
+          "tool": "fal:openrouter/router",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "Research what REAL people say about \"No Slop Allowed\" (https://luma.com/x0qhqiyl). A one-day creative AI hackathon from 36 Labs and fal at Ramen Space in Dalston, London. Teams build systems that turn briefs into finished videos and compete for $4,000 in prizes.\n\nSearch reviews, Reddit threads, forum posts, YouTube/TikTok comments and press. Report, with no marketing gloss:\n1. 10-15 verbatim or near-verbatim phrases real customers use (love AND complaints), with where they came from.\n2. The specific moments/situations people use it in.\n3. Honest objections, doubts and running jokes.\n4. Who actually buys it (be specific: jobs, scenes, subcultures).\n5. Concrete product facts: specs, prices, features, numbers.\n6. Recent news or cultural moments around it (2025-2026).\n8. HOOK HUNT: for the reasons people want this kind of product, find the top-performing short-form videos (TikTok, Reels, YouTube Shorts) around that desire, not around the product category: storytimes, \"how I…\", \"POV\", apartment tours, confessions. List 6-10 hooks verbatim (the first line said or shown), with view counts if you can see them and the container (talking head storytime, tour, series, skit, screen recording).\n7. SOUND: what audio is trending on TikTok and Instagram Reels right now under content in this category or for this audience? Describe 3 trending sound styles concretely (genre, tempo, instrumentation, texture, and the trend/meme format each belongs to, e.g. \"sped-up nostalgic R&B used for 'POV you finally found…' reveals\"). Name example tracks if you know them.\nBe concrete. Quote people. No generic adjectives.",
+            "system_prompt": "You are a sharp consumer-insight researcher. You report what people actually say, not what brands say.",
+            "enable_web_search": true,
+            "reasoning": true,
+            "max_tokens": 6000,
+            "temperature": 0.4
+          },
+          "result": {
+            "output": "I couldn't find any customer reviews of this event. It's happening today (Sat 28 Nov 2026), so there are no Reddit threads, press write-ups or attendee recaps yet. What does exist: posts from the organizers, the GitHub repos teams are pushing to during the event, and the wider argument about AI slop that the event plays on. I've labelled every source by who's talking, so you can tell builders from organizers.\n\n## 1. Phrases people use (with who's saying them)\n\n**People involved in the event (not customers, but real people):**\n- 36 Labs (LinkedIn, Alexander Kartashov): \"I'm tired of seeing AI slop on my feed.\" In the same thread, Alexander Zakay pitched it as \"AI can't be creative. Prove us wrong for £2500.\"\n- A team's design doc on GitHub (GeorgeWingg): \"The main risk is that models like slop.\" Their short definition of slop is that it's \"the model's average.\"\n- A builder's notes (ethan-elstein): the AI judge chose FLUX over Nano Banana \"because Nano Banana moved and recoloured controls\". That's a complaint about the image model changing the product's look.\n- A builder's pitch (karanmrn, \"Cut36\"): \"One brief (or a dropped clip) in, a reference-grounded vertical film out, with a critique and a targeted revision.\"\n\n**The wider audience's view of AI video (the mood the event is reacting to):**\n- An AI-video creator's viral TikTok caption, used playfully: \"Cooking up some fresh AI slop\"\n- Critics call AI creators' work \"grifting\" and \"garbage.\"\n- A commenter on Fruit Love Island: \"Maybe it's bots watching bot slop.\"\n- A CBC headline: 'It's absurd; it's brain rot'\n- The BBC's Joe Tidy, quoted by Kapwing: \"the number of likes for the AI backlash comments far exceeds the original [AI-generated] post.\"\n- A Filipino artist in the #StopAI movement: \"We can use it [AI] to our advantage, but we can't let it take over the industry\"\n- A Reddit user praising Kling: \"with Kling I can get clips with dialogue that are indistinguishable from real video\". The most common Reddit complaint about Kling is a low hit rate and credits that expire.\n\n## 2. When people use it\n- **Saturday 08:30–18:00.** Build starts at 10:45, then \"15:40 Hidden briefs released, 16:00 Code freeze\". Judges pick 8 finalists, who each get a 2-minute demo. The hidden briefs released 20 minutes before freeze are the real test.\n- **Treating it as a job interview.** The prize includes \"fast-track interviews at 36 Labs\", and 36 Labs runs builder challenges and recruitment events to find engineers.\n- **Making ads for real brands.** One team's test briefs are Brompton C Line, Letterboxd, Who Gives A Crap, Hidden London, Be My Eyes, parkrun. Others tested on the EP-133 (Teenage Engineering's sampler) and Granola.\n\n## 3. Objections, doubts and running jokes\n- **The prize amount keeps changing:** £1,500 on event listings (allai.events, aisa.to), £2,500 in Zakay's LinkedIn post, and $4,000 prize pool on the official portal. Expect someone to ask about it.\n- **Is it really a hiring funnel?** The fast-track interviews and the timing of the job ads suggest so. 36 Labs has been profitable since it started operating. The team is about ten people.\n- **Small turnout:** one listing estimated an estimated turnout of around 10 participants. That looks auto-generated, so treat it with caution.\n- **The main joke:** a hackathon against slop, run on the same models that produce slop. The builders say it themselves (\"models like slop\").\n- **Watching costs closely:** one team budgeted $150 of fal spend, with a wrapper that refuses calls that would eat into the reserve.\n\n## 4. Who's actually taking part\n- **AI and agent engineers** who are comfortable with Python, multi-agent pipelines and evals. Teams forked Sakana's AI-Scientist-v3 and connected FFmpeg, Blender and MCP servers.\n- **East London founders and coworkers.** Ramen Space is a founder coworking space in Dalston that runs hackathons. It's part of Ramen Club.\n- **People looking for jobs at 36 Labs.** Backend roles are listed at £65K - £85K, and…[+3211 chars]",
+            "reasoning": null,
+            "partial": false,
+            "error": null,
+            "usage": {
+              "prompt_tokens": 66568,
+              "completion_tokens": 4947,
+              "total_tokens": 71515,
+              "cost": 0.415212,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222ce-90ce-78c0-aa35-8e9ca3c3eb2e",
+            "queued_ms": 2475,
+            "run_ms": 48228
+          },
+          "duration_ms": 50704
+        }
+      ],
+      "outputs": "I couldn't find any customer reviews of this event. It's happening today (Sat 28 Nov 2026), so there are no Reddit threads, press write-ups or attendee recaps yet. What does exist: posts from the organizers, the GitHub repos teams are pushing to during the event, and the wider argument about AI slop that the event plays on. I've labelled every source by who's talking, so you can tell builders from organizers.\n\n## 1. Phrases people use (with who's saying them)\n\n**People involved in the event (not customers, but real people):**\n- 36 Labs (LinkedIn, Alexander Kartashov): \"I'm tired of seeing AI slop on my feed.\" In the same thread, Alexander Zakay pitched it as \"AI can't be creative. Prove us wrong for £2500.\"\n- A team's design doc on GitHub (GeorgeWingg): \"The main risk is that models like slop.\" Their short definition of slop is that it's \"the model's average.\"\n- A builder's notes (ethan-elstein): the AI judge chose FLUX over Nano Banana \"because Nano Banana moved and recoloured controls\". That's a complaint about the image model changing the product's look.\n- A builder's pitch (karanmrn, \"Cut36\"): \"One brief (or a dropped clip) in, a reference-grounded vertical film out, with a critique and a targeted revision.\"\n\n**The wider audience's view of AI video (the mood the event is reacting to):**\n- An AI-video creator's viral TikTok caption, used playfully: \"Cooking up some fresh AI slop\"\n- Critics call AI creators' work \"grifting\" and \"garbage.\"\n- A commenter on Fruit Love Island: \"Maybe it's bots watching bot slop.\"\n- A CBC headline: 'It's absurd; it's brain rot'\n- The BBC's Joe Tidy, quoted by Kapwing: \"the number of likes for the AI backlash comments far exceeds the original [AI-generated] post.\"\n- A Filipino artist in the #StopAI movement: \"We can use it [AI] to our advantage, but we can't let it take over the industry\"\n- A Reddit user praising Kling: \"with Kling I can get clips with dialogue that are indistinguishable from real video\". The most common Reddit complaint about Kling is a low hit rate and credits that expire.\n\n## 2. When people use it\n- **Saturday 08:30–18:00.** Build starts at 10:45, then \"15:40 Hidden briefs released, 16:00 Code freeze\". Judges pick 8 finalists, who each get a 2-minute demo. The hidden briefs released 20 minutes before freeze are the real test.\n- **Treating it as a job interview.** The prize includes \"fast-track interviews at 36 Labs\", and 36 Labs runs builder challenges and recruitment events to find engineers.\n- **Making ads for real brands.** One team's test briefs are Brompton C Line, Letterboxd, Who Gives A Crap, Hidden London, Be My Eyes, parkrun. Others tested on the EP-133 (Teenage Engineering's sampler) and Granola.\n\n## 3. Objections, doubts and running jokes\n- **The prize amount keeps changing:** £1,500 on event listings (allai.events, aisa.to), £2,500 in Zakay's LinkedIn post, and $4,000 prize pool on the official portal. Expect someone to ask about it.\n- **Is it really a hiring funnel?** The fast-track interviews and the timing of the job ads suggest so. 36 Labs has been profitable since it started operating. The team is about ten people.\n- **Small turnout:** one listing estimated an estimated turnout of around 10 participants. That looks auto-generated, so treat it with caution.\n- **The main joke:** a hackathon against slop, run on the same models that produce slop. The builders say it themselves (\"models like slop\").\n- **Watching costs closely:** one team budgeted $150 of fal spend, with a wrapper that refuses calls that would eat into the reserve.\n\n## 4. Who's actually taking part\n- **AI and agent engineers** who are comfortable with Python, multi-agent pipelines and evals. Teams forked Sakana's AI-Scientist-v3 and connected FFmpeg, Blender and MCP servers.\n- **East London founders and coworkers.** Ramen Space is a founder coworking space in Dalston that runs hackathons. It's part of Ramen Club.\n- **People looking for jobs at 36 Labs.** Backend roles are listed at £65K - £85K, and…[+3211 chars]",
+      "started_at": "2026-11-28T15:38:11.783Z",
+      "duration_ms": 50704
+    },
+    {
+      "id": "step-3",
+      "name": "collect-product-images",
+      "phase": "research",
+      "model": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "logo-1.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/5Xg6w6YB8l_lSGDf7RB-l_1795880292341.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-1.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/6mQpz3R4ugICEwdlVbU7d_1795880292341.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-0.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/bhlkArVOjk7bakNoWOV_a_1795880292340.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "site-mobile.png"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/sOKxgDvwSmpmNHsyaiVxe_1795880294064.png"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "site-desktop.png"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/0c3rFJp4TbHY84nHtpiLZ_1795880294064.png"
+          }
+        }
+      ],
+      "outputs": {
+        "downloaded": 3,
+        "uploaded": [
+          {
+            "src": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=2,background=white,quality=75,width=400,height=400/uploads/xh/bcdbccdb-f374-479f-a8bb-896d104e978b.png",
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/bhlkArVOjk7bakNoWOV_a_1795880292340.jpeg",
+            "w": 800,
+            "h": 800
+          },
+          {
+            "src": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/ny/456d9450-2e42-4310-b7a6-f18dffc653f7.png",
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/6mQpz3R4ugICEwdlVbU7d_1795880292341.jpeg",
+            "w": 800,
+            "h": 420
+          },
+          {
+            "src": "https://luma.com/apple-touch-icon.png",
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/5Xg6w6YB8l_lSGDf7RB-l_1795880292341.jpeg",
+            "w": 512,
+            "h": 512
+          }
+        ],
+        "screenshots": [
+          {
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/hidden-02-no-slop-allowed/runs/2026-11-28T15-37-59-f64h/research/site/site-mobile.png",
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/sOKxgDvwSmpmNHsyaiVxe_1795880294064.png"
+          },
+          {
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/hidden-02-no-slop-allowed/runs/2026-11-28T15-37-59-f64h/research/site/site-desktop.png",
+            "url": "https://v3b.fal.media/files/b/0ab44bbd/0c3rFJp4TbHY84nHtpiLZ_1795880294064.png"
+          }
+        ]
+      },
+      "started_at": "2026-11-28T15:38:11.784Z",
+      "duration_ms": 4117
+    },
+    {
+      "id": "step-4",
+      "name": "synthesise-brand-sheet",
+      "phase": "research",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {},
+      "prompt": "BRIEF:\n# No Slop Allowed\n\nURL: https://luma.com/x0qhqiyl\n\nA one-day creative AI hackathon from 36 Labs and fal at Ramen Space in Dalston, London. Teams build systems that turn briefs into finished videos and compete for $4,000 in prizes.\n\n\nWEBSITE (No Slop Allowed: A Creative Harness Hackathon by 36 Labs X fal · Luma):\nmeta: {\"viewport\":\"width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,shrink-to-fit=no,viewport-fit=cover\",\"description\":\"36 Labs has partnered with fal for No Slop Allowed - a full day of building at the frontier of creative AI.\\nfal is the generative media platform trusted by…\",\"og:title\":\"No Slop Allowed: A Creative Harness Hackathon by 36 Labs X fal · Luma\",\"og:description\":\"36 Labs has partnered with fal for No Slop Allowed - a full day of building at the frontier of creative AI.\\nfal is the generative media platform trusted by…\",\"og:type\":\"article\",\"twitter:card\":\"summary_large_image\",\"twitter:title\":\"No Slop Allowed: A Creative Harness Hackathon by 36 Labs X fal · Luma\",\"twitter:description\":\"36 Labs has partnered with fal for No Slop Allowed - a full day of building at the frontier of creative AI.\\nfal is the generative media platform trusted by…\",\"og:url\":\"https://luma.com/x0qhqiyl?locale=en-GB\",\"og:image:width\":\"800\",\"og:image:height\":\"420\",\"image\":\"https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/ny/456d9450-2e42-4310-b7a6-f18dffc653f7.png\",\"twitter:image\":\"https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/ny/456d9450-2e42-4310-b7a6-f18dffc653f7.png\",\"apple-itunes-app\":\"app-id=1546150895, app-argument=luma://event/evt-cpQyksdEbYvuJUm\",\"google\":\"notrans\ncolours found in css: #ffffff, #341720, #ffe8ed, #151515, #777374, #f98dbe, #2c0011, #ffecf0, #ff5f6d, #ffc371, #4ca1af, #c4e0e5\nweb fonts in use: unknown\npage text: Skip to Content\nDiscover Events\nSign In\nFeatured in London\nNo Slop Allowed: A Creative Harness Hackathon by 36 Labs X fal\nHosted by 36 Labs & Charlie Ward\nNOV\n28\nSaturday 28 November\n9:00 - 18:00\nRamen Space\nLondon, England\nRegistration\nApproval Required\nYour registration is subject to host approval.\nTickets\n1\nRequest to Join\nHave an access code? You can enter it here.\nAbout Event\n​36 Labs has partnered with fal for No Slop Allowed - a full day of building at the frontier of creative AI.\n​fal is the generative media platform trusted by millions of developers, putting leading image, video and audio models within reach through one API. We’re bringing that creative potential together with 36 Labs’ work on how AI develops ideas, makes creative decisions and learns what captures human attention.\n​Your challenge: build a creative harness that turns a brief into content worth paying attention to. Build a system that explores ideas, chooses how to bring them to life, critiques its own output and makes it better. We’ll provide starting briefs; you bring your approach.\n​From visual storytelling to video and entirely new creative workflows, fal opens up a world of possibilities. Your job is to build the intelligence that makes something worth watching.\n​Compete for $4,000 in prizes, meet other builders exploring creative AI, and get the chance to fast-track interviews at 36 Labs, a seed-stage AI startup improving how models reason about creative decisions.\n​Join us on Saturday 28 November at Ramen Space, Dalston, east London’s founder community and hackathon space, for a full day of building. Food and drink provided.\nLocation\nRamen Space\nUnit 6, Sledge Tower, Dalston Square, London E8 3GP, UK\nHosted By\n36 Labs\nCharlie Ward\n142 Going\nSophia, Catalina and 140 others\nContact the Host\nReport Event\nAI\nDiscoverPricingHelp\nGet the App\n\nCUSTOMER VOICE RESEARCH:\nI couldn't find any customer reviews of this event. It's happening today (Sat 28 Nov 2026), so there are no Reddit threads, press write-ups or attendee recaps yet. What does exist: posts from the organizers, the GitHub repos teams are pushing to during the event, and the wider argument about AI slop that the event plays on. I've labelled every source by who's talking, so you can tell builders from organizers.\n\n## 1. Phrases people use (with who's saying them)\n\n**People involved in the event (not customers, but real people):**\n- 36 Labs (LinkedIn, Alexander Kartashov): \"I'm tired of seeing AI slop on my feed.\" In the same thread, Alexander Zakay pitched it as \"AI can't be creative. Prove us wrong for £2500.\"\n- A team's design doc on GitHub (GeorgeWingg): \"The main risk is that models like slop.\" Their short definition of slop is that it's \"the model's average.\"\n- A builder's notes (ethan-elstein): the AI judge chose FLUX over Nano Banana \"because Nano Banana moved and recoloured controls\". That's a complaint about the image model changing the product's look.\n- A builder's pitch (karanmrn, \"Cut36\"): \"One brief (or a dropped clip) in, a reference-grounded vertical film out, with a critique and a targeted revision.\"\n\n**The wider audience's view of AI video (the mood the event is reacting to):**\n- An AI-video creator's viral TikTok caption, used playfully: \"Cooking up some fresh AI slop\"\n- Critics call AI creators' work \"grifting\" and \"garbage.\"\n- A commenter on Fruit Love Island: \"Maybe it's bots watching bot slop.\"\n- A CBC headline: 'It's absurd; it's brain rot'\n- The BBC's Joe Tidy, quoted by Kapwing: \"the number of likes for the AI backlash comments far exceeds the original [AI-generated] post.\"\n- A Filipino artist in the #StopAI movement: \"We can use it [AI] to our advantage, but we can't let it take over the industry\"\n- A Reddit user praising Kling: \"with Kling I can get clips with dialogue that are indistinguishable from real video\". The most common Reddit complaint about Kling is a low hit rate and credits that expire.\n\n## 2. When people use it\n- **Saturday 08:30–18:00.** Build starts at 10:45, then \"15:40 Hidden briefs released, 16:00 Code freeze\". Judges pick 8 finalists, who each get a 2-minute demo. The hidden briefs released 20 minutes before freeze are the real test.\n- **Treating it as a job interview.** The prize includes \"fast-track interviews at 36 Labs\", and 36 Labs runs builder challenges and recruitment events to find engineers.\n- **Making ads for real brands.** One team's test briefs are Brompton C Line, Letterboxd, Who Gives A Crap, Hidden London, Be My Eyes, parkrun. Others tested on the EP-133 (Teenage Engineering's sampler) and Granola.\n\n## 3. Objections, doubts and running jokes\n- **The prize amount keeps changing:** £1,500 on event listings (allai.events, aisa.to), £2,500 in Zakay's LinkedIn post, and $4,000 prize pool on the official portal. Expect someone to ask about it.\n- **Is it really a hiring funnel?** The fast-track interviews and the timing of the job ads suggest so. 36 Labs has been profitable since it started operating. The team is about ten people.\n- **Small turnout:** one listing estimated an estimated turnout of around 10 participants. That looks auto-generated, so treat it with caution.\n- **The main joke:** a hackathon against slop, run on the same models that produce slop. The builders say it themselves (\"models like slop\").\n- **Watching costs closely:** one team budgeted $150 of fal spend, with a wrapper that refuses calls that would eat into the reserve.\n\n## 4. Who's actually taking part\n- **AI and agent engineers** who are comfortable with Python, multi-agent pipelines and evals. Teams forked Sakana's AI-Scientist-v3 and connected FFmpeg, Blender and MCP servers.\n- **East London founders and coworkers.** Ramen Space is a founder coworking space in Dalston that runs hackathons. It's part of Ramen Club.\n- **People looking for jobs at 36 Labs.** Backend roles are listed at £65K - £85K, and roles are London-based only, with no visa sponsorship.\n\n## 5. Facts and numbers\n- Free entry; bring your own laptop and charger. Address: Unit 6, Sledge Tower, Dalston Square, E8 3GP.\n- Each team submits the finished video plus a traces.json log of every step, prompt and tool call.\n- Real cost from one team's test run: EP-133 standard run (seed 34): 146s, about $0.29 (fal $0.22)\n- Models teams are using: FLUX schnell, Nano Banana 2, and minimax for turning images into video.\n- 36 Labs describes itself as a research lab teaching machines what wins human attention.\n\n## 6. Recent context (2026)\n- **Fruit Love Island (March):** the account accruing 3.3 million TikTok followers, after which \"half\" of its videos removed.\n- **Kapwing study (July):** One in Three TikToks a New User Sees Is AI Slop\n- **Kling 4.0 (October)** runs on fal. You can make a 30-second AI video with stereo sound and lip sync for about $3.30. Commentators are already predicting agent-led video production, where an AI agent writes the brief. That's what this hackathon is building.\n\n## 8. Hooks (built around the anti-slop desire, not the category)\nI couldn't check exact opening lines or view counts for most of these. Only what the sources show:\n1. **\"Cooking up some fresh AI slop\"**: a skit where a human face rises out of a pot of real goo. Viral on TikTok; no view count given.\n2. **#StopAI art video (@drugony, a 16-year-old):** more than 500,000 likes and 2.1 million views. A talking head plus the artist's own work, and the comments filled up with other people's art.\n3. **Zara Larsson:** \"Sorry I can't hang out today, I gotta see what's happening with choclatina and strawberto.\" A text-overlay joke that drew backlash and was deleted.\n4. **Love Island alums react to Fruit Love Island:** a reaction duet.\n5. **Humans acting out AI fruit drama:** @shlatfish_ acts them out wearing fuzzy fruit costumes, and @lasting.lemons voices fruit with faces drawn in Sharpie. A parody skit series.\n6. **Mu Tianran (Rednote):** acts out weird skits that mimic AI slop. Humans copying AI glitches.\n\nThe format that works: **real human craft set against AI output**, or **parody of AI glitches**. No \"how I built an AI video agent\" storytime I found had verifiable view counts.\n\n## 7. Sound\nI didn't verify what's trending on TikTok or Reels this week, so these are common patterns from what I already know, not checked data:\n1. **Dreamy library-music muzak** (cheap synth strings, about 90 BPM, deliberately \"stock\"). Used ironically over AI-slop compilations and \"it's so over\" posts.\n2. **Phonk / drift phonk** (about 130–150 BPM, cowbell, distorted 808s). Used for \"built this in 24 hours\" montages and fast cuts of demo screens.\n3. **Sparse lo-fi piano or ambient** (about 70–80 BPM, warm and tape-hissy). Used under \"the AI couldn't do this\" posts showing human-made art, and under quiet build-in-public screen recordings.\n\nCheck TikTok Creative Center's trending sounds for the UK before you commit to any of these.\n\nThe main takeaway: the honest material right now is the builders' own words in the GitHub repos and the strong dislike of slop online. Attendee reactions will probably show up on LinkedIn and X from tomorrow.\n\nATTACHED: 3 images scraped from the site, in order (index 0..2).\nThe LAST 2 attached images (index 3..4) are screenshots of the brand's website (mobile, then desktop). Classify them as \"junk\" for product purposes, but use them to describe visual_identity (layout, type, colour, photography style).\n\nBuild the brand sheet a top creative director would want before writing a single idea.\nSTORIES: list 3-5 stories, ranked best first. A story is why → what → how: the why is the hook (a 0 to 1 transformation the buyer wants), the what is the body (the filmable user action), the how is the payoff (the proof moment, always visual). Rank by what the feed has already proved (big videos around that why, especially where nobody ties it to a product like this one) and by whether the product can visibly deliver the proof moment. Be ruthlessly specific; anything that could describe any brand in the category is worthless.\nFor each attached image, classify it: \"product\" (clean shot of the actual product), \"lifestyle\" (product in use), \"logo\", or \"junk\" (unrelated, UI chrome, people-only stock, banners with lots of text).\n\nReturn JSON:\n{\n \"brand\": \"\", \"product\": \"the specific thing being promoted\", \"one_liner\": \"\", \"category\": \"\",\n \"truths\": [\"8-12 specific facts, numbers, features, rituals\"],\n \"audience_segments\": [{\"name\":\"\", \"who\":\"very specific person\", \"desire\":\"what they really want\", \"setting\":\"where they'd watch/use\"}],\n \"customer_voice\": [\"8-12 real phrases from the research\"],\n \"objections\": [\"honest doubts/complaints\"],\n \"category_cliches\": [\"6-10 things every ad in this category does that we must avoid\"],\n \"tone_words\": [\"5 words\"], \"palette\": [\"#hex brand colours, 2-5\"],\n \"visual_identity\": \"how the brand looks: type, colour, photography style\",\n \"taste\": \"stop-the-scroll|earn-trust|delight: the point of view that fits this brief's job\",\n \"taste_reason\": \"one line\",\n \"stories\": [{\"why\":\"the psychographic reason, as a 0 to 1: from <current situation> to <the situation they want>\", \"what\":\"the specific, filmable thing the user is doing in their life when they need this (not 'using the app')\", \"proof_moment\":\"the first visual moment where the product makes the 0 to 1 happen (a screen, an action, a result we can show with the real product images)\", \"hook_seed\":\"the sentence this buyer already says to themselves\", \"evidence\":\"which researched videos/posts/quotes show the feed already cares\", \"rank_reason\":\"why this ranks where it does\"}],\n \"validated_hooks\": [\"verbatim hooks from the hook hunt with views + container, e.g. '\"I furnished my entire apartment for $200\" (2.1M, apartment tour)'\"],\n \"trending_sounds\": [\"3 trending TikTok/Reels sound styles for this category from the research: genre, tempo, instrumentation, texture, the trend it is used for, example track if known\"],\n \"product_appearance\": \"precise physical description of the product so an image model can draw it faithfully (shape, colours, materials, markings, scale)\",\n \"images\": [{\"index\":0, \"kind\":\"product|lifestyle|logo|junk\", \"description\":\"what it shows\"}]\n}",
+      "tool_calls": [
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "BRIEF:\n# No Slop Allowed\n\nURL: https://luma.com/x0qhqiyl\n\nA one-day creative AI hackathon from 36 Labs and fal at Ramen Space in Dalston, London. Teams build systems that turn briefs into finished videos and compete for $4,000 in prizes.\n\n\nWEBSITE (No Slop Allowed: A Creative Harness Hackathon by 36 Labs X fal · Luma):\nmeta: {\"viewport\":\"width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,shrink-to-fit=no,viewport-fit=cover\",\"description\":\"36 Labs has partnered with fal for No Slop Allowed - a full day of building at the frontier of creative AI.\\nfal is the generative media platform trusted by…\",\"og:title\":\"No Slop Allowed: A Creative Harness Hackathon by 36 Labs X fal · Luma\",\"og:description\":\"36 Labs has partnered with fal for No Slop Allowed - a full day of building at the frontier of creative AI.\\nfal is the generative media platform trusted by…\",\"og:type\":\"article\",\"twitter:card\":\"summary_large_image\",\"twitter:title\":\"No Slop Allowed: A Creative Harness Hackathon by 36 Labs X fal · Luma\",\"twitter:description\":\"36 Labs has partnered with fal for No Slop Allowed - a full day of building at the frontier of creative AI.\\nfal is the generative media platform trusted by…\",\"og:url\":\"https://luma.com/x0qhqiyl?locale=en-GB\",\"og:image:width\":\"800\",\"og:image:height\":\"420\",\"image\":\"https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/ny/456d9450-2e42-4310-b7a6-f18dffc653f7.png\",\"twitter:image\":\"https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/ny/456d9450-2e42-4310-b7a6-f18dffc653f7.png\",\"apple-itunes-app\":\"app-id=1546150895, app-argument=luma://event/evt-cpQyksdEbYvuJUm\",\"google\":\"notrans\ncolours found in css: #ffffff, #341720, #ffe8ed, #151515, #777374, #f98dbe, #2c0011, #ffecf0, #ff5f6d, #ffc371, #4ca1af, #c4e0e5\nweb fonts in use: unknown\npage text: Skip to Content\nDiscover Events\nSign In\nFeatured in London\nNo Slop Allowed: A Creative Harness Hackathon by 36 Labs X fal\nHosted by 36 Labs & Charlie Ward\nNOV\n28\nSaturday 28 November\n9:00 - 18:00\nRamen Space\nLondon, England\nRegistration\nApproval Required\nYour registration is subject to host approval.\nTickets\n1\nRequest to Join\nHave an access code? You can enter it here.\nAbout Event\n​36 Labs has partnered with fal for No Slop Allowed - a full day of building at the frontier of creative AI.\n​fal is the generative media platform trusted by millions of developers, putting leading image, video and audio models within reach through one API. We’re bringing that creative potential together with 36 Labs’ work on how AI develops ideas, makes creative decisions and learns what captures human attention.\n​Your challenge: build a creative harness that turns a brief into content worth paying attention to. Build a system that explores ideas, chooses how to bring them to life, critiques its own output and makes it better. We’ll provide starting briefs; you bring your approach.\n​From visual storytelling to video and entirely new creative workflows, fal opens up a world of possibilities. Your job is to build the intelligence that makes something worth watching.\n​Compete for $4,000 in prizes, meet other builders exploring creative AI, and get the chance to fast-track interviews at 36 Labs, a seed-stage AI startup improving how models reason about creative decisions.\n​Join us on Saturday 28 November at Ramen Space, Dalston, east London’s founder community and hackathon space, for a full day of building. Food and drink provided.\nLocation\nRamen Space\nUnit 6, Sledge Tower, Dalston Square, London E8 3GP, UK\nHosted By\n36 Labs\nCharlie Ward\n142 Going\nSophia, Catalina and 140 others\nContact the Host\nReport Event\nAI\nDiscoverPricingHelp\nGet the App\n\nCUSTOMER VOICE RESEARCH:\nI couldn't find any customer reviews of this event. It's happening today (Sat 28 Nov 2026), so there are no Reddit threads, press w…[+10336 chars]",
+            "max_tokens": 10000,
+            "temperature": 0.4,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44bbd/bhlkArVOjk7bakNoWOV_a_1795880292340.jpeg",
+              "https://v3b.fal.media/files/b/0ab44bbd/6mQpz3R4ugICEwdlVbU7d_1795880292341.jpeg",
+              "https://v3b.fal.media/files/b/0ab44bbd/5Xg6w6YB8l_lSGDf7RB-l_1795880292341.jpeg",
+              "https://v3b.fal.media/files/b/0ab44bbd/sOKxgDvwSmpmNHsyaiVxe_1795880294064.png",
+              "https://v3b.fal.media/files/b/0ab44bbd/0c3rFJp4TbHY84nHtpiLZ_1795880294064.png"
+            ]
+          },
+          "result": {
+            "output": "{\n \"brand\": \"36 Labs x fal\",\n \"product\": \"No Slop Allowed, a free one-day creative-harness hackathon on Saturday 28 November at Ramen Space, Dalston. Teams build AI systems that turn a brief into a finished, self-critiqued video.\",\n \"one_liner\": \"A hackathon against AI slop, built on the same models that make it: brief in, critique loop, a video worth watching out.\",\n \"category\": \"Creative AI hackathon / developer community event\",\n \"truths\": [\n  \"Saturday 28 November, 9:00–18:00 at Ramen Space, Unit 6, Sledge Tower, Dalston Square, London E8 3GP. Free entry, host approval required.\",\n  \"Build starts 10:45. Hidden briefs drop at 15:40 and code freezes at 16:00, leaving 20 minutes for the real test.\",\n  \"Judges pick 8 finalists, and each gets a 2-minute demo.\",\n  \"The official portal lists a $4,000 prize pool. Other listings say £1,500 and a LinkedIn post says £2,500.\",\n  \"Each team submits the finished video plus traces.json, a log of every step, prompt and tool call.\",\n  \"The challenge is to build a harness that explores ideas, chooses an execution, critiques its own output and revises.\",\n  \"One team's real test run made an EP-133 ad in 146s for about $0.29, of which $0.22 was fal spend.\",\n  \"Models in use include FLUX schnell, Nano Banana 2 and minimax image-to-video, all through fal's single API.\",\n  \"Prizes include fast-track interviews at 36 Labs, a roughly ten-person seed-stage lab 'teaching machines what wins human attention'.\",\n  \"The Luma page shows 142 going and 'Featured in London'. Food and drink are provided; bring your own laptop and charger.\",\n  \"Teams test on real brand briefs: Brompton C Line, Letterboxd, Who Gives A Crap, Hidden London, parkrun, EP-133 and Granola.\"\n ],\n \"audience_segments\": [\n  {\"name\": \"Agent engineers\", \"who\": \"London Python dev who already wires up multi-agent pipelines, evals, FFmpeg and MCP servers, and forked Sakana's AI-Scientist for fun.\", \"desire\": \"To prove their critique-and-revise loop produces taste, not the model's average.\", \"setting\": \"X/LinkedIn on the commute, GitHub on the laptop at a coworking desk.\"},\n  {\"name\": \"Job-hunting builders\", \"who\": \"Mid-level backend engineer in London eyeing 36 Labs' £65K–£85K roles, tired of applications into the void.\", \"desire\": \"To skip the CV pile by shipping something judges watch live.\", \"setting\": \"LinkedIn feed, hackathon listing sites, late-night side projects.\"},\n  {\"name\": \"East London founders\", \"who\": \"Ramen Club / Dalston coworking founder building a creative or marketing tool on generative media.\", \"desire\": \"To find collaborators and a pipeline that makes on-brand ads cheaply without slop.\", \"setting\": \"Ramen Space desks, founder WhatsApp groups, Luma 'Featured in London'.\"},\n  {\"name\": \"Slop-weary creatives\", \"who\": \"Designer or video editor who likes the anti-AI art posts but secretly wonders if AI can be steered.\", \"desire\": \"To see AI held to a human creative standard rather than replacing them.\", \"setting\": \"TikTok and Instagram Reels, evenings.\"}\n ],\n \"customer_voice\": [\n  \"I'm tired of seeing AI slop on my feed.\",\n  \"AI can't be creative. Prove us wrong for £2500.\",\n  \"The main risk is that models like slop.\",\n  \"Slop is the model's average.\",\n  \"Nano Banana moved and recoloured controls.\",\n  \"One brief (or a dropped clip) in, a reference-grounded vertical film out, with a critique and a targeted revision.\",\n  \"Cooking up some fresh AI slop\",\n  \"Maybe it's bots watching bot slop.\",\n  \"It's absurd; it's brain rot\",\n  \"The number of likes for the AI backlash comments far exceeds the original post.\",\n  \"We can use it to our advantage, but we can't let it take over the industry\",\n  \"With Kling I can get clips with dialogue that are indistinguishable from real video.\"\n ],\n \"objections\": [\n  \"The prize keeps changing (£1,500 vs £2,500 vs $4,000), so people will ask which is real.\",\n  \"Is it just a hiring funnel for 36 Labs? The fast-track interviews and job-ad timing suggest so.\",\n  \"It's ironic: an anti-slop event running o…[+7713 chars]",
+            "usage": {
+              "prompt_tokens": 11543,
+              "completion_tokens": 6400,
+              "total_tokens": 17943,
+              "cost": 0.174172,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222cf-544b-7533-96c2-feafe8f0beab",
+            "queued_ms": 1764,
+            "run_ms": 64059
+          },
+          "duration_ms": 65823
+        }
+      ],
+      "outputs": {
+        "brand": "36 Labs x fal",
+        "product": "No Slop Allowed, a free one-day creative-harness hackathon on Saturday 28 November at Ramen Space, Dalston. Teams build AI systems that turn a brief into a finished, self-critiqued video.",
+        "one_liner": "A hackathon against AI slop, built on the same models that make it: brief in, critique loop, a video worth watching out.",
+        "category": "Creative AI hackathon / developer community event",
+        "truths": [
+          "Saturday 28 November, 9:00–18:00 at Ramen Space, Unit 6, Sledge Tower, Dalston Square, London E8 3GP. Free entry, host approval required.",
+          "Build starts 10:45. Hidden briefs drop at 15:40 and code freezes at 16:00, leaving 20 minutes for the real test.",
+          "Judges pick 8 finalists, and each gets a 2-minute demo.",
+          "The official portal lists a $4,000 prize pool. Other listings say £1,500 and a LinkedIn post says £2,500.",
+          "Each team submits the finished video plus traces.json, a log of every step, prompt and tool call.",
+          "The challenge is to build a harness that explores ideas, chooses an execution, critiques its own output and revises.",
+          "One team's real test run made an EP-133 ad in 146s for about $0.29, of which $0.22 was fal spend.",
+          "Models in use include FLUX schnell, Nano Banana 2 and minimax image-to-video, all through fal's single API.",
+          "Prizes include fast-track interviews at 36 Labs, a roughly ten-person seed-stage lab 'teaching machines what wins human attention'.",
+          "The Luma page shows 142 going and 'Featured in London'. Food and drink are provided; bring your own laptop and charger.",
+          "Teams test on real brand briefs: Brompton C Line, Letterboxd, Who Gives A Crap, Hidden London, parkrun, EP-133 and Granola."
+        ],
+        "audience_segments": [
+          {
+            "name": "Agent engineers",
+            "who": "London Python dev who already wires up multi-agent pipelines, evals, FFmpeg and MCP servers, and forked Sakana's AI-Scientist for fun.",
+            "desire": "To prove their critique-and-revise loop produces taste, not the model's average.",
+            "setting": "X/LinkedIn on the commute, GitHub on the laptop at a coworking desk."
+          },
+          {
+            "name": "Job-hunting builders",
+            "who": "Mid-level backend engineer in London eyeing 36 Labs' £65K–£85K roles, tired of applications into the void.",
+            "desire": "To skip the CV pile by shipping something judges watch live.",
+            "setting": "LinkedIn feed, hackathon listing sites, late-night side projects."
+          },
+          {
+            "name": "East London founders",
+            "who": "Ramen Club / Dalston coworking founder building a creative or marketing tool on generative media.",
+            "desire": "To find collaborators and a pipeline that makes on-brand ads cheaply without slop.",
+            "setting": "Ramen Space desks, founder WhatsApp groups, Luma 'Featured in London'."
+          },
+          {
+            "name": "Slop-weary creatives",
+            "who": "Designer or video editor who likes the anti-AI art posts but secretly wonders if AI can be steered.",
+            "desire": "To see AI held to a human creative standard rather than replacing them.",
+            "setting": "TikTok and Instagram Reels, evenings."
+          }
+        ],
+        "customer_voice": [
+          "I'm tired of seeing AI slop on my feed.",
+          "AI can't be creative. Prove us wrong for £2500.",
+          "The main risk is that models like slop.",
+          "Slop is the model's average.",
+          "Nano Banana moved and recoloured controls.",
+          "One brief (or a dropped clip) in, a reference-grounded vertical film out, with a critique and a targeted revision.",
+          "Cooking up some fresh AI slop",
+          "Maybe it's bots watching bot slop.",
+          "It's absurd; it's brain rot",
+          "The number of likes for the AI backlash comments far exceeds the original post.",
+          "We can use it to our advantage, but we can't let it take over the industry",
+          "With Kling I can get clips with dialogue that are indistinguishable from real video."
+        ],
+        "objections": [
+          "The prize keeps changing (£1,500 vs £2,500 vs $4,000), so people will ask which is real.",
+          "Is it just a hiring funnel for 36 Labs? The fast-track interviews and job-ad timing suggest so.",
+          "It's ironic: an anti-slop event running on the models that make slop.",
+          "fal spend adds up, and Kling-style tools have low hit rates and expiring credits.",
+          "Approval is required, so it can feel gated.",
+          "The roles are London-only with no visa sponsorship, which limits the job upside.",
+          "Twenty minutes for hidden briefs could reward speed over taste."
+        ],
+        "category_cliches": [
+          "Hoodie-and-energy-drink 'built this in 24 hours' phonk montage",
+          "Glowing neural-brain or Matrix code b-roll",
+          "Robot hand touching human hand",
+          "Sweeping AI-generated cinematic landscapes as proof of 'creativity'",
+          "Sponsor logo wall and giant prize number",
+          "Crowd clapping at the demo with a confetti cut",
+          "'The future of creativity is here' voiceover",
+          "Pizza boxes and laptop stickers establishing shot",
+          "Screen-recording scroll of a terminal with no payoff"
+        ],
+        "tone_words": [
+          "defiant",
+          "wry",
+          "exacting",
+          "nocturnal",
+          "London"
+        ],
+        "palette": [
+          "#151515",
+          "#ff5f6d",
+          "#ffc371",
+          "#f98dbe",
+          "#2c0011"
+        ],
+        "visual_identity": "Pure black field cut by a fluid halftone-dot gradient wave running orange to red to magenta to violet, with soft white glowing edges like a heat-map or print-screened aura. A white wide-set geometric '36' wordmark sits beside fal's chunky octagonal-ring mark and bold sans 'fal', joined by a thin '×'. Small clean white sans captions; Luma wraps it in grainy maroon-to-magenta. No photography, all graphic.",
+        "taste": "stop-the-scroll",
+        "taste_reason": "The brief is an argument against the feed, so the content has to win the feed it's criticising.",
+        "stories": [
+          {
+            "why": "From doom-scrolling a feed where one in three TikToks is AI slop to proving a machine can make something worth stopping for.",
+            "what": "A builder thumbs past fruit-drama slop on their phone, sets it face down and opens the laptop at a Ramen Space desk as the brief appears.",
+            "proof_moment": "Split screen: the harness's first draft (the 'model's average') next to its post-critique revision, with the traces.json critique line highlighted between them.",
+            "hook_seed": "I'm tired of seeing AI slop on my feed.",
+            "evidence": "Kartashov's LinkedIn quote; Kapwing's 'one in three TikToks is AI slop'; Joe Tidy noting backlash likes beat the AI posts; @drugony's #StopAI video at 2.1M views.",
+            "rank_reason": "The anti-slop backlash is the biggest proven emotion in the feed, and nobody ties it to a fix; the before/after revision is visible proof."
+          },
+          {
+            "why": "From 'AI can't be creative' smugness to watching it answer a brief nobody saw coming.",
+            "what": "At 15:40 the hidden brief drops on the room's screen and teams have 20 minutes until code freeze.",
+            "proof_moment": "A wall clock ticking from 15:40 to 16:00 intercut with the harness generating, critiquing and rendering, ending on the finished vertical film playing at freeze.",
+            "hook_seed": "AI can't be creative. Prove us wrong.",
+            "evidence": "Zakay's 'Prove us wrong for £2500' post; the event schedule; human-vs-AI challenge formats like the #StopAI art comments.",
+            "rank_reason": "A built-in countdown is native tension and filmable on the day, but it is less feed-proven than raw slop disgust."
+          },
+          {
+            "why": "From laughing at AI glitches to building the critic that catches them.",
+            "what": "A builder's harness generates an EP-133 product shot and the AI judge rejects it.",
+            "proof_moment": "A frame where Nano Banana moved and recoloured the EP-133's buttons gets a red 'REJECT: moved controls' tag, and the FLUX version with correct buttons gets approved.",
+            "hook_seed": "Nano Banana moved and recoloured the controls.",
+            "evidence": "ethan-elstein's build notes; the glitch-parody genre (Mu Tianran, @shlatfish_ fruit costumes) proves the feed loves pointing at AI mistakes.",
+            "rank_reason": "It rides the proven glitch-parody format with a precise visual, but it needs a nerdy product-fidelity setup."
+          },
+          {
+            "why": "From burning credits on low-hit-rate clip lotteries to a finished brand ad for pocket change.",
+            "what": "A team types an EP-133 brief into their CLI and walks off to grab coffee.",
+            "proof_moment": "The terminal prints '146s · $0.29 (fal $0.22)' beside the finished EP-133 ad auto-playing.",
+            "hook_seed": "Kling has a low hit rate and my credits expired.",
+            "evidence": "Reddit complaints about Kling's hit rate and credits; the team's logged EP-133 run; the $150 budget wrapper.",
+            "rank_reason": "Concrete numbers are strong proof, but the cost pain lives in a narrower builder audience."
+          },
+          {
+            "why": "From sending CVs into the void to a fast-track interview earned by shipping in public.",
+            "what": "An engineer pushes the final commit to GitHub at 15:59, then walks on stage for a 2-minute finalist demo.",
+            "proof_moment": "GitHub commit timestamp 15:59, cut to the demo video playing for judges and a '36 Labs fast-track' card.",
+            "hook_seed": "I'd rather show them what I built than send another CV.",
+            "evidence": "The fast-track interview prize, 36 Labs' builder-challenge recruiting and £65K–£85K listings; no viral proof found.",
+            "rank_reason": "It's a real motive but has no feed evidence and plays into the 'hiring funnel' objection."
+          }
+        ],
+        "validated_hooks": [
+          "#StopAI talking head plus artist's own work by @drugony, 16 (2.1M views, 500K+ likes, TikTok talking head)",
+          "'Cooking up some fresh AI slop' (viral, views unverified, TikTok skit with a human face rising from goo)",
+          "Fruit Love Island AI series (3.3M followers, TikTok AI drama account, half its videos later removed)",
+          "'Sorry I can't hang out today, I gotta see what's happening with choclatina and strawberto' by Zara Larsson (views unverified, text-overlay joke, deleted after backlash)",
+          "@shlatfish_ humans acting out AI fruit drama in fuzzy costumes (views unverified, parody skit series)"
+        ],
+        "trending_sounds": [
+          "Ironic library-music muzak: cheap synth strings around 90 BPM, deliberately 'stock', used over AI-slop compilations and 'it's so over' posts (unverified, check UK Creative Center).",
+          "Drift phonk: 130–150 BPM, cowbell, distorted 808s, used for 'built this in 24 hours' fast-cut demo montages (unverified, and a cliché to subvert).",
+          "Sparse lo-fi piano or ambient: 70–80 BPM, warm tape hiss, used under 'the AI couldn't do this' human-art posts and quiet build-in-public screen recordings (unverified)."
+        ],
+        "product_appearance": "There is no physical product; the event's face is a square key art. A matte black background has a wavy horizontal band of halftone dots grading orange (#ffc371) to coral-red (#ff5f6d) to hot magenta to violet, with soft white-pink glowing edges. Centred white logos read '36' (wide rounded geometric numerals) '×' and fal's octagonal ring with notches plus bold lowercase 'fal', with a small white caption 'No Slop Allowed · Sat 28 Nov · Ramen Space, Dalston' at the bottom.",
+        "images": [],
+        "logo": {
+          "url": "https://v3b.fal.media/files/b/0ab44bbd/bhlkArVOjk7bakNoWOV_a_1795880292340.jpeg",
+          "local": "/Users/zak/Work/no-slop-allowed/outputs/hidden-02-no-slop-allowed/runs/2026-11-28T15-37-59-f64h/research/img-0.jpg",
+          "kind": "logo",
+          "description": "Square event key art: 36 × fal co-brand lockup in white on a halftone orange-red-magenta-violet wave over black, with an event caption."
+        },
+        "site_screenshots": [
+          "/Users/zak/Work/no-slop-allowed/outputs/hidden-02-no-slop-allowed/runs/2026-11-28T15-37-59-f64h/research/site/site-mobile.png",
+          "/Users/zak/Work/no-slop-allowed/outputs/hidden-02-no-slop-allowed/runs/2026-11-28T15-37-59-f64h/research/site/site-desktop.png"
+        ]
+      },
+      "started_at": "2026-11-28T15:39:02.488Z",
+      "notes": [
+        "brand-sheet: 66s"
+      ],
+      "duration_ms": 65825
+    },
+    {
+      "id": "step-5",
+      "name": "write-concepts-round-1",
+      "phase": "concepts",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {
+        "formats": [
+          "street_interview",
+          "ugc_creator",
+          "beat_piece",
+          "silent_ugc"
+        ],
+        "feedback": ""
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "claude-cli:opus",
+          "arguments": {
+            "label": "concepts:r1",
+            "user": "BRIEF: # No Slop Allowed\n\nURL: https://luma.com/x0qhqiyl\n\nA one-day creative AI hackathon from 36 Labs and fal at Ramen Space in Dalston, London. Teams build systems that turn briefs into finished videos and compete for $4,000 in prizes.\n\n\nBRAND SHEET:\n{\n \"brand\": \"36 Labs x fal\",\n \"product\": \"No Slop Allowed, a free one-day creative-harness hackathon on Saturday 28 November at Ramen Space, Dalston. Teams build AI systems that turn a brief into a finished, self-critiqued video.\",\n \"one_liner\": \"A hackathon against AI slop, built on the same models that make it: brief in, critique loop, a video worth watching out.\",\n \"category\": \"Creative AI hackathon / developer community event\",\n \"truths\": [\n  \"Saturday 28 November, 9:00–18:00 at Ramen Space, Unit 6, Sledge Tower, Dalston Square, London E8 3GP. Free entry, host approval required.\",\n  \"Build starts 10:45. Hidden briefs drop at 15:40 and code freezes at 16:00, leaving 20 minutes for the real test.\",\n  \"Judges pick 8 finalists, and each gets a 2-minute demo.\",\n  \"The official portal lists a $4,000 prize pool. Other listings say £1,500 and a LinkedIn post says £2,500.\",\n  \"Each team submits the finished video plus traces.json, a log of every step, prompt and tool call.\",\n  \"The challenge is to build a harness that explores ideas, chooses an execution, critiques its own output and revises.\",\n  \"One team's real test run made an EP-133 ad in 146s for about $0.29, of which $0.22 was fal spend.\",\n  \"Models in use include FLUX schnell, Nano Banana 2 and minimax image-to-video, all through fal's single API.\",\n  \"Prizes include fast-track interviews at 36 Labs, a roughly ten-person seed-stage lab 'teaching machines what wins human attention'.\",\n  \"The Luma page shows 142 going and 'Featured in London'. Food and drink are provided; bring your own laptop and charger.\",\n  \"Teams test on real brand briefs: Brompton C Line, Letterboxd, Who Gives A Crap, Hidden London, parkrun, EP-133 and Granola.\"\n ],\n \"audience_segments\": [\n  {\n   \"name\": \"Agent engineers\",\n   \"who\": \"London Python dev who already wires up multi-agent pipelines, evals, FFmpeg and MCP servers, and forked Sakana's AI-Scientist for fun.\",\n   \"desire\": \"To prove their critique-and-revise loop produces taste, not the model's average.\",\n   \"setting\": \"X/LinkedIn on the commute, GitHub on the laptop at a coworking desk.\"\n  },\n  {\n   \"name\": \"Job-hunting builders\",\n   \"who\": \"Mid-level backend engineer in London eyeing 36 Labs' £65K–£85K roles, tired of applications into the void.\",\n   \"desire\": \"To skip the CV pile by shipping something judges watch live.\",\n   \"setting\": \"LinkedIn feed, hackathon listing sites, late-night side projects.\"\n  },\n  {\n   \"name\": \"East London founders\",\n   \"who\": \"Ramen Club / Dalston coworking founder building a creative or marketing tool on generative media.\",\n   \"desire\": \"To find collaborators and a pipeline that makes on-brand ads cheaply without slop.\",\n   \"setting\": \"Ramen Space desks, founder WhatsApp groups, Luma 'Featured in London'.\"\n  },\n  {\n   \"name\": \"Slop-weary creatives\",\n   \"who\": \"Designer or video editor who likes the anti-AI art posts but secretly wonders if AI can be steered.\",\n   \"desire\": \"To see AI held to a human creative standard rather than replacing them.\",\n   \"setting\": \"TikTok and Instagram Reels, evenings.\"\n  }\n ],\n \"customer_voice\": [\n  \"I'm tired of seeing AI slop on my feed.\",\n  \"AI can't be creative. Prove us wrong for £2500.\",\n  \"The main risk is that models like slop.\",\n  \"Slop is the model's average.\",\n  \"Nano Banana moved and recoloured controls.\",\n  \"One brief (or a dropped clip) in, a reference-grounded vertical film out, with a critique and a targeted revision.\",\n  \"Cooking up some fresh AI slop\",\n  \"Maybe it's bots watching bot slop.\",\n  \"It's absurd; it's brain rot\",\n  \"The number of likes for the AI backlash comments far exceeds the original post.\",\n  \"We can use it to our advantage, but we can't let it take over the industry\",\n  \"With Kling I can get clips wi…[+16954 chars]"
+          },
+          "result": {
+            "text": "{\"concepts\":[{\"format\":\"street_interview\",\"expert\":\"ugc-selfie\",\"inserts_expert\":\"graphic-set\",\"title\":\"What does slop taste like\",\"logline\":\"A handheld interviewer asks Dalston strangers to describe the taste of AI slop, then shows the one video that tastes like something.\",\"hook\":\"Phone-held mic in frame, street noise, interviewer: 'Describe AI slop as a flavour.' A woman in a courier jacket, no hesitation: 'Microwaved.'\",\"audience_segment\":\"Slop-weary creatives\",\"insight\":\"Customer voice: 'I'm tired of seeing AI slop on my feed.' People can't define slop but they can taste it instantly, which means taste is the real spec.\",\"beats\":[\"talking: courier-jacket woman, 'Microwaved. Like someone described food to a machine.' (4s)\",\"talking: older man with a shopping bag, squinting: 'Fruit. Fruit having an affair. I don't know why.' (4s)\",\"talking: a hoodie dev mid-sandwich: 'It's the model's average. That's all slop is.' (4s)\",\"type: lowercase card in white on black, 'so we built a machine with a palate' over the halftone wave (2s)\",\"broll: Ramen Space desk at night, laptop open, terminal printing a critique line, phone face down beside it (4s)\",\"type: split-screen type card: 'first draft' / 'after critique' with the traces.json reject line glowing between, then 36 x fal end card, 'No Slop Allowed · 28 Nov · Dalston' (4s)\"],\"why_it_works\":\"Three strangers define the problem in nine words each, then the product is shown as the only answer that passed its own taste test.\"},{\"format\":\"ugc_creator\",\"expert\":\"ugc-selfie\",\"inserts_expert\":\"surreal-metaphor\",\"title\":\"I made the machine insult itself\",\"logline\":\"A London backend engineer films herself at 1am explaining the one thing she added to her pipeline: a critic that rejects its own work.\",\"hook\":\"Front camera, kitchen table, mug and three cables in shot. She leans in: 'Right, so the fix for AI slop wasn't a better model. It was telling it no.'\",\"audience_segment\":\"Agent engineers\",\"insight\":\"Truth: the challenge is to build a harness that explores, chooses, critiques its own output and revises. Slop isn't a model problem, it's a feedback problem.\",\"beats\":[\"talking: her at the table, 'The fix wasn't a better model, it was telling it no.' (6s)\",\"talking: 'First draft was fine. Fine is the problem. Fine is just the average of everything.' (6s)\",\"surreal insert / broll: an endless identical grid of near-identical generated frames stretching to a vanishing point, one frame lit, the rest grey (3s)\",\"talking: slight false start, 'So I — yeah, I made it write a reject line about itself. Harsh little thing.' (6s)\",\"broll: screen close-up, critique line highlighted, first draft left, revision right, visibly different composition (4s)\",\"type: 'brief in. critique loop. something worth watching out.' then 36 x fal, Sat 28 Nov, Ramen Space (3s)\"],\"why_it_works\":\"A believable engineer says the counterintuitive thing out loud, and the split screen proves it in one glance with no jargon.\"},{\"format\":\"beat_piece\",\"expert\":\"graphic-set\",\"inserts_expert\":\"\",\"title\":\"Twenty minutes\",\"logline\":\"A cut-on-the-beat countdown from the hidden brief drop at 15:40 to code freeze at 16:00, scored to sparse piano that hardens into a pulse.\",\"hook\":\"Black frame. One white number slams in on the first piano note: 15:40. Under it, lowercase: 'brief nobody has seen.'\",\"audience_segment\":\"East London founders\",\"insight\":\"Truth: hidden briefs drop at 15:40 and code freeze is 16:00, leaving 20 minutes for the real test. The clock is the drama; no phonk montage needed.\",\"beats\":[\"type: '15:40' white on black, 'brief nobody has seen' (1s)\",\"broll: halftone wave of orange-to-magenta dots rolling across a dark room wall, a hand-free laptop lit by it (1.5s)\",\"type: '15:48 · draft one' then a hard cut (1s)\",\"broll: one generated frame, then the same frame recomposed tighter and warmer, cut on the beat so the change lands as a hit (2s)\",\"type: '15:52 · REJECT' in coral red, filling the frame (1s)\",\"broll: finished vertical f…[+1635 chars]"
+          },
+          "duration_ms": 39332
+        }
+      ],
+      "outputs": [
+        {
+          "format": "street_interview",
+          "expert": "ugc-selfie",
+          "inserts_expert": "graphic-set",
+          "title": "What does slop taste like",
+          "logline": "A handheld interviewer asks Dalston strangers to describe the taste of AI slop, then shows the one video that tastes like something.",
+          "hook": "Phone-held mic in frame, street noise, interviewer: 'Describe AI slop as a flavour.' A woman in a courier jacket, no hesitation: 'Microwaved.'",
+          "audience_segment": "Slop-weary creatives",
+          "insight": "Customer voice: 'I'm tired of seeing AI slop on my feed.' People can't define slop but they can taste it instantly, which means taste is the real spec.",
+          "beats": [
+            "talking: courier-jacket woman, 'Microwaved. Like someone described food to a machine.' (4s)",
+            "talking: older man with a shopping bag, squinting: 'Fruit. Fruit having an affair. I don't know why.' (4s)",
+            "talking: a hoodie dev mid-sandwich: 'It's the model's average. That's all slop is.' (4s)",
+            "type: lowercase card in white on black, 'so we built a machine with a palate' over the halftone wave (2s)",
+            "broll: Ramen Space desk at night, laptop open, terminal printing a critique line, phone face down beside it (4s)",
+            "type: split-screen type card: 'first draft' / 'after critique' with the traces.json reject line glowing between, then 36 x fal end card, 'No Slop Allowed · 28 Nov · Dalston' (4s)"
+          ],
+          "why_it_works": "Three strangers define the problem in nine words each, then the product is shown as the only answer that passed its own taste test.",
+          "round": 1
+        },
+        {
+          "format": "ugc_creator",
+          "expert": "ugc-selfie",
+          "inserts_expert": "surreal-metaphor",
+          "title": "I made the machine insult itself",
+          "logline": "A London backend engineer films herself at 1am explaining the one thing she added to her pipeline: a critic that rejects its own work.",
+          "hook": "Front camera, kitchen table, mug and three cables in shot. She leans in: 'Right, so the fix for AI slop wasn't a better model. It was telling it no.'",
+          "audience_segment": "Agent engineers",
+          "insight": "Truth: the challenge is to build a harness that explores, chooses, critiques its own output and revises. Slop isn't a model problem, it's a feedback problem.",
+          "beats": [
+            "talking: her at the table, 'The fix wasn't a better model, it was telling it no.' (6s)",
+            "talking: 'First draft was fine. Fine is the problem. Fine is just the average of everything.' (6s)",
+            "surreal insert / broll: an endless identical grid of near-identical generated frames stretching to a vanishing point, one frame lit, the rest grey (3s)",
+            "talking: slight false start, 'So I — yeah, I made it write a reject line about itself. Harsh little thing.' (6s)",
+            "broll: screen close-up, critique line highlighted, first draft left, revision right, visibly different composition (4s)",
+            "type: 'brief in. critique loop. something worth watching out.' then 36 x fal, Sat 28 Nov, Ramen Space (3s)"
+          ],
+          "why_it_works": "A believable engineer says the counterintuitive thing out loud, and the split screen proves it in one glance with no jargon.",
+          "round": 1
+        },
+        {
+          "format": "beat_piece",
+          "expert": "graphic-set",
+          "inserts_expert": "",
+          "title": "Twenty minutes",
+          "logline": "A cut-on-the-beat countdown from the hidden brief drop at 15:40 to code freeze at 16:00, scored to sparse piano that hardens into a pulse.",
+          "hook": "Black frame. One white number slams in on the first piano note: 15:40. Under it, lowercase: 'brief nobody has seen.'",
+          "audience_segment": "East London founders",
+          "insight": "Truth: hidden briefs drop at 15:40 and code freeze is 16:00, leaving 20 minutes for the real test. The clock is the drama; no phonk montage needed.",
+          "beats": [
+            "type: '15:40' white on black, 'brief nobody has seen' (1s)",
+            "broll: halftone wave of orange-to-magenta dots rolling across a dark room wall, a hand-free laptop lit by it (1.5s)",
+            "type: '15:48 · draft one' then a hard cut (1s)",
+            "broll: one generated frame, then the same frame recomposed tighter and warmer, cut on the beat so the change lands as a hit (2s)",
+            "type: '15:52 · REJECT' in coral red, filling the frame (1s)",
+            "broll: finished vertical film playing full-bleed, the only moment that holds still (3s)",
+            "type: '15:59' then '36 x fal · No Slop Allowed · Dalston' on the halftone wave (2.5s)"
+          ],
+          "why_it_works": "The timestamps do all the storytelling with sound off, and the single held shot after a barrage of cuts makes the finished film feel earned.",
+          "round": 1
+        },
+        {
+          "format": "silent_ugc",
+          "expert": "ugc-selfie",
+          "inserts_expert": "graphic-set",
+          "title": "it rejected its own video",
+          "logline": "A builder stares at his screen in silence, reads the reject line, and slowly turns the laptop to camera while the text hook does the selling.",
+          "hook": "Lowercase text from frame 1: 'the ai wrote a bad review of its own video??'. He's mid-sip, stops, puts the cup down without looking away from the screen.",
+          "audience_segment": "Job-hunting builders",
+          "insight": "Objection flipped: an anti-slop event running on slop models sounds ironic until you see the model refuse its own output. The machine becomes its own harshest critic.",
+          "beats": [
+            "reaction: him at a cluttered Ramen Space desk, slight head tilt, eyebrows up, no words, phone face down beside the laptop (3s)",
+            "product: screen turned to camera, traces.json reject line highlighted in coral, first draft above it (2s)",
+            "reaction: he mouths a silent 'okay' and nods once, almost impressed (2s)",
+            "broll: the revised vertical film plays on screen, tighter, warmer, nothing like the first (2s)",
+            "type: 'no slop allowed · 36 x fal · sat 28 nov, dalston' lowercase on the halftone wave (2s)"
+          ],
+          "why_it_works": "The hook is the exact absurd fact a builder would screenshot, and his silent reaction makes the claim feel witnessed rather than advertised.",
+          "round": 1
+        }
+      ],
+      "started_at": "2026-11-28T15:40:08.314Z",
+      "duration_ms": 39333
+    },
+    {
+      "id": "step-6",
+      "name": "judge-concepts-round-1",
+      "phase": "judge",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {
+        "candidates": [
+          "What does slop taste like",
+          "I made the machine insult itself",
+          "Twenty minutes",
+          "it rejected its own video"
+        ]
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "claude-cli:opus",
+          "arguments": {
+            "label": "judge:concepts",
+            "system": "You are a famously demanding creative director at a top agency, and an expert in what captures human attention in short-form video. You reward specificity and surprise and punish anything generic.",
+            "user": "BRIEF: # No Slop Allowed\n\nURL: https://luma.com/x0qhqiyl\n\nA one-day creative AI hackathon from 36 Labs and fal at Ramen Space in Dalston, London. Teams build systems that turn briefs into finished videos and compete for $4,000 in prizes.\n\n\nBRAND SHEET:\n{\n \"brand\": \"36 Labs x fal\",\n \"product\": \"No Slop Allowed, a free one-day creative-harness hackathon on Saturday 28 November at Ramen Space, Dalston. Teams build AI systems that turn a brief into a finished, self-critiqued video.\",\n \"one_liner\": \"A hackathon against AI slop, built on the same models that make it: brief in, critique loop, a video worth watching out.\",\n \"category\": \"Creative AI hackathon / developer community event\",\n \"truths\": [\n  \"Saturday 28 November, 9:00–18:00 at Ramen Space, Unit 6, Sledge Tower, Dalston Square, London E8 3GP. Free entry, host approval required.\",\n  \"Build starts 10:45. Hidden briefs drop at 15:40 and code freezes at 16:00, leaving 20 minutes for the real test.\",\n  \"Judges pick 8 finalists, and each gets a 2-minute demo.\",\n  \"The official portal lists a $4,000 prize pool. Other listings say £1,500 and a LinkedIn post says £2,500.\",\n  \"Each team submits the finished video plus traces.json, a log of every step, prompt and tool call.\",\n  \"The challenge is to build a harness that explores ideas, chooses an execution, critiques its own output and revises.\",\n  \"One team's real test run made an EP-133 ad in 146s for about $0.29, of which $0.22 was fal spend.\",\n  \"Models in use include FLUX schnell, Nano Banana 2 and minimax image-to-video, all through fal's single API.\",\n  \"Prizes include fast-track interviews at 36 Labs, a roughly ten-person seed-stage lab 'teaching machines what wins human attention'.\",\n  \"The Luma page shows 142 going and 'Featured in London'. Food and drink are provided; bring your own laptop and charger.\",\n  \"Teams test on real brand briefs: Brompton C Line, Letterboxd, Who Gives A Crap, Hidden London, parkrun, EP-133 and Granola.\"\n ],\n \"audience_segments\": [\n  {\n   \"name\": \"Agent engineers\",\n   \"who\": \"London Python dev who already wires up multi-agent pipelines, evals, FFmpeg and MCP servers, and forked Sakana's AI-Scientist for fun.\",\n   \"desire\": \"To prove their critique-and-revise loop produces taste, not the model's average.\",\n   \"setting\": \"X/LinkedIn on the commute, GitHub on the laptop at a coworking desk.\"\n  },\n  {\n   \"name\": \"Job-hunting builders\",\n   \"who\": \"Mid-level backend engineer in London eyeing 36 Labs' £65K–£85K roles, tired of applications into the void.\",\n   \"desire\": \"To skip the CV pile by shipping something judges watch live.\",\n   \"setting\": \"LinkedIn feed, hackathon listing sites, late-night side projects.\"\n  },\n  {\n   \"name\": \"East London founders\",\n   \"who\": \"Ramen Club / Dalston coworking founder building a creative or marketing tool on generative media.\",\n   \"desire\": \"To find collaborators and a pipeline that makes on-brand ads cheaply without slop.\",\n   \"setting\": \"Ramen Space desks, founder WhatsApp groups, Luma 'Featured in London'.\"\n  },\n  {\n   \"name\": \"Slop-weary creatives\",\n   \"who\": \"Designer or video editor who likes the anti-AI art posts but secretly wonders if AI can be steered.\",\n   \"desire\": \"To see AI held to a human creative standard rather than replacing them.\",\n   \"setting\": \"TikTok and Instagram Reels, evenings.\"\n  }\n ],\n \"customer_voice\": [\n  \"I'm tired of seeing AI slop on my feed.\",\n  \"AI can't be creative. Prove us wrong for £2500.\",\n  \"The main risk is that models like slop.\",\n  \"Slop is the model's average.\",\n  \"Nano Banana moved and recoloured controls.\",\n  \"One brief (or a dropped clip) in, a reference-grounded vertical film out, with a critique and a targeted revision.\",\n  \"Cooking up some fresh AI slop\",\n  \"Maybe it's bots watching bot slop.\",\n  \"It's absurd; it's brain rot\",\n  \"The number of likes for the AI backlash comments far exceeds the original post.\",\n  \"We can use it to our advantage, but we can't let it take over the industry\",\n  \"With Kling I can get clips wi…[+16998 chars]"
+          },
+          "result": {
+            "text": "{\"scores\":[{\"title\":\"What does slop taste like\",\"attention\":7,\"insight\":8,\"brand_fit\":7,\"originality\":7,\"feasibility\":5,\"clarity\":7,\"overall\":6.8,\"critique\":\"'Microwaved' is a genuinely great one-word answer and the flavour framing is fresh, but street-interview vox pop is now its own cliché and three AI-generated strangers with lip-sync in a real Dalston street is our highest-risk shot stack. The last 6s collapses into two type cards doing the selling.\"},{\"title\":\"I made the machine insult itself\",\"attention\":7,\"insight\":9,\"brand_fit\":8,\"originality\":7,\"feasibility\":8,\"clarity\":9,\"overall\":7.7,\"critique\":\"'The fix wasn't a better model, it was telling it no' is the sharpest line in the pack and 'fine is the problem' is the whole brief in four words; the infinite grey grid insert is the only image here nobody has seen. Marked down for 1am-kitchen-table UGC being the most-used shape in the category, and 18s of the 28 are one face at one angle.\"},{\"title\":\"Twenty minutes\",\"attention\":6,\"insight\":7,\"brand_fit\":8,\"originality\":6,\"feasibility\":8,\"clarity\":5,\"overall\":6.5,\"critique\":\"Beautiful as a poster and perfectly on-identity, but a stranger finishes it knowing a clock ran and some dots moved, not that there is a hackathon they could enter. Timestamp-countdown editing is exactly the 'built it in 24 hours' montage with the phonk swapped for piano.\"},{\"title\":\"it rejected its own video\",\"attention\":8,\"insight\":8,\"brand_fit\":7,\"originality\":7,\"feasibility\":7,\"clarity\":6,\"overall\":7.2,\"critique\":\"The frame-one text hook is the strongest two seconds of the four and silent reaction is smart feed craft, but it leans on a screen-legible traces.json line, which is precisely where our tooling melts text. Eleven seconds of a man reacting with no words also risks reading as nothing happening.\"}],\"winner\":\"I made the machine insult itself\",\"pass\":false,\"notes_for_writers\":\"Winner is close but not shippable: it wins on insight and clarity and loses on the thing weighted most, originality, because it is a kitchen-table 1am confessional we have all seen a hundred times. Keep the dialogue verbatim ('the fix wasn't a better model, it was telling it no' / 'fine is the problem, fine is just the average of everything') and keep the grey infinite-grid insert, that is the only unseen image in the whole pack. Cut the 1am kitchen and the mug-and-cables set dressing; put her somewhere specific and awake. Cut one of the three talking beats so no single face holds more than 12s, and replace it with the grid escalating, more identical frames, not fewer. Steal 'microwaved' from concept 1 as a spoken line, it is the best piece of copy we have. Do not rely on readable traces.json or on-screen reject text anywhere: express the rejection as composition and colour change between two frames, or as a voiced line, never as text the model has to render. Come back with a version whose first two seconds contain an image, not a face, and whose payoff reframes the opening rather than cutting to an end card.\"}"
+          },
+          "duration_ms": 22923
+        }
+      ],
+      "outputs": {
+        "scores": [
+          {
+            "title": "What does slop taste like",
+            "attention": 7,
+            "insight": 8,
+            "brand_fit": 7,
+            "originality": 7,
+            "feasibility": 5,
+            "clarity": 7,
+            "overall": 6.8,
+            "critique": "'Microwaved' is a genuinely great one-word answer and the flavour framing is fresh, but street-interview vox pop is now its own cliché and three AI-generated strangers with lip-sync in a real Dalston street is our highest-risk shot stack. The last 6s collapses into two type cards doing the selling."
+          },
+          {
+            "title": "I made the machine insult itself",
+            "attention": 7,
+            "insight": 9,
+            "brand_fit": 8,
+            "originality": 7,
+            "feasibility": 8,
+            "clarity": 9,
+            "overall": 7.7,
+            "critique": "'The fix wasn't a better model, it was telling it no' is the sharpest line in the pack and 'fine is the problem' is the whole brief in four words; the infinite grey grid insert is the only image here nobody has seen. Marked down for 1am-kitchen-table UGC being the most-used shape in the category, and 18s of the 28 are one face at one angle."
+          },
+          {
+            "title": "Twenty minutes",
+            "attention": 6,
+            "insight": 7,
+            "brand_fit": 8,
+            "originality": 6,
+            "feasibility": 8,
+            "clarity": 5,
+            "overall": 6.5,
+            "critique": "Beautiful as a poster and perfectly on-identity, but a stranger finishes it knowing a clock ran and some dots moved, not that there is a hackathon they could enter. Timestamp-countdown editing is exactly the 'built it in 24 hours' montage with the phonk swapped for piano."
+          },
+          {
+            "title": "it rejected its own video",
+            "attention": 8,
+            "insight": 8,
+            "brand_fit": 7,
+            "originality": 7,
+            "feasibility": 7,
+            "clarity": 6,
+            "overall": 7.2,
+            "critique": "The frame-one text hook is the strongest two seconds of the four and silent reaction is smart feed craft, but it leans on a screen-legible traces.json line, which is precisely where our tooling melts text. Eleven seconds of a man reacting with no words also risks reading as nothing happening."
+          }
+        ],
+        "winner": "I made the machine insult itself",
+        "pass": false,
+        "notes_for_writers": "Winner is close but not shippable: it wins on insight and clarity and loses on the thing weighted most, originality, because it is a kitchen-table 1am confessional we have all seen a hundred times. Keep the dialogue verbatim ('the fix wasn't a better model, it was telling it no' / 'fine is the problem, fine is just the average of everything') and keep the grey infinite-grid insert, that is the only unseen image in the whole pack. Cut the 1am kitchen and the mug-and-cables set dressing; put her somewhere specific and awake. Cut one of the three talking beats so no single face holds more than 12s, and replace it with the grid escalating, more identical frames, not fewer. Steal 'microwaved' from concept 1 as a spoken line, it is the best piece of copy we have. Do not rely on readable traces.json or on-screen reject text anywhere: express the rejection as composition and colour change between two frames, or as a voiced line, never as text the model has to render. Come back with a version whose first two seconds contain an image, not a face, and whose payoff reframes the opening rather than cutting to an end card."
+      },
+      "started_at": "2026-11-28T15:40:47.647Z",
+      "duration_ms": 22923
+    },
+    {
+      "id": "step-7",
+      "name": "write-plan-round-1",
+      "phase": "plan",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {
+        "concept": "I made the machine insult itself",
+        "fixes": ""
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "claude-cli:opus",
+          "arguments": {
+            "label": "plan",
+            "user": "BRIEF: # No Slop Allowed\n\nURL: https://luma.com/x0qhqiyl\n\nA one-day creative AI hackathon from 36 Labs and fal at Ramen Space in Dalston, London. Teams build systems that turn briefs into finished videos and compete for $4,000 in prizes.\n\n\nBRAND SHEET: {\"brand\":\"36 Labs x fal\",\"product\":\"No Slop Allowed, a free one-day creative-harness hackathon on Saturday 28 November at Ramen Space, Dalston. Teams build AI systems that turn a brief into a finished, self-critiqued video.\",\"one_liner\":\"A hackathon against AI slop, built on the same models that make it: brief in, critique loop, a video worth watching out.\",\"category\":\"Creative AI hackathon / developer community event\",\"truths\":[\"Saturday 28 November, 9:00–18:00 at Ramen Space, Unit 6, Sledge Tower, Dalston Square, London E8 3GP. Free entry, host approval required.\",\"Build starts 10:45. Hidden briefs drop at 15:40 and code freezes at 16:00, leaving 20 minutes for the real test.\",\"Judges pick 8 finalists, and each gets a 2-minute demo.\",\"The official portal lists a $4,000 prize pool. Other listings say £1,500 and a LinkedIn post says £2,500.\",\"Each team submits the finished video plus traces.json, a log of every step, prompt and tool call.\",\"The challenge is to build a harness that explores ideas, chooses an execution, critiques its own output and revises.\",\"One team's real test run made an EP-133 ad in 146s for about $0.29, of which $0.22 was fal spend.\",\"Models in use include FLUX schnell, Nano Banana 2 and minimax image-to-video, all through fal's single API.\",\"Prizes include fast-track interviews at 36 Labs, a roughly ten-person seed-stage lab 'teaching machines what wins human attention'.\",\"The Luma page shows 142 going and 'Featured in London'. Food and drink are provided; bring your own laptop and charger.\",\"Teams test on real brand briefs: Brompton C Line, Letterboxd, Who Gives A Crap, Hidden London, parkrun, EP-133 and Granola.\"],\"audience_segments\":[{\"name\":\"Agent engineers\",\"who\":\"London Python dev who already wires up multi-agent pipelines, evals, FFmpeg and MCP servers, and forked Sakana's AI-Scientist for fun.\",\"desire\":\"To prove their critique-and-revise loop produces taste, not the model's average.\",\"setting\":\"X/LinkedIn on the commute, GitHub on the laptop at a coworking desk.\"},{\"name\":\"Job-hunting builders\",\"who\":\"Mid-level backend engineer in London eyeing 36 Labs' £65K–£85K roles, tired of applications into the void.\",\"desire\":\"To skip the CV pile by shipping something judges watch live.\",\"setting\":\"LinkedIn feed, hackathon listing sites, late-night side projects.\"},{\"name\":\"East London founders\",\"who\":\"Ramen Club / Dalston coworking founder building a creative or marketing tool on generative media.\",\"desire\":\"To find collaborators and a pipeline that makes on-brand ads cheaply without slop.\",\"setting\":\"Ramen Space desks, founder WhatsApp groups, Luma 'Featured in London'.\"},{\"name\":\"Slop-weary creatives\",\"who\":\"Designer or video editor who likes the anti-AI art posts but secretly wonders if AI can be steered.\",\"desire\":\"To see AI held to a human creative standard rather than replacing them.\",\"setting\":\"TikTok and Instagram Reels, evenings.\"}],\"customer_voice\":[\"I'm tired of seeing AI slop on my feed.\",\"AI can't be creative. Prove us wrong for £2500.\",\"The main risk is that models like slop.\",\"Slop is the model's average.\",\"Nano Banana moved and recoloured controls.\",\"One brief (or a dropped clip) in, a reference-grounded vertical film out, with a critique and a targeted revision.\",\"Cooking up some fresh AI slop\",\"Maybe it's bots watching bot slop.\",\"It's absurd; it's brain rot\",\"The number of likes for the AI backlash comments far exceeds the original post.\",\"We can use it to our advantage, but we can't let it take over the industry\",\"With Kling I can get clips with dialogue that are indistinguishable from real video.\"],\"objections\":[\"The prize keeps changing (£1,500 vs £2,500 vs $4,000), so people will ask which is real.\",\"Is it just a hiring funnel for 36 …[+22425 chars]"
+          },
+          "result": {
+            "text": "{\"title\":\"I made the machine insult itself\",\"format\":\"ugc_creator\",\"aspect\":\"9:16\",\"cast\":[{\"name\":\"Priya\",\"description\":\"Female, 29, British Indian backend engineer; messy bun, oversized grey sweatshirt with a stretched collar, no makeup, reading glasses pushed up; dry, wired, 1am energy.\",\"voice\":\"Alice\"}],\"narrator_voice\":\"Charlotte\",\"vo_style\":\"Flat, wry London delivery, close to the mic, like talking to one friend at 1am. [sighs] on the first line, no selling.\",\"music\":{\"prompt\":\"Ironic stock library muzak: cheap synth strings and tinny electric piano at 90 BPM, deliberately bland lift-lobby loop, slight tape wobble, instrumental.\",\"volume\":0.14},\"post\":{\"caption\":\"i'm tired of seeing ai slop on my feed so i built a critic that rejects its own work. hackathon sat, dalston. #aislop #agents #londontech\",\"sound_suggestion\":\"Add the ironic cheap-library-muzak sound used over AI slop compilations: it undercuts the engineering flex and signals you're in on the joke.\"},\"captions\":\"tiktok\",\"look_id\":\"phone_real\",\"look\":\"Genuine front-camera phone footage, no grade: kitchen bulb plus cold laptop glow on one cheek, slight window-free overexposure on the wall, real crumbs and cable mess, natural skin texture.\",\"type_style\":{\"bg\":\"#151515\",\"fg\":\"#ffffff\",\"accent\":\"#ff5f6d\",\"font\":\"mono\"},\"shots\":[{\"id\":\"s1\",\"type\":\"talking\",\"duration_s\":4,\"keyframe_prompt\":\"Extreme close-up front-camera phone selfie from slightly above eye level, woman 29 in oversized grey sweatshirt leaning in off-centre left, face half-lit cold blue by an open laptop out of focus in the foreground, warm kitchen bulb behind her, three tangled charging cables and a stained mug blurred in the foreground, 1am kitchen table clutter, no text or logos in frame\",\"motion_prompt\":\"Handheld sway as she lifts the phone slightly and leans closer, rack focus from the foreground cables onto her eyes\",\"dialogue\":\"The fix wasn't a better model.\",\"speaker\":\"Priya\",\"vo\":\"\",\"on_screen_text\":\"the fix for ai slop wasn't a better model\",\"uses_product_photo\":false,\"product_image_index\":0,\"motion\":\"push-in\",\"scene_prompt\":\"\"},{\"id\":\"s2\",\"type\":\"talking\",\"duration_s\":6,\"keyframe_prompt\":\"Wider handheld phone selfie at arm's length, low angle looking up, same woman seated sideways at a cluttered kitchen table, laptop glow rimming her jaw, dirty hob and a dish rack behind her, laundry on a chair in the soft background, kitchen bulb overhead, no text or logos in frame\",\"motion_prompt\":\"Arm extends so the frame widens, slight dip and recover, she gestures once off-screen with her free hand\",\"dialogue\":\"It was telling it no. Fine is just the average.\",\"speaker\":\"Priya\",\"vo\":\"\",\"on_screen_text\":\"the fix for ai slop wasn't a better model\",\"uses_product_photo\":false,\"product_image_index\":0,\"motion\":\"push-in\",\"scene_prompt\":\"\"},{\"id\":\"s3\",\"type\":\"broll\",\"duration_s\":3,\"keyframe_prompt\":\"Photoreal, one impossible element: an endless gallery corridor built entirely of thousands of identical grey framed pictures receding to a vanishing point, all the same dull image, a single frame deep in the grid lit by one hard warm spotlight, dust in the beam, polished concrete floor, ordinary gallery otherwise, no text or logos\",\"motion_prompt\":\"Slow dolly push straight down the corridor towards the one lit frame, the grey repetition sliding past in the foreground\",\"dialogue\":\"\",\"speaker\":\"\",\"vo\":\"\",\"on_screen_text\":\"\",\"uses_product_photo\":false,\"product_image_index\":0,\"motion\":\"push-in\",\"scene_prompt\":\"\"},{\"id\":\"s4\",\"type\":\"talking\",\"duration_s\":6,\"keyframe_prompt\":\"Medium close phone selfie, camera held low and tilted, woman now standing at the kitchen counter, hip against the drawer, cold laptop light spilling from behind her onto the splashback, warm bulb flare top of frame, kettle and open crisp packet out of focus in the foreground, no text or logos in frame\",\"motion_prompt\":\"Handheld drift as she shifts weight, small laugh-shrug, phone tips and corrects\",\"dialogue\":\"So I made it write a reject line about it…[+1546 chars]"
+          },
+          "duration_ms": 48681
+        }
+      ],
+      "outputs": {
+        "shots": [
+          {
+            "type": "talking",
+            "duration_s": 4,
+            "keyframe_prompt": "Extreme close-up front-camera phone selfie from slightly above eye level, woman 29 in oversized grey sweatshirt leaning in off-centre left, face half-lit cold blue by an open laptop out of focus in the foreground, warm kitchen bulb behind her, three tangled charging cables and a stained mug blurred in the foreground, 1am kitchen table clutter, no text or logos in frame",
+            "motion_prompt": "Handheld sway as she lifts the phone slightly and leans closer, rack focus from the foreground cables onto her eyes",
+            "dialogue": "The fix wasn't a better model.",
+            "on_screen_text": "the fix for ai slop wasn't a better model",
+            "id": "s1",
+            "speaker": "Priya",
+            "vo": "",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          },
+          {
+            "type": "talking",
+            "duration_s": 6,
+            "keyframe_prompt": "Wider handheld phone selfie at arm's length, low angle looking up, same woman seated sideways at a cluttered kitchen table, laptop glow rimming her jaw, dirty hob and a dish rack behind her, laundry on a chair in the soft background, kitchen bulb overhead, no text or logos in frame",
+            "motion_prompt": "Arm extends so the frame widens, slight dip and recover, she gestures once off-screen with her free hand",
+            "dialogue": "It was telling it no. Fine is just the average.",
+            "on_screen_text": "the fix for ai slop wasn't a better model",
+            "id": "s2",
+            "speaker": "Priya",
+            "vo": "",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          },
+          {
+            "type": "broll",
+            "duration_s": 3,
+            "keyframe_prompt": "Photoreal, one impossible element: an endless gallery corridor built entirely of thousands of identical grey framed pictures receding to a vanishing point, all the same dull image, a single frame deep in the grid lit by one hard warm spotlight, dust in the beam, polished concrete floor, ordinary gallery otherwise, no text or logos",
+            "motion_prompt": "Slow dolly push straight down the corridor towards the one lit frame, the grey repetition sliding past in the foreground",
+            "dialogue": "",
+            "on_screen_text": "",
+            "id": "s3",
+            "speaker": "",
+            "vo": "",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          },
+          {
+            "type": "talking",
+            "duration_s": 6,
+            "keyframe_prompt": "Medium close phone selfie, camera held low and tilted, woman now standing at the kitchen counter, hip against the drawer, cold laptop light spilling from behind her onto the splashback, warm bulb flare top of frame, kettle and open crisp packet out of focus in the foreground, no text or logos in frame",
+            "motion_prompt": "Handheld drift as she shifts weight, small laugh-shrug, phone tips and corrects",
+            "dialogue": "So I made it write a reject line about itself.",
+            "on_screen_text": "",
+            "id": "s4",
+            "speaker": "Priya",
+            "vo": "",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          },
+          {
+            "type": "type",
+            "duration_s": 2,
+            "keyframe_prompt": "",
+            "motion_prompt": "",
+            "dialogue": "",
+            "on_screen_text": "REJECT: moved the controls",
+            "id": "s5",
+            "speaker": "",
+            "vo": "",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          },
+          {
+            "type": "product",
+            "duration_s": 3,
+            "keyframe_prompt": "",
+            "motion_prompt": "",
+            "dialogue": "",
+            "on_screen_text": "draft one vs draft two",
+            "id": "s6",
+            "speaker": "",
+            "vo": "Then it revised itself. Draft two was not fine.",
+            "uses_product_photo": true,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": "a cluttered 1am kitchen table lit by one warm bulb and cold laptop glow, mug ring stains and coiled cables at the edges, empty space in the centre of the frame"
+          },
+          {
+            "type": "product",
+            "duration_s": 2,
+            "keyframe_prompt": "",
+            "motion_prompt": "",
+            "dialogue": "",
+            "on_screen_text": "",
+            "id": "s7",
+            "speaker": "",
+            "vo": "One day. Hidden brief. Twenty minutes.",
+            "uses_product_photo": true,
+            "product_image_index": 0,
+            "motion": "pull-out",
+            "scene_prompt": ""
+          },
+          {
+            "type": "type",
+            "duration_s": 3,
+            "keyframe_prompt": "",
+            "motion_prompt": "",
+            "dialogue": "",
+            "on_screen_text": "36 x fal · Sat 28 Nov · Dalston",
+            "id": "s8",
+            "speaker": "",
+            "vo": "Brief in. A video worth watching out.",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          }
+        ],
+        "cast": [
+          {
+            "name": "Priya",
+            "description": "Female, 29, British Indian backend engineer; messy bun, oversized grey sweatshirt with a stretched collar, no makeup, reading glasses pushed up; dry, wired, 1am energy.",
+            "voice": "Rachel"
+          }
+        ],
+        "narrator_voice": "Charlotte",
+        "vo_style": "Flat, wry London delivery, close to the mic, like talking to one friend at 1am. [sighs] on the first line, no selling.",
+        "captions": "tiktok",
+        "look_id": "phone_real",
+        "look": "Genuine front-camera phone footage, no grade: kitchen bulb plus cold laptop glow on one cheek, slight window-free overexposure on the wall, real crumbs and cable mess, natural skin texture.",
+        "type_style": {
+          "bg": "#151515",
+          "fg": "#ffffff",
+          "accent": "#ff5f6d",
+          "font": "mono"
+        },
+        "end_card": {
+          "line": "No Slop Allowed. Brief in, critique loop, something worth watching out.",
+          "cta": "Build with us — Sat 28 Nov, Ramen Space"
+        },
+        "title": "I made the machine insult itself",
+        "format": "ugc_creator",
+        "aspect": "9:16",
+        "music": {
+          "prompt": "Ironic stock library muzak: cheap synth strings and tinny electric piano at 90 BPM, deliberately bland lift-lobby loop, slight tape wobble, instrumental.",
+          "volume": 0.14
+        },
+        "post": {
+          "caption": "i'm tired of seeing ai slop on my feed so i built a critic that rejects its own work. hackathon sat, dalston. #aislop #agents #londontech",
+          "sound_suggestion": "Add the ironic cheap-library-muzak sound used over AI slop compilations: it undercuts the engineering flex and signals you're in on the joke."
+        }
+      },
+      "started_at": "2026-11-28T15:41:10.573Z",
+      "duration_ms": 48688
+    },
+    {
+      "id": "step-8",
+      "name": "look-frame",
+      "phase": "look",
+      "model": "bytedance/seedream/v5.5/text-to-image",
+      "inputs": {
+        "look": "Genuine front-camera phone footage, no grade: kitchen bulb plus cold laptop glow on one cheek, slight window-free overexposure on the wall, real crumbs and cable mess, natural skin texture.",
+        "look_id": "phone_real"
+      },
+      "prompt": "Photoreal, one impossible element: an endless gallery corridor built entirely of thousands of identical grey framed pictures receding to a vanishing point, all the same dull image, a single frame deep in the grid lit by one hard warm spotlight, dust in the beam, polished concrete floor, ordinary gallery otherwise, no text or logos. genuine smartphone front-camera footage, mixed indoor lighting, slight overexposure from a window, real room clutter, no colour grade, natural skin texture. Genuine front-camera phone footage, no grade: kitchen bulb plus cold laptop glow on one cheek, slight window-free overexposure on the wall, real crumbs and cable mess, natural skin texture.. Cinematic still frame from a premium vertical ad, 9:16, considered composition, real textures. No text, no logos, no watermark.",
+      "tool_calls": [
+        {
+          "tool": "fal:bytedance/seedream/v5.5/text-to-image",
+          "arguments": {
+            "prompt": "Photoreal, one impossible element: an endless gallery corridor built entirely of thousands of identical grey framed pictures receding to a vanishing point, all the same dull image, a single frame deep in the grid lit by one hard warm spotlight, dust in the beam, polished concrete floor, ordinary gallery otherwise, no text or logos. genuine smartphone front-camera footage, mixed indoor lighting, slight overexposure from a window, real room clutter, no colour grade, natural skin texture. Genuine front-camera phone footage, no grade: kitchen bulb plus cold laptop glow on one cheek, slight window-free overexposure on the wall, real crumbs and cable mess, natural skin texture.. Cinematic still frame from a premium vertical ad, 9:16, considered composition, real textures. No text, no logos, no watermark.",
+            "image_size": {
+              "width": 1440,
+              "height": 2560
+            },
+            "output_format": "jpeg",
+            "num_images": 1
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44be9/CftR3zUkH94BJpK2c3NfQ_a53ae55920a845f58ad8d09952e42876.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "a53ae55920a845f58ad8d09952e42876.jpg",
+                "file_size": 344490,
+                "width": null,
+                "height": null
+              }
+            ],
+            "request_id": "01a222d2-0838-7540-a562-746057a10398",
+            "queued_ms": 193590,
+            "run_ms": 26505
+          },
+          "duration_ms": 220095
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "1 candidate look frames (index 0..0) for a vertical ad for 36 Labs x fal. Intended look: genuine smartphone front-camera footage, mixed indoor lighting, slight overexposure from a window, real room clutter, no colour grade, natural skin texture. Genuine front-camera phone footage, no grade: kitchen bulb plus cold laptop glow on one cheek, slight window-free overexposure on the wall, real crumbs and cable mess, natural skin texture..\nPick the one a top cinematographer would choose to set the visual tone of the whole film: most cinematic, most specific, least \"AI stock\". Penalise plastic skin, over-smooth CGI, generic gloss, warped anatomy.\nReturn JSON {\"choice\": index, \"why\": \"one sentence\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 800,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44be9/CftR3zUkH94BJpK2c3NfQ_a53ae55920a845f58ad8d09952e42876.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"choice\": 0, \"why\": \"As the only candidate it wins by default, with believable skin texture, a warm kitchen practical against cool laptop spill, and real cable clutter, though its composed gallery-corridor framing reads more cinematic rear-camera than raw front-camera selfie and will need roughening to match the brief.\"}",
+            "usage": {
+              "prompt_tokens": 5122,
+              "completion_tokens": 191,
+              "total_tokens": 5313,
+              "cost": 0.024308,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222d5-6294-7b92-9382-201053c666d1",
+            "queued_ms": 47544,
+            "run_ms": 5596
+          },
+          "duration_ms": 53140
+        }
+      ],
+      "outputs": {
+        "candidates": [
+          "https://v3b.fal.media/files/b/0ab44be9/CftR3zUkH94BJpK2c3NfQ_a53ae55920a845f58ad8d09952e42876.jpg"
+        ],
+        "chosen": "https://v3b.fal.media/files/b/0ab44be9/CftR3zUkH94BJpK2c3NfQ_a53ae55920a845f58ad8d09952e42876.jpg",
+        "recipe": "genuine smartphone front-camera footage, mixed indoor lighting, slight overexposure from a window, real room clutter, no colour grade, natural skin texture. Genuine front-camera phone footage, no grade: kitchen bulb plus cold laptop glow on one cheek, slight window-free overexposure on the wall, real crumbs and cable mess, natural skin texture."
+      },
+      "started_at": "2026-11-28T15:41:59.264Z",
+      "notes": [
+        "pick:look: 53s",
+        "look frame: picked 1/1: As the only candidate it wins by default, with believable skin texture, a warm kitchen practical against cool laptop spill, and real cable clutter, though its composed gallery-corridor framing reads more cinematic rear-camera than raw front-camera selfie and will need roughening to match the brief."
+      ],
+      "duration_ms": 274458
+    },
+    {
+      "id": "step-9",
+      "name": "judge-plan-round-1",
+      "phase": "judge",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "claude-cli:opus",
+          "arguments": {
+            "label": "judge:plan",
+            "system": "You are a ruthless ad editor who has cut thousands of short-form spots.",
+            "user": "BRIEF: # No Slop Allowed\n\nURL: https://luma.com/x0qhqiyl\n\nA one-day creative AI hackathon from 36 Labs and fal at Ramen Space in Dalston, London. Teams build systems that turn briefs into finished videos and compete for $4,000 in prizes.\n\n\nBRAND SHEET: {\"brand\":\"36 Labs x fal\",\"product\":\"No Slop Allowed, a free one-day creative-harness hackathon on Saturday 28 November at Ramen Space, Dalston. Teams build AI systems that turn a brief into a finished, self-critiqued video.\",\"one_liner\":\"A hackathon against AI slop, built on the same models that make it: brief in, critique loop, a video worth watching out.\",\"category\":\"Creative AI hackathon / developer community event\",\"truths\":[\"Saturday 28 November, 9:00–18:00 at Ramen Space, Unit 6, Sledge Tower, Dalston Square, London E8 3GP. Free entry, host approval required.\",\"Build starts 10:45. Hidden briefs drop at 15:40 and code freezes at 16:00, leaving 20 minutes for the real test.\",\"Judges pick 8 finalists, and each gets a 2-minute demo.\",\"The official portal lists a $4,000 prize pool. Other listings say £1,500 and a LinkedIn post says £2,500.\",\"Each team submits the finished video plus traces.json, a log of every step, prompt and tool call.\",\"The challenge is to build a harness that explores ideas, chooses an execution, critiques its own output and revises.\",\"One team's real test run made an EP-133 ad in 146s for about $0.29, of which $0.22 was fal spend.\",\"Models in use include FLUX schnell, Nano Banana 2 and minimax image-to-video, all through fal's single API.\",\"Prizes include fast-track interviews at 36 Labs, a roughly ten-person seed-stage lab 'teaching machines what wins human attention'.\",\"The Luma page shows 142 going and 'Featured in London'. Food and drink are provided; bring your own laptop and charger.\",\"Teams test on real brand briefs: Brompton C Line, Letterboxd, Who Gives A Crap, Hidden London, parkrun, EP-133 and Granola.\"],\"audience_segments\":[{\"name\":\"Agent engineers\",\"who\":\"London Python dev who already wires up multi-agent pipelines, evals, FFmpeg and MCP servers, and forked Sakana's AI-Scientist for fun.\",\"desire\":\"To prove their critique-and-revise loop produces taste, not the model's average.\",\"setting\":\"X/LinkedIn on the commute, GitHub on the laptop at a coworking desk.\"},{\"name\":\"Job-hunting builders\",\"who\":\"Mid-level backend engineer in London eyeing 36 Labs' £65K–£85K roles, tired of applications into the void.\",\"desire\":\"To skip the CV pile by shipping something judges watch live.\",\"setting\":\"LinkedIn feed, hackathon listing sites, late-night side projects.\"},{\"name\":\"East London founders\",\"who\":\"Ramen Club / Dalston coworking founder building a creative or marketing tool on generative media.\",\"desire\":\"To find collaborators and a pipeline that makes on-brand ads cheaply without slop.\",\"setting\":\"Ramen Space desks, founder WhatsApp groups, Luma 'Featured in London'.\"},{\"name\":\"Slop-weary creatives\",\"who\":\"Designer or video editor who likes the anti-AI art posts but secretly wonders if AI can be steered.\",\"desire\":\"To see AI held to a human creative standard rather than replacing them.\",\"setting\":\"TikTok and Instagram Reels, evenings.\"}],\"customer_voice\":[\"I'm tired of seeing AI slop on my feed.\",\"AI can't be creative. Prove us wrong for £2500.\",\"The main risk is that models like slop.\",\"Slop is the model's average.\",\"Nano Banana moved and recoloured controls.\",\"One brief (or a dropped clip) in, a reference-grounded vertical film out, with a critique and a targeted revision.\",\"Cooking up some fresh AI slop\",\"Maybe it's bots watching bot slop.\",\"It's absurd; it's brain rot\",\"The number of likes for the AI backlash comments far exceeds the original post.\",\"We can use it to our advantage, but we can't let it take over the industry\",\"With Kling I can get clips with dialogue that are indistinguishable from real video.\"],\"objections\":[\"The prize keeps changing (£1,500 vs £2,500 vs $4,000), so people will ask which is real.\",\"Is it just a hiring funnel for 36 …[+29466 chars]"
+          },
+          "result": {
+            "text": "{\n \"cold_viewer_takeaway\": \"it's an AI thing where a woman made the model reject its own first draft, and there's some event in Dalston on the 28th.\",\n \"makes_sense\": false,\n \"score\": 6,\n \"problems\": [\n  \"No turn: the hackathon is never named as the answer. She talks about her own pipeline for 16s, then a date and place appear. A stranger cannot say what is being sold or that they can join it, and 'Brief in. A video worth watching out.' does not state plainly what the event is or does.\",\n  \"The promised proof moment is missing. There are no real product photos, only the square key art, so s6's 'draft one vs draft two' push-in on a logo shows nothing. The split screen of first draft vs revision, the one checkable image in the whole concept, has been replaced by graphics.\",\n  \"s5 'REJECT: moved the controls' is orphan jargon. The EP-133 and its buttons are never set up, so the card reads as noise to a cold viewer and wastes the sharpest line in the film.\",\n  \"The last 10 seconds are four static graphic shots in a row (type, key art, key art, type). After a handheld 1am kitchen it dies on the vine, and VO overruns its slots: 9 words in 3s on s6, 6 words in 2s on s7.\",\n  \"Lint: end_card cta uses an em dash ('Build with us — Sat 28 Nov'), which reads as AI-written.\"\n ],\n \"fixes\": \"1) Rewrite s4 to carry the turn in her own voice: 'So I made it reject its own draft. Saturday we're all doing it.' Then s7 VO becomes 'One day. Hidden brief. Twenty minutes to beat your own first draft.' spread over 4s, and s8 VO becomes 'Free hackathon. Bring a laptop.' Shot 1 on_screen_text changes to 'i taught the ai to reject its own work' so the hook is not a word-for-word double of the spoken line. 2) Spend the freed graphic time on the proof instead of key art: convert s6 to a broll screen close-up (handheld, over-the-shoulder, phone-lit, shallow focus) of a laptop showing two vertical frames side by side with visibly different composition and one highlighted line between them; keep it wordless and 4s. Budget stays at 4 motion shots by cutting the s2 talking shot and folding its line into s1 at 6s: 'The fix wasn't a better model. It was telling it no.' 3) Delete s5 or reword to 'it wrote: reject. too safe.' so it needs no product knowledge. 4) Keep one key-art product beat only, 2s, pull-out, as the last beat before the end card. 5) Replace the em dash: cta 'Build with us. Sat 28 Nov, Ramen Space.' and end_card line 'No Slop Allowed. Brief in, critique loop, a video worth watching.' 6) Restore the false start written in the concept ('So I, yeah, I made it reject its own draft') so one line sounds spoken rather than drafted, and keep every sentence a different length.\"\n}"
+          },
+          "duration_ms": 43599
+        }
+      ],
+      "outputs": {
+        "cold_viewer_takeaway": "it's an AI thing where a woman made the model reject its own first draft, and there's some event in Dalston on the 28th.",
+        "makes_sense": false,
+        "score": 6,
+        "problems": [
+          "No turn: the hackathon is never named as the answer. She talks about her own pipeline for 16s, then a date and place appear. A stranger cannot say what is being sold or that they can join it, and 'Brief in. A video worth watching out.' does not state plainly what the event is or does.",
+          "The promised proof moment is missing. There are no real product photos, only the square key art, so s6's 'draft one vs draft two' push-in on a logo shows nothing. The split screen of first draft vs revision, the one checkable image in the whole concept, has been replaced by graphics.",
+          "s5 'REJECT: moved the controls' is orphan jargon. The EP-133 and its buttons are never set up, so the card reads as noise to a cold viewer and wastes the sharpest line in the film.",
+          "The last 10 seconds are four static graphic shots in a row (type, key art, key art, type). After a handheld 1am kitchen it dies on the vine, and VO overruns its slots: 9 words in 3s on s6, 6 words in 2s on s7.",
+          "Lint: end_card cta uses an em dash ('Build with us — Sat 28 Nov'), which reads as AI-written."
+        ],
+        "fixes": "1) Rewrite s4 to carry the turn in her own voice: 'So I made it reject its own draft. Saturday we're all doing it.' Then s7 VO becomes 'One day. Hidden brief. Twenty minutes to beat your own first draft.' spread over 4s, and s8 VO becomes 'Free hackathon. Bring a laptop.' Shot 1 on_screen_text changes to 'i taught the ai to reject its own work' so the hook is not a word-for-word double of the spoken line. 2) Spend the freed graphic time on the proof instead of key art: convert s6 to a broll screen close-up (handheld, over-the-shoulder, phone-lit, shallow focus) of a laptop showing two vertical frames side by side with visibly different composition and one highlighted line between them; keep it wordless and 4s. Budget stays at 4 motion shots by cutting the s2 talking shot and folding its line into s1 at 6s: 'The fix wasn't a better model. It was telling it no.' 3) Delete s5 or reword to 'it wrote: reject. too safe.' so it needs no product knowledge. 4) Keep one key-art product beat only, 2s, pull-out, as the last beat before the end card. 5) Replace the em dash: cta 'Build with us. Sat 28 Nov, Ramen Space.' and end_card line 'No Slop Allowed. Brief in, critique loop, a video worth watching.' 6) Restore the false start written in the concept ('So I, yeah, I made it reject its own draft') so one line sounds spoken rather than drafted, and keep every sentence a different length."
+      },
+      "started_at": "2026-11-28T15:41:59.265Z",
+      "notes": [
+        "writing lint: 1 issue(s): end_card: em dash (reads as AI-written)"
+      ],
+      "duration_ms": 43600
+    },
+    {
+      "id": "step-10",
+      "name": "cast-Priya",
+      "phase": "generate",
+      "model": "bytedance/seedream/v5.5/text-to-image",
+      "inputs": {
+        "name": "Priya",
+        "description": "Female, 29, British Indian backend engineer; messy bun, oversized grey sweatshirt with a stretched collar, no makeup, reading glasses pushed up; dry, wired, 1am energy.",
+        "voice": "Rachel"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {},
+      "started_at": "2026-11-28T15:46:33.724Z"
+    },
+    {
+      "id": "step-11",
+      "name": "audio",
+      "phase": "generate",
+      "model": "fal-ai/elevenlabs/tts/eleven-v3 + elevenlabs/music/v2.5",
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "[sighs] Then it revised itself. Draft two was not fine.",
+            "voice": "Charlotte",
+            "stability": 0.5
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44bf0/AmttvlyfZooX-wCFWRPzt_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 74858
+            },
+            "timestamps": null,
+            "request_id": "01a222d6-36fd-7262-97b0-b4214adefec0",
+            "queued_ms": 12375,
+            "run_ms": 5591
+          },
+          "duration_ms": 17966
+        },
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "[sighs] One day. Hidden brief. Twenty minutes.",
+            "voice": "Charlotte",
+            "stability": 0.5
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44bf1/T1-vBaoPB4rM65wrsJJSm_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 64827
+            },
+            "timestamps": null,
+            "request_id": "01a222d6-3703-7722-8053-fdbfecaf9f67",
+            "queued_ms": 15815,
+            "run_ms": 2771
+          },
+          "duration_ms": 18586
+        },
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "[sighs] Brief in. A video worth watching out.",
+            "voice": "Charlotte",
+            "stability": 0.5
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44bf1/PV0SANX_RNgfTd_iEo2po_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 58140
+            },
+            "timestamps": null,
+            "request_id": "01a222d6-7d51-7cf2-84be-d00061fb1390",
+            "queued_ms": 1839,
+            "run_ms": 2785
+          },
+          "duration_ms": 22590
+        },
+        {
+          "tool": "fal:elevenlabs/music/v2.5",
+          "arguments": {
+            "prompt": "Ironic stock library muzak: cheap synth strings and tinny electric piano at 90 BPM, deliberately bland lift-lobby loop, slight tape wobble, instrumental.. Should sound like a trending TikTok/Reels audio a creator picked, slightly lo-fi and raw, a clear hook from the first second, no corporate build-ups, no stock-ad polish, no vocals.",
+            "music_length_ms": 36500,
+            "force_instrumental": true
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44bf2/F3cEbINRHkaqGgRiMQdfH_music_generated.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "music_generated.mp3",
+              "file_size": 876140
+            },
+            "request_id": "01a222d6-7f8b-7931-b413-de505397b487",
+            "queued_ms": 3484,
+            "run_ms": 7992
+          },
+          "duration_ms": 30062
+        }
+      ],
+      "outputs": {
+        "vo": 3,
+        "music": true
+      },
+      "started_at": "2026-11-28T15:46:33.725Z",
+      "duration_ms": 32049
+    },
+    {
+      "id": "step-12",
+      "name": "shot-s1-talking",
+      "phase": "generate",
+      "model": "fal-ai/veo3.1/fast/image-to-video",
+      "inputs": {
+        "shot": {
+          "type": "talking",
+          "duration_s": 4,
+          "keyframe_prompt": "Extreme close-up front-camera phone selfie from slightly above eye level, woman 29 in oversized grey sweatshirt leaning in off-centre left, face half-lit cold blue by an open laptop out of focus in the foreground, warm kitchen bulb behind her, three tangled charging cables and a stained mug blurred in the foreground, 1am kitchen table clutter, no text or logos in frame",
+          "motion_prompt": "Handheld sway as she lifts the phone slightly and leans closer, rack focus from the foreground cables onto her eyes",
+          "dialogue": "The fix wasn't a better model.",
+          "on_screen_text": "the fix for ai slop wasn't a better model",
+          "id": "s1",
+          "speaker": "Priya",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        "fix": ""
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {},
+      "started_at": "2026-11-28T15:46:33.726Z"
+    },
+    {
+      "id": "step-13",
+      "name": "shot-s2-talking",
+      "phase": "generate",
+      "model": "fal-ai/veo3.1/fast/image-to-video",
+      "inputs": {
+        "shot": {
+          "type": "talking",
+          "duration_s": 6,
+          "keyframe_prompt": "Wider handheld phone selfie at arm's length, low angle looking up, same woman seated sideways at a cluttered kitchen table, laptop glow rimming her jaw, dirty hob and a dish rack behind her, laundry on a chair in the soft background, kitchen bulb overhead, no text or logos in frame",
+          "motion_prompt": "Arm extends so the frame widens, slight dip and recover, she gestures once off-screen with her free hand",
+          "dialogue": "It was telling it no. Fine is just the average.",
+          "on_screen_text": "the fix for ai slop wasn't a better model",
+          "id": "s2",
+          "speaker": "Priya",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        "fix": ""
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {},
+      "started_at": "2026-11-28T15:46:33.728Z"
+    },
+    {
+      "id": "step-14",
+      "name": "shot-s3-broll",
+      "phase": "generate",
+      "model": "fal-ai/veo3.1/fast/image-to-video",
+      "inputs": {
+        "shot": {
+          "type": "broll",
+          "duration_s": 3,
+          "keyframe_prompt": "Photoreal, one impossible element: an endless gallery corridor built entirely of thousands of identical grey framed pictures receding to a vanishing point, all the same dull image, a single frame deep in the grid lit by one hard warm spotlight, dust in the beam, polished concrete floor, ordinary gallery otherwise, no text or logos",
+          "motion_prompt": "Slow dolly push straight down the corridor towards the one lit frame, the grey repetition sliding past in the foreground",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s3",
+          "speaker": "",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        "fix": ""
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {},
+      "started_at": "2026-11-28T15:46:33.729Z"
+    },
+    {
+      "id": "step-15",
+      "name": "shot-s4-talking",
+      "phase": "generate",
+      "model": "fal-ai/veo3.1/fast/image-to-video",
+      "inputs": {
+        "shot": {
+          "type": "talking",
+          "duration_s": 6,
+          "keyframe_prompt": "Medium close phone selfie, camera held low and tilted, woman now standing at the kitchen counter, hip against the drawer, cold laptop light spilling from behind her onto the splashback, warm bulb flare top of frame, kettle and open crisp packet out of focus in the foreground, no text or logos in frame",
+          "motion_prompt": "Handheld drift as she shifts weight, small laugh-shrug, phone tips and corrects",
+          "dialogue": "So I made it write a reject line about itself.",
+          "on_screen_text": "",
+          "id": "s4",
+          "speaker": "Priya",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        "fix": ""
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {},
+      "started_at": "2026-11-28T15:46:33.731Z"
+    },
+    {
+      "id": "step-16",
+      "name": "shot-s6-product-still",
+      "phase": "generate",
+      "model": null,
+      "inputs": {
+        "shot": {
+          "type": "product",
+          "duration_s": 3,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "draft one vs draft two",
+          "id": "s6",
+          "speaker": "",
+          "vo": "Then it revised itself. Draft two was not fine.",
+          "uses_product_photo": true,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": "a cluttered 1am kitchen table lit by one warm bulb and cold laptop glow, mug ring stains and coiled cables at the edges, empty space in the centre of the frame"
+        }
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "keyframe": "/Users/zak/Work/no-slop-allowed/outputs/hidden-02-no-slop-allowed/runs/2026-11-28T15-37-59-f64h/research/site/site-mobile.png",
+        "research_image_index": -1,
+        "real_photo": true,
+        "motion": "push-in"
+      },
+      "started_at": "2026-11-28T15:46:33.732Z",
+      "notes": [
+        "s6: no product photo, using the real site screenshot"
+      ],
+      "duration_ms": 1
+    },
+    {
+      "id": "step-17",
+      "name": "shot-s7-product-still",
+      "phase": "generate",
+      "model": null,
+      "inputs": {
+        "shot": {
+          "type": "product",
+          "duration_s": 2,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s7",
+          "speaker": "",
+          "vo": "One day. Hidden brief. Twenty minutes.",
+          "uses_product_photo": true,
+          "product_image_index": 0,
+          "motion": "pull-out",
+          "scene_prompt": ""
+        }
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "keyframe": "/Users/zak/Work/no-slop-allowed/outputs/hidden-02-no-slop-allowed/runs/2026-11-28T15-37-59-f64h/research/site/site-mobile.png",
+        "research_image_index": -1,
+        "real_photo": true,
+        "motion": "pull-out"
+      },
+      "started_at": "2026-11-28T15:46:33.733Z",
+      "notes": [
+        "s7: no product photo, using the real site screenshot"
+      ],
+      "duration_ms": 1
+    }
+  ],
+  "concepts": {
+    "story": {
+      "why": "From doom-scrolling a feed where one in three TikToks is AI slop to proving a machine can make something worth stopping for.",
+      "what": "A builder thumbs past fruit-drama slop on their phone, sets it face down and opens the laptop at a Ramen Space desk as the brief appears.",
+      "proof_moment": "Split screen: the harness's first draft (the 'model's average') next to its post-critique revision, with the traces.json critique line highlighted between them.",
+      "hook_seed": "I'm tired of seeing AI slop on my feed.",
+      "evidence": "Kartashov's LinkedIn quote; Kapwing's 'one in three TikToks is AI slop'; Joe Tidy noting backlash likes beat the AI posts; @drugony's #StopAI video at 2.1M views.",
+      "rank_reason": "The anti-slop backlash is the biggest proven emotion in the feed, and nobody ties it to a fix; the before/after revision is visible proof."
+    },
+    "candidates": [
+      {
+        "format": "street_interview",
+        "expert": "ugc-selfie",
+        "inserts_expert": "graphic-set",
+        "title": "What does slop taste like",
+        "logline": "A handheld interviewer asks Dalston strangers to describe the taste of AI slop, then shows the one video that tastes like something.",
+        "hook": "Phone-held mic in frame, street noise, interviewer: 'Describe AI slop as a flavour.' A woman in a courier jacket, no hesitation: 'Microwaved.'",
+        "audience_segment": "Slop-weary creatives",
+        "insight": "Customer voice: 'I'm tired of seeing AI slop on my feed.' People can't define slop but they can taste it instantly, which means taste is the real spec.",
+        "beats": [
+          "talking: courier-jacket woman, 'Microwaved. Like someone described food to a machine.' (4s)",
+          "talking: older man with a shopping bag, squinting: 'Fruit. Fruit having an affair. I don't know why.' (4s)",
+          "talking: a hoodie dev mid-sandwich: 'It's the model's average. That's all slop is.' (4s)",
+          "type: lowercase card in white on black, 'so we built a machine with a palate' over the halftone wave (2s)",
+          "broll: Ramen Space desk at night, laptop open, terminal printing a critique line, phone face down beside it (4s)",
+          "type: split-screen type card: 'first draft' / 'after critique' with the traces.json reject line glowing between, then 36 x fal end card, 'No Slop Allowed · 28 Nov · Dalston' (4s)"
+        ],
+        "why_it_works": "Three strangers define the problem in nine words each, then the product is shown as the only answer that passed its own taste test.",
+        "round": 1
+      },
+      {
+        "format": "ugc_creator",
+        "expert": "ugc-selfie",
+        "inserts_expert": "surreal-metaphor",
+        "title": "I made the machine insult itself",
+        "logline": "A London backend engineer films herself at 1am explaining the one thing she added to her pipeline: a critic that rejects its own work.",
+        "hook": "Front camera, kitchen table, mug and three cables in shot. She leans in: 'Right, so the fix for AI slop wasn't a better model. It was telling it no.'",
+        "audience_segment": "Agent engineers",
+        "insight": "Truth: the challenge is to build a harness that explores, chooses, critiques its own output and revises. Slop isn't a model problem, it's a feedback problem.",
+        "beats": [
+          "talking: her at the table, 'The fix wasn't a better model, it was telling it no.' (6s)",
+          "talking: 'First draft was fine. Fine is the problem. Fine is just the average of everything.' (6s)",
+          "surreal insert / broll: an endless identical grid of near-identical generated frames stretching to a vanishing point, one frame lit, the rest grey (3s)",
+          "talking: slight false start, 'So I — yeah, I made it write a reject line about itself. Harsh little thing.' (6s)",
+          "broll: screen close-up, critique line highlighted, first draft left, revision right, visibly different composition (4s)",
+          "type: 'brief in. critique loop. something worth watching out.' then 36 x fal, Sat 28 Nov, Ramen Space (3s)"
+        ],
+        "why_it_works": "A believable engineer says the counterintuitive thing out loud, and the split screen proves it in one glance with no jargon.",
+        "round": 1,
+        "story": "why: From doom-scrolling a feed where one in three TikToks is AI slop to proving a machine can make something worth stopping for. | what: A builder thumbs past fruit-drama slop on their phone, sets it face down and opens the laptop at a Ramen Space desk as the brief appears. | proof moment: Split screen: the harness's first draft (the 'model's average') next to its post-critique revision, with the traces.json critique line highlighted between them."
+      },
+      {
+        "format": "beat_piece",
+        "expert": "graphic-set",
+        "inserts_expert": "",
+        "title": "Twenty minutes",
+        "logline": "A cut-on-the-beat countdown from the hidden brief drop at 15:40 to code freeze at 16:00, scored to sparse piano that hardens into a pulse.",
+        "hook": "Black frame. One white number slams in on the first piano note: 15:40. Under it, lowercase: 'brief nobody has seen.'",
+        "audience_segment": "East London founders",
+        "insight": "Truth: hidden briefs drop at 15:40 and code freeze is 16:00, leaving 20 minutes for the real test. The clock is the drama; no phonk montage needed.",
+        "beats": [
+          "type: '15:40' white on black, 'brief nobody has seen' (1s)",
+          "broll: halftone wave of orange-to-magenta dots rolling across a dark room wall, a hand-free laptop lit by it (1.5s)",
+          "type: '15:48 · draft one' then a hard cut (1s)",
+          "broll: one generated frame, then the same frame recomposed tighter and warmer, cut on the beat so the change lands as a hit (2s)",
+          "type: '15:52 · REJECT' in coral red, filling the frame (1s)",
+          "broll: finished vertical film playing full-bleed, the only moment that holds still (3s)",
+          "type: '15:59' then '36 x fal · No Slop Allowed · Dalston' on the halftone wave (2.5s)"
+        ],
+        "why_it_works": "The timestamps do all the storytelling with sound off, and the single held shot after a barrage of cuts makes the finished film feel earned.",
+        "round": 1
+      },
+      {
+        "format": "silent_ugc",
+        "expert": "ugc-selfie",
+        "inserts_expert": "graphic-set",
+        "title": "it rejected its own video",
+        "logline": "A builder stares at his screen in silence, reads the reject line, and slowly turns the laptop to camera while the text hook does the selling.",
+        "hook": "Lowercase text from frame 1: 'the ai wrote a bad review of its own video??'. He's mid-sip, stops, puts the cup down without looking away from the screen.",
+        "audience_segment": "Job-hunting builders",
+        "insight": "Objection flipped: an anti-slop event running on slop models sounds ironic until you see the model refuse its own output. The machine becomes its own harshest critic.",
+        "beats": [
+          "reaction: him at a cluttered Ramen Space desk, slight head tilt, eyebrows up, no words, phone face down beside the laptop (3s)",
+          "product: screen turned to camera, traces.json reject line highlighted in coral, first draft above it (2s)",
+          "reaction: he mouths a silent 'okay' and nods once, almost impressed (2s)",
+          "broll: the revised vertical film plays on screen, tighter, warmer, nothing like the first (2s)",
+          "type: 'no slop allowed · 36 x fal · sat 28 nov, dalston' lowercase on the halftone wave (2s)"
+        ],
+        "why_it_works": "The hook is the exact absurd fact a builder would screenshot, and his silent reaction makes the claim feel witnessed rather than advertised.",
+        "round": 1
+      }
+    ],
+    "verdicts": [
+      {
+        "scores": [
+          {
+            "title": "What does slop taste like",
+            "attention": 7,
+            "insight": 8,
+            "brand_fit": 7,
+            "originality": 7,
+            "feasibility": 5,
+            "clarity": 7,
+            "overall": 6.8,
+            "critique": "'Microwaved' is a genuinely great one-word answer and the flavour framing is fresh, but street-interview vox pop is now its own cliché and three AI-generated strangers with lip-sync in a real Dalston street is our highest-risk shot stack. The last 6s collapses into two type cards doing the selling."
+          },
+          {
+            "title": "I made the machine insult itself",
+            "attention": 7,
+            "insight": 9,
+            "brand_fit": 8,
+            "originality": 7,
+            "feasibility": 8,
+            "clarity": 9,
+            "overall": 7.7,
+            "critique": "'The fix wasn't a better model, it was telling it no' is the sharpest line in the pack and 'fine is the problem' is the whole brief in four words; the infinite grey grid insert is the only image here nobody has seen. Marked down for 1am-kitchen-table UGC being the most-used shape in the category, and 18s of the 28 are one face at one angle."
+          },
+          {
+            "title": "Twenty minutes",
+            "attention": 6,
+            "insight": 7,
+            "brand_fit": 8,
+            "originality": 6,
+            "feasibility": 8,
+            "clarity": 5,
+            "overall": 6.5,
+            "critique": "Beautiful as a poster and perfectly on-identity, but a stranger finishes it knowing a clock ran and some dots moved, not that there is a hackathon they could enter. Timestamp-countdown editing is exactly the 'built it in 24 hours' montage with the phonk swapped for piano."
+          },
+          {
+            "title": "it rejected its own video",
+            "attention": 8,
+            "insight": 8,
+            "brand_fit": 7,
+            "originality": 7,
+            "feasibility": 7,
+            "clarity": 6,
+            "overall": 7.2,
+            "critique": "The frame-one text hook is the strongest two seconds of the four and silent reaction is smart feed craft, but it leans on a screen-legible traces.json line, which is precisely where our tooling melts text. Eleven seconds of a man reacting with no words also risks reading as nothing happening."
+          }
+        ],
+        "winner": "I made the machine insult itself",
+        "pass": false,
+        "notes_for_writers": "Winner is close but not shippable: it wins on insight and clarity and loses on the thing weighted most, originality, because it is a kitchen-table 1am confessional we have all seen a hundred times. Keep the dialogue verbatim ('the fix wasn't a better model, it was telling it no' / 'fine is the problem, fine is just the average of everything') and keep the grey infinite-grid insert, that is the only unseen image in the whole pack. Cut the 1am kitchen and the mug-and-cables set dressing; put her somewhere specific and awake. Cut one of the three talking beats so no single face holds more than 12s, and replace it with the grid escalating, more identical frames, not fewer. Steal 'microwaved' from concept 1 as a spoken line, it is the best piece of copy we have. Do not rely on readable traces.json or on-screen reject text anywhere: express the rejection as composition and colour change between two frames, or as a voiced line, never as text the model has to render. Come back with a version whose first two seconds contain an image, not a face, and whose payoff reframes the opening rather than cutting to an end card."
+      }
+    ],
+    "chosen": "I made the machine insult itself"
+  },
+  "plan": {
+    "final": {
+      "shots": [
+        {
+          "type": "talking",
+          "duration_s": 4,
+          "keyframe_prompt": "Extreme close-up front-camera phone selfie from slightly above eye level, woman 29 in oversized grey sweatshirt leaning in off-centre left, face half-lit cold blue by an open laptop out of focus in the foreground, warm kitchen bulb behind her, three tangled charging cables and a stained mug blurred in the foreground, 1am kitchen table clutter, no text or logos in frame",
+          "motion_prompt": "Handheld sway as she lifts the phone slightly and leans closer, rack focus from the foreground cables onto her eyes",
+          "dialogue": "The fix wasn't a better model.",
+          "on_screen_text": "the fix for ai slop wasn't a better model",
+          "id": "s1",
+          "speaker": "Priya",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        {
+          "type": "talking",
+          "duration_s": 6,
+          "keyframe_prompt": "Wider handheld phone selfie at arm's length, low angle looking up, same woman seated sideways at a cluttered kitchen table, laptop glow rimming her jaw, dirty hob and a dish rack behind her, laundry on a chair in the soft background, kitchen bulb overhead, no text or logos in frame",
+          "motion_prompt": "Arm extends so the frame widens, slight dip and recover, she gestures once off-screen with her free hand",
+          "dialogue": "It was telling it no. Fine is just the average.",
+          "on_screen_text": "the fix for ai slop wasn't a better model",
+          "id": "s2",
+          "speaker": "Priya",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        {
+          "type": "broll",
+          "duration_s": 3,
+          "keyframe_prompt": "Photoreal, one impossible element: an endless gallery corridor built entirely of thousands of identical grey framed pictures receding to a vanishing point, all the same dull image, a single frame deep in the grid lit by one hard warm spotlight, dust in the beam, polished concrete floor, ordinary gallery otherwise, no text or logos",
+          "motion_prompt": "Slow dolly push straight down the corridor towards the one lit frame, the grey repetition sliding past in the foreground",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s3",
+          "speaker": "",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        {
+          "type": "talking",
+          "duration_s": 6,
+          "keyframe_prompt": "Medium close phone selfie, camera held low and tilted, woman now standing at the kitchen counter, hip against the drawer, cold laptop light spilling from behind her onto the splashback, warm bulb flare top of frame, kettle and open crisp packet out of focus in the foreground, no text or logos in frame",
+          "motion_prompt": "Handheld drift as she shifts weight, small laugh-shrug, phone tips and corrects",
+          "dialogue": "So I made it write a reject line about itself.",
+          "on_screen_text": "",
+          "id": "s4",
+          "speaker": "Priya",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        {
+          "type": "type",
+          "duration_s": 2,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "REJECT: moved the controls",
+          "id": "s5",
+          "speaker": "",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        {
+          "type": "product",
+          "duration_s": 3,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "draft one vs draft two",
+          "id": "s6",
+          "speaker": "",
+          "vo": "Then it revised itself. Draft two was not fine.",
+          "uses_product_photo": true,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": "a cluttered 1am kitchen table lit by one warm bulb and cold laptop glow, mug ring stains and coiled cables at the edges, empty space in the centre of the frame"
+        },
+        {
+          "type": "product",
+          "duration_s": 2,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s7",
+          "speaker": "",
+          "vo": "One day. Hidden brief. Twenty minutes.",
+          "uses_product_photo": true,
+          "product_image_index": 0,
+          "motion": "pull-out",
+          "scene_prompt": ""
+        },
+        {
+          "type": "type",
+          "duration_s": 3,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "36 x fal · Sat 28 Nov · Dalston",
+          "id": "s8",
+          "speaker": "",
+          "vo": "Brief in. A video worth watching out.",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        }
+      ],
+      "cast": [
+        {
+          "name": "Priya",
+          "description": "Female, 29, British Indian backend engineer; messy bun, oversized grey sweatshirt with a stretched collar, no makeup, reading glasses pushed up; dry, wired, 1am energy.",
+          "voice": "Rachel"
+        }
+      ],
+      "narrator_voice": "Charlotte",
+      "vo_style": "Flat, wry London delivery, close to the mic, like talking to one friend at 1am. [sighs] on the first line, no selling.",
+      "captions": "tiktok",
+      "look_id": "phone_real",
+      "look": "Genuine front-camera phone footage, no grade: kitchen bulb plus cold laptop glow on one cheek, slight window-free overexposure on the wall, real crumbs and cable mess, natural skin texture.",
+      "type_style": {
+        "bg": "#151515",
+        "fg": "#ffffff",
+        "accent": "#ff5f6d",
+        "font": "mono"
+      },
+      "end_card": {
+        "line": "No Slop Allowed. Brief in, critique loop, something worth watching out.",
+        "cta": "Build with us — Sat 28 Nov, Ramen Space"
+      },
+      "title": "I made the machine insult itself",
+      "format": "ugc_creator",
+      "aspect": "9:16",
+      "music": {
+        "prompt": "Ironic stock library muzak: cheap synth strings and tinny electric piano at 90 BPM, deliberately bland lift-lobby loop, slight tape wobble, instrumental.",
+        "volume": 0.14
+      },
+      "post": {
+        "caption": "i'm tired of seeing ai slop on my feed so i built a critic that rejects its own work. hackathon sat, dalston. #aislop #agents #londontech",
+        "sound_suggestion": "Add the ironic cheap-library-muzak sound used over AI slop compilations: it undercuts the engineering flex and signals you're in on the joke."
+      },
+      "look_frame_url": "https://v3b.fal.media/files/b/0ab44be9/CftR3zUkH94BJpK2c3NfQ_a53ae55920a845f58ad8d09952e42876.jpg"
+    },
+    "verdicts": [
+      {
+        "cold_viewer_takeaway": "it's an AI thing where a woman made the model reject its own first draft, and there's some event in Dalston on the 28th.",
+        "makes_sense": false,
+        "score": 5,
+        "problems": [
+          "No turn: the hackathon is never named as the answer. She talks about her own pipeline for 16s, then a date and place appear. A stranger cannot say what is being sold or that they can join it, and 'Brief in. A video worth watching out.' does not state plainly what the event is or does.",
+          "The promised proof moment is missing. There are no real product photos, only the square key art, so s6's 'draft one vs draft two' push-in on a logo shows nothing. The split screen of first draft vs revision, the one checkable image in the whole concept, has been replaced by graphics.",
+          "s5 'REJECT: moved the controls' is orphan jargon. The EP-133 and its buttons are never set up, so the card reads as noise to a cold viewer and wastes the sharpest line in the film.",
+          "The last 10 seconds are four static graphic shots in a row (type, key art, key art, type). After a handheld 1am kitchen it dies on the vine, and VO overruns its slots: 9 words in 3s on s6, 6 words in 2s on s7.",
+          "Lint: end_card cta uses an em dash ('Build with us — Sat 28 Nov'), which reads as AI-written."
+        ],
+        "fixes": "1) Rewrite s4 to carry the turn in her own voice: 'So I made it reject its own draft. Saturday we're all doing it.' Then s7 VO becomes 'One day. Hidden brief. Twenty minutes to beat your own first draft.' spread over 4s, and s8 VO becomes 'Free hackathon. Bring a laptop.' Shot 1 on_screen_text changes to 'i taught the ai to reject its own work' so the hook is not a word-for-word double of the spoken line. 2) Spend the freed graphic time on the proof instead of key art: convert s6 to a broll screen close-up (handheld, over-the-shoulder, phone-lit, shallow focus) of a laptop showing two vertical frames side by side with visibly different composition and one highlighted line between them; keep it wordless and 4s. Budget stays at 4 motion shots by cutting the s2 talking shot and folding its line into s1 at 6s: 'The fix wasn't a better model. It was telling it no.' 3) Delete s5 or reword to 'it wrote: reject. too safe.' so it needs no product knowledge. 4) Keep one key-art product beat only, 2s, pull-out, as the last beat before the end card. 5) Replace the em dash: cta 'Build with us. Sat 28 Nov, Ramen Space.' and end_card line 'No Slop Allowed. Brief in, critique loop, a video worth watching.' 6) Restore the false start written in the concept ('So I, yeah, I made it reject its own draft') so one line sounds spoken rather than drafted, and keep every sentence a different length."
+      }
+    ]
+  }
+}
