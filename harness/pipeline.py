@@ -366,7 +366,7 @@ class Run:
 
     def frame(self, i, shot, style):
         def prompt_for(text):
-            return f"{text}\n\nStyle: {style}\n\nCinematic 16:9 film still, no text, no watermark."
+            return f"{text}\n\nStyle: {style}\n\n16:9 frame, no text, no watermark."
 
         res = self.media_call(
             f"shot {i + 1}: 2 key-frame candidates",
