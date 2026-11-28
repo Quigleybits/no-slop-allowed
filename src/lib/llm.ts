@@ -178,3 +178,13 @@ export async function watchVideo(videoUrl: string, prompt: string, system?: stri
   );
   return d?.output ?? "";
 }
+
+/** A video model watching several videos at once (used for pairwise A/B between cuts). */
+export async function watchVideos(videoUrls: string[], prompt: string, system?: string): Promise<string> {
+  const d = await falRun<any>(
+    "openrouter/router/video",
+    { model: MODELS.video, prompt, system_prompt: system, video_urls: videoUrls, reasoning: true, max_tokens: 4000, temperature: 0.2 },
+    { timeoutMs: 240_000, retries: 0 },
+  );
+  return d?.output ?? "";
+}

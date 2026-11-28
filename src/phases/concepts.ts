@@ -2,6 +2,8 @@ import { Trace, note } from "../lib/trace.ts";
 import { chatJSON } from "../lib/llm.ts";
 import { MODELS, BUDGET } from "../config.ts";
 import { FORMATS, type Format } from "../formats.ts";
+import { renderTaste } from "../taste.ts";
+import { expertMenu, renderExpert, EXPERTS } from "../experts.ts";
 import type { Brief, Research } from "./research.ts";
 
 export type Concept = {
@@ -79,6 +81,10 @@ CREATIVE PROCESS (do this silently before writing):
 4. Develop the best angle for each format below.
 
 ${storyBlock}
+${renderTaste(r.taste)}
+
+EXPERT CARDS (a medium + shot grammar; from our teammate's harness). Each concept names one "expert" for how the film is made. Talking formats use "ugc-selfie" for the person and SHOULD name a contrasting "inserts_expert" (e.g. surreal-metaphor, handmade-animation, graphic-set, product-cinema) for its cutaways: a real creator cutting to a claymation or one-impossible-image insert is far more novel than more phone b-roll.
+${expertMenu()}
 
 ${TOOLKIT}
 
@@ -90,7 +96,7 @@ Each concept is a 15-30s vertical video a real person would stop scrolling for.
 TONE: positive and aspirational. The product is the hero and the payoff: the viewer should finish wanting it. Humour is welcome, but never cynicism about the brand, its price or its customers (no "brand tax", "it's all a trick", "overpriced but…"). Honesty about a flaw is fine only if the product clearly wins the argument.
 Rules: build each on one specific insight from the brand sheet (a truth, a customer phrase, an objection). Avoid every category cliché listed. No generic hype words (game-changer, elevate, unleash, obsessed, revolutionary). The hook must work with sound off AND on.
 
-Return JSON: {"concepts":[{"format":"<format id>", "title":"short, no quote marks", "logline":"one sentence", "hook":"exactly what we see and hear in the first 2 seconds", "audience_segment":"", "insight":"", "beats":["4-7 short beats, one per shot, each naming its shot type"], "why_it_works":"one sentence"}]}`;
+Return JSON: {"concepts":[{"format":"<format id>", "expert":"<expert card id>", "inserts_expert":"<expert card id for cutaways, or empty>", "title":"short, no quote marks", "logline":"one sentence", "hook":"exactly what we see and hear in the first 2 seconds", "audience_segment":"", "insight":"", "beats":["4-7 short beats, one per shot, each naming its shot type"], "why_it_works":"one sentence"}]}`;
   const out = await chatJSON<{ concepts: Omit<Concept, "round">[] }>({ model: MODELS.brain, user: prompt, temperature: 1, maxTokens: 8000, label: `concepts:r${round}` });
   return (out.concepts ?? []).map((c) => ({ ...c, format: fs_.some((f) => f.id === c.format) ? c.format : fs_[0].id, round }));
 }
@@ -101,6 +107,8 @@ async function judgeConcepts(concepts: Concept[], brief: Brief, r: Research, his
 ${TOOLKIT}
 
 ${history.length ? `PREVIOUS RUNS FOR THIS BRIEF:\n- ${history.join("\n- ")}\n` : ""}
+${renderTaste(r.taste)}
+
 CANDIDATE CONCEPTS:
 ${concepts.map((c, i) => `[${i + 1}] ${JSON.stringify(c)}`).join("\n\n")}
 
@@ -112,7 +120,7 @@ You are the internal creative judge. Your job is to stop slop from being made. S
 - feasibility: can our toolkit make it look good, avoiding AI weak spots (hands with small objects, product text, logos)?
 - clarity: after one watch, could a stranger say what is being sold and what it does? A clever idea nobody understands scores 3.
 - desire: does the product shine and does the viewer end up wanting it? A cynical or negative take on the brand scores at most 4 here (fold this into brand_fit).
-overall = weighted (attention 25%, insight 20%, originality 20%, clarity 20%, feasibility 10%, brand_fit 5%).
+overall = weighted (originality 30%, attention 20%, clarity 20%, insight 15%, feasibility 10%, brand_fit 5%). Novelty counts most: the competition rewards novelty and video quality.
 Tie-break: a believable person talking to camera is the most captivating format in a feed. When a talking-head concept is within 0.5 of the top score, pick it.
 Pick a winner. pass = true only if the winner's overall >= ${BUDGET.passScore} and you'd genuinely be proud to ship it.
 If pass is false, write concrete notes_for_writers: what to push, what to cut.
@@ -183,6 +191,7 @@ export async function concepts(
   const last = verdicts[verdicts.length - 1];
   const best = [...last.scores].sort((a, b) => b.overall - a.overall)[0];
   const winner = all.find((c) => c.title === last.winner) ?? all.find((c) => c.title === best?.title) ?? all[0];
+  if (winner && !EXPERTS[(winner as any).expert]) (winner as any).expert = FORMATS.find((f) => f.id === winner.format)?.shots.includes("talking") ? "ugc-selfie" : "product-cinema";
   if (story && winner) (winner as any).story = `why: ${story.why} | what: ${story.what} | proof moment: ${story.proof_moment}`;
   return { winner, all, verdicts, story };
 }

@@ -5,6 +5,8 @@ import { FORMATS } from "../formats.ts";
 import { LOOKS } from "../looks.ts";
 import { z } from "zod";
 import { lintLines } from "../lib/tells.ts";
+import { renderTaste } from "../taste.ts";
+import { renderExpert } from "../experts.ts";
 
 // Schema check on the plan: catches missing/invalid fields before we spend money generating shots.
 const ShotZ = z.object({
@@ -78,7 +80,12 @@ BRAND SHEET: ${JSON.stringify({ ...r, images: undefined, logo: r.logo?.descripti
 REAL PRODUCT PHOTOS AVAILABLE (index: description):
 ${r.images.map((im, i) => `${i}: [${im.kind}] ${im.description}`).join("\n") || "none: product shots will be generated from the product_appearance description"}
 
-${(c as any).story ? `STORY: ${(c as any).story}\n` : ""}CHOSEN CONCEPT (format: ${f.name}, ${f.craft}):
+${(c as any).story ? `STORY: ${(c as any).story}\n` : ""}${renderTaste(r.taste)}
+
+${renderExpert((c as any).expert)}
+${(c as any).inserts_expert && (c as any).inserts_expert !== (c as any).expert ? `INSERTS (b-roll / cutaway shots) use this second medium:\n${renderExpert((c as any).inserts_expert)}\nWrite those keyframe_prompts in that medium (e.g. "stop-motion clay miniature of…", "photoreal, one impossible element:…").` : ""}
+
+CHOSEN CONCEPT (format: ${f.name}, ${f.craft}):
 ${JSON.stringify(c, null, 1)}`;
 }
 

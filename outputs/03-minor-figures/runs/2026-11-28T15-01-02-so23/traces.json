@@ -1,0 +1,660 @@
+{
+  "brief": "briefs/03-minor-figures.md",
+  "run_id": "2026-11-28T15-01-02-so23",
+  "seed": 878097099,
+  "models": {
+    "llm": {
+      "brain": "anthropic/claude-opus-5.5",
+      "fast": "anthropic/claude-sonnet-5.5",
+      "video": "google/gemini-3.1-pro-preview"
+    },
+    "fal": {
+      "textToImage": "bytedance/seedream/v5.5/text-to-image",
+      "editImage": "fal-ai/nano-banana-pro/edit",
+      "talking": "fal-ai/veo3.1/fast/image-to-video",
+      "broll": "fal-ai/veo3.1/fast/image-to-video",
+      "tts": "fal-ai/elevenlabs/tts/eleven-v3",
+      "avatar": "heygen/avatar-6/turbo/image-to-video",
+      "music": "elevenlabs/music/v2.5"
+    }
+  },
+  "budget": {
+    "runMinutes": 14,
+    "conceptRounds": 2,
+    "planRounds": 2,
+    "keyframeOptions": 1,
+    "lookOptions": 2,
+    "maxMotionShots": 4,
+    "passScore": 7.5,
+    "redoBelow": 6.5
+  },
+  "pipeline": [
+    "research",
+    "concepts (write N formats → judge → loop)",
+    "plan (write → judge → loop)",
+    "generate (options → vision pick → animate → QC)",
+    "assemble",
+    "final review (watch video → redo weakest shot → keep the better cut)"
+  ],
+  "started_at": "2026-11-28T15:01:02.815Z",
+  "steps": [
+    {
+      "id": "step-1",
+      "name": "scrape-site",
+      "phase": "research",
+      "model": null,
+      "inputs": {
+        "url": "https://minorfigures.com"
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "chrome:capture",
+          "arguments": {
+            "url": "https://minorfigures.com"
+          },
+          "result": {
+            "source": "browser+fetch",
+            "title": "MINOR FIGURES",
+            "images": 22,
+            "logos": [
+              "https://minorfigures.com/cdn/shop/products/32_32x32.png?v=1677510835"
+            ],
+            "text_chars": 5345
+          }
+        }
+      ],
+      "outputs": {
+        "title": "MINOR FIGURES",
+        "meta_description": "MINOR FIGURES is a coffee company that makes coffee products for coffee lovers. Barista Oat. Everyday Oat. Chai. No dairy.",
+        "images": [
+          "https://minorfigures.com/cdn/shop/files/GLOBAL_DTC_WACKFRIDAY_1080X1920_MOBILE_BANNER_1024x.png?v=1794820917",
+          "https://cdn.shopify.com/s/files/1/0029/9109/5853/files/Barista_Oat_Minor_Figures.png?v=1749482525&width=1600",
+          "https://cdn.shopify.com/s/files/1/0029/9109/5853/files/CHAI_MINOR_FIGURES.png?v=1749484075&width=1600",
+          "https://cdn.shopify.com/s/files/1/0029/9109/5853/files/UK_PACKSHOT_1LBARISTAOATORGANIC_FRONT_TRANSPARENTBG_39a8c54b-f51a-464e-abac-ddd12e455bef.png?v=1751971826&width=1600",
+          "https://minorfigures.com/cdn/shop/files/7c646863ab5accdfd38f56c612d2709c.gif?crop=center&height=1600&v=1741201042&width=1600",
+          "https://minorfigures.com/cdn/shop/files/794b9c06d12701f3f1c125878bc165c7.png?crop=center&height=1600&v=1741201043&width=1600",
+          "https://minorfigures.com/cdn/shop/files/aac627980aad95dff344e6c5ad1553bd.png?crop=center&height=1600&v=1741201042&width=1600",
+          "https://minorfigures.com/cdn/shop/files/457f4c2e0ce6c65f0409e6fc9ad33d94.png?crop=center&height=1600&v=1741201043&width=1600",
+          "http://minorfigures.com/cdn/shop/files/MINOR_FIGRUES.jpg?v=1678045809",
+          "https://minorfigures.com/cdn/shop/files/MINOR_FIGRUES.jpg?v=1678045809",
+          "https://cdn.shopify.com/s/files/1/0029/9109/5853/files/Untitled_design_6.png?v=1767708191&width=1600",
+          "https://d3k81ch9hvuctc.cloudfront.net/company/TBHJHH/images/7bc90650-6661-448d-9557-b9793f180928.gif",
+          "https://px.ads.linkedin.com/collect/?pid=6210060&fmt=gif",
+          "https://minorfigures.com/cdn/shop/files/GLOBAL_DTC_WACKFRIDAY_WEB_BANNER_2026_10_7680x3240_af00010f-4f20-4159-985d-f4aa1463e3e5_2048x.png?v=1794821080",
+          "https://cdn.shopify.com/s/files/1/0029/9109/5853/files/Barista_Oat_Minor_Figures.png?v=1749482525&width=2048",
+          "https://cdn.shopify.com/s/files/1/0029/9109/5853/files/UK_PACKSHOT_1LBARISTAOATORGANIC_FRONT_TRANSPARENTBG_39a8c54b-f51a-464e-abac-ddd12e455bef.png?v=1751971826&width=2048",
+          "https://cdn.shopify.com/s/files/1/0029/9109/5853/files/CHAI_MINOR_FIGURES.png?v=1749484075&width=2048",
+          "https://cdn.shopify.com/s/files/1/0029/9109/5853/files/Untitled_design_6.png?v=1767708191&width=2048",
+          "https://minorfigures.com/cdn/shop/files/7c646863ab5accdfd38f56c612d2709c.gif?crop=center&height=300&v=1741201042&width=300",
+          "https://minorfigures.com/cdn/shop/files/794b9c06d12701f3f1c125878bc165c7.png?crop=center&height=300&v=1741201043&width=300",
+          "https://minorfigures.com/cdn/shop/files/aac627980aad95dff344e6c5ad1553bd.png?crop=center&height=300&v=1741201042&width=300",
+          "https://minorfigures.com/cdn/shop/files/457f4c2e0ce6c65f0409e6fc9ad33d94.png?crop=center&height=300&v=1741201043&width=300"
+        ],
+        "logos": [
+          "https://minorfigures.com/cdn/shop/products/32_32x32.png?v=1677510835"
+        ],
+        "colors": [
+          "#000000",
+          "#ffffff",
+          "#0b5193",
+          "#cdffa0",
+          "#303030",
+          "#e9d5ff",
+          "#141414",
+          "#5d0d8b",
+          "#2932fc",
+          "#737376",
+          "#3a3a3a",
+          "#286ef8"
+        ],
+        "fonts": [
+          {
+            "family": "Bureau Grot Wide",
+            "url": "https://minorfigures.com/cdn/shop/t/191/assets/BureauGrotWide-Bold.ttf",
+            "weight": "700"
+          },
+          {
+            "family": "Space Mono",
+            "url": "https://fonts.gstatic.com/s/spacemono/v17/i7dPIFZifjKcF5UAWdDRYE58RXi4EwSsbg.woff2",
+            "weight": "400"
+          },
+          {
+            "family": "Space Mono",
+            "url": "https://fonts.gstatic.com/s/spacemono/v17/i7dNIFZifjKcF5UAWdDRYERMSHK_MQacb0yG.woff2",
+            "weight": "400"
+          },
+          {
+            "family": "Space Mono",
+            "url": "https://fonts.gstatic.com/s/spacemono/v17/i7dSIFZifjKcF5UAWdDRYERE_FeqEySRRXaPY-je.woff2",
+            "weight": "700"
+          },
+          {
+            "family": "Space Mono",
+            "url": "https://fonts.gstatic.com/s/spacemono/v17/i7dMIFZifjKcF5UAWdDRaPpZUFqaHi6WZ3S_Yg.woff2",
+            "weight": "700"
+          }
+        ],
+        "font_family": "Bureau Grot Wide",
+        "font_file": "/Users/zak/Work/no-slop-allowed/outputs/03-minor-figures/runs/2026-11-28T15-01-02-so23/research/site/brand-font.woff2",
+        "screenshots": [
+          "/Users/zak/Work/no-slop-allowed/outputs/03-minor-figures/runs/2026-11-28T15-01-02-so23/research/site/site-mobile.png",
+          "/Users/zak/Work/no-slop-allowed/outputs/03-minor-figures/runs/2026-11-28T15-01-02-so23/research/site/site-desktop.png"
+        ]
+      },
+      "started_at": "2026-11-28T15:01:02.817Z",
+      "duration_ms": 18137
+    },
+    {
+      "id": "step-2",
+      "name": "customer-voice-search",
+      "phase": "research",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {},
+      "prompt": "Research what REAL people say about \"Minor Figures\" (https://minorfigures.com). An East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\nSearch reviews, Reddit threads, forum posts, YouTube/TikTok comments and press. Report, with no marketing gloss:\n1. 10-15 verbatim or near-verbatim phrases real customers use (love AND complaints), with where they came from.\n2. The specific moments/situations people use it in.\n3. Honest objections, doubts and running jokes.\n4. Who actually buys it (be specific: jobs, scenes, subcultures).\n5. Concrete product facts: specs, prices, features, numbers.\n6. Recent news or cultural moments around it (2025-2026).\n8. HOOK HUNT: for the reasons people want this kind of product, find the top-performing short-form videos (TikTok, Reels, YouTube Shorts) around that desire, not around the product category: storytimes, \"how I…\", \"POV\", apartment tours, confessions. List 6-10 hooks verbatim (the first line said or shown), with view counts if you can see them and the container (talking head storytime, tour, series, skit, screen recording).\n7. SOUND: what audio is trending on TikTok and Instagram Reels right now under content in this category or for this audience? Describe 3 trending sound styles concretely (genre, tempo, instrumentation, texture, and the trend/meme format each belongs to, e.g. \"sped-up nostalgic R&B used for 'POV you finally found…' reveals\"). Name example tracks if you know them.\nBe concrete. Quote people. No generic adjectives.",
+      "tool_calls": [
+        {
+          "tool": "fal:openrouter/router",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "Research what REAL people say about \"Minor Figures\" (https://minorfigures.com). An East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\nSearch reviews, Reddit threads, forum posts, YouTube/TikTok comments and press. Report, with no marketing gloss:\n1. 10-15 verbatim or near-verbatim phrases real customers use (love AND complaints), with where they came from.\n2. The specific moments/situations people use it in.\n3. Honest objections, doubts and running jokes.\n4. Who actually buys it (be specific: jobs, scenes, subcultures).\n5. Concrete product facts: specs, prices, features, numbers.\n6. Recent news or cultural moments around it (2025-2026).\n8. HOOK HUNT: for the reasons people want this kind of product, find the top-performing short-form videos (TikTok, Reels, YouTube Shorts) around that desire, not around the product category: storytimes, \"how I…\", \"POV\", apartment tours, confessions. List 6-10 hooks verbatim (the first line said or shown), with view counts if you can see them and the container (talking head storytime, tour, series, skit, screen recording).\n7. SOUND: what audio is trending on TikTok and Instagram Reels right now under content in this category or for this audience? Describe 3 trending sound styles concretely (genre, tempo, instrumentation, texture, and the trend/meme format each belongs to, e.g. \"sped-up nostalgic R&B used for 'POV you finally found…' reveals\"). Name example tracks if you know them.\nBe concrete. Quote people. No generic adjectives.",
+            "system_prompt": "You are a sharp consumer-insight researcher. You report what people actually say, not what brands say.",
+            "enable_web_search": true,
+            "reasoning": true,
+            "max_tokens": 6000,
+            "temperature": 0.4
+          },
+          "result": {
+            "output": "I couldn't get into Reddit, TikTok or YouTube comments directly. The customer voice below comes from Trustpilot, Amazon, Thingtesting, Influenster, blogs and one barista-supply comment thread. Sections 7 and 8 are weaker because I couldn't see live view counts or first lines, and I say exactly where that applies.\n\n## 1. What customers actually say\n\n**Love:**\n- \"hands down the creamiest, smoothest oat milk around.\" (Thingtesting)\n- \"There's a silkiness and body to the oat milk that adds more to my coffee, hot and cold\" (Thingtesting)\n- \"It's really smooth and doesn't have a weird aftertaste.\" (Influenster, bought at Erewhon)\n- \"subscribing is way more affordable than the supermarket.\" (Trustpilot)\n- \"I have effectionately dubbed this brand 'duck oat milk'\" because of the woman in a duck costume on the carton (Substack)\n- Nitro chai: \"they infuse them with nitro too which makes it even smoother!\" (Amazon UK)\n- Nitro mocha: \"I chugged this one; it barely lasted more than one minute!\" (Chantal's Corner blog)\n\n**Complaints:**\n- \"the Minor Figures Barista Oat milk is like water.\" (Trustpilot)\n- \"not suitable for frothing at all, don't understand why they name it barista!\" (Trustpilot)\n- \"does not froth in my milk frother so I am going back to Oatly or Alpro\" (Trustpilot)\n- \"I brought 9 oat milks from minor figures and all were full of huge lumps\" (Trustpilot)\n- \"It is fine for cereal, but the very sour taste spoils coffee.\" (comment on Genius Equipment's blog)\n- \"I wish the oat milk containers were a bit bigger for $6.\" (Thingtesting)\n- Canned chai: \"There is only a very minimal chai flavour.\" (Amazon AU)\n- A Vancouver barista described the flavour as \"whole milk that has been left in a bowl of oatmeal.\" That's affectionate or cutting depending on who you ask.\n\n## 2. When people use it\n- Lattes made at home on their own machine. \"blends so well in my morning coffee! I have used in hot coffee and iced coffee. It also steams well with my espresso machine.\"\n- Drinking nitro cans on the move in London. One blogger drinks them \"especially when walking around London and whilst on the Tube, because, even in cold weather, I heat up quickly.\"\n- Busy days. The oat latte \"always comes in clutch\" for someone \"always on the go\".\n- Making café chai at home to save money. Sporked's review is headlined \"Best Chai Concentrate, Because Coffee Shops Are Too Expensive\".\n- Plain in a glass or on cereal. Several people who call it sour in coffee say it's fine this way.\n\n## 3. Objections, doubts and running jokes\n- **The \"barista\" name vs. foaming at home.** This is the biggest split. Café reviewers praise the microfoam, while home users with handheld or jug frothers say it won't froth. Thingtesting's summary of its reviews lists \"Inconsistent at-home frothing · Occasional watery mouthfeel · Muted matcha latte flavor · Watery, thin chai concentrate\".\n- **Bits in the carton.** Trustpilot's summary notes \"unusual hard particles, oaty crystals, or an unexpected earthy taste in a few cartons.\" People generally praise customer service for sorting it out.\n- **Seed oil.** One 2026 review says it \"contains seed oil (rapeseed in the Minor Figures Barista), contentious in wellness circles\". Another source says sunflower oil, so the recipe may differ between the UK and US.\n- **Gluten confusion.** A 2020 blogger noted \"the Oat M*lk is not gluten free\". A newer Trustpilot reviewer celebrates \"a guaranteed gluten free and organic barista style oat creamer\", which seems to be the organic line.\n- **Running jokes:** \"duck oat milk\"; the censored \"oat m*lk\" spelling on the packs; and the nitro pop making people jump. One reviewer said \"It certainly made me jump. Now I look forward to it.\" Another wrote that poured nitro cold brew \"could easily trick someone into thinking you're having a half of Guiness.\"\n\n## 4. Who actually buys it\nThese are my inferences from the reviews:\n- **Specialty café baristas and owners.** It's in more than 10,000 coffee shops and cafés worldwide, …[+5256 chars]",
+            "reasoning": null,
+            "partial": false,
+            "error": null,
+            "usage": {
+              "prompt_tokens": 77412,
+              "completion_tokens": 5525,
+              "total_tokens": 82937,
+              "cost": 0.470148,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222ac-d69a-7281-9840-6226d7443f33",
+            "queued_ms": 3739,
+            "run_ms": 71289
+          },
+          "duration_ms": 75028
+        }
+      ],
+      "outputs": "I couldn't get into Reddit, TikTok or YouTube comments directly. The customer voice below comes from Trustpilot, Amazon, Thingtesting, Influenster, blogs and one barista-supply comment thread. Sections 7 and 8 are weaker because I couldn't see live view counts or first lines, and I say exactly where that applies.\n\n## 1. What customers actually say\n\n**Love:**\n- \"hands down the creamiest, smoothest oat milk around.\" (Thingtesting)\n- \"There's a silkiness and body to the oat milk that adds more to my coffee, hot and cold\" (Thingtesting)\n- \"It's really smooth and doesn't have a weird aftertaste.\" (Influenster, bought at Erewhon)\n- \"subscribing is way more affordable than the supermarket.\" (Trustpilot)\n- \"I have effectionately dubbed this brand 'duck oat milk'\" because of the woman in a duck costume on the carton (Substack)\n- Nitro chai: \"they infuse them with nitro too which makes it even smoother!\" (Amazon UK)\n- Nitro mocha: \"I chugged this one; it barely lasted more than one minute!\" (Chantal's Corner blog)\n\n**Complaints:**\n- \"the Minor Figures Barista Oat milk is like water.\" (Trustpilot)\n- \"not suitable for frothing at all, don't understand why they name it barista!\" (Trustpilot)\n- \"does not froth in my milk frother so I am going back to Oatly or Alpro\" (Trustpilot)\n- \"I brought 9 oat milks from minor figures and all were full of huge lumps\" (Trustpilot)\n- \"It is fine for cereal, but the very sour taste spoils coffee.\" (comment on Genius Equipment's blog)\n- \"I wish the oat milk containers were a bit bigger for $6.\" (Thingtesting)\n- Canned chai: \"There is only a very minimal chai flavour.\" (Amazon AU)\n- A Vancouver barista described the flavour as \"whole milk that has been left in a bowl of oatmeal.\" That's affectionate or cutting depending on who you ask.\n\n## 2. When people use it\n- Lattes made at home on their own machine. \"blends so well in my morning coffee! I have used in hot coffee and iced coffee. It also steams well with my espresso machine.\"\n- Drinking nitro cans on the move in London. One blogger drinks them \"especially when walking around London and whilst on the Tube, because, even in cold weather, I heat up quickly.\"\n- Busy days. The oat latte \"always comes in clutch\" for someone \"always on the go\".\n- Making café chai at home to save money. Sporked's review is headlined \"Best Chai Concentrate, Because Coffee Shops Are Too Expensive\".\n- Plain in a glass or on cereal. Several people who call it sour in coffee say it's fine this way.\n\n## 3. Objections, doubts and running jokes\n- **The \"barista\" name vs. foaming at home.** This is the biggest split. Café reviewers praise the microfoam, while home users with handheld or jug frothers say it won't froth. Thingtesting's summary of its reviews lists \"Inconsistent at-home frothing · Occasional watery mouthfeel · Muted matcha latte flavor · Watery, thin chai concentrate\".\n- **Bits in the carton.** Trustpilot's summary notes \"unusual hard particles, oaty crystals, or an unexpected earthy taste in a few cartons.\" People generally praise customer service for sorting it out.\n- **Seed oil.** One 2026 review says it \"contains seed oil (rapeseed in the Minor Figures Barista), contentious in wellness circles\". Another source says sunflower oil, so the recipe may differ between the UK and US.\n- **Gluten confusion.** A 2020 blogger noted \"the Oat M*lk is not gluten free\". A newer Trustpilot reviewer celebrates \"a guaranteed gluten free and organic barista style oat creamer\", which seems to be the organic line.\n- **Running jokes:** \"duck oat milk\"; the censored \"oat m*lk\" spelling on the packs; and the nitro pop making people jump. One reviewer said \"It certainly made me jump. Now I look forward to it.\" Another wrote that poured nitro cold brew \"could easily trick someone into thinking you're having a half of Guiness.\"\n\n## 4. Who actually buys it\nThese are my inferences from the reviews:\n- **Specialty café baristas and owners.** It's in more than 10,000 coffee shops and cafés worldwide, …[+5256 chars]",
+      "started_at": "2026-11-28T15:01:20.954Z",
+      "duration_ms": 75029
+    },
+    {
+      "id": "step-3",
+      "name": "collect-product-images",
+      "phase": "research",
+      "model": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-6.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/soQkUM1czhpJ3fV8GRCfT_1795878085578.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-13.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/tBaMI8h9UWklvxyXdZFJS_1795878085578.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-8.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/l9uKpq80OaBdrDfn0Ovy7_1795878085578.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-4.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/YbCbMpOjS0nJOaGBKMom4_1795878085578.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-7.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/mIhIKCipcHP0K88VmMxqP_1795878085578.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-3.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/iG9KqA0lmltuGgiXZtTCE_1795878085577.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-2.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/umIFGzgB7eqZ8bueUDVFG_1795878085577.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-20.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/1FcVO3UKMMdkidVmwCgr0_1795878085578.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-5.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/cCZdt9rCoQ09a4UNAl3C1_1795878085577.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-0.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/O0RoI32f13GLVbSpw9ISW_1795878085578.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "img-1.jpg"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/L20XnXTR0-m7eA6aDPkk9_1795878085577.jpeg"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "site-desktop.png"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/5569JJGb8qVUBI4sBvzha_1795878087296.png"
+          }
+        },
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "site-mobile.png"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/EQJ683495vSVvD7sV570m_1795878087296.png"
+          }
+        }
+      ],
+      "outputs": {
+        "downloaded": 11,
+        "uploaded": [
+          {
+            "src": "https://cdn.shopify.com/s/files/1/0029/9109/5853/files/Barista_Oat_Minor_Figures.png?v=1749482525&width=1600",
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/L20XnXTR0-m7eA6aDPkk9_1795878085577.jpeg",
+            "w": 1600,
+            "h": 1600
+          },
+          {
+            "src": "https://cdn.shopify.com/s/files/1/0029/9109/5853/files/CHAI_MINOR_FIGURES.png?v=1749484075&width=1600",
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/umIFGzgB7eqZ8bueUDVFG_1795878085577.jpeg",
+            "w": 1600,
+            "h": 1600
+          },
+          {
+            "src": "https://cdn.shopify.com/s/files/1/0029/9109/5853/files/UK_PACKSHOT_1LBARISTAOATORGANIC_FRONT_TRANSPARENTBG_39a8c54b-f51a-464e-abac-ddd12e455bef.png?v=1751971826&width=1600",
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/iG9KqA0lmltuGgiXZtTCE_1795878085577.jpeg",
+            "w": 1600,
+            "h": 1600
+          },
+          {
+            "src": "https://minorfigures.com/cdn/shop/files/794b9c06d12701f3f1c125878bc165c7.png?crop=center&height=1600&v=1741201043&width=1600",
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/cCZdt9rCoQ09a4UNAl3C1_1795878085577.jpeg",
+            "w": 1114,
+            "h": 1114
+          },
+          {
+            "src": "https://minorfigures.com/cdn/shop/files/457f4c2e0ce6c65f0409e6fc9ad33d94.png?crop=center&height=1600&v=1741201043&width=1600",
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/mIhIKCipcHP0K88VmMxqP_1795878085578.jpeg",
+            "w": 800,
+            "h": 800
+          },
+          {
+            "src": "http://minorfigures.com/cdn/shop/files/MINOR_FIGRUES.jpg?v=1678045809",
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/l9uKpq80OaBdrDfn0Ovy7_1795878085578.jpeg",
+            "w": 1200,
+            "h": 628
+          },
+          {
+            "src": "https://minorfigures.com/cdn/shop/files/GLOBAL_DTC_WACKFRIDAY_1080X1920_MOBILE_BANNER_1024x.png?v=1794820917",
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/O0RoI32f13GLVbSpw9ISW_1795878085578.jpeg",
+            "w": 1024,
+            "h": 1652
+          },
+          {
+            "src": "https://minorfigures.com/cdn/shop/files/7c646863ab5accdfd38f56c612d2709c.gif?crop=center&height=1600&v=1741201042&width=1600",
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/YbCbMpOjS0nJOaGBKMom4_1795878085578.jpeg",
+            "w": 1000,
+            "h": 1000
+          },
+          {
+            "src": "https://minorfigures.com/cdn/shop/files/GLOBAL_DTC_WACKFRIDAY_WEB_BANNER_2026_10_7680x3240_af00010f-4f20-4159-985d-f4aa1463e3e5_2048x.png?v=1794821080",
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/tBaMI8h9UWklvxyXdZFJS_1795878085578.jpeg",
+            "w": 1600,
+            "h": 676
+          },
+          {
+            "src": "https://minorfigures.com/cdn/shop/files/aac627980aad95dff344e6c5ad1553bd.png?crop=center&height=1600&v=1741201042&width=1600",
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/soQkUM1czhpJ3fV8GRCfT_1795878085578.jpeg",
+            "w": 465,
+            "h": 370
+          },
+          {
+            "src": "https://minorfigures.com/cdn/shop/files/aac627980aad95dff344e6c5ad1553bd.png?crop=center&height=300&v=1741201042&width=300",
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/1FcVO3UKMMdkidVmwCgr0_1795878085578.jpeg",
+            "w": 300,
+            "h": 300
+          }
+        ],
+        "screenshots": [
+          {
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/03-minor-figures/runs/2026-11-28T15-01-02-so23/research/site/site-mobile.png",
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/EQJ683495vSVvD7sV570m_1795878087296.png"
+          },
+          {
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/03-minor-figures/runs/2026-11-28T15-01-02-so23/research/site/site-desktop.png",
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/5569JJGb8qVUBI4sBvzha_1795878087296.png"
+          }
+        ]
+      },
+      "started_at": "2026-11-28T15:01:20.955Z",
+      "duration_ms": 7798
+    },
+    {
+      "id": "step-4",
+      "name": "synthesise-brand-sheet",
+      "phase": "research",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {},
+      "prompt": "BRIEF:\n# Minor Figures\n\nURL: https://minorfigures.com\n\nAn East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\n\nWEBSITE (MINOR FIGURES):\nmeta: {\"viewport\":\"width=device-width,initial-scale=1\",\"theme-color\":\"\",\"description\":\"MINOR FIGURES is a coffee company that makes coffee products for coffee lovers. Barista Oat. Everyday Oat. Chai. No dairy.\",\"og:site_name\":\"MINOR FIGURES\",\"og:url\":\"https://minorfigures.com/\",\"og:title\":\"MINOR FIGURES\",\"og:type\":\"website\",\"og:description\":\"MINOR FIGURES is a coffee company that makes coffee products for coffee lovers. Barista Oat. Everyday Oat. Chai. No dairy.\",\"og:image\":\"http://minorfigures.com/cdn/shop/files/MINOR_FIGRUES.jpg?v=1678045809\",\"og:image:secure_url\":\"https://minorfigures.com/cdn/shop/files/MINOR_FIGRUES.jpg?v=1678045809\",\"og:image:width\":\"1200\",\"og:image:height\":\"628\",\"twitter:card\":\"summary_large_image\",\"twitter:title\":\"MINOR FIGURES\",\"twitter:description\":\"MINOR FIGURES is a coffee company that makes coffee products for coffee lovers. Barista Oat. Everyday Oat. Chai. No dairy.\",\"google-site-verification\":\"Al6HsUHLZi0b4nPARGnPIuXt_sgAmSkN4yl9pepXuF0\",\"shopify-digital-wallet\":\"/2991095853/digital_wallets/dialog\",\"shopify-y\":\"00000000-0000-0000-5000-000000000000\",\"shopify-s\":\"00000000-0000-0000-5000-000000000000\",\"request-id\":\"91be6ecf-a6a7-498f-9318-84cd80629c75-1795878063\"}\ncolours found in css: #000000, #ffffff, #0b5193, #cdffa0, #303030, #e9d5ff, #141414, #5d0d8b, #2932fc, #737376, #3a3a3a, #286ef8\nweb fonts in use: Bureau Grot Wide (headings); all: Bureau Grot Wide, Space Mono\npage text: MINOR FIGURES Referral discount applied to cart! Create your first order to claim your discount! response.text()) .then(cartData => { $refs.cart_content.innerHTML = cartData; // This code is use to parse json object. for cart count var el = document.createElement('div'); el.innerHTML = cartData; var cartCount = JSON.parse(el.querySelector('[data-options]').innerHTML).item_count; document.querySelector('.cart-count').innerText = 'CART [' + cartCount + ']'; if (cartCount === 0) { document.querySelector('.cart-icon').classList.remove('cart-has-items'); } else { document.querySelector('.cart-icon').classList.add('cart-has-items'); } // prevent re-fetching cart data and re-rendering this.loading = false; }) } } \" x-show=\"showCartDrawer\" @cart-updated.window=\"updateCart;\" @toggle-cart.window=\"showCartDrawer = !showCartDrawer\" aria-labelledby=\"slide-over-title\" role=\"dialog\" aria-modal=\"true\" > Close panel Login Account Your cart is empty Continue Shopping MINOR FIGURES SHOP SEARCH PRODUCT MINORVERSE → SHOP ALL → SUBSCRIBE & SAVE → BARISTA OAT → EVERYDAY OAT → MERCH ACCOUNT Account → MFFM → PLAY → SOURCE FILES → DAIRY DISLOYALTY ACCOUNT Account SUBSCRIBE & SAVE MFFM SEARCH CART [0] ACCOUNT Account BARISTA OAT 6-PACK: £12 SUBSCRIBE AND SAVE 10% SHOP NOW ORGANIC OAT 6-PACK: £12.90 SUBSCRIBE & SAVE 10% SHOP NOW REGENERATIVE OAT 6-PACK: £13.90 SUBSCRIBE & SAVE 10% SHOP NOW CHAI CONCENTRATE 1L FROM £5.90 SUBSCRIBE & SAVE 10% SHOP NOW BARISTA OAT 6-PACK: £12 SAVE 10% off with subscription. SHOP NOW ORGANIC OAT 6-PACK: £12.90 SAVE 10% off with subscription. SHOP NOW BARISTA OAT REGENERATIVE 6-PACK: £13.90 SAVE 10% off with subscription. SHOP NOW CHAI CONCENTRATE 1L : £5.90 SAVE 10% off with Subscription. SHOP NOW THE AFTERPARTY MFFM RADIO TUNE IN LENNY GAME BORED AT WORK? HIGH ON ACIDS TASTE TRIP INSPO FOR YOUR BASKET SHOP MERCH UK SITE ↓ US SITE ↓ AU SITE ↓ DE SITE ↓ JP SITE / JPサイト ↓ CONTACT INSTAGRAM FAQ PROMOTION TERMS AND CONDITIONS DELIVERY & RETURNS WHOLESALE CAREERS REFER A FRIEND ATOMISED IMPACT REPORT PRIVACY TERMS OF SERVICE © Minor Figures 2026 • CREDITS Enter the passcode to access the content Passcode Submit These files are for Minor Figures trade partners only. By entering the passcode, you agree to use all assets in line with the Minor Figures Brand Guidelines and our terms of use. Trade Files: Terms of Use These files are provided by Minor Figures to our trade partners, distributors and customers to help promote and sell Minor Figures products. By accessing or downloading them, you agree to the following: Use the assets only to promote or sell genuine Minor Figures products, for example on your website, menus, social channels and point of sale. Follow the Minor Figures Brand Guidelines at all times. Don’t alter, recolour, stretch, crop or redraw our logos, Penny Heads or packaging. Don’t combine our assets with other brands in a way that suggests a partnership, endorsement or co-branded product without our written approval. Don’t use the assets on merchandise or products for sale, or in connection with competing products. Don’t edit product specifications, nutritional information or certificates. Always use the latest versions from this page, as certificates have expiry dates. Only share the files with people working on your behalf, such as your design agency or printer, and make sure they follow these terms too. All assets remain the property of Minor Figures. We may withdraw permission at any time and ask you to remove materials that don’t follow these terms. Passcode Submit These files are for Minor Figures trade partners only. By entering the passcode, you agree to use all assets in line with the Minor Figures Brand Guidelines and our terms of use. Trade Files: Terms of Use These files are provided by Minor Figures to our trade partners, distributors and customers to help promote and sell Minor Figures products. By accessing or downloading them, you agree to the following: Use the assets only to promote or sell genuine Minor Figures products, for example on your website, menus, social channels and point of sale. Follow the Minor Figures Brand Guidelines at all times. Don’t alter, recolour, stretch, crop or redraw our logos, Penny Heads or packaging. Don’t combine our assets with other brands in a way that suggests a partnership, endorsement or co-branded product without our written approval. Don’t use the assets on merchandise or products for sale, or in connection with competing products. Don’t edit product specifications, nutritional information or certificates. Always use the latest versions from this page, as certificates have expiry dates. Only share the files with people working on your behalf, such as your design agency or printer, and make sure they follow these terms too. All assets remain the property of Minor Figures. We may withdraw permission at any time and ask you to remove materials that don’t follow these terms. Passcode Submit No stores match your search. Store name Store address Phone Email Website Additional website Instagram Facebook TikTok X Get directions Store hours Map will appear here. Location access is blocked. Location access blocked. Search by city instead. Use two fingers to zoom the map Show nearest stores to your location Load the map This map is hosted by a third-party provider. Click to load it. Load map\n\nCUSTOMER VOICE RESEARCH:\nI couldn't get into Reddit, TikTok or YouTube comments directly. The customer voice below comes from Trustpilot, Amazon, Thingtesting, Influenster, blogs and one barista-supply comment thread. Sections 7 and 8 are weaker because I couldn't see live view counts or first lines, and I say exactly where that applies.\n\n## 1. What customers actually say\n\n**Love:**\n- \"hands down the creamiest, smoothest oat milk around.\" (Thingtesting)\n- \"There's a silkiness and body to the oat milk that adds more to my coffee, hot and cold\" (Thingtesting)\n- \"It's really smooth and doesn't have a weird aftertaste.\" (Influenster, bought at Erewhon)\n- \"subscribing is way more affordable than the supermarket.\" (Trustpilot)\n- \"I have effectionately dubbed this brand 'duck oat milk'\" because of the woman in a duck costume on the carton (Substack)\n- Nitro chai: \"they infuse them with nitro too which makes it even smoother!\" (Amazon UK)\n- Nitro mocha: \"I chugged this one; it barely lasted more than one minute!\" (Chantal's Corner blog)\n\n**Complaints:**\n- \"the Minor Figures Barista Oat milk is like water.\" (Trustpilot)\n- \"not suitable for frothing at all, don't understand why they name it barista!\" (Trustpilot)\n- \"does not froth in my milk frother so I am going back to Oatly or Alpro\" (Trustpilot)\n- \"I brought 9 oat milks from minor figures and all were full of huge lumps\" (Trustpilot)\n- \"It is fine for cereal, but the very sour taste spoils coffee.\" (comment on Genius Equipment's blog)\n- \"I wish the oat milk containers were a bit bigger for $6.\" (Thingtesting)\n- Canned chai: \"There is only a very minimal chai flavour.\" (Amazon AU)\n- A Vancouver barista described the flavour as \"whole milk that has been left in a bowl of oatmeal.\" That's affectionate or cutting depending on who you ask.\n\n## 2. When people use it\n- Lattes made at home on their own machine. \"blends so well in my morning coffee! I have used in hot coffee and iced coffee. It also steams well with my espresso machine.\"\n- Drinking nitro cans on the move in London. One blogger drinks them \"especially when walking around London and whilst on the Tube, because, even in cold weather, I heat up quickly.\"\n- Busy days. The oat latte \"always comes in clutch\" for someone \"always on the go\".\n- Making café chai at home to save money. Sporked's review is headlined \"Best Chai Concentrate, Because Coffee Shops Are Too Expensive\".\n- Plain in a glass or on cereal. Several people who call it sour in coffee say it's fine this way.\n\n## 3. Objections, doubts and running jokes\n- **The \"barista\" name vs. foaming at home.** This is the biggest split. Café reviewers praise the microfoam, while home users with handheld or jug frothers say it won't froth. Thingtesting's summary of its reviews lists \"Inconsistent at-home frothing · Occasional watery mouthfeel · Muted matcha latte flavor · Watery, thin chai concentrate\".\n- **Bits in the carton.** Trustpilot's summary notes \"unusual hard particles, oaty crystals, or an unexpected earthy taste in a few cartons.\" People generally praise customer service for sorting it out.\n- **Seed oil.** One 2026 review says it \"contains seed oil (rapeseed in the Minor Figures Barista), contentious in wellness circles\". Another source says sunflower oil, so the recipe may differ between the UK and US.\n- **Gluten confusion.** A 2020 blogger noted \"the Oat M*lk is not gluten free\". A newer Trustpilot reviewer celebrates \"a guaranteed gluten free and organic barista style oat creamer\", which seems to be the organic line.\n- **Running jokes:** \"duck oat milk\"; the censored \"oat m*lk\" spelling on the packs; and the nitro pop making people jump. One reviewer said \"It certainly made me jump. Now I look forward to it.\" Another wrote that poured nitro cold brew \"could easily trick someone into thinking you're having a half of Guiness.\"\n\n## 4. Who actually buys it\nThese are my inferences from the reviews:\n- **Specialty café baristas and owners.** It's in more than 10,000 coffee shops and cafés worldwide, and one reviewer says \"the oat milk you notice behind the counter of good independent cafes before you notice it on a supermarket shelf.\"\n- **Home baristas with espresso machines.** These are the people writing the steaming and microfoam reviews.\n- **Upmarket US grocery shoppers.** Erewhon is mentioned, and Whole Foods, Sprouts, and Kroger are its main US retailers.\n- **UK supermarket shoppers watching the price.** It's £1.50 (Tesco Clubcard) to £2.10.\n- **Lifelong cow's milk drinkers switching** because of lactose problems, such as the Substack writer, a former ice-cream man.\n- **Shoppers who care about ethics and short ingredient lists:** \"good ethical credentials and produced in uk from UK sourced oats\".\n\n## 5. Product facts\n- Founded in 2014. The address is Blackhorse Lane, London E17, which is Walthamstow (northeast London, part of what you called East London). Founders are Stuart Forsyth, Jonathan Chiu, and Will Rixon. Investors include Danone Manifesto Ventures, Green Monday and Colter Ventures. It is a certified B Corp.\n- Barista Oat is around 11 per cent oats and contains rapeseed oil, has no added sugar, and is fortified only with calcium.\n- Prices: UK £1.50–£2.10 for Barista and about £2.15–£2.49 for Organic. In the US, a 6×32oz case on Walmart's marketplace runs $21.95 to $39.99, and one reviewer paid about $6 for a single carton.\n- Organic Lite has 33% fewer calories than the original.\n- The nitro cans have a specialty nitro widget that creates a silky microfoam when the can is opened. Flavours include black, latte, mocha, chai and matcha. The chai comes in 200ml cans.\n- Other products: Barista Oat (Atomised), a barista-grade oat powder, a bag-in-box version for automated machines, and Everyday Oat at Tesco and Morrisons.\n- Review scores: Thingtesting 4.3, with 86% of reviewers recommending; Influenster 4.6/5 from 13 reviews.\n\n## 6. News, 2025–2026\n- **March 2025:** At Expo West the brand announced Oat Lattes and **Hyper Oat**, \"a first-of-its-kind oat beverage bursting with colour, flavour, and function—designed to fuel a flow state\", with both set to launch in 2026. It also renewed its B Corp certification.\n- **October 2025:** Barista Oat (Regenerative), made with regeneratively grown oats from Wildfarmed, launched in the UK.\n- **December 2025:** The brand calls itself \"the fastest-growing shelf-stable plant-based milk brand in North America\". That's its own claim, based on sales data to November 2025. It also hired six people in North America.\n- **2026:** The Oat Lattes are now at Sprouts. A January 2026 commenter on Sporked's chai review hit a snag ordering online (the comment is cut off), and the site says you have to purchase at least two containers.\n- **Watch out:** \"minor-figures.com\" (with a hyphen) runs glowing \"3-month review\" posts. It isn't minorfigures.com, so I wouldn't treat it as an independent review.\n\n## 8. Hook hunt (the desire is \"café drinks without café prices\")\nContext I could confirm: as of January 2026, US coffee prices were up 18.3% from a year earlier, and #HomeCafe appears in more than 1.7 million posts.\n\n**With confirmed view counts** (I couldn't see the opening lines):\n1. \"First sip of fall\" PSL posts: @t.berry27, 1.5M views; @dianavlogslife, 610K views. Container: talking-head vlog or reaction.\n2. Teddy Graham Latte: one of the most viral videos hit 2.1M views and 181.5K likes. Container: home recipe screen.\n3. Matcha latte: @hannahsophiakim, 1.3M views, and the month's top matcha post had 3.3M. Buzzabout's tracking finds that product tests and pushy promos struggle, which is a useful warning.\n\n**Common hook formats from my general knowledge.** These are not verified and have no view counts:\n4. \"I stopped buying $7 lattes and here's what I spend now.\" Talking-head confession.\n5. \"POV: your kitchen is the best café in town.\" Home-café ASMR with no talking.\n6. \"Barista here — the oat milk we actually use at work.\" Behind-the-counter storytime, which suits this brand well.\n7. \"Rating every barista oat milk on how it steams.\" Ranking series.\n8. \"Tiny flat, huge coffee station: coffee corner tour.\" Apartment tour.\n\n## 7. Sound\nI couldn't get current TikTok or Reels sound charts, so these are formats I know from home-café content. Check them against TikTok's Creative Center before using any:\n1. **Lo-fi jazzhop, about 70–85 BPM.** Dusty Rhodes piano, vinyl crackle, soft swung drums. Used for wordless \"5am home café\" ASMR where the real sound (grinder, steam wand, ice) is mixed loud.\n2. **Bossa nova or soft café jazz.** Nylon guitar, brushed snare. Used for \"my kitchen is a café\" and aesthetic morning-routine reveals.\n3. **Sped-up or slowed-reverb nostalgic R&B and indie pop.** Used for \"POV you finally found the oat milk that doesn't split\" before-and-after reveals and rankings. I can't name specific tracks trending this month without guessing.\n\n**Bottom line:** People love it as a café and espresso-machine milk with a clean label and good branding. The recurring complaints are that it won't froth in home frothers, tastes watery or sour in some coffees, and occasionally has lumps in the carton. The strongest content angle that's actually backed by reviews is the gap between what café baristas get and what home users get.\n\nATTACHED: 11 images scraped from the site, in order (index 0..10).\nThe LAST 2 attached images (index 11..12) are screenshots of the brand's website (mobile, then desktop). Classify them as \"junk\" for product purposes, but use them to describe visual_identity (layout, type, colour, photography style).\n\nBuild the brand sheet a top creative director would want before writing a single idea.\nSTORIES: list 3-5 stories, ranked best first. A story is why → what → how: the why is the hook (a 0 to 1 transformation the buyer wants), the what is the body (the filmable user action), the how is the payoff (the proof moment, always visual). Rank by what the feed has already proved (big videos around that why, especially where nobody ties it to a product like this one) and by whether the product can visibly deliver the proof moment. Be ruthlessly specific; anything that could describe any brand in the category is worthless.\nFor each attached image, classify it: \"product\" (clean shot of the actual product), \"lifestyle\" (product in use), \"logo\", or \"junk\" (unrelated, UI chrome, people-only stock, banners with lots of text).\n\nReturn JSON:\n{\n \"brand\": \"\", \"product\": \"the specific thing being promoted\", \"one_liner\": \"\", \"category\": \"\",\n \"truths\": [\"8-12 specific facts, numbers, features, rituals\"],\n \"audience_segments\": [{\"name\":\"\", \"who\":\"very specific person\", \"desire\":\"what they really want\", \"setting\":\"where they'd watch/use\"}],\n \"customer_voice\": [\"8-12 real phrases from the research\"],\n \"objections\": [\"honest doubts/complaints\"],\n \"category_cliches\": [\"6-10 things every ad in this category does that we must avoid\"],\n \"tone_words\": [\"5 words\"], \"palette\": [\"#hex brand colours, 2-5\"],\n \"visual_identity\": \"how the brand looks: type, colour, photography style\",\n \"taste\": \"stop-the-scroll|earn-trust|delight: the point of view that fits this brief's job\",\n \"taste_reason\": \"one line\",\n \"stories\": [{\"why\":\"the psychographic reason, as a 0 to 1: from <current situation> to <the situation they want>\", \"what\":\"the specific, filmable thing the user is doing in their life when they need this (not 'using the app')\", \"proof_moment\":\"the first visual moment where the product makes the 0 to 1 happen (a screen, an action, a result we can show with the real product images)\", \"hook_seed\":\"the sentence this buyer already says to themselves\", \"evidence\":\"which researched videos/posts/quotes show the feed already cares\", \"rank_reason\":\"why this ranks where it does\"}],\n \"validated_hooks\": [\"verbatim hooks from the hook hunt with views + container, e.g. '\"I furnished my entire apartment for $200\" (2.1M, apartment tour)'\"],\n \"trending_sounds\": [\"3 trending TikTok/Reels sound styles for this category from the research: genre, tempo, instrumentation, texture, the trend it is used for, example track if known\"],\n \"product_appearance\": \"precise physical description of the product so an image model can draw it faithfully (shape, colours, materials, markings, scale)\",\n \"images\": [{\"index\":0, \"kind\":\"product|lifestyle|logo|junk\", \"description\":\"what it shows\"}]\n}",
+      "tool_calls": [
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "BRIEF:\n# Minor Figures\n\nURL: https://minorfigures.com\n\nAn East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\n\nWEBSITE (MINOR FIGURES):\nmeta: {\"viewport\":\"width=device-width,initial-scale=1\",\"theme-color\":\"\",\"description\":\"MINOR FIGURES is a coffee company that makes coffee products for coffee lovers. Barista Oat. Everyday Oat. Chai. No dairy.\",\"og:site_name\":\"MINOR FIGURES\",\"og:url\":\"https://minorfigures.com/\",\"og:title\":\"MINOR FIGURES\",\"og:type\":\"website\",\"og:description\":\"MINOR FIGURES is a coffee company that makes coffee products for coffee lovers. Barista Oat. Everyday Oat. Chai. No dairy.\",\"og:image\":\"http://minorfigures.com/cdn/shop/files/MINOR_FIGRUES.jpg?v=1678045809\",\"og:image:secure_url\":\"https://minorfigures.com/cdn/shop/files/MINOR_FIGRUES.jpg?v=1678045809\",\"og:image:width\":\"1200\",\"og:image:height\":\"628\",\"twitter:card\":\"summary_large_image\",\"twitter:title\":\"MINOR FIGURES\",\"twitter:description\":\"MINOR FIGURES is a coffee company that makes coffee products for coffee lovers. Barista Oat. Everyday Oat. Chai. No dairy.\",\"google-site-verification\":\"Al6HsUHLZi0b4nPARGnPIuXt_sgAmSkN4yl9pepXuF0\",\"shopify-digital-wallet\":\"/2991095853/digital_wallets/dialog\",\"shopify-y\":\"00000000-0000-0000-5000-000000000000\",\"shopify-s\":\"00000000-0000-0000-5000-000000000000\",\"request-id\":\"91be6ecf-a6a7-498f-9318-84cd80629c75-1795878063\"}\ncolours found in css: #000000, #ffffff, #0b5193, #cdffa0, #303030, #e9d5ff, #141414, #5d0d8b, #2932fc, #737376, #3a3a3a, #286ef8\nweb fonts in use: Bureau Grot Wide (headings); all: Bureau Grot Wide, Space Mono\npage text: MINOR FIGURES Referral discount applied to cart! Create your first order to claim your discount! response.text()) .then(cartData => { $refs.cart_content.innerHTML = cartData; // This code is use to parse json object. for cart count var el = document.createElement('div'); el.innerHTML = cartData; var cartCount = JSON.parse(el.querySelector('[data-options]').innerHTML).item_count; document.querySelector('.cart-count').innerText = 'CART [' + cartCount + ']'; if (cartCount === 0) { document.querySelector('.cart-icon').classList.remove('cart-has-items'); } else { document.querySelector('.cart-icon').classList.add('cart-has-items'); } // prevent re-fetching cart data and re-rendering this.loading = false; }) } } \" x-show=\"showCartDrawer\" @cart-updated.window=\"updateCart;\" @toggle-cart.window=\"showCartDrawer = !showCartDrawer\" aria-labelledby=\"slide-over-title\" role=\"dialog\" aria-modal=\"true\" > Close panel Login Account Your cart is empty Continue Shopping MINOR FIGURES SHOP SEARCH PRODUCT MINORVERSE → SHOP ALL → SUBSCRIBE & SAVE → BARISTA OAT → EVERYDAY OAT → MERCH ACCOUNT Account → MFFM → PLAY → SOURCE FILES → DAIRY DISLOYALTY ACCOUNT Account SUBSCRIBE & SAVE MFFM SEARCH CART [0] ACCOUNT Account BARISTA OAT 6-PACK: £12 SUBSCRIBE AND SAVE 10% SHOP NOW ORGANIC OAT 6-PACK: £12.90 SUBSCRIBE & SAVE 10% SHOP NOW REGENERATIVE OAT 6-PACK: £13.90 SUBSCRIBE & SAVE 10% SHOP NOW CHAI CONCENTRATE 1L FROM £5.90 SUBSCRIBE & SAVE 10% SHOP NOW BARISTA OAT 6-PACK: £12 SAVE 10% off with subscription. SHOP NOW ORGANIC OAT 6-PACK: £12.90 SAVE 10% off with subscription. SHOP NOW BARISTA OAT REGENERATIVE 6-PACK: £13.90 SAVE 10% off with subscription. SHOP NOW CHAI CONCENTRATE 1L : £5.90 SAVE 10% off with Subscription. SHOP NOW THE AFTERPARTY MFFM RADIO TUNE IN LENNY GAME BORED AT WORK? HIGH ON ACIDS TASTE TRIP INSPO FOR YOUR BASKET SHOP MERCH UK SITE ↓ US SITE ↓ AU SITE ↓ DE SITE ↓ JP SITE / JPサイト ↓ CONTACT INSTAGRAM FAQ PROMOTION TERMS AND CONDITIONS DELIVERY & RETURNS WHOLESALE CAREERS REFER A FRIEND ATOMISED IMPACT REPORT PRIVACY TERMS OF SERVICE © Minor Figures 2026 • CREDITS Enter the passcode to access the content Passcode Submit These files are for Minor Figures trade partners only. By entering the passcode, you agree to use all assets in line with the Minor Figures Brand Guidelines and ou…[+15579 chars]",
+            "max_tokens": 10000,
+            "temperature": 0.4,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44ae0/L20XnXTR0-m7eA6aDPkk9_1795878085577.jpeg",
+              "https://v3b.fal.media/files/b/0ab44ae0/umIFGzgB7eqZ8bueUDVFG_1795878085577.jpeg",
+              "https://v3b.fal.media/files/b/0ab44ae0/iG9KqA0lmltuGgiXZtTCE_1795878085577.jpeg",
+              "https://v3b.fal.media/files/b/0ab44ae0/cCZdt9rCoQ09a4UNAl3C1_1795878085577.jpeg",
+              "https://v3b.fal.media/files/b/0ab44ae0/mIhIKCipcHP0K88VmMxqP_1795878085578.jpeg",
+              "https://v3b.fal.media/files/b/0ab44ae0/l9uKpq80OaBdrDfn0Ovy7_1795878085578.jpeg",
+              "https://v3b.fal.media/files/b/0ab44ae0/O0RoI32f13GLVbSpw9ISW_1795878085578.jpeg",
+              "https://v3b.fal.media/files/b/0ab44ae0/YbCbMpOjS0nJOaGBKMom4_1795878085578.jpeg",
+              "https://v3b.fal.media/files/b/0ab44ae0/tBaMI8h9UWklvxyXdZFJS_1795878085578.jpeg",
+              "https://v3b.fal.media/files/b/0ab44ae0/soQkUM1czhpJ3fV8GRCfT_1795878085578.jpeg",
+              "https://v3b.fal.media/files/b/0ab44ae0/1FcVO3UKMMdkidVmwCgr0_1795878085578.jpeg",
+              "https://v3b.fal.media/files/b/0ab44ae0/EQJ683495vSVvD7sV570m_1795878087296.png",
+              "https://v3b.fal.media/files/b/0ab44ae0/5569JJGb8qVUBI4sBvzha_1795878087296.png"
+            ]
+          },
+          "result": {
+            "output": "{\n\"brand\": \"Minor Figures\",\n\"product\": \"Minor Figures Barista Oat, the 1L carton of oat milk with the duck-costume illustration that is poured in 10,000+ specialty cafés (shown alongside its Barista Chai Concentrate partner)\",\n\"one_liner\": \"The oat milk you see behind the counter of good independent cafés, in a carton you can steam at home.\",\n\"category\": \"Plant-based milk / barista oat milk (coffee)\",\n\"truths\": [\n\"Founded 2014 by Stuart Forsyth, Jonathan Chiu and Will Rixon; based on Blackhorse Lane, Walthamstow, London E17; certified B Corp (renewed 2025).\",\n\"Poured in more than 10,000 coffee shops and cafés worldwide, so people meet it at the café counter before the supermarket shelf.\",\n\"Barista Oat is about 11% oats, contains rapeseed oil, has no added sugar and is fortified only with calcium.\",\n\"UK price is £1.50 (Tesco Clubcard) to £2.10 per litre; a 6-pack direct is £12, and subscribing saves 10%.\",\n\"The line includes Barista Oat (white/green), Organic (beige/purple, £12.90 for 6), Regenerative with Wildfarmed oats (green, £13.90 for 6, launched UK Oct 2025) and Barista Chai Concentrate (lilac/red, 20 servings per 1L, from £5.90).\",\n\"The cartons carry line-drawn 'Penny' characters; Barista Oat shows a sunglassed woman in a duck costume holding an espresso cup, which fans call 'duck oat milk'.\",\n\"The packs spell it 'oat m*lk', a censored-dairy in-joke, and the site's menu includes 'Dairy Disloyalty'.\",\n\"Nitro cans (black, latte, mocha, chai, matcha) use a widget that pops on opening and pours like 'a half of Guinness'.\",\n\"The brand claims to be the 'fastest-growing shelf-stable plant-based milk brand in North America' (own claim, sales data to Nov 2025); Oat Lattes are now in Sprouts and Hyper Oat is due in 2026.\",\n\"Review scores: Thingtesting 4.3 with 86% recommending; Influenster 4.6/5.\",\n\"It steams well on an espresso-machine wand, but several home users say it won't foam in handheld or jug frothers.\",\n\"The website runs on a playful internet-culture layer: MFFM radio, the LENNY Game Boy-style game, 'Wack Friday' and the Many Penny tote.\"\n],\n\"audience_segments\": [\n{\"name\": \"Home espresso hobbyist\", \"who\": \"A 28 to 40-year-old with a Sage/Breville or Gaggia on a small kitchen counter who posts latte art attempts.\", \"desire\": \"Microfoam and a rosetta that look like their favourite independent café's.\", \"setting\": \"A 7am weekday kitchen, watching #HomeCafe pours on TikTok while the machine heats up.\"},\n{\"name\": \"Recovering £4 / $7 latte buyer\", \"who\": \"An urban renter who adds up a daily café habit and winces, especially with US coffee prices up 18.3% year on year.\", \"desire\": \"To keep the café ritual without the café receipt.\", \"setting\": \"A Sunday reset or payday budgeting video, then a 'what I make instead' morning.\"},\n{\"name\": \"Specialty café barista or owner\", \"who\": \"Someone running the bar at an indie café who chooses the house oat milk for how it stretches and pours.\", \"desire\": \"A milk that holds latte art through the rush and that customers ask about.\", \"setting\": \"Behind the counter between rushes, scrolling barista TikTok on a break.\"},\n{\"name\": \"Home chai convert\", \"who\": \"A Sporked or Erewhon-type shopper paying £4 to £6 for café chai lattes several times a week.\", \"desire\": \"A café dirty chai at home for pennies a cup.\", \"setting\": \"Afternoon slump at the kitchen counter, or a WFH desk.\"},\n{\"name\": \"Lactose switcher\", \"who\": \"A lifelong cow's-milk drinker forced off dairy, like the former ice-cream man on Substack.\", \"desire\": \"A milk that doesn't taste like a compromise in coffee.\", \"setting\": \"The supermarket chiller aisle, comparing cartons.\"}\n],\n\"customer_voice\": [\n\"hands down the creamiest, smoothest oat milk around.\",\n\"There's a silkiness and body to the oat milk that adds more to my coffee, hot and cold\",\n\"It's really smooth and doesn't have a weird aftertaste.\",\n\"It also steams well with my espresso machine.\",\n\"subscribing is way more affordable than the supermarket.\",\n\"I have effectionately dubbed t…[+9552 chars]",
+            "usage": {
+              "prompt_tokens": 30926,
+              "completion_tokens": 6667,
+              "total_tokens": 37593,
+              "cost": 0.257044,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222ad-f709-7001-b2f2-07ff24d48087",
+            "queued_ms": 1806,
+            "run_ms": 68757
+          },
+          "duration_ms": 70563
+        }
+      ],
+      "outputs": {
+        "brand": "Minor Figures",
+        "product": "Minor Figures Barista Oat, the 1L carton of oat milk with the duck-costume illustration that is poured in 10,000+ specialty cafés (shown alongside its Barista Chai Concentrate partner)",
+        "one_liner": "The oat milk you see behind the counter of good independent cafés, in a carton you can steam at home.",
+        "category": "Plant-based milk / barista oat milk (coffee)",
+        "truths": [
+          "Founded 2014 by Stuart Forsyth, Jonathan Chiu and Will Rixon; based on Blackhorse Lane, Walthamstow, London E17; certified B Corp (renewed 2025).",
+          "Poured in more than 10,000 coffee shops and cafés worldwide, so people meet it at the café counter before the supermarket shelf.",
+          "Barista Oat is about 11% oats, contains rapeseed oil, has no added sugar and is fortified only with calcium.",
+          "UK price is £1.50 (Tesco Clubcard) to £2.10 per litre; a 6-pack direct is £12, and subscribing saves 10%.",
+          "The line includes Barista Oat (white/green), Organic (beige/purple, £12.90 for 6), Regenerative with Wildfarmed oats (green, £13.90 for 6, launched UK Oct 2025) and Barista Chai Concentrate (lilac/red, 20 servings per 1L, from £5.90).",
+          "The cartons carry line-drawn 'Penny' characters; Barista Oat shows a sunglassed woman in a duck costume holding an espresso cup, which fans call 'duck oat milk'.",
+          "The packs spell it 'oat m*lk', a censored-dairy in-joke, and the site's menu includes 'Dairy Disloyalty'.",
+          "Nitro cans (black, latte, mocha, chai, matcha) use a widget that pops on opening and pours like 'a half of Guinness'.",
+          "The brand claims to be the 'fastest-growing shelf-stable plant-based milk brand in North America' (own claim, sales data to Nov 2025); Oat Lattes are now in Sprouts and Hyper Oat is due in 2026.",
+          "Review scores: Thingtesting 4.3 with 86% recommending; Influenster 4.6/5.",
+          "It steams well on an espresso-machine wand, but several home users say it won't foam in handheld or jug frothers.",
+          "The website runs on a playful internet-culture layer: MFFM radio, the LENNY Game Boy-style game, 'Wack Friday' and the Many Penny tote."
+        ],
+        "audience_segments": [
+          {
+            "name": "Home espresso hobbyist",
+            "who": "A 28 to 40-year-old with a Sage/Breville or Gaggia on a small kitchen counter who posts latte art attempts.",
+            "desire": "Microfoam and a rosetta that look like their favourite independent café's.",
+            "setting": "A 7am weekday kitchen, watching #HomeCafe pours on TikTok while the machine heats up."
+          },
+          {
+            "name": "Recovering £4 / $7 latte buyer",
+            "who": "An urban renter who adds up a daily café habit and winces, especially with US coffee prices up 18.3% year on year.",
+            "desire": "To keep the café ritual without the café receipt.",
+            "setting": "A Sunday reset or payday budgeting video, then a 'what I make instead' morning."
+          },
+          {
+            "name": "Specialty café barista or owner",
+            "who": "Someone running the bar at an indie café who chooses the house oat milk for how it stretches and pours.",
+            "desire": "A milk that holds latte art through the rush and that customers ask about.",
+            "setting": "Behind the counter between rushes, scrolling barista TikTok on a break."
+          },
+          {
+            "name": "Home chai convert",
+            "who": "A Sporked or Erewhon-type shopper paying £4 to £6 for café chai lattes several times a week.",
+            "desire": "A café dirty chai at home for pennies a cup.",
+            "setting": "Afternoon slump at the kitchen counter, or a WFH desk."
+          },
+          {
+            "name": "Lactose switcher",
+            "who": "A lifelong cow's-milk drinker forced off dairy, like the former ice-cream man on Substack.",
+            "desire": "A milk that doesn't taste like a compromise in coffee.",
+            "setting": "The supermarket chiller aisle, comparing cartons."
+          }
+        ],
+        "customer_voice": [
+          "hands down the creamiest, smoothest oat milk around.",
+          "There's a silkiness and body to the oat milk that adds more to my coffee, hot and cold",
+          "It's really smooth and doesn't have a weird aftertaste.",
+          "It also steams well with my espresso machine.",
+          "subscribing is way more affordable than the supermarket.",
+          "I have effectionately dubbed this brand 'duck oat milk'",
+          "the oat milk you notice behind the counter of good independent cafes before you notice it on a supermarket shelf.",
+          "It certainly made me jump. Now I look forward to it.",
+          "could easily trick someone into thinking you're having a half of Guiness.",
+          "Best Chai Concentrate, Because Coffee Shops Are Too Expensive",
+          "not suitable for frothing at all, don't understand why they name it barista!",
+          "whole milk that has been left in a bowl of oatmeal."
+        ],
+        "objections": [
+          "It won't froth in handheld or jug frothers, so home users question the 'barista' name; it performs on a steam wand.",
+          "Some find it watery or thin ('like water'), and occasionally sour in coffee.",
+          "Lumps, hard particles or 'oaty crystals' turn up in some cartons, though customer service is praised for fixing it.",
+          "It contains rapeseed oil, which is contentious in wellness circles, and the recipe may differ between the UK and US.",
+          "Gluten confusion: standard Barista Oat isn't certified gluten-free, while the organic line is marketed as such.",
+          "The chai is described as having 'very minimal chai flavour' or being thin, and online orders have a two-carton minimum.",
+          "Price per carton in the US (about $6) feels steep for the size."
+        ],
+        "category_cliches": [
+          "Sunlit oat fields and wheat stalks blowing in slow motion.",
+          "A slow-motion milk splash or pour on a white void.",
+          "Cows and 'dairy is bad' guilt messaging.",
+          "Wellness smoothie bowls and yoga mats.",
+          "The generic 'creamy, delicious, sustainable' triple-adjective voiceover.",
+          "Oatly-style wall-of-text sarcastic copy, which is its own cliché now.",
+          "A perfect latte-art pour by an anonymous hand with no context or proof.",
+          "Earth-tone flat lays with succulents and a linen napkin."
+        ],
+        "tone_words": [
+          "deadpan",
+          "streetwise",
+          "nerdy",
+          "playful",
+          "unbothered"
+        ],
+        "palette": [
+          "#000000",
+          "#e9d5ff",
+          "#2932fc",
+          "#cdffa0",
+          "#5d0d8b"
+        ],
+        "visual_identity": "Black nav bar over flat pastel lilac fields, with electric-blue Bureau Grot Wide headlines and wide-tracked Space Mono subheads. Packshots are clean, centred cartons on white, each a single colourway with a one-colour line-drawn 'Penny' character; merch is shot as repeated, collage-like product stacks with acid-lime 'FREE' stickers and Y2K props (Nokia phones, rubber duck). There is no moody café photography; it's graphic, flat and internet-native.",
+        "taste": "earn-trust",
+        "taste_reason": "The biggest barrier is home users doubting the 'barista' claim, so the work has to show the real steam-wand pour rather than just look cool.",
+        "stories": [
+          {
+            "why": "From a home flat white that looks like bubbly beige soup to the glossy rosetta they get at their favourite indie café.",
+            "what": "A barista on their day off steams Barista Oat on a home espresso machine's wand, explaining 'this is the carton we pour at work', with the duck carton beside the machine.",
+            "proof_moment": "The wand-steamed milk rolls glossy in the jug, then pours a clean rosetta that holds; cut to the duck carton (image 0) beside the cup.",
+            "hook_seed": "Why does my oat latte never look like the café's?",
+            "evidence": "The 'Barista here — the oat milk we actually use at work' format suits this brand (format unverified); the brand is in 10,000+ cafés; 'the oat milk you notice behind the counter of good independent cafes'; home reviewer: 'steams well with my espresso machine'.",
+            "rank_reason": "It uses the brand's one unfair advantage (café credibility) and answers the top objection head-on by showing the steam wand is the method, with a fully visual proof."
+          },
+          {
+            "why": "From tapping a card for a £4 / $7 oat latte every morning to a café-grade latte at home for about the cost of a quarter carton.",
+            "what": "Someone stops at the café door, turns round, walks home and makes an oat flat white, then sets a café receipt next to the £1.50 Clubcard price of the duck carton.",
+            "proof_moment": "A split screen of the café receipt against the carton's shelf tag, then the pour of a home latte that looks identical to the takeaway cup.",
+            "hook_seed": "I'm not paying seven dollars for a latte again.",
+            "evidence": "US coffee prices up 18.3% year on year (Jan 2026); #HomeCafe has 1.7M+ posts; Teddy Graham Latte home recipe at 2.1M views; Sporked's 'Because Coffee Shops Are Too Expensive'; 'subscribing is way more affordable than the supermarket'.",
+            "rank_reason": "This is the most proven desire in the feed and few videos tie it to a specific milk; the receipt-versus-carton shot is concrete and filmable."
+          },
+          {
+            "why": "From a £5 café dirty chai habit to a café chai at home for the price of 20 servings in one carton.",
+            "what": "An afternoon-slump WFH worker pours the lilac Barista Chai Concentrate over ice, tops it with Barista Oat and adds an espresso shot.",
+            "proof_moment": "The two cartons (images 1 and 0) side by side, then the layered amber-to-cream swirl in a glass as the oat milk sinks through the chai.",
+            "hook_seed": "My chai latte habit costs more than my phone bill.",
+            "evidence": "Sporked's chai headline; the chai packs say '20 Servings'; the 'make café chai at home' usage in reviews; the matcha/PSL café-drink-at-home format reaching 1.3M to 3.3M views.",
+            "rank_reason": "It rides the proven seasonal café-drink format with a visible layered payoff, but ranks lower because some reviewers call the chai thin."
+          },
+          {
+            "why": "From 'every oat milk tastes like a compromise' after going lactose-free to finally liking their coffee again.",
+            "what": "A lifelong dairy drinker does a blind sip test of iced coffees made with three oat milks, then reveals the carton they picked.",
+            "proof_moment": "The blindfold comes off and the 'duck' carton is revealed, with a cut to the silky iced coffee showing no splitting.",
+            "hook_seed": "I miss real milk in my coffee.",
+            "evidence": "The ex-ice-cream man who calls it 'duck oat milk'; 'doesn't have a weird aftertaste'; 'silkiness and body… hot and cold'; the ranking-series hook format (unverified).",
+            "rank_reason": "The duck character makes it memorable and shareable, but blind tests risk 'watery/sour' reactions, and there are no confirmed view counts for this format."
+          }
+        ],
+        "validated_hooks": [
+          "\"First sip of fall\" (1.5M, talking-head vlog/reaction, @t.berry27)",
+          "\"First sip of fall\" (610K, talking-head vlog/reaction, @dianavlogslife)",
+          "\"Teddy Graham Latte\" (2.1M, home recipe screen)",
+          "\"Matcha latte\" (1.3M, @hannahsophiakim; top matcha post of the month 3.3M, home recipe)"
+        ],
+        "trending_sounds": [
+          "Lo-fi jazzhop at about 70–85 BPM, with dusty Rhodes piano, vinyl crackle and soft swung drums, under wordless '5am home café' ASMR where the grinder, steam wand and ice are mixed loud (no specific track verified).",
+          "Bossa nova or soft café jazz with nylon guitar and brushed snare, used for 'my kitchen is a café' and aesthetic morning-routine reveals (check TikTok Creative Center before using).",
+          "Sped-up or slowed-and-reverbed nostalgic R&B and indie pop, used for 'POV you finally found the oat milk that doesn't split' before-and-after reveals and rankings (no specific track verified)."
+        ],
+        "product_appearance": "A slim upright 1-litre rectangular Tetra-style carton (about 7.5cm wide and 24cm tall) in matte off-white, with a ridged white plastic screw cap on the sloped top. The top-left has bold dark bottle-green sans-serif text in two lines, 'MINOR FIGURES / BARISTA OAT'. Centred below is a dark-green line drawing of a woman with shoulder-length hair and black sunglasses wearing a round duck costume (duck head with beak on the belly) and holding a tiny espresso cup, with solid green legs and webbed feet; '1 Litre ℮' sits small at the bottom left.",
+        "images": [
+          {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/L20XnXTR0-m7eA6aDPkk9_1795878085577.jpeg",
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/03-minor-figures/runs/2026-11-28T15-01-02-so23/research/img-1.jpg",
+            "kind": "product",
+            "description": "Barista Oat 1L carton in off-white with dark-green text and the duck-costume Penny illustration, on white."
+          },
+          {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/umIFGzgB7eqZ8bueUDVFG_1795878085577.jpeg",
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/03-minor-figures/runs/2026-11-28T15-01-02-so23/research/img-2.jpg",
+            "kind": "product",
+            "description": "Barista Chai Concentrate 1L carton in lilac with red text and a red line drawing of a roller-skating woman; labelled Organic, 20 Servings."
+          },
+          {
+            "url": "https://v3b.fal.media/files/b/0ab44ae0/iG9KqA0lmltuGgiXZtTCE_1795878085577.jpeg",
+            "local": "/Users/zak/Work/no-slop-allowed/outputs/03-minor-figures/runs/2026-11-28T15-01-02-so23/research/img-3.jpg",
+            "kind": "product",
+            "description": "Barista Oat (Organic) 1L carton in beige with violet text and the violet duck-costume Penny illustration."
+          }
+        ],
+        "logo": {
+          "url": "https://v3b.fal.media/files/b/0ab44ae0/l9uKpq80OaBdrDfn0Ovy7_1795878085578.jpeg",
+          "local": "/Users/zak/Work/no-slop-allowed/outputs/03-minor-figures/runs/2026-11-28T15-01-02-so23/research/img-8.jpg",
+          "kind": "logo",
+          "description": "Black line-drawn Penny head logo with shoulder-length hair and sunglasses, on white."
+        },
+        "brand_font_file": "/Users/zak/Work/no-slop-allowed/outputs/03-minor-figures/runs/2026-11-28T15-01-02-so23/research/site/brand-font.woff2",
+        "brand_font_family": "Bureau Grot Wide",
+        "site_screenshots": [
+          "/Users/zak/Work/no-slop-allowed/outputs/03-minor-figures/runs/2026-11-28T15-01-02-so23/research/site/site-mobile.png",
+          "/Users/zak/Work/no-slop-allowed/outputs/03-minor-figures/runs/2026-11-28T15-01-02-so23/research/site/site-desktop.png"
+        ]
+      },
+      "started_at": "2026-11-28T15:02:35.984Z",
+      "notes": [
+        "brand-sheet: 71s"
+      ],
+      "duration_ms": 70566
+    },
+    {
+      "id": "step-5",
+      "name": "write-concepts-round-1",
+      "phase": "concepts",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {
+        "formats": [
+          "honest_ad",
+          "reply_to_comment",
+          "product_narrates",
+          "mockumentary"
+        ],
+        "feedback": ""
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {},
+      "started_at": "2026-11-28T15:03:46.552Z"
+    }
+  ]
+}

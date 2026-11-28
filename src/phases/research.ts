@@ -26,6 +26,7 @@ export type Research = {
   visual_identity: string;
   product_appearance: string; // precise physical description for image prompts
   trending_sounds?: string[];
+  taste?: string; // taste card (ported from Aidey's harness): stop-the-scroll | earn-trust | delight
   stories?: { why: string; what: string; proof_moment: string; hook_seed: string; evidence: string; rank_reason: string }[];
   validated_hooks?: string[]; // what's trending on TikTok/Reels for this category (music is generated in that style)
   images: ProductImage[];
@@ -271,6 +272,8 @@ Return JSON:
  "category_cliches": ["6-10 things every ad in this category does that we must avoid"],
  "tone_words": ["5 words"], "palette": ["#hex brand colours, 2-5"],
  "visual_identity": "how the brand looks: type, colour, photography style",
+ "taste": "stop-the-scroll|earn-trust|delight: the point of view that fits this brief's job",
+ "taste_reason": "one line",
  "stories": [{"why":"the psychographic reason, as a 0 to 1: from <current situation> to <the situation they want>", "what":"the specific, filmable thing the user is doing in their life when they need this (not 'using the app')", "proof_moment":"the first visual moment where the product makes the 0 to 1 happen (a screen, an action, a result we can show with the real product images)", "hook_seed":"the sentence this buyer already says to themselves", "evidence":"which researched videos/posts/quotes show the feed already cares", "rank_reason":"why this ranks where it does"}],
  "validated_hooks": ["verbatim hooks from the hook hunt with views + container, e.g. '\"I furnished my entire apartment for $200\" (2.1M, apartment tour)'"],
  "trending_sounds": ["3 trending TikTok/Reels sound styles for this category from the research: genre, tempo, instrumentation, texture, the trend it is used for, example track if known"],

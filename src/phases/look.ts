@@ -4,6 +4,8 @@ import { falRun, mediaUrl, download } from "../lib/fal.ts";
 import { chatJSON } from "../lib/llm.ts";
 import { FAL, MODELS, BUDGET } from "../config.ts";
 import { LOOKS } from "../looks.ts";
+import { pairwise } from "../lib/pairwise.ts";
+import { renderTaste } from "../taste.ts";
 import type { Research } from "./research.ts";
 import type { Plan } from "./plan.ts";
 
@@ -28,6 +30,14 @@ export async function lookFrame(plan: Plan, r: Research, trace: Trace, dir: stri
       const urls = opts.flatMap((o) => (o.status === "fulfilled" ? [mediaUrl(o.value)] : []));
       if (!urls.length) return null;
       let choice = 0;
+      if (urls.length === 2) {
+        // Pairwise A/B (both orders), ported from Aidey's harness.
+        const pw = await pairwise("image", urls[0], urls[1], `These are candidate look frames for a vertical ad for ${r.brand}. Intended look: ${recipe}.\n${renderTaste(r.taste)}\nWhich one would a top cinematographer choose to set the tone of the whole film: more cinematic, more specific, less "AI stock", no plastic skin or warped anatomy?`, "look").catch(() => null);
+        choice = pw && pw.winner === urls[1] ? 1 : 0;
+        const local = await download(urls[choice], path.join(dir, "look.jpg"));
+        s.outputs = { candidates: urls, chosen: urls[choice], recipe, judged: "pairwise", votes: pw?.votes, reason: pw?.reason };
+        return { url: urls[choice], local, recipe };
+      }
       try {
         const pick = await chatJSON<{ choice: number; why: string }>({
           model: MODELS.brain,

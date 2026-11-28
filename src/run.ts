@@ -86,6 +86,21 @@ const trace = new Trace(path.join(workDir, "traces.json"), {
 });
 
 try {
+  // Opt-in baseline (BASELINE=1), ported from Aidey's harness: one raw text-to-video straight from the brief,
+  // "the default output every run must beat", saved next to ours for a side-by-side.
+  const baselineP =
+    process.env.BASELINE === "1"
+      ? trace
+          .step("baseline-one-shot", { phase: "generate", model: "bytedance/seedance-2.5/flash/text-to-video" }, async (s) => {
+            const { falRun, mediaUrl, download } = await import("./lib/fal.ts");
+            const d = await falRun("bytedance/seedance-2.5/flash/text-to-video", { prompt: `A promotional video for this brief:\n\n${brief.raw.slice(0, 1500)}`, aspect_ratio: "9:16", duration: "10", resolution: "720p", generate_audio: true }, { timeoutMs: 300_000, retries: 0 });
+            const file = await download(mediaUrl(d), path.join(workDir, "baseline.mp4"));
+            s.outputs = { file };
+            return file;
+          })
+          .catch(() => null)
+      : Promise.resolve(null);
+
   // Warm local models (whisper, rembg) while research runs; cheap when already cached.
   import("./lib/pytools.ts").then((m) => m.warmTools()).catch(() => {});
   const r = await research(brief, trace, workDir);
@@ -127,13 +142,30 @@ try {
     note(`no redo: score ${rv?.score ?? "n/a"}, weakest ${rv?.weakest_shot ?? "none"}, ${Math.round(timeLeft / 1000)}s left`);
   }
 
-  const chosen = cuts.reduce((a, b) => ((b.review?.score ?? 0) > (a.review?.score ?? 0) ? b : a));
+  let chosen = cuts.reduce((a, b) => ((b.review?.score ?? 0) > (a.review?.score ?? 0) ? b : a));
+  if (cuts.length === 2) {
+    // Pairwise A/B between the two cuts (both orders; cut 2 must win both), ported from Aidey's harness.
+    try {
+      const { upload } = await import("./lib/fal.ts");
+      const { pairwise } = await import("./lib/pairwise.ts");
+      const [u1, u2] = await Promise.all([upload(cuts[0].file), upload(cuts[1].file)]);
+      const pw = await trace.step("pairwise-final-cut", { phase: "judge", model: MODELS.video }, () =>
+        pairwise("video", u1, u2, `Two cuts of the same ad for ${brief.title}. Judge as a viewer scrolling TikTok and as a strict creative director: hook, believability (lip sync, faces, hands), craft, and whether the product shines.`, "final-cut"),
+      );
+      chosen = pw.winner === u2 ? cuts[1] : cuts[0];
+    } catch (e: any) {
+      note(`pairwise final-cut failed (${e.message}); using review scores`);
+    }
+  }
   const finalFile = path.join(workDir, "final.mp4");
   fs.copyFileSync(chosen.file, finalFile);
   for (const cut of cuts) fs.rmSync(cut.file, { force: true });
 
   // Latest run is mirrored at outputs/<slug>/final.mp4 + traces.json for the submission.
+  const baseline = await baselineP;
+  if (baseline) fs.copyFileSync(baseline, path.join(briefDir, "baseline.mp4"));
   trace.finish({
+    baseline_video: baseline ? path.relative(process.cwd(), baseline) : undefined,
     output_video: path.relative(process.cwd(), path.join(briefDir, "final.mp4")),
     run_video: path.relative(process.cwd(), finalFile),
     chosen_cut: path.basename(chosen.file),

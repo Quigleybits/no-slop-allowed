@@ -1,5 +1,12 @@
 [
   {
+    "slug": "03-minor-figures",
+    "title": "Minor Figures",
+    "run_id": "2026-11-28T15-01-02-so23",
+    "trace": "outputs/03-minor-figures/runs/2026-11-28T15-01-02-so23/traces.json",
+    "started": "2026-11-28T15:01:02.815Z"
+  },
+  {
     "slug": "01-ep-133",
     "title": "Teenage Engineering EP-133 K.O. II",
     "run_id": "2026-11-28T14-45-35-ozby",

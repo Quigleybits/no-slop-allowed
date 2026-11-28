@@ -24,7 +24,7 @@ export const BUDGET = {
   planRounds: 2, // shot plan → judge → (revise) loop
   keyframeOptions: Number(process.env.KEYFRAME_OPTIONS ?? 1), // keyframes per shot (QC retries bad ones); raise when fal slots allow
   lookOptions: Number(process.env.LOOK_OPTIONS ?? 2), // candidate look frames; a vision judge picks the one that sets the film's style
-  maxMotionShots: 4, // talking + broll clips per video (the slow, slot-hungry jobs)
+  maxMotionShots: Number(process.env.MAX_MOTION_SHOTS ?? 4), // talking + broll clips per video (the slow, slot-hungry jobs)
   passScore: 7.5, // judge threshold out of 10: "good enough to ship"
   redoBelow: 6.5, // only spend time on another loop round when the best option scores below this
 };

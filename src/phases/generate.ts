@@ -8,6 +8,7 @@ import { FAL, MODELS, BUDGET } from "../config.ts";
 import type { Research } from "./research.ts";
 import type { Plan, Shot } from "./plan.ts";
 import { lookFrame } from "./look.ts";
+import { renderTaste } from "../taste.ts";
 
 export type ShotAssets = {
   shot: Shot;
@@ -47,7 +48,8 @@ async function pickImage(shot: Shot, urls: string[], purpose: string, r: Researc
     user: `These are ${urls.length} candidate keyframes (in order, index 0..${urls.length - 1}) for shot ${shot.id} of a vertical ad for ${r.brand}.
 Shot intent: ${purpose}
 ${r.product_appearance ? `The real product looks like: ${r.product_appearance}` : ""}
-Pick the strongest frame for a scroll-stopping, believable ad. Reject frames with AI tells: warped hands or faces, extra fingers, plastic skin, gibberish text, fake logos, a product that doesn't match the real one, stock-photo blandness.
+${renderTaste(r.taste)}
+Pick the strongest frame for a scroll-stopping, believable ad, judged by the taste card and the craft rules. Reject frames with AI tells: warped hands or faces, extra fingers, plastic skin, gibberish text, fake logos, a product that doesn't match the real one, stock-photo blandness.
 Return JSON: {"choice": index, "ok": true if the chosen frame is good enough to animate, "issue": "what is wrong, if anything, as a correction for the image prompt"}`,
     images: urls,
     temperature: 0.2,
@@ -78,7 +80,10 @@ async function keyframe(
   } else if (shot.type === "product") {
     prompt = `${prompt} Product: ${r.product_appearance}`;
   }
-  if (plan.look_frame_url) refs.push({ url: plan.look_frame_url, role: "STYLE ONLY: match its colour grade, lighting, lens and film texture; do not copy its content or composition" });
+  // Inserts in another medium (stop-motion, graphic set) must not be pulled toward the photoreal look frame.
+  const otherMedium = /stop-motion|claymation|\bclay\b|felt|papercraft|paper cut|miniature set|graphic set|colour-block|color-block/i.test(shot.keyframe_prompt);
+  if (otherMedium) prompt = prompt.replace(`. ${plan.look}.`, ".");
+  if (plan.look_frame_url && !otherMedium) refs.push({ url: plan.look_frame_url, role: "STYLE ONLY: match its colour grade, lighting, lens and film texture; do not copy its content or composition" });
   if (refs.length) prompt = `Reference images, in order: ${refs.map((x, i) => `(${i + 1}) ${x.role}`).join("; ")}. ${prompt}`;
   prompt += ` ${NO_TEXT}`;
 

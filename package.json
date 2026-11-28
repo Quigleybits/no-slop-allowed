@@ -1,11 +1,11 @@
 {
   "name": "no-slop-allowed",
   "version": "1.0.0",
-  "description": "**36 Labs × fal** Ramen Space, Saturday 28 November 2026",
+  "description": "**36 Labs \u00d7 fal** Ramen Space, Saturday 28 November 2026",
   "scripts": {
     "make": "node src/run.ts",
     "batch": "node src/batch.ts",
-    "hidden": "node src/batch.ts briefs/hidden-*.md",
+    "hidden": "RUN_MINUTES=16 LOOK_OPTIONS=1 MAX_MOTION_SHOTS=3 node src/batch.ts briefs/hidden-*.md",
     "viewer": "python3 -m http.server 8765 --bind 127.0.0.1"
   },
   "repository": {
