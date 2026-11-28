@@ -93,7 +93,7 @@ ${fs_.map((f, i) => `${i + 1}. id="${f.id}" ${f.name}: ${f.pitch} What makes it 
 
 ${history.length ? `ALREADY MADE FOR THIS BRIEF IN EARLIER RUNS (do something clearly different):\n- ${history.join("\n- ")}\n` : ""}${feedback ? `JUDGE FEEDBACK FROM THE LAST ROUND (fix these):\n${feedback}\n` : ""}
 Each concept is a 15-30s vertical video a real person would stop scrolling for.
-REAL PEOPLE: never depict, imitate, impersonate or voice any real person (an artist, celebrity, founder or public figure), not even as a lookalike. If the brief is about a person, tell the story through fans, places, objects, rituals and the culture around them.
+REAL PEOPLE: never depict, imitate, impersonate or voice any real person (an artist, celebrity, founder or public figure), not even as a lookalike. If the brief is about a person, the video must still be UNMISTAKABLY about them: name them, and build on their specific work (album titles, eras, iconic covers and visuals, their city and its nicknames, lyrics people quote, their label/brand, fan rituals and memes, their real merch or official site from the research images). Show fans and the culture around them, never the person.
 TONE: positive and aspirational. The product is the hero and the payoff: the viewer should finish wanting it. Humour is welcome, but never cynicism about the brand, its price or its customers (no "brand tax", "it's all a trick", "overpriced but…"). Honesty about a flaw is fine only if the product clearly wins the argument.
 Rules: build each on one specific insight from the brand sheet (a truth, a customer phrase, an objection). Avoid every category cliché listed. No generic hype words (game-changer, elevate, unleash, obsessed, revolutionary). The hook must work with sound off AND on.
 

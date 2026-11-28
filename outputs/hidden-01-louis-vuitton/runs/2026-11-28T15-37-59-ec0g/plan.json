@@ -1,0 +1,139 @@
+{
+  "shots": [
+    {
+      "type": "talking",
+      "duration_s": 6,
+      "keyframe_prompt": "Extreme close selfie, phone at arm's length just above eye level and tilted low so her face fills the left two-thirds: 29-year-old Black woman, close-cropped natural hair, grey crewneck, sitting on the floor of a cluttered bedroom beside an unmade bed; hard morning window light blowing out the right edge of frame, laundry pile and a mug out of focus in the foreground, no text or logos anywhere",
+      "motion_prompt": "Handheld sway, tiny drift closer as she speaks, focus breathing on her eyes",
+      "dialogue": "This bag went up three Mays in a row.",
+      "on_screen_text": "three mays of watching the price go up",
+      "id": "s1",
+      "speaker": "Nia",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "broll",
+      "duration_s": 4,
+      "keyframe_prompt": "Low angle phone shot down a Saturday morning queue on wet grey pavement outside a flagship store: scuffed white sneakers in sharp foreground, a line of legs and shopping-bag-free hands receding, soft overcast light with one shaft of sun on the kerb, no signage, no text, no logos, no handbags visible",
+      "motion_prompt": "Handheld tilt up from her shoes along the queue, slight stumble as she shuffles forward",
+      "dialogue": "",
+      "on_screen_text": "three mays of watching the price go up",
+      "id": "s2",
+      "speaker": "",
+      "vo": "Nineteen forty. Then nineteen eighty. I stopped waiting.",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "talking",
+      "duration_s": 4,
+      "keyframe_prompt": "Medium-close handheld selfie from slightly below, her head turned three-quarters, standing in a narrow hallway with a mirror edge glinting behind her shoulder; warm practical lamp above, cool daylight from a door at the end of the hall, coats bunched out of focus in the foreground",
+      "motion_prompt": "Slow handheld arc around her face, rack focus from the foreground coats onto her eyes",
+      "dialogue": "I tried it on. Still didn't feel mine.",
+      "on_screen_text": "",
+      "id": "s3",
+      "speaker": "Nia",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "product",
+      "duration_s": 3,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s4",
+      "speaker": "",
+      "vo": "Speedy Bandouliere 25. Then they asked for my letters.",
+      "uses_product_photo": true,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": "a pale wood boutique counter at the hot-stamping station, soft window light raking from the left, deep shallow-focus background of neutral shelving, empty space in the centre of the frame"
+    },
+    {
+      "type": "product",
+      "duration_s": 3,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "hot stamping: free at checkout",
+      "id": "s5",
+      "speaker": "",
+      "vo": "Gold initials, pressed into the leather tab. Free.",
+      "uses_product_photo": true,
+      "product_image_index": 0,
+      "motion": "parallax",
+      "scene_prompt": "extreme close framing on a dark walnut table, one soft side window light grazing the surface, black shadow background, empty space centre-frame"
+    },
+    {
+      "type": "talking",
+      "duration_s": 4,
+      "keyframe_prompt": "Tight selfie from a high angle, phone held up and over, she is lying back on a sofa with late afternoon window light striping her face; blanket texture in soft foreground, plant and bookshelf glow behind, no text or logos",
+      "motion_prompt": "Slow push down toward her face, handheld micro-wobble, she looks just off-lens then back",
+      "dialogue": "Now it has my letters. No price list takes that.",
+      "on_screen_text": "",
+      "id": "s6",
+      "speaker": "Nia",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "type",
+      "duration_s": 2,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "SPEEDY BANDOULIÈRE 25",
+      "id": "s7",
+      "speaker": "",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    }
+  ],
+  "cast": [
+    {
+      "name": "Nia",
+      "description": "29-year-old woman, Black, close-cropped natural hair, no makeup except lip balm, grey crewneck sweatshirt, small gold hoops; flat, dry, specific energy — telling a friend, not performing",
+      "voice": "Rachel"
+    }
+  ],
+  "narrator_voice": "Charlotte",
+  "vo_style": "Low, unhurried, almost under her breath; real room tone, no performance, slight smile only on the last line",
+  "captions": "tiktok",
+  "look_id": "phone_real",
+  "look": "Real front-camera phone footage: mixed morning window light, slight window overexposure, no grade, honest skin texture; inserts shift to macro with one soft window source on brown canvas and pale leather.",
+  "type_style": {
+    "bg": "#FFFFFF",
+    "fg": "#000000",
+    "accent": "#1A1A1A",
+    "font": "bold"
+  },
+  "end_card": {
+    "line": "Made yours, in the leather.",
+    "cta": "Hot stamping, free at checkout"
+  },
+  "title": "Three Mays",
+  "format": "storytime",
+  "aspect": "9:16",
+  "music": null,
+  "post": {
+    "caption": "three years of watching the price go up. queued on a saturday. walked out with my initials in the leather 🥹 free at checkout btw",
+    "sound_suggestion": "Talking-head storytime with no music or a very low lo-fi bed — the highest-comment LV videos are voice-led, so let the captions and her voice carry the tension"
+  }
+}
