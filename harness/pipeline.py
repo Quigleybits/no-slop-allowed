@@ -1080,7 +1080,7 @@ def main(argv=None) -> int:
     )
     ap.add_argument(
         "--prompts",
-        choices=["v2"],
+        choices=["v2", "v3"],
         help="load alternative system prompts from harness/prompts/<stage>_<set>.txt",
     )
     ap.add_argument(
