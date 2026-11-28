@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief in. Film out. No slop.</title>
+<style>
+  :root {
+    --ink: #14121a; --paper: #fffaf0; --pink: #ff4f7b; --sun: #ffc93c;
+    --sea: #2ec4b6; --sky: #4d7cff; --plum: #6c3fd1; --soft: #f3ead8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y proximity; scrollbar-width: none; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 20px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  section { min-height: 100vh; scroll-snap-align: start; padding: 8vh 7vw;
+    display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: clamp(48px, 8vw, 112px); line-height: 0.95; margin: 0 0 24px; letter-spacing: -2px; }
+  h2 { font-size: clamp(36px, 5vw, 64px); line-height: 1; margin: 0 0 28px; letter-spacing: -1px; }
+  h3 { font-size: 26px; margin: 0 0 10px; }
+  p { margin: 0 0 14px; max-width: 900px; }
+  .kicker { text-transform: uppercase; letter-spacing: 3px; font-weight: 700; font-size: 15px; margin-bottom: 18px; }
+  .big { font-size: 28px; max-width: 980px; }
+  .hero { background: var(--ink); color: var(--paper); }
+  .hero .kicker { color: var(--sun); }
+  .hero h1 span { color: var(--pink); }
+  .tags { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .tag { padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 17px; }
+  .t1 { background: var(--pink); color: #fff; } .t2 { background: var(--sun); }
+  .t3 { background: var(--sea); } .t4 { background: var(--sky); color: #fff; }
+  .slop { background: var(--soft); }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1200px; }
+  .box { border: 3px solid var(--ink); border-radius: 18px; padding: 24px 26px; background: #fff;
+    box-shadow: 8px 8px 0 var(--ink); }
+  .box.bad { background: #ffe1e8; } .box.good { background: #dcf7f3; }
+  .two { background: #fff; }
+  .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1300px; }
+  .lane h3 { display: inline-block; padding: 6px 14px; border-radius: 10px; margin-bottom: 16px; }
+  .lane.a h3 { background: var(--pink); color: #fff; }
+  .lane.b h3 { background: var(--sky); color: #fff; }
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding: 10px 0 10px 54px; border-bottom: 2px dashed #d9d2c3; font-size: 18px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 8px; width: 38px; height: 38px;
+    border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--ink); color: var(--paper); }
+  ol.steps li b { display: block; font-size: 19px; }
+  .shared { background: var(--sun); }
+  .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 1200px; }
+  .rule { background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; padding: 20px 24px; }
+  .rule .n { font-size: 44px; font-weight: 900; line-height: 1; color: var(--plum); }
+  .loops { background: var(--plum); color: #fff; }
+  .loops .kicker { color: var(--sun); }
+  .ring { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 14px 0 30px; }
+  .ring span { background: #fff; color: var(--ink); padding: 12px 18px; border-radius: 14px; font-weight: 700; }
+  .ring i { font-style: normal; font-size: 28px; color: var(--sun); }
+  .note { opacity: 0.85; font-size: 17px; }
+  .result { background: var(--sea); }
+  table { border-collapse: collapse; font-size: 20px; max-width: 900px; width: 100%; background: #fff;
+    border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 14px 18px; border-bottom: 2px solid #e6e0d2; }
+  th { background: var(--ink); color: var(--paper); }
+  .end { background: var(--ink); color: var(--paper); text-align: left; }
+  .end h1 span { color: var(--sun); }
+  @media (max-width: 900px) { .vs, .lanes, .rules { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="kicker">No Slop Allowed &middot; Team Hex</div>
+  <h1>Brief in.<br>Film out.<br><span>No slop.</span></h1>
+  <p class="big">We built two machines that turn a short brief into a finished ad film, with no human edits. Every choice they make, and why, is written down.</p>
+  <div class="tags"><span class="tag t1">2 harnesses</span><span class="tag t2">1 rule: beat the first idea</span><span class="tag t3">judged before it is paid for</span><span class="tag t4">never loses the film</span></div>
+</section>
+
+<section class="slop">
+  <div class="kicker">The problem</div>
+  <h2>What is slop?</h2>
+  <div class="vs">
+    <div class="box bad"><h3>Slop</h3><p>The first idea anyone would have. A glossy default look. A product the model has never seen, drawn from a guess. One prompt in, one clip out.</p></div>
+    <div class="box good"><h3>Not slop</h3><p>An idea that only works for this product. A look that someone chose. The real product, shown right. Many ideas, judged hard, and only the best one made.</p></div>
+  </div>
+</section>
+
+<section class="two">
+  <div class="kicker">Two machines, one goal</div>
+  <h2>How each harness makes a film</h2>
+  <div class="lanes">
+    <div class="lane a">
+      <h3>Harness 1: the creative director</h3>
+      <ol class="steps">
+        <li><b>Visit the brand</b>A browser grabs the real product photos, colours and font. A search finds what real customers say.</li>
+        <li><b>Pitch formats</b>4 of 9 ad formats, from street interview to mockumentary. A tough judge scores them, and weak ones go back.</li>
+        <li><b>Plan and lint</b>A timed shot plan, checked for "this sounds like AI" tells.</li>
+        <li><b>Pick a film look</b>One of 10 camera looks. A judge picks the best test frame, so every shot feels like one camera.</li>
+        <li><b>Make it</b>Video with real lip-sync, voice and music. The product is never drawn: its real photo is cut out and placed in.</li>
+        <li><b>Edit like a pro</b>Kinetic type, captions on the spoken words, cuts on the beat.</li>
+        <li><b>Watch and redo</b>A model watches the cut with sound, redoes the weakest shot, and keeps the better cut.</li>
+      </ol>
+    </div>
+    <div class="lane b">
+      <h3>Harness 2: the idea factory</h3>
+      <ol class="steps">
+        <li><b>Quick research</b>Three web searches. Facts a camera can show, plus what is new for the brand.</li>
+        <li><b>Ban the clich&eacute;s</b>Name the clich&eacute;s of the category first, then forbid them.</li>
+        <li><b>12 ideas</b>Twelve one-line ideas, each with a different trick.</li>
+        <li><b>Two judges, keep 3</b>Two judges from two different AI labs vote. Their points are added up.</li>
+        <li><b>Expand and pick</b>3 full concepts in 3 different styles. A third model picks one, with novelty counted double.</li>
+        <li><b>Frames, then video</b>Key frames are judged before any video is paid for. Shot 1 is the reference, so the hero stays the same in every shot.</li>
+        <li><b>Beat the baseline</b>The final film is judged against one plain prompt, so "better" is measured.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="shared">
+  <div class="kicker">What both harnesses believe</div>
+  <h2>Four house rules</h2>
+  <div class="rules">
+    <div class="rule"><div class="n">1</div><h3>Many ideas, one film</h3><p>Make lots of options, then throw most of them away.</p></div>
+    <div class="rule"><div class="n">2</div><h3>Never mark your own homework</h3><p>The model that writes is never the model that judges. Judges see A and B twice, swapped, so order cannot win.</p></div>
+    <div class="rule"><div class="n">3</div><h3>Judge cheap, render once</h3><p>Ideas, plans and frames are judged in text and stills before expensive video is made.</p></div>
+    <div class="rule"><div class="n">4</div><h3>Always ship a film</h3><p>If a step fails, the film goes out without it. A missing clip becomes a slow push-in on its frame.</p></div>
+  </div>
+</section>
+
+<section class="loops">
+  <div class="kicker">Self-improvement loops</div>
+  <h2>The machine critiques its own work</h2>
+  <h3>Inside one run</h3>
+  <div class="ring"><span>Make a frame or a clip</span><i>&rarr;</i><span>A judge names the weakest part</span><i>&rarr;</i><span>That note becomes the next prompt</span><i>&rarr;</i><span>Keep it only if it wins</span><i>&#8635;</i></div>
+  <h3>Across runs</h3>
+  <div class="ring"><span>Run a brief</span><i>&rarr;</i><span>Read the trace</span><i>&rarr;</i><span>Fix a prompt or the code</span><i>&rarr;</i><span>A second model reviews it</span><i>&rarr;</i><span>Run again</span><i>&#8635;</i></div>
+  <p class="note">Example: a trace showed shot 2 copying shot 1. One new rule ("each shot needs a new camera position") fixed it on the next run. Next on the list: the machine reads its own past films, so it never makes the same film twice.</p>
+</section>
+
+<section class="result">
+  <div class="kicker">Hidden briefs, run live</div>
+  <h2>6 films, 3 brands, no hands</h2>
+  <table>
+    <tr><th>Brief</th><th>Harness 1</th><th>Harness 2</th></tr>
+    <tr><td>Louis Vuitton</td><td>1 film</td><td>2 films</td></tr>
+    <tr><td>No Slop Allowed</td><td>1 film</td><td>1 film</td></tr>
+    <tr><td>Drake</td><td>1 film</td><td>&ndash;</td></tr>
+  </table>
+  <p class="note" style="margin-top:18px">Every film comes with traces.json: every prompt, score, choice and reason.</p>
+</section>
+
+<section class="end">
+  <div class="kicker">Thank you</div>
+  <h1>Taste is a<br><span>process.</span></h1>
+  <p class="big">More ideas. Harder judges. Real products. And a film every time.</p>
+</section>
+
+</body>
+</html>
