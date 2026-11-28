@@ -12,8 +12,8 @@ Then edit the winner. Edit, do not rewrite: keep its idea, title, device, loglin
 key_frame (at most 60 words)
 - One still image: subject, setting, composition, camera height and distance. No timings such as "0 to 5 seconds", no cuts, no list of shots.
 - It shows the moment just before the action, with room in the frame for the motion.
-- The product is described by its physical form (shape, size, colour, material, distinctive parts). A recurring object, character or set is described in the same words in every shot.
-- Nothing to read: no text, logos, labels or lit words on a display. The image fills the whole 16:9 frame, with no borders or black bars.
+- When the product is in the frame, name it exactly (brand and model name) and add its physical form (shape, size, colour, material, distinctive parts). Never swap the name for a generic word such as sampler or device. A recurring object, character or set is described in the same words in every shot.
+- Nothing to read apart from the product's own real markings: no added text, captions, signs or lit words on a display. The image fills the whole 16:9 frame, with no borders or black bars.
 
 motion (at most 40 words)
 - One action with a clear cause and effect, and one camera move or a locked camera. No cuts or inserts inside a shot.
