@@ -1,0 +1,134 @@
+{
+  "shots": [
+    {
+      "type": "talking",
+      "duration_s": 6,
+      "keyframe_prompt": "Direct-flash handheld interview, tight chest-up frame pushed slightly off-centre and angled up from hip height: a 34-year-old man in a grey Tech Fleece hood, black shell and taupe wide trousers leaning back on a red metal railing, whitewashed brick behind him with a hard flash shadow, an out-of-focus plain black handheld microphone entering low frame, feet entirely out of shot, hard midday daylight plus on-camera flash on his face.",
+      "motion_prompt": "Handheld, breathing slightly, a small push-in as he squints and tips his head back to think, then settles.",
+      "dialogue": "One-thirty? One-forty? I have a spreadsheet and I still don't know.",
+      "on_screen_text": "don't look down. how much were your shoes?",
+      "id": "s1",
+      "speaker": "Dev",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "talking",
+      "duration_s": 4,
+      "keyframe_prompt": "High angle looking down over the shoulder of the interviewer at a 41-year-old nurse sat on a low concrete step in navy scrubs and a fleece, hair scraped back, a staffroom doorway glowing fluorescent behind her, an out-of-focus bin bag and water bottle in the foreground, bare concrete, on-camera flash filling her tired face, framed waist-up so no footwear is visible.",
+      "motion_prompt": "Handheld high angle drifting down and in as she shrugs and laughs at the end of the line.",
+      "dialogue": "I stand eight hours. Honestly? Whatever it costs.",
+      "on_screen_text": "",
+      "id": "s2",
+      "speaker": "Nadia",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "talking",
+      "duration_s": 6,
+      "keyframe_prompt": "Low wide-ish handheld frame from thigh height tilted up: a flushed 17-year-old cross-country runner in school kit and a thin windbreaker, kit bag strap across his chest, standing in front of a red-painted railing and whitewashed brick, another teenager out of focus in the foreground edge, late-afternoon sun raking across plus hard on-camera flash, cropped at the knees so no shoes in frame.",
+      "motion_prompt": "Whip in from the foreground teenager and rack focus onto him, then hold as he grins, pauses, and adds the second line.",
+      "dialogue": "My mum paid, so... free. She did say something about it after.",
+      "on_screen_text": "",
+      "id": "s3",
+      "speaker": "Tomas",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "pan-left",
+      "scene_prompt": ""
+    },
+    {
+      "type": "broll",
+      "duration_s": 4,
+      "keyframe_prompt": "Extreme low angle almost at ground level, lens inches above a terrazzo floor that meets bare concrete, three pairs of anonymous legs crossing frame in motion blur — slouch socks, scrubs trousers, running tights — hard daylight streaking across the floor from a doorway, a blurred red railing leg in the near foreground, no footwear detail readable, no text or logos.",
+      "motion_prompt": "Camera slides low and fast along the floor following the passing legs, heavy motion blur, snapping to a stop as the last pair leaves frame.",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s4",
+      "speaker": "",
+      "vo": "Nobody knows. That's the whole trick.",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "pan-right",
+      "scene_prompt": ""
+    },
+    {
+      "type": "product",
+      "duration_s": 5,
+      "keyframe_prompt": "Hard midday sun on a sunlit white painted brick wall, deep flash-style shadow cut across the lower third, the product shoe placed centre frame on the pale ground with its own crisp cast shadow, nothing else in frame, no hands, no text.",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s5",
+      "speaker": "",
+      "vo": "So here's the number: up to forty percent off, until the first.",
+      "uses_product_photo": true,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": "A sunlit white painted brick wall, hard midday shadow falling across it, empty space in the centre of the frame"
+    },
+    {
+      "type": "type",
+      "duration_s": 2,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "UP TO 40% OFF",
+      "id": "s6",
+      "speaker": "",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    }
+  ],
+  "cast": [
+    {
+      "name": "Dev",
+      "description": "34, recreational runner, close-cropped hair and a week of stubble, grey Tech Fleece hoodie under a black shell and taupe wide trousers, leaning on a red railing, dry and analytical, answers like he's doing maths out loud."
+    },
+    {
+      "name": "Nadia",
+      "description": "41, ward nurse on a break, tired-bright face, hair scraped back, navy scrubs with a fleece over the top, one shoe half off her heel, deadpan and funny about her own feet."
+    },
+    {
+      "name": "Tomas",
+      "description": "17, sixth-form cross-country runner, lanky, flushed from training, school kit under a thin windbreaker, kit bag strap across his chest, grins and answers too fast."
+    }
+  ],
+  "narrator_voice": "Will",
+  "vo_style": "Dry, unhurried British read, close to the mic, like a mate telling you a number he found. No hype.",
+  "captions": "tiktok",
+  "look_id": "flash_y2k",
+  "look": "Direct on-camera flash on whitewashed brick and red railings: hard shadows behind each person, punchy near-black and blush, point-and-shoot texture with slight motion blur on the cuts.",
+  "type_style": {
+    "bg": "#111111",
+    "fg": "#FFFFFF",
+    "accent": "#1151FF",
+    "font": "bold"
+  },
+  "end_card": {
+    "line": "Now you know the number.",
+    "cta": "Ends 1 Dec, 09:00 CET"
+  },
+  "title": "What would you pay for a shoe you wear 300 days a year",
+  "format": "street_interview",
+  "aspect": "9:16",
+  "music": {
+    "prompt": "Laid-back West Coast hip-hop instrumental, about 90 BPM, swung dusty drums, warm rolling bass, a thin muted guitar loop, tape hiss, no vocals.",
+    "volume": 0.14
+  },
+  "post": {
+    "caption": "asked people what their own shoes cost. nobody got within £40. the 'nike tax' is literally a vibe #pegasus42 #runtok #blackfridayfinds",
+    "sound_suggestion": "Jay Coast 'SICK W/ IT' — the 90 BPM swung beat sits under talking without fighting the dialogue and reads as a real street-interview sound."
+  }
+}

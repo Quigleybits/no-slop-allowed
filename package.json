@@ -1,7 +1,7 @@
 {
   "name": "no-slop-allowed",
   "version": "1.0.0",
-  "description": "**36 Labs \u00d7 fal** Ramen Space, Saturday 28 November 2026",
+  "description": "**36 Labs × fal** Ramen Space, Saturday 28 November 2026",
   "scripts": {
     "make": "node src/run.ts",
     "batch": "node src/batch.ts",
@@ -26,6 +26,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "^4.0.547",
+    "undici": "^8.14.0",
     "zod": "^4.6.7"
   },
   "type": "module",

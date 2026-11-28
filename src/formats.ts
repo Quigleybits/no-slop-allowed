@@ -11,6 +11,14 @@ export type Format = {
 
 export const FORMATS: Format[] = [
   {
+    id: "storytime",
+    name: "Talking-head storytime",
+    pitch: "A creator tells their own 0 to 1 to camera, like a friend: where they were, the moment it changed, and how the product made the jump. The highest-value UGC format.",
+    craft: "Open mid-story on the most surprising line ('half my class got caught using chatgpt', 'i furnished my whole flat for $200'). Specific numbers, names and places. Cut away to the proof moment on screen as they describe it, then back to their face for the payoff. Sounds told, not scripted.",
+    shots: ["talking", "product", "broll", "type"],
+    captions: "tiktok",
+  },
+  {
     id: "silent_ugc",
     name: "Silent UGC reaction",
     pitch: "A real-looking person reacts to camera in silence (shock, disbelief, relief, 'wait, what') while a lowercase text hook sits on screen from frame 1; cut to the product by second 3. 8-12s total. No voiceover, no talking.",

@@ -1,0 +1,142 @@
+{
+  "shots": [
+    {
+      "type": "talking",
+      "duration_s": 4,
+      "keyframe_prompt": "Extreme close-up, low angle from the carpet looking up at a 19-year-old man sat cross-legged on a bedroom floor, phone held at arm's length just above his eye level, face filling frame slightly off-centre right; out-of-focus tangled headphone cable and a mug in the foreground, unmade bed and a bright window behind him blowing out, practical desk lamp warming one cheek; oversized washed-grey tee, silver chain",
+      "motion_prompt": "Handheld wobble, he tilts the phone slightly as he glances down at a second phone in his lap then back up to lens",
+      "dialogue": "The reviews are right. All of them.",
+      "on_screen_text": "reading the worst reviews out loud",
+      "id": "s1",
+      "speaker": "Dez",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "talking",
+      "duration_s": 6,
+      "keyframe_prompt": "Medium shot, eye-level, from across the room: the same man seated on the carpet in his cluttered bedroom, framed left with the lit window and a half-open wardrobe behind him, reading off a phone screen that glows up onto his chin; foreground edge of a duvet out of focus, desk lamp practical on the right",
+      "motion_prompt": "Slow handheld drift right into a gentle push-in as he lowers the reading phone and looks straight down the lens",
+      "dialogue": "Fiddly. Changing patterns is a multiple finger affair. Correct.",
+      "on_screen_text": "reading the worst reviews out loud",
+      "id": "s2",
+      "speaker": "Dez",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "broll",
+      "duration_s": 4,
+      "keyframe_prompt": "Tight over-the-shoulder phone-shot in a cramped kitchen at night: a young man's hand reaching toward a battered steel kettle venting a thick plume of steam, overhead strip light flaring off the chrome, condensation on the dark window behind, dirty plates stacked out of focus in the foreground",
+      "motion_prompt": "Handheld lurch forward toward the kettle, rack focus from the foreground plates to the steam plume as his hand enters frame",
+      "dialogue": "",
+      "on_screen_text": "reading the worst reviews out loud",
+      "id": "s3",
+      "speaker": "",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "product",
+      "duration_s": 3,
+      "keyframe_prompt": "Overhead phone shot of a cluttered bedroom carpet at night, warm desk lamp spill pooling across the rug with a stray headphone cable and a half-empty mug at the frame edges, empty space held open centre-frame for the product, soft grain and low contrast.",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s4",
+      "speaker": "",
+      "vo": "It samples through its own mic. No cables.",
+      "uses_product_photo": true,
+      "product_image_index": 5,
+      "motion": "push-in",
+      "scene_prompt": "a cluttered bedroom carpet at night, warm desk lamp spill, headphone cable and a mug at the edges, empty space in the centre of the frame"
+    },
+    {
+      "type": "talking",
+      "duration_s": 6,
+      "keyframe_prompt": "Close-up, high angle looking down at the man now lying back on the carpet, phone above his face, off-centre left; the out-of-focus corner of a desk and a plant cross the top of frame, lamp glow on his forehead, window light cool on the far wall",
+      "motion_prompt": "He grins once, camera lowers slowly toward him as he speaks, slight roll of the handheld frame",
+      "dialogue": "Nobody reviewed the beat I made off my kettle.",
+      "on_screen_text": "",
+      "id": "s5",
+      "speaker": "Dez",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "product",
+      "duration_s": 3,
+      "keyframe_prompt": "Close-up tabletop phone shot of the product resting on a bedroom desk at night, warm lamp light raking across its matte casing, a blurred wardrobe and tangled fairy lights soft in the background behind it.",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s6",
+      "speaker": "",
+      "vo": "Eleven minutes. Four AAA batteries.",
+      "uses_product_photo": true,
+      "product_image_index": 0,
+      "motion": "pan-right",
+      "scene_prompt": ""
+    },
+    {
+      "type": "type",
+      "duration_s": 3,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "EVERY COMPLAINT IS ABOUT THE BUTTONS",
+      "id": "s7",
+      "speaker": "",
+      "vo": "Every complaint is about the buttons.",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    }
+  ],
+  "cast": [
+    {
+      "name": "Dez",
+      "description": "19, Black British, short twisted hair, oversized washed-grey tee, silver chain, socks on the carpet; deadpan and quietly amused, talks fast then pauses",
+      "voice": "Rachel"
+    }
+  ],
+  "narrator_voice": "Will",
+  "vo_style": "deadpan, warm, unhurried; a mate reading a receipt out loud, not a voiceover artist",
+  "captions": "tiktok",
+  "look_id": "phone_real",
+  "look": "Genuine front-camera phone footage: lamp plus window spill, slight overexposure on one cheek, real carpet clutter, warm greys and one orange object, no grade.",
+  "type_style": {
+    "bg": "#0f0e12",
+    "fg": "#f9faf9",
+    "accent": "#ff5000",
+    "font": "mono"
+  },
+  "end_card": {
+    "line": "None of them are about the beats.",
+    "cta": "EP–133 K.O. II — $329"
+  },
+  "title": "Read The Reviews Out Loud",
+  "format": "honest_ad",
+  "aspect": "9:16",
+  "music": {
+    "prompt": "dusty 86 BPM boom-bap instrumental, pitched-down kettle-whistle sample as a pad, tape hiss, soft swung drums, no vocals",
+    "volume": 0.14
+  },
+  "post": {
+    "caption": "read the 1-star takes out loud. every single one is about the buttons. none of them are about the beat i made off my kettle",
+    "sound_suggestion": "Use a lo-fi found-sound boom-bap flip trending in producer edits — it matches the kettle sample and keeps the talking audible underneath"
+  }
+}

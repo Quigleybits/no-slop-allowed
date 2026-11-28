@@ -1,0 +1,28 @@
+{
+  "recut_of": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh",
+  "started_at": "2026-11-28T14:33:38.088Z",
+  "steps": [
+    {
+      "id": "step-1",
+      "name": "compose-remotion",
+      "phase": "assemble",
+      "model": "remotion + whisper + librosa + rembg",
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "file": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/recut.mp4",
+        "duration_s": 28.5,
+        "words": 45,
+        "beats": 86,
+        "cutouts": 2,
+        "props": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/edit/props.json"
+      },
+      "started_at": "2026-11-28T14:33:38.091Z",
+      "notes": [
+        "captions: 45 words; beats: 86 (bpm 176); cutouts: 2"
+      ],
+      "duration_ms": 97448
+    }
+  ]
+}

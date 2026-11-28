@@ -12,6 +12,9 @@ export const FAL = {
   // b-roll on Veo 3.1 Fast too: measured ~40s per clip vs ~4.5 min for Kling 4 (fal request log, 11-28)
   broll: process.env.BROLL_MODEL ?? "fal-ai/veo3.1/fast/image-to-video",
   tts: "fal-ai/elevenlabs/tts/eleven-v3",
+  // Talking heads: a natural ElevenLabs voice per cast member, then HeyGen Avatar 6 lip-syncs the keyframe to it.
+  // TALKING_ENGINE=veo switches back to Veo's native speech (faster, worse lip sync and voices).
+  avatar: process.env.AVATAR_MODEL ?? "heygen/avatar-6/turbo/image-to-video",
   music: "elevenlabs/music/v2.5",
 };
 
@@ -26,6 +29,8 @@ export const BUDGET = {
   redoBelow: 6.5, // only spend time on another loop round when the best option scores below this
 };
 
+export const FEMALE_VOICES = ["Rachel", "Aria", "Sarah", "Laura", "Charlotte", "Alice", "Matilda", "Jessica", "Lily"];
+export const MALE_VOICES = ["Liam", "Will", "Chris", "Eric", "Brian", "Daniel", "Callum", "Charlie", "George", "Roger", "Bill"];
 export const ELEVEN_VOICES = [
   "Rachel", "Aria", "Sarah", "Laura", "Charlotte", "Alice", "Matilda", "Jessica", "Lily",
   "Roger", "Charlie", "George", "Callum", "River", "Liam", "Will", "Eric", "Chris", "Brian", "Daniel", "Bill",

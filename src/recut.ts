@@ -23,6 +23,9 @@ const shots: ShotAssets[] = plan.shots.map((shot: any) => {
   if (photo?.local && fs.existsSync(photo.local)) {
     sa.keyframe = { url: photo.url, local: photo.local };
     sa.realPhoto = true;
+  } else if (shot.type === "product" && r.site_screenshots?.[0] && fs.existsSync(r.site_screenshots[0])) {
+    sa.keyframe = { url: "", local: r.site_screenshots[0] };
+    sa.realPhoto = true;
   } else {
     const key = f(`${shot.id}-key.jpg`);
     if (key) sa.keyframe = { url: "", local: key };

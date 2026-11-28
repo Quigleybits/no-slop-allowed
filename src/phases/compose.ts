@@ -12,6 +12,20 @@ import type { Research } from "./research.ts";
 
 const END_S = 2.5;
 
+// Per-look colour grade (CSS filter) so every generated clip sits in one world.
+const GRADES: Record<string, string> = {
+  portra_daylight: "contrast(1.02) saturate(0.95) sepia(0.08) brightness(1.02)",
+  cinestill_night: "contrast(1.06) saturate(1.05) hue-rotate(-4deg)",
+  super16_doc: "contrast(1.04) saturate(0.88) sepia(0.1)",
+  flash_y2k: "contrast(1.04) saturate(1.08)",
+  studio_product: "contrast(1.03) saturate(1.02)",
+  golden_hour_sport: "contrast(1.04) saturate(1.06) sepia(0.08)",
+  phone_real: "contrast(1.01) saturate(1.02)",
+  pastel_symmetry: "contrast(0.97) saturate(0.9) brightness(1.03)",
+  noir_macro: "contrast(1.1) saturate(0.95) brightness(0.96)",
+  office_fluoro: "saturate(0.9) hue-rotate(5deg)",
+};
+
 function ff(args: string[], cwd: string) {
   execFileSync("ffmpeg", ["-y", "-hide_banner", "-loglevel", "error", ...args], { cwd, stdio: ["ignore", "ignore", "pipe"] });
 }
@@ -130,16 +144,26 @@ export async function compose(plan: Plan, a: Assets, r: Research, trace: Trace, 
     ]);
     note(`captions: ${words.length} words; beats: ${beats.beats.length} (bpm ${Math.round(beats.bpm)}); cutouts: ${cutouts.filter(Boolean).length}`);
 
+    // Keep the opening question/hook on screen across the people shots until the product turn,
+    // the way vox-pop and silent-UGC videos do (it used to vanish after shot 1).
+    const persistent: (string | undefined)[] = [];
+    let carry: string | undefined;
+    for (const sa of a.shots) {
+      const t = sa.shot.type;
+      if (t === "product" || t === "type") carry = undefined;
+      else if (sa.shot.on_screen_text) carry = sa.shot.on_screen_text;
+      persistent.push(t === "product" || t === "type" ? sa.shot.on_screen_text : carry);
+    }
     const shots: RenderShot[] = a.shots.map((sa, i) => {
       const s = sa.shot;
       const hookStyle = plan.format === "silent_ugc" || s.type === "reaction";
       const base = {
         id: s.id, start: starts[i], duration: s.duration_s,
-        overlayText: s.type !== "type" ? s.on_screen_text || undefined : undefined,
+        overlayText: s.type !== "type" ? persistent[i] || undefined : undefined,
         overlayStyle: (hookStyle ? "hook" : "label") as "hook" | "label",
       };
       if (s.type === "type" || (!sa.clip && !sa.keyframe)) return { ...base, kind: "type", text: s.on_screen_text || s.vo || "" };
-      if (sa.clip && !sa.fallback) return { ...base, kind: "video", src: stage(sa.clip.local, `${s.id}-clip.mp4`) };
+      if (sa.clip && !sa.fallback) return { ...base, kind: "video", src: stage(sa.clip.local, `${s.id}-clip.mp4`), punchIn: s.type === "talking" && s.duration_s > 2.2 };
       const still = stage(sa.keyframe!.local, `${s.id}-still${path.extname(sa.keyframe!.local) || ".jpg"}`);
       const cut = cutouts[i] ? path.basename(cutouts[i]!) : undefined;
       const plate = sa.plate ? stage(sa.plate.local, `${s.id}-plate.jpg`) : undefined;
@@ -160,6 +184,8 @@ export async function compose(plan: Plan, a: Assets, r: Research, trace: Trace, 
       shots,
       endCard: { start: t, duration: END_S },
       grain: !["studio_product"].includes(plan.look_id),
+      grade: GRADES[plan.look_id] ?? GRADES.portra_daylight,
+      whips: !["ugc_creator", "reply_to_comment", "silent_ugc", "street_interview"].includes(plan.format),
     };
     fs.writeFileSync(path.join(dir, "props.json"), JSON.stringify(props, null, 2));
 

@@ -65,7 +65,7 @@ const workDir = path.join(briefDir, "runs", runId);
 fs.mkdirSync(workDir, { recursive: true });
 
 const historyFile = path.join(outRoot, "history.json");
-const history: Record<string, { run_id: string; format: string; title: string }[]> = fs.existsSync(historyFile) ? JSON.parse(fs.readFileSync(historyFile, "utf8")) : {};
+const history: Record<string, { run_id: string; format: string; title: string; story?: string }[]> = fs.existsSync(historyFile) ? JSON.parse(fs.readFileSync(historyFile, "utf8")) : {};
 const past = history[brief.slug] ?? [];
 
 // Register the run so the live viewer (viewer/index.html) can find it.
@@ -90,7 +90,7 @@ try {
   import("./lib/pytools.ts").then((m) => m.warmTools()).catch(() => {});
   const r = await research(brief, trace, workDir);
   const c = await concepts(brief, r, trace, { history: past, rnd: mulberry32(seed), deadline });
-  trace.set("concepts", { candidates: c.all, verdicts: c.verdicts, chosen: c.winner.title });
+  trace.set("concepts", { story: c.story, candidates: c.all, verdicts: c.verdicts, chosen: c.winner.title });
   log(`concept: [${c.winner.format}] ${c.winner.title}`);
 
   let early: { lookId: string; look: Promise<any> } | undefined;
@@ -147,7 +147,7 @@ try {
   fs.writeFileSync(path.join(workDir, "post.md"), post);
   fs.copyFileSync(trace.file, path.join(briefDir, "traces.json"));
 
-  history[brief.slug] = [...past, { run_id: runId, format: c.winner.format, title: c.winner.title }];
+  history[brief.slug] = [...past, { run_id: runId, format: c.winner.format, title: c.winner.title, story: c.story?.why }];
   const fresh = fs.existsSync(historyFile) ? JSON.parse(fs.readFileSync(historyFile, "utf8")) : {};
   fs.writeFileSync(historyFile, JSON.stringify({ ...fresh, [brief.slug]: history[brief.slug] }, null, 2));
   log(`done in ${Math.round((Date.now() - started) / 1000)}s → ${path.join(briefDir, "final.mp4")} (review ${chosen.review?.score ?? "n/a"})`);

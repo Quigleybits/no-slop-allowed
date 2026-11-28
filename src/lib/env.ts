@@ -1,5 +1,22 @@
 import fs from "node:fs";
 import path from "node:path";
+import dns from "node:dns";
+import { Agent, setGlobalDispatcher } from "undici";
+
+// Venue Wi-Fi DNS sometimes can't resolve fal's media host (v3b.fal.media). When the system resolver fails,
+// fall back to public DNS so finished images/videos still download. Applies to every fetch (fal client included).
+const publicDns = new dns.promises.Resolver();
+publicDns.setServers(["1.1.1.1", "8.8.8.8"]);
+function lookupWithFallback(hostname: string, options: any, cb: any) {
+  dns.lookup(hostname, options, (err: any, address: any, family: any) => {
+    if (!err) return cb(null, address, family);
+    publicDns
+      .resolve4(hostname)
+      .then((ips) => (options?.all ? cb(null, ips.map((ip) => ({ address: ip, family: 4 }))) : cb(null, ips[0], 4)))
+      .catch(() => cb(err));
+  });
+}
+setGlobalDispatcher(new Agent({ connect: { lookup: lookupWithFallback as any }, keepAliveTimeout: 10_000 }));
 
 // Load .env from the repo root without a dependency.
 const file = path.resolve(import.meta.dirname, "../../.env");

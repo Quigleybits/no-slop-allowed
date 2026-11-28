@@ -25,7 +25,9 @@ export type Research = {
   palette: string[]; // hex colours
   visual_identity: string;
   product_appearance: string; // precise physical description for image prompts
-  trending_sounds?: string[]; // what's trending on TikTok/Reels for this category (music is generated in that style)
+  trending_sounds?: string[];
+  stories?: { why: string; what: string; proof_moment: string; hook_seed: string; evidence: string; rank_reason: string }[];
+  validated_hooks?: string[]; // what's trending on TikTok/Reels for this category (music is generated in that style)
   images: ProductImage[];
   logo: ProductImage | null;
   brand_font_file?: string; // local copy of the site's heading web font (woff2/woff/ttf/otf)
@@ -216,6 +218,7 @@ Search reviews, Reddit threads, forum posts, YouTube/TikTok comments and press. 
 4. Who actually buys it (be specific: jobs, scenes, subcultures).
 5. Concrete product facts: specs, prices, features, numbers.
 6. Recent news or cultural moments around it (2025-2026).
+8. HOOK HUNT: for the reasons people want this kind of product, find the top-performing short-form videos (TikTok, Reels, YouTube Shorts) around that desire, not around the product category: storytimes, "how I…", "POV", apartment tours, confessions. List 6-10 hooks verbatim (the first line said or shown), with view counts if you can see them and the container (talking head storytime, tour, series, skit, screen recording).
 7. SOUND: what audio is trending on TikTok and Instagram Reels right now under content in this category or for this audience? Describe 3 trending sound styles concretely (genre, tempo, instrumentation, texture, and the trend/meme format each belongs to, e.g. "sped-up nostalgic R&B used for 'POV you finally found…' reveals"). Name example tracks if you know them.
 Be concrete. Quote people. No generic adjectives.`;
     s.prompt = prompt;
@@ -254,7 +257,8 @@ ${voice || "unavailable"}
 ATTACHED: ${imgs.length} images scraped from the site, in order (index 0..${imgs.length - 1}).${siteShots.length ? `
 The LAST ${siteShots.length} attached images (index ${imgs.length}..${imgs.length + siteShots.length - 1}) are screenshots of the brand's website (mobile, then desktop). Classify them as "junk" for product purposes, but use them to describe visual_identity (layout, type, colour, photography style).` : ""}
 
-Build the brand sheet a top creative director would want before writing a single idea. Be ruthlessly specific; anything that could describe any brand in the category is worthless.
+Build the brand sheet a top creative director would want before writing a single idea.
+STORIES: list 3-5 stories, ranked best first. A story is why → what → how: the why is the hook (a 0 to 1 transformation the buyer wants), the what is the body (the filmable user action), the how is the payoff (the proof moment, always visual). Rank by what the feed has already proved (big videos around that why, especially where nobody ties it to a product like this one) and by whether the product can visibly deliver the proof moment. Be ruthlessly specific; anything that could describe any brand in the category is worthless.
 For each attached image, classify it: "product" (clean shot of the actual product), "lifestyle" (product in use), "logo", or "junk" (unrelated, UI chrome, people-only stock, banners with lots of text).
 
 Return JSON:
@@ -267,6 +271,8 @@ Return JSON:
  "category_cliches": ["6-10 things every ad in this category does that we must avoid"],
  "tone_words": ["5 words"], "palette": ["#hex brand colours, 2-5"],
  "visual_identity": "how the brand looks: type, colour, photography style",
+ "stories": [{"why":"the psychographic reason, as a 0 to 1: from <current situation> to <the situation they want>", "what":"the specific, filmable thing the user is doing in their life when they need this (not 'using the app')", "proof_moment":"the first visual moment where the product makes the 0 to 1 happen (a screen, an action, a result we can show with the real product images)", "hook_seed":"the sentence this buyer already says to themselves", "evidence":"which researched videos/posts/quotes show the feed already cares", "rank_reason":"why this ranks where it does"}],
+ "validated_hooks": ["verbatim hooks from the hook hunt with views + container, e.g. '\"I furnished my entire apartment for $200\" (2.1M, apartment tour)'"],
  "trending_sounds": ["3 trending TikTok/Reels sound styles for this category from the research: genre, tempo, instrumentation, texture, the trend it is used for, example track if known"],
  "product_appearance": "precise physical description of the product so an image model can draw it faithfully (shape, colours, materials, markings, scale)",
  "images": [{"index":0, "kind":"product|lifestyle|logo|junk", "description":"what it shows"}]

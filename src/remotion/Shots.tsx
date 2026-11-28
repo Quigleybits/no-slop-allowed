@@ -58,7 +58,14 @@ export const VideoShot: React.FC<ShotProps> = ({ shot }) => {
   );
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
-      <AbsoluteFill style={{ transform: `scale(${interpolate(p, [0, 1], [1.0, 1.05])})` }}>
+      <AbsoluteFill
+        style={{
+          // Talking clips get hard punch-in "jump cuts" every ~1.4s (alternating framing), the way creators edit.
+          transform: shot.punchIn
+            ? `scale(${Math.floor(frame / Math.round(1.4 * fps)) % 2 === 1 ? 1.16 : 1.0}) translateY(${Math.floor(frame / Math.round(1.4 * fps)) % 2 === 1 ? -40 : 0}px)`
+            : `scale(${interpolate(p, [0, 1], [1.0, 1.05])})`,
+        }}
+      >
         {frame >= freezeAt ? <Freeze frame={freezeAt}>{video}</Freeze> : video}
       </AbsoluteFill>
     </AbsoluteFill>
@@ -111,8 +118,9 @@ export const ProductShot: React.FC<ShotProps> = (props) => {
   const isDrop = shot.motion === "drop";
   const enterY = isDrop ? interpolate(enter, [0, 1], [-1300, 0]) : interpolate(enter, [0, 1], [120, 0]);
   const enterScale = isDrop ? 1 : interpolate(enter, [0, 1], [0.86, 1]);
-  const floatY = Math.sin(t * 2.2) * 16;
-  const rot = Math.sin(t * 1.4) * 2.2;
+  // On a real scene plate the product must sit on a surface, not hover: no float, no wobble.
+  const floatY = shot.plate ? 0 : Math.sin(t * 2.2) * 16;
+  const rot = shot.plate ? 0 : Math.sin(t * 1.4) * 2.2;
   const zoom =
     shot.motion === "pull-out" ? interpolate(p, [0, 1], [1.1, 0.98]) : interpolate(p, [0, 1], [0.98, 1.08]);
   const panX = shot.motion === "pan-left" ? interpolate(p, [0, 1], [40, -40]) : shot.motion === "pan-right" ? interpolate(p, [0, 1], [-40, 40]) : 0;
@@ -154,7 +162,7 @@ export const ProductShot: React.FC<ShotProps> = (props) => {
           filter: "blur(6px)",
         }}
       />
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingTop: 80 }}>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: shot.plate ? "flex-end" : "center", paddingTop: 80, paddingBottom: shot.plate ? 330 : 0 }}>
         <Img
           src={staticFile(shot.cutout)}
           style={{
@@ -279,12 +287,13 @@ export const OverlayLabel: React.FC<{ text: string; brand: Brand }> = ({ text, b
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: frame - 3, fps, config: { damping: 13, stiffness: 160 } });
-  const fontSize = Math.round(Math.min(74, 1500 / Math.max(10, text.length)));
+  const n = text.length;
+  const fontSize = n < 24 ? 84 : n < 45 ? 70 : n < 70 ? 60 : 52; // wrap to 2-3 lines rather than shrink
   return (
-    <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", top: 380 }}>
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", top: 300 }}>
       <div
         style={{
-          maxWidth: 900,
+          maxWidth: 960,
           background: brand.accent,
           color: readableOn(brand.accent),
           fontFamily: displayFont(brand),
@@ -312,7 +321,7 @@ export const OverlayLabel: React.FC<{ text: string; brand: Brand }> = ({ text, b
  */
 export const HookText: React.FC<{ text: string }> = ({ text }) => {
   const len = text.length;
-  const fontSize = len < 40 ? 66 : len < 70 ? 58 : 50;
+  const fontSize = len < 40 ? 74 : len < 70 ? 64 : 56;
   const o = "rgba(0,0,0,0.9)";
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", top: 470 }}>

@@ -21,7 +21,7 @@ export type ShotAssets = {
 
 export type Assets = { shots: ShotAssets[]; music?: { local: string } };
 
-const NO_TEXT = "No text, no captions, no signage, no watermarks, no logos anywhere in frame.";
+const NO_TEXT = "No text, no captions, no signage, no watermarks, no logos or brand marks on anything (microphones, clothes, cups, devices) anywhere in frame.";
 
 export function probeDuration(file: string): number {
   return Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]).toString().trim()) || 0;
@@ -110,12 +110,25 @@ async function animate(shot: Shot, plan: Plan, key: { url: string }, dir: string
   if (shot.type === "reaction") {
     const prompt = `${shot.motion_prompt}. Silent reaction filmed on a phone front camera: the person does not speak, mouth closed or only a small breath. Natural micro-expressions, slight handheld wobble, real room tone. No text on screen, no music. ${extra}`;
     d = await falRun(FAL.talking, { prompt, image_url: key.url, aspect_ratio: "9:16", duration: shot.duration_s <= 4 ? "4s" : shot.duration_s <= 6 ? "6s" : "8s", generate_audio: false, resolution: "720p" }, { timeoutMs: 360_000, retries: 1 });
+  } else if (shot.type === "talking" && process.env.TALKING_ENGINE !== "veo") {
+    // Voice first (ElevenLabs, natural delivery), then lip-sync the keyframe to it (HeyGen Avatar 6).
+    const person = plan.cast.find((c) => c.name === shot.speaker) ?? plan.cast[0];
+    const tts = await falRun(FAL.tts, { text: shot.dialogue, voice: person?.voice ?? plan.narrator_voice, stability: 0.4 }, { timeoutMs: 120_000 });
+    const audioUrl = mediaUrl(tts);
+    const audioLocal = await download(audioUrl, path.join(dir, `${shot.id}-line.mp3`));
+    const spoken = probeDuration(audioLocal);
+    shot.duration_s = Math.max(2, Math.min(10, Math.round((spoken + 0.35) * 10) / 10)); // the line sets the shot length
+    d = await falRun(
+      FAL.avatar,
+      { image_url: key.url, audio_url: audioUrl, motion_prompt: `${shot.motion_prompt}. Talking casually into a handheld phone camera like telling a friend: natural head movement, blinks, small hand gestures, genuine expressions. ${extra}`.slice(0, 1150), resolution: "1080p" },
+      { timeoutMs: 300_000, retries: 1 },
+    );
   } else if (shot.type === "talking") {
     const person = plan.cast.find((c) => c.name === shot.speaker) ?? plan.cast[0];
-    const prompt = `${shot.motion_prompt}. The person (${person?.description ?? "on camera"}) talks straight into their phone camera, casually, like telling a friend, with natural pauses, small head movements, hand gestures and real expressions: "${shot.dialogue}". Selfie-style handheld phone footage held at arm's length, subtle natural sway, real ambient sound of the location. No subtitles, no on-screen text, no background music. ${extra}`;
+    const prompt = `${shot.motion_prompt}. The person (${person?.description ?? "on camera"}) talks straight into their phone camera, casually, like telling a friend, with natural pauses, small head movements, hand gestures and real expressions: "${shot.dialogue}". Lips match every syllable exactly; speaks at a relaxed natural pace and finishes the line before the clip ends. Selfie-style handheld phone footage held at arm's length, subtle natural sway, real ambient sound of the location. Hands relaxed with five fingers, mostly out of frame. Every object is plain and unbranded: no logos, no text, no brand marks on microphones, clothes, cups or signs. No subtitles, no on-screen text, no background music. ${extra}`;
     d = await falRun(FAL.talking, { prompt, image_url: key.url, aspect_ratio: "9:16", duration: `${shot.duration_s}s`, generate_audio: true, resolution: "720p" }, { timeoutMs: 360_000, retries: 1 });
   } else {
-    const prompt = `${shot.motion_prompt}. ${plan.look}. Smooth, physically plausible motion. The product keeps its exact shape and markings. No text appears. ${extra}`;
+    const prompt = `${shot.motion_prompt}. ${plan.look}. Smooth, physically plausible motion. Hands, if any, are anatomically correct. Every object is plain and unbranded: no logos, no text, no brand marks anywhere. ${extra}`;
     const input = FAL.broll.includes("veo")
       ? { image_url: key.url, prompt: `${prompt} No dialogue.`, aspect_ratio: "9:16", duration: shot.duration_s <= 4 ? "4s" : shot.duration_s <= 6 ? "6s" : "8s", generate_audio: false, resolution: "720p" }
       : { start_image_url: key.url, prompt, duration: Math.max(3, Math.ceil(shot.duration_s)), resolution: "720p" };
@@ -160,7 +173,7 @@ export async function generateShot(sa: ShotAssets, plan: Plan, r: Research, dir:
   if (shot.type === "type") return sa;
   if (shot.type === "product") {
     // Product beats are animated in code from a still (the real photo when we have one): instant, exact product.
-    await trace.step(`shot-${shot.id}-product-still`, { phase: "generate", model: shot.uses_product_photo ? null : FAL.editImage, inputs: { shot } }, async (s) => {
+    await trace.step(`shot-${shot.id}-product-still`, { phase: "generate", model: null, inputs: { shot } }, async (s) => {
       const photo = shot.uses_product_photo && shot.product_image_index != null ? r.images[shot.product_image_index] : undefined;
       if (photo) {
         sa.keyframe = { url: photo.url, local: photo.local };
@@ -172,10 +185,16 @@ export async function generateShot(sa: ShotAssets, plan: Plan, r: Research, dir:
             plan, r, dir, castRefs,
           ).catch(() => undefined);
         }
+      } else if (r.site_screenshots?.[0]) {
+        // No product photo: show the brand's real website (a screen), never a generated product.
+        sa.keyframe = { url: "", local: r.site_screenshots[0] };
+        sa.realPhoto = true;
+        note(`${shot.id}: no product photo, using the real site screenshot`);
       } else {
-        sa.keyframe = await keyframe(shot, plan, r, dir, castRefs);
+        throw new Error(`${shot.id}: product shot without a real image (plan sanitizer should have made it a type card)`);
       }
-      s.outputs = { keyframe: sa.keyframe.url, plate: sa.plate?.url, real_photo: !!sa.realPhoto, motion: shot.motion ?? "push-in" };
+      const src = photo ? r.images.indexOf(photo) : -1;
+      s.outputs = { keyframe: sa.keyframe.url || sa.keyframe.local, research_image_index: src, research_image: photo?.description, plate: sa.plate?.url, real_photo: !!sa.realPhoto, motion: shot.motion ?? "push-in" };
     });
     return sa;
   }
@@ -244,7 +263,7 @@ export async function generate(
     const [vos, music] = await Promise.all([
       Promise.all(shots.map(async (sa) => (sa.vo = await voiceover(sa.shot, plan, dir).catch((e) => (note(`vo ${sa.shot.id} failed: ${e.message}`), undefined))))),
       plan.music
-        ? falRun(FAL.music, { prompt: `${plan.music.prompt}. Should sound like a trending TikTok/Reels audio a creator picked, slightly lo-fi and raw, a clear hook from the first second, no corporate build-ups, no stock-ad polish, no vocals.`, music_length_ms: Math.round(total * 1000) + 1000, force_instrumental: true }, { timeoutMs: 240_000 })
+        ? falRun(FAL.music, { prompt: `${plan.music.prompt}. Should sound like a trending TikTok/Reels audio a creator picked, slightly lo-fi and raw, a clear hook from the first second, no corporate build-ups, no stock-ad polish, no vocals.`, music_length_ms: Math.round(total * 1000) + 5000, force_instrumental: true }, { timeoutMs: 240_000 })
             .then((d) => download(mediaUrl(d), path.join(dir, "music.mp3")))
             .catch((e) => (note(`music failed: ${e.message}`), undefined))
         : Promise.resolve(undefined),

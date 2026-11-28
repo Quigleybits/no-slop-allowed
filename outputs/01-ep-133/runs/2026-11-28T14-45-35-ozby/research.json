@@ -1,0 +1,158 @@
+{
+  "brand": "teenage engineering",
+  "product": "EP–133 K.O. II, the 128 MB sampler composer (January 2026 hardware refresh) running OS 2.5",
+  "one_liner": "A calculator-shaped sampler at $329 / £299 that records the room through its built-in mic and turns it into a finished beat on 4 AAA batteries.",
+  "category": "Portable hardware sampler / groovebox",
+  "truths": [
+    "Priced at $329 / £299 and pitched as 'the fastest, punchiest and most affordable sampler in its class'; the original model was $299.",
+    "Successor to the PO-33 K.O!, and the whole launch is a boxing parody built on Neil Leifer's photo of Ali standing over Liston.",
+    "Has a built-in mic and speaker, so you can sample a sound and play it back with no cables at all, running on 4 AAA batteries or USB-C.",
+    "The panel now reads '128 MB SAMPLER COMPOSER', doubling the original's 64 MB, which is officially discontinued.",
+    "Has 12 pressure- and velocity-sensitive mechanical keys laid out like a calculator numpad (7-8-9 on top), with 50gf operating force, 3.20 mm travel and laser engraving.",
+    "Punch-in FX 2.0 are pressure-controlled; hold FX, then press harder on a pad for more effect, and you can stack several effects at once.",
+    "Each project holds 4 groups x 12 patterns, 12 tracks per pattern, 1–99 bars, and a song mode with 99 positions.",
+    "The orange COMMIT key freezes the current moment so you can move on to a verse or break while the machine keeps playing.",
+    "Runs 16 mono / 12 stereo voices, samples at 46.875 kHz / 16-bit, and uses a 32-bit float signal chain with a 24-bit ADC/DAC.",
+    "OS 2.5 (free, June 2026) added USB audio in/out, auto-chop, sample reverse, an arpeggiator, better timestretch and 40-second mono samples.",
+    "Connects over 3.5mm MIDI and sync I/O and can assign any pad to a MIDI channel, which makes it a cheap hub for other gear.",
+    "Ships in a 10-inch, record-sized molded paper-pulp box; the four knob caps come separately and you fit them yourself."
+  ],
+  "audience_segments": [
+    {
+      "name": "PO graduates",
+      "who": "A PO-33 owner and self-described TE fanboy whose desk already holds two Pocket Operators and an OP-1 wishlist",
+      "desire": "The grown-up version of the toy they love, without losing the instant fun",
+      "setting": "Watching YouTube on the couch with the PO in hand, scrolling teenage.engineering at midnight"
+    },
+    {
+      "name": "First-sampler bedroom flippers",
+      "who": "A 19-year-old lo-fi or boom-bap head torn between an SP-404 and a Circuit Rhythm, with a budget near $300",
+      "desire": "To make a real beat from a sound they recorded themselves, today, without learning a DAW",
+      "setting": "TikTok and Reels producer content, in a bedroom with headphones"
+    },
+    {
+      "name": "Commute sketchers",
+      "who": "An MPC or Maschine producer with a studio at home and a 45-minute train ride each way",
+      "desire": "A battery-powered sketchpad that now finishes ideas over USB audio instead of just starting them",
+      "setting": "On trains and planes with headphones, then plugging into the laptop at home"
+    },
+    {
+      "name": "Break choppers since OS 2.5",
+      "who": "A DnB, Jersey club or house producer who read the KAN Samples or Time To House write-up",
+      "desire": "A credible standalone chopper with auto-slice, reverse and pressure stutters for live flips",
+      "setting": "Small live sets, jam nights, and phone-filmed performance clips"
+    },
+    {
+      "name": "Design-object buyers",
+      "who": "A designer or engineer who buys TE partly as desk sculpture and keeps the 10-inch box",
+      "desire": "Owning the best-looking instrument in the room, and having it actually be fun to use",
+      "setting": "A shelf next to a record player, on Instagram and design blogs"
+    }
+  ],
+  "customer_voice": [
+    "Price vs fun 10 out of 10.",
+    "All it needs is 4 AAA batteries, no other supporting tech.",
+    "You only begin to appreciate how much it can do after playing with it for a while",
+    "its clicky buttons are too satisfying to play with",
+    "So, interesting, so much fun.",
+    "you can use an EP-133 to DJ 4 decks and you can fade them in and out",
+    "The fader knob can be replaced by an identical Lego Technic part",
+    "KO-II dies when holding the Record button… Oh boy...",
+    "Button and Slider issues, what next...",
+    "I don't understand how I would create a pop song: intro, verse, refrain, verse, refrain, outro.",
+    "80s tax consultant's best friend lookalike",
+    "the price tag seems to be missing another zero"
+  ],
+  "objections": [
+    "Build quality: owners have reported faulty faders and buttons, repair videos appeared days after launch, and the Lego Technic fader cap became a meme.",
+    "You can't record or sequence the punch-in FX, and there's no per-sound effects treatment, which Sound On Sound calls a major limitation.",
+    "Voices get stolen with long stereo samples or synth chords.",
+    "Some say it's too shallow for the money compared with SP-404 or Circuit Rhythm arrangement tools.",
+    "Core features like reverse arrived late through updates, prompting 'why didn't it have this already?'",
+    "Fiddly ergonomics: changing patterns is a 'multiple finger affair', and it's hard to hold FX while pressing pads.",
+    "It looks like a calculator, a joke owners make before critics do.",
+    "The 64 MB unit is now discontinued and the price rose to $329, so earlier buyers may feel shortchanged."
+  ],
+  "category_cliches": [
+    "A dark studio lit by neon or RGB, with slow-motion hands on glowing pads",
+    "A hooded producer nodding with eyes closed in front of a DAW-filled monitor",
+    "Copy like 'unleash your creativity' or 'your studio, anywhere'",
+    "Spec lists scrolling over a cinematic trailer drone",
+    "Unboxing videos with exaggerated influencer reaction faces",
+    "Macro rack-focus shots of knobs with shallow-depth bokeh",
+    "A sunset rooftop or beach 'portable' shot with no sound actually being made",
+    "A celebrity producer endorsement with a talking-head testimonial"
+  ],
+  "tone_words": [
+    "punchy",
+    "deadpan",
+    "cheeky",
+    "immediate",
+    "kitsch-confident"
+  ],
+  "palette": [
+    "#ff5000",
+    "#0f0e12",
+    "#c5c6cd",
+    "#f9faf9",
+    "#989fa5"
+  ],
+  "visual_identity": "The site is a full-bleed archival photo (Leifer's Ali over Liston) with a huge white outline-stroke 'K.O. II' wordmark, orange katakana サンプラー, and '128 MB SAMPLER COMPOSER' in the squared te-20 face. A black marquee ticker shouts 'EP–133 K.O. II. ONLY $329 BUY NOW!', and the nav is thin lowercase text with line-drawn icons. Products are shot as flat orthographic renders on pure white, offset by retro boxing-cartoon stickers ('HEY!!', a pink-haired swinging boxer) and merch with diagonal grey/orange racing stripes.",
+  "trending_sounds": [
+    "Slowed Jersey Club: roughly 140 BPM kicks slowed to 110–120, with bouncy triplet kicks, bed squeaks and chopped vocal stabs, used for 'Find the Beat' partner challenges such as 'Wyw my sweetie #JerseyClub – Slowed'. Fits an 'I made the Jersey Club beat on a calculator' video with the pads in shot.",
+    "Synthclub / Jersey or Brazilian funk flips of a nostalgic vocal hook, such as the viral synthclub remix of Ark Patrol's 'Let Go', featuring bright supersaw stabs and stuttered vocals. Fits a 'flipping the trending sound' video, rebuilding the hook live with pressure pads and stutter punch-in FX.",
+    "Lo-fi found-sound flips (unconfirmed direction): dusty 80–90 BPM boom-bap with a kettle, cat, train announcement or friend's voice sampled on the built-in mic, pitched down and chopped, ending in a filter-sweep drop. Fits 15-second 'I sampled ___ and made a beat' clips; fast Jersey drill type-beats are a punchier alternative."
+  ],
+  "product_appearance": "A flat portrait rectangle about the size of a large calculator, in warm light-grey matte plastic. A thin top strip holds port labels: OUTPUT (white), INPUT (orange), SYNC and MIDI (black), USB (grey), and POWER with a tiny orange slider nub. The upper-left off-white panel reads 'K.O. II' in thin type, 'サンプラー' in orange, and '128 MB SAMPLER COMPOSER'; the upper-right is a perforated grey speaker grille with a dot grid. Below is a full-width glossy black segmented display with colourful icons and white 7-segment '19.3' digits. The lower grey deck has a white volume knob, an orange knob (X/GAIN) and a black knob (Y/SWING), a vertical slim fader with grey cap, and KEYS, FADER and SHIFT buttons on the left. There are four light-grey group keys A–D, chunky black square keys in a calculator numpad layout (7-8-9, 4-5-6, 1-2-3, ·-0-ENTER), and two-tier label keys (SOUND/EDIT, MAIN/orange COMMIT, TEMPO/LOOP, orange SAMPLE/CHOP, TIMING/CORRECT, FX/OUTPUT, ERASE/SYSTEM). Light-grey −/+ keys sit above a bright orange RECORD key and a dark-grey PLAY key, with small grey/red LED dots between rows.",
+  "images": [
+    {
+      "url": "https://v3b.fal.media/files/b/0ab44a83/RnmIEMdmH_pBg1QGNMODN_1795877151976.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-45-35-ozby/research/img-2.jpg",
+      "kind": "product",
+      "description": "Top-down render of the 128 MB K.O. II on white with the display unlit, showing the full panel layout."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab44a83/vQxibdN_sWaMBwXTh27yL_1795877151976.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-45-35-ozby/research/img-4.jpg",
+      "kind": "product",
+      "description": "The molded off-white paper-pulp 10-inch box, embossed with an outline K.O. II, an 'EP–133 / NEW UPDATE 2.0 FULFILLING THE PROMISE' header, and a printed faceplate graphic."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab44a83/AzCVAy_wYFmijDLHMnfzo_1795877151976.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-45-35-ozby/research/img-8.jpg",
+      "kind": "product",
+      "description": "Exploded view of one key: a black '8' keycap, an orange-stem mechanical switch with spring, and a pressure-sensitive film on a gold-traced PCB."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab44a83/wINov-nMUMripob_ALqby_1795877151976.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-45-35-ozby/research/img-12.jpg",
+      "kind": "product",
+      "description": "The K.O. II with its display lit, a K.O! boxer keychain charm, and a frosted white snap-button carry case behind it."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab44a83/NisXscfFLjRAsRh0UjDuq_1795877151976.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-45-35-ozby/research/img-17.jpg",
+      "kind": "product",
+      "description": "Combo bundle: the lit K.O. II in front of a grey teenage engineering speaker with a black handle, plus a packaged 3.5mm stereo audio cable."
+    },
+    {
+      "url": "https://v3b.fal.media/files/b/0ab44a83/mL-QOjFnG1h1UAv4_dQJu_1795877151976.jpeg",
+      "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-45-35-ozby/research/img-18.jpg",
+      "kind": "product",
+      "description": "Hero top-down render of the K.O. II with the segmented display lit, showing '19.3', the FX icons, a colour ring and the swing boxer icon."
+    }
+  ],
+  "logo": {
+    "url": "https://v3b.fal.media/files/b/0ab44a83/qPI2TRfwbcy7l_Bw4ZsL6_1795877151976.jpeg",
+    "local": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-45-35-ozby/research/img-19.jpg",
+    "kind": "logo",
+    "description": "Retro cartoon sticker of a pink-haired boxer throwing a punch with red rotation arrows, the K.O. II swing mascot graphic."
+  },
+  "brand_font_file": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-45-35-ozby/research/site/brand-font.woff2",
+  "brand_font_family": "te-20",
+  "site_screenshots": [
+    "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-45-35-ozby/research/site/site-mobile.png",
+    "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-45-35-ozby/research/site/site-desktop.png"
+  ],
+  "customer_voice_raw": "I ran several searches. Reddit threads didn't come up directly, so the owner quotes below come from Gearspace (which relays Reddit reports), eBay buyer reviews and critics. Where I'm using my own background knowledge and couldn't confirm it in this session, I say so.\n\n## 1. What people actually say\n\n**Complaints and digs**\n- A Gearspace user passing on reports from the TE subreddit: \"The fader knob can be replaced by an identical Lego Technic part,\" \"Inputs & outputs are switched inside the machine,\" \"KO-II dies when holding the Record button… Oh boy...\" \n- Another Gearspace user: \"Button and Slider issues, what next...\" \n- A buyer who couldn't work out song structure: \"I don't understand how I would create a pop song: intro, verse, refrain, verse, refrain, outro.\"  (This was later partly fixed; see section 6.)\n- Someone griping about the odd sample rate: \"46.896984508094890805804 khz (daft number)\"\n- The *Bad Gear* YouTube show called it an \"80s tax consultant's best friend lookalike\" and said having \"how to repair it\" videos come out only days after its release is NOT the kind of innovation we had wished for.\n- A Gearspace comparison: \"Maschine lite\" feel to its UX\n- On changing patterns: \"multiple finger affair\"\n- Sinesquares (a fan): it can get hard to hold the FX button and also apply pressure to the pads while performing.\n\n**Love**\n- An eBay buyer (Sept 2025): \"Price vs fun 10 out of 10. All it needs is 4 AAA batteries, no other supporting tech.\" The same buyer: \"You only begin to appreciate how much it can do after playing with it for a while\"\n- Another eBay buyer (Jan 2025): \"So, interesting,so much fun.\"\n- Sinesquares: \"its clicky buttons are too satisfying to play with\"\n- A Gearspace user on the DJ-style move: \"you can use an EP-133 to DJ 4 decks and you can fade them in and out\"\n\n## 2. When and where people use it\n- **Sampling on the spot:** the built-in mic is the hook. MusicRadar says one of the highlights is how rapid it is to sample into the K.O. II.\n- **Live sketching and jams:** holding the FX button turns the group buttons into stackable solos, so you can perform endless interesting breaks, fills and builds.\n- **Off the grid:** couch, travel, wearing headphones, running on AAA batteries. One owner said sound quality is great through headphones.\n- **Hub for other gear:** an essential tool to control multiple things over MIDI.\n- **Chopping breaks:** KAN Samples says OS 2.5 makes it a more credible standalone break-chopper.\n\n## 3. Objections, doubts and running jokes\n- **Build quality:** this is the biggest complaint. Sound On Sound: some users have reported faulty faders. The Lego Technic fader cap became a community meme.\n- **Shallow for its price:** can't record or sequence the punch-in effects; lacks the more advanced arrangement tools of its closest rivals. Sound On Sound calls the lack of a way to individually treat sounds with effects a major limitation.\n- **Memory:** the original had up to 999 samples, although the fairly major caveat to this is that the internal memory is only 64MB.\n- **Voice stealing:** when you start sampling longer stereo samples or playing chords with your synth samples you'll probably run into voice stealing.\n- **\"Why didn't it have this already?\":** Gearnews called the 2026 addition of reverse playback a bit of a head-scratcher… something that's normally part of the standard repertoire of any sampler.\n- **Recurring jokes:** the calculator / tax-accountant look, and the price. *Bad Gear* said the price tag seems to be missing another zero, meaning cheap for a TE product. Sinesquares called it one of 2023's most successful launches \"But also the most controversial one!\"\n- **Medieval spin-off:** a related joke-turned-product is the EP-1320 Medieval, billed as the \"worldeth's firste medieval electronik instrumenth\".\n\n## 4. Who buys it\nThis is my synthesis from the sources plus background knowledge:\n- **TE collectors upgrading from Pocket Operators:** people who owned a PO-33 and wanted the \"grown-up\" version. Many like Sinesquares call themselves a huge Teenage Engineering fanboy.\n- **Beginners buying their first sampler:** bedroom lo-fi and boom-bap producers and hobbyist finger drummers comparing it to an SP-404 or Novation Circuit Rhythm.\n- **Experienced producers adding a second box:** Maschine/MPC users who want a sketchpad for the commute or travel.\n- **Club producers, since OS 2.5:** DnB and break producers (KAN Samples wrote it up specifically for beat producers) and house producers (covered by Time To House).\n- **Design and tech people:** many buy it partly as a desk object, and the 10\" collector's box feeds that.\n\n## 5. Product facts\n- **Price:** $329 USD, vs the $299 of the original.\n- **Memory:** 128MB on the current model. The initial 64MB version is officially discontinued.\n- **Original spec list:** 6 Stereo Voices / 12 Mono… Sampling Frequency 46 kHz / 16-Bit, Stereo Input and Output (3.5mm TRS), Sync I/O and MIDI I/O (3.5mm) + USB-C, Powered By 4 x AAA or USB\n- **Voices since OS 2.0:** 16 mono and 12 stereo sounds simultaneously.\n- **Sequencer:** 4 groups x 12 patterns.\n- **Controls:** 12 punch-in effects controlled by pressure, and you can hold multiple effect buttons at the same time. You'll have to install the 4 knobs yourself.\n- **Used prices:** about £182–220 on eBay UK in 2025 .\n\n## 6. News, 2025–2026\n- **January 2026, 128MB hardware refresh:** the panel now reads '128 MB Sampler Composer'.\n- **OS 2.0 \"Champions\" (free):** added song mode, which answers the pop-song complaint above, and lets K.O II hold the buttons for you while sampling.\n- **OS 2.5, released 24 June 2026:** USB audio in/out, equal-length auto-chop, sample reverse, an arpeggiator, and improved timestretching. Mono samples can now be from 20 seconds to 40 seconds long. The Verge said the KO II sounds \"incredible repitching samples\".\n- **How the press framed it:** USB audio is the update that moves the K.O. II from clever toy to finishing tool.\n- **Spin-offs and accessories:** EP-40 Riddim and EP-1320 Medieval share the same platform. Dubspot also mentions a related 35-watt battery amp and USB interface built for the K.O., the EP-35.\n- **Right now:** it's in Black Friday 2026 deal roundups .\n\n## 7. Trending sounds\nI found limited direct trend data, so treat these as directions to test.\n\n1. **Slowed Jersey Club for partner challenges.** Kick patterns around 140 BPM slowed to roughly 110–120, bouncy triplet kicks, bed squeaks and vocal chops. Buffer's November 2026 list includes \"Wyw my sweetie #JerseyClub – Slowed,\" used for a \"Find the Beat\" challenge… One person knows the moves, while their partner has to find the beat on the spot. *How it fits the KO II:* \"I made the Jersey Club beat on a calculator\" videos, with the pads in shot.\n\n2. **Synthclub / Jersey remixes of a nostalgic vocal hook.** Ark Patrol's \"Let Go\" is in circulation as the viral synthclub remix of 'Let Go'… the sound of the dance trend, and producers are making their own Jersey Club and Brazilian funk flips of it. *Format:* a \"flipping the trending sound\" producer video, recreating the hook live with pressure-sensitive pads and stutter punch-ins.\n\n3. **Lo-fi sample flips of weird found sounds.** Dusty boom-bap or lo-fi hip-hop at 80–90 BPM: a sound recorded on the built-in mic (kettle, cat, train announcement, friend's voice) gets chopped and pitched down. This comes from my own knowledge of the format and wasn't confirmed this session. It suits OS 2.5's lo-fi sample-rate mode. *Format:* \"I sampled ___ and made a beat\" in about 15 seconds, ending on a filter-sweep drop. A related search result shows the appetite for the same idea: Xenoblade quotes transformed into Jersey Club beats.\n\nAlso worth noting: fast Jersey drill \"type beat\" posts (Mdot 59 / Pop Kreep style) are getting tens of thousands of likes on producer TikTok , which fits a hard-hitting, no-talking performance clip."
+}

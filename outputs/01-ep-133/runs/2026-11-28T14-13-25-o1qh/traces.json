@@ -1705,9 +1705,41 @@
         "fix": ""
       },
       "prompt": null,
-      "tool_calls": [],
-      "outputs": {},
-      "started_at": "2026-11-28T14:18:30.294Z"
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/veo3.1/fast/image-to-video",
+          "arguments": {
+            "prompt": "Handheld push-in already moving as he exhales and squints, then the mic jolts slightly as he laughs at his own answer.. The person (27, lo-fi beatmaker, curly hair under a beanie, over-ear headphones round his neck, faded black hoodie with a laptop sticker-bombed backpack strap, tired-but-amused energy, laughs at himself) talks straight into their phone camera, casually, like telling a friend, with natural pauses, small head movements, hand gestures and real expressions: \"Like three hundred and forty. All called final_v2.\". Selfie-style handheld phone footage held at arm's length, subtle natural sway, real ambient sound of the location. No subtitles, no on-screen text, no background music. ",
+            "image_url": "https://v3b.fal.media/files/b/0ab449e8/pHFF7EaAAr16K0aAAAG7Q_sB6ryn6r.jpg",
+            "aspect_ratio": "9:16",
+            "duration": "4s",
+            "generate_audio": true,
+            "resolution": "720p"
+          },
+          "result": {
+            "video": {
+              "url": "https://v3b.fal.media/files/b/0ab449f7/tmV4XCkNI3k6VMIF_3TV6_9b4036bd10d14b54a20230f3bc7b9879.mp4",
+              "content_type": "video/mp4",
+              "file_name": "9b4036bd10d14b54a20230f3bc7b9879.mp4",
+              "file_size": 2502698
+            },
+            "request_id": "01a22288-9853-7562-8adf-91c2fc0f7bd3",
+            "queued_ms": 1727,
+            "run_ms": 47530
+          },
+          "duration_ms": 49257
+        }
+      ],
+      "outputs": {
+        "keyframe": "https://v3b.fal.media/files/b/0ab449e8/pHFF7EaAAr16K0aAAAG7Q_sB6ryn6r.jpg",
+        "clip": "https://v3b.fal.media/files/b/0ab449f7/tmV4XCkNI3k6VMIF_3TV6_9b4036bd10d14b54a20230f3bc7b9879.mp4",
+        "fallback": false
+      },
+      "started_at": "2026-11-28T14:18:30.294Z",
+      "notes": [
+        "s1 clip qc ok=true skipped: low on time"
+      ],
+      "duration_ms": 248216
     },
     {
       "id": "step-15",
@@ -1793,9 +1825,41 @@
         "fix": ""
       },
       "prompt": null,
-      "tool_calls": [],
-      "outputs": {},
-      "started_at": "2026-11-28T14:18:30.296Z"
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/veo3.1/fast/image-to-video",
+          "arguments": {
+            "prompt": "Slight handheld sway. He answers politely, pauses, then gives a small genuine shrug and glances down at his tote.. The person (34, design-object collector, neat cropped hair, thin wire glasses, cream overshirt, canvas tote with a rolled magazine poking out, polite and unbothered, genuinely shrugs) talks straight into their phone camera, casually, like telling a friend, with natural pauses, small head movements, hand gestures and real expressions: \"I don't make music. I buy things that look like they make music.\". Selfie-style handheld phone footage held at arm's length, subtle natural sway, real ambient sound of the location. No subtitles, no on-screen text, no background music. ",
+            "image_url": "https://v3b.fal.media/files/b/0ab449e3/52g4dde1MGzkjOPx4ruDh_C2YpxbqL.jpg",
+            "aspect_ratio": "9:16",
+            "duration": "6s",
+            "generate_audio": true,
+            "resolution": "720p"
+          },
+          "result": {
+            "video": {
+              "url": "https://v3b.fal.media/files/b/0ab449f6/xzQ15H-C3GOuwNuNN3wVH_0fd2c0c806c14c2ba05734d6a9c00f12.mp4",
+              "content_type": "video/mp4",
+              "file_name": "0fd2c0c806c14c2ba05734d6a9c00f12.mp4",
+              "file_size": 2827605
+            },
+            "request_id": "01a22288-5d80-7b32-8f79-1250d34e5364",
+            "queued_ms": 1717,
+            "run_ms": 55269
+          },
+          "duration_ms": 145087
+        }
+      ],
+      "outputs": {
+        "keyframe": "https://v3b.fal.media/files/b/0ab449e3/52g4dde1MGzkjOPx4ruDh_C2YpxbqL.jpg",
+        "clip": "https://v3b.fal.media/files/b/0ab449f6/xzQ15H-C3GOuwNuNN3wVH_0fd2c0c806c14c2ba05734d6a9c00f12.mp4",
+        "fallback": false
+      },
+      "started_at": "2026-11-28T14:18:30.296Z",
+      "notes": [
+        "s3 clip qc ok=true skipped: low on time"
+      ],
+      "duration_ms": 240115
     },
     {
       "id": "step-17",
@@ -2052,6 +2116,101 @@
         "s6-plate keyframe: picked 1/1, ok=true, issue: The slats run diagonally and fill the whole frame, so there is no clear empty central area. For the product placement, ask for a flatter, more top-down view with a calm, uncluttered bench surface in the centre; the flare at top right is acceptable but could be softer."
       ],
       "duration_ms": 75701
+    },
+    {
+      "id": "step-20",
+      "name": "compose-remotion",
+      "phase": "assemble",
+      "model": "remotion + whisper + librosa + rembg",
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "file": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/cut-1.mp4",
+        "duration_s": 28.5,
+        "words": 45,
+        "beats": 86,
+        "cutouts": 2,
+        "props": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/edit/props.json"
+      },
+      "started_at": "2026-11-28T14:22:38.663Z",
+      "notes": [
+        "captions: 45 words; beats: 86 (bpm 176); cutouts: 2"
+      ],
+      "duration_ms": 97160
+    },
+    {
+      "id": "step-21",
+      "name": "final-review-cut-1",
+      "phase": "judge",
+      "model": "google/gemini-3.1-pro-preview",
+      "inputs": {
+        "file": "/Users/zak/Work/no-slop-allowed/outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/cut-1.mp4"
+      },
+      "prompt": "Watch this vertical ad with sound. Concept: \"How Many Unfinished Songs\": A handheld interviewer asks strangers how many unfinished songs they own, and the honest, escalating numbers set up the one button built to stop the pile from growing.\nTimeline: s1 talking 0.0-4.0s, s2 talking 4.0-8.0s, s3 talking 8.0-14.0s, s4 broll 14.0-17.0s, s5 product 17.0-21.0s, s6 product 21.0-24.0s, s7 type 24.0-26.0s, then end card.\nJudge it as a viewer scrolling TikTok and as a strict creative director:\n- hook (1-10): would you stop scrolling in the first 2 seconds?\n- craft (1-10): edit, pacing, audio mix, lip sync, captions, coherence.\n- slop_artifacts: list every AI tell you notice (morphing, bad hands, uncanny faces, garbled text, fake logos, robotic voice, mismatched lip sync).\n- weakest_shot: the id of the single shot that most hurts the video (or null), and fix: a concrete prompt correction for regenerating it.\n- score (1-10) overall.\nReturn ONLY JSON: {\"score\":0,\"hook\":0,\"craft\":0,\"slop_artifacts\":[],\"weakest_shot\":\"s1\",\"fix\":\"\",\"summary\":\"two sentences\"}",
+      "tool_calls": [
+        {
+          "tool": "fal:storage.upload",
+          "arguments": {
+            "file": "cut-1.mp4"
+          },
+          "result": {
+            "url": "https://v3b.fal.media/files/b/0ab44a01/oajoxU_rWkoTUnBcBax1H_1795875855832.mp4"
+          }
+        },
+        {
+          "tool": "fal:openrouter/router/video",
+          "arguments": {
+            "model": "google/gemini-3.1-pro-preview",
+            "prompt": "Watch this vertical ad with sound. Concept: \"How Many Unfinished Songs\": A handheld interviewer asks strangers how many unfinished songs they own, and the honest, escalating numbers set up the one button built to stop the pile from growing.\nTimeline: s1 talking 0.0-4.0s, s2 talking 4.0-8.0s, s3 talking 8.0-14.0s, s4 broll 14.0-17.0s, s5 product 17.0-21.0s, s6 product 21.0-24.0s, s7 type 24.0-26.0s, then end card.\nJudge it as a viewer scrolling TikTok and as a strict creative director:\n- hook (1-10): would you stop scrolling in the first 2 seconds?\n- craft (1-10): edit, pacing, audio mix, lip sync, captions, coherence.\n- slop_artifacts: list every AI tell you notice (morphing, bad hands, uncanny faces, garbled text, fake logos, robotic voice, mismatched lip sync).\n- weakest_shot: the id of the single shot that most hurts the video (or null), and fix: a concrete prompt correction for regenerating it.\n- score (1-10) overall.\nReturn ONLY JSON: {\"score\":0,\"hook\":0,\"craft\":0,\"slop_artifacts\":[],\"weakest_shot\":\"s1\",\"fix\":\"\",\"summary\":\"two sentences\"}",
+            "system_prompt": "You are an expert short-form video critic. Be honest and specific.",
+            "video_urls": [
+              "https://v3b.fal.media/files/b/0ab44a01/oajoxU_rWkoTUnBcBax1H_1795875855832.mp4"
+            ],
+            "reasoning": true,
+            "max_tokens": 6000,
+            "temperature": 0.3
+          },
+          "result": {
+            "output": "{\n  \"score\": 3,\n  \"hook\": 4,\n  \"craft\": 3,\n  \"slop_artifacts\": [\n    \"mismatched lip sync in s1, s2, and s3\",\n    \"morphing and inconsistent fake logos on the microphone\",\n    \"mangled hand with extra fingers interacting with the bag in s3\",\n    \"disembodied arm holding the microphone in s4\",\n    \"garbled, nonsensical text on the product interface in s5 and s6\"\n  ],\n  \"weakest_shot\": \"s3\",\n  \"fix\": \"A man with glasses standing on a city street talking to a reporter, anatomically correct hands, holding a rolled-up magazine, photorealistic, highly detailed.\",\n  \"summary\": \"The relatable concept of having too many unfinished songs is completely overshadowed by glaring AI artifacts and terrible lip sync. To succeed as a convincing ad, the human elements need to look real rather than distracting the viewer with uncanny valley errors.\"\n}",
+            "usage": {
+              "prompt_tokens": 2974,
+              "completion_tokens": 902,
+              "total_tokens": 3876,
+              "cost": 0.016772,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a2228a-ec90-77e0-a433-d07f34757cce",
+            "queued_ms": 1975,
+            "run_ms": 18593
+          },
+          "duration_ms": 20568
+        }
+      ],
+      "outputs": {
+        "score": 3,
+        "hook": 4,
+        "craft": 3,
+        "slop_artifacts": [
+          "mismatched lip sync in s1, s2, and s3",
+          "morphing and inconsistent fake logos on the microphone",
+          "mangled hand with extra fingers interacting with the bag in s3",
+          "disembodied arm holding the microphone in s4",
+          "garbled, nonsensical text on the product interface in s5 and s6"
+        ],
+        "weakest_shot": "s3",
+        "fix": "A man with glasses standing on a city street talking to a reporter, anatomically correct hands, holding a rolled-up magazine, photorealistic, highly detailed.",
+        "summary": "The relatable concept of having too many unfinished songs is completely overshadowed by glaring AI artifacts and terrible lip sync. To succeed as a convincing ad, the human elements need to look real rather than distracting the viewer with uncanny valley errors.",
+        "video_url": "https://v3b.fal.media/files/b/0ab44a01/oajoxU_rWkoTUnBcBax1H_1795875855832.mp4"
+      },
+      "started_at": "2026-11-28T14:24:15.825Z",
+      "notes": [
+        "review cut-1: score 3 hook 4 craft 3; weakest s3"
+      ],
+      "duration_ms": 24056
     }
   ],
   "concepts": {
@@ -2345,5 +2504,28 @@
         "fixes": "s5: set scene_prompt to the same weathered bench slats in a tighter, slightly high-angle crop, push in hard to roughly 2.5x on the COMMIT key, and add a code-drawn hand-drawn orange ring or arrow on it so the VO 'That one's COMMIT. Lock the loop, move on.' points at a visible key. s6: shoot it wider and lower with the sleeve-and-charm image, the charm swinging via parallax, and add a single boxing-bell ding SFX on 'Finish one.' to land the K.O. campaign. Move the type card '340 unfinished. 1 finished.' to sit between s4 and s5 as the turn, cut the s6 VO to just 'K.O. II.', and let the end card carry 'Finish one. $329 at teenage.engineering' once. Restore s2 to 'Finished? Zero. I've got a lot of really great intros.' Give s3 a number: 'Zero songs. Eleven synths. I buy things that look like they make music.', then the interviewer off-mic says 'Same thing?' and he shrugs. Write s1's subtitle as final_v2, but feed the TTS 'final v two'. In s4, frame the mic hand as a motion-blurred dip at the frame edge, never a held close-up."
       }
     ]
-  }
+  },
+  "output_video": "outputs/01-ep-133/final.mp4",
+  "run_video": "outputs/01-ep-133/runs/2026-11-28T14-13-25-o1qh/final.mp4",
+  "chosen_cut": "cut-1.mp4",
+  "reviews": [
+    {
+      "cut": "cut-1.mp4",
+      "score": 3,
+      "hook": 4,
+      "craft": 3,
+      "slop_artifacts": [
+        "mismatched lip sync in s1, s2, and s3",
+        "morphing and inconsistent fake logos on the microphone",
+        "mangled hand with extra fingers interacting with the bag in s3",
+        "disembodied arm holding the microphone in s4",
+        "garbled, nonsensical text on the product interface in s5 and s6"
+      ],
+      "weakest_shot": "s3",
+      "fix": "A man with glasses standing on a city street talking to a reporter, anatomically correct hands, holding a rolled-up magazine, photorealistic, highly detailed.",
+      "summary": "The relatable concept of having too many unfinished songs is completely overshadowed by glaring AI artifacts and terrible lip sync. To succeed as a convincing ad, the human elements need to look real rather than distracting the viewer with uncanny valley errors."
+    }
+  ],
+  "duration_s": 675,
+  "finished_at": "2026-11-28T14:24:40.009Z"
 }

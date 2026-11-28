@@ -88,7 +88,7 @@ function falImages(step) {
 }
 
 function scoreBars(s) {
-  const keys = ["attention", "insight", "originality", "feasibility", "brand_fit"];
+  const keys = ["attention", "insight", "originality", "clarity", "feasibility", "brand_fit"];
   return `<div class="bars">${keys.map((k) => `<span>${k.replace("_", " ")}</span><span class="bar"><i style="width:${(s[k] || 0) * 10}%"></i></span><span>${s[k] ?? ""}</span>`).join("")}</div>`;
 }
 
@@ -150,7 +150,15 @@ async function render() {
         <div class="card"><h3>Customer voice</h3><div class="mute">${(sheet.customer_voice || []).slice(0, 6).map((x) => "“" + esc(x) + "”").join("<br>")}</div></div>
         <div class="card"><h3>Clichés to avoid</h3><div class="mute">${(sheet.category_cliches || []).slice(0, 6).map(esc).join("<br>")}</div></div>
       </div>
-      <div class="media" style="margin-top:12px">${(sheet.images || []).slice(0, 8).map((im) => `<figure><img src="${esc(im.url)}"><figcaption>${esc(im.kind)}</figcaption></figure>`).join("")}</div></section>`);
+      <div class="media" style="margin-top:12px">${(sheet.images || []).slice(0, 12).map((im, i) => `<figure><img src="${esc(im.url)}"><figcaption>#${i} · ${esc(im.kind)}</figcaption></figure>`).join("")}</div></section>`);
+  }
+
+  const stories = sheet?.stories || [];
+  if (stories.length) {
+    const chosen = t.concepts?.story?.why;
+    html.push(`<section><h2>Story-market fit · why → what → how</h2><div class="grid">${stories.map((st, i) => `<div class="card ${st.why === chosen ? "win" : ""}"><div class="fmt">story ${i + 1}${st.why === chosen ? " · chosen" : ""}</div>
+      <div class="mute"><b>Why (hook):</b> ${esc(st.why)}<br><b>What (body):</b> ${esc(st.what)}<br><b>How (proof):</b> ${esc(st.proof_moment)}<br><b>They say:</b> “${esc(st.hook_seed)}”<br><b>Evidence:</b> ${esc(st.evidence)}</div></div>`).join("")}</div>
+      ${(sheet.validated_hooks || []).length ? `<p class="mute"><b>Validated hooks from the hunt:</b><br>${sheet.validated_hooks.slice(0, 8).map(esc).join("<br>")}</p>` : ""}</section>`);
   }
 
   const verdicts = t.concepts?.verdicts || steps.filter((s) => s.name.startsWith("judge-concepts")).map((s) => s.outputs).filter((v) => v?.scores);
@@ -179,7 +187,7 @@ async function render() {
       const o = s.outputs || {};
       const imgs = falImages(s);
       const clip = o.clip;
-      return `<figure>${clip ? `<video src="${esc(clip)}" muted loop autoplay playsinline></video>` : imgs.length || o.keyframe || o.portrait ? `<img src="${esc(o.keyframe || o.portrait || imgs[imgs.length - 1])}">` : `<img alt="">`}<figcaption>${esc(s.name)}${o.fallback ? " · still fallback" : ""}${s.duration_ms == null ? " · working…" : ""}<br>${imgs.length} image option${imgs.length === 1 ? "" : "s"}</figcaption></figure>`;
+      return `<figure>${clip ? `<video src="${esc(clip)}" muted loop autoplay playsinline></video>` : imgs.length || o.keyframe || o.portrait ? `<img src="${esc(o.keyframe || o.portrait || imgs[imgs.length - 1])}">` : `<img alt="">`}<figcaption>${esc(s.name)}${o.real_photo ? ` · <b style="color:var(--ok)">✓ real research image${o.research_image_index >= 0 ? " #" + o.research_image_index : ""}</b>` : ""}${o.fallback ? " · still fallback" : ""}${s.duration_ms == null ? " · working…" : ""}<br>${imgs.length} image option${imgs.length === 1 ? "" : "s"}</figcaption></figure>`;
     }).join("")}</div></section>`);
   }
 
