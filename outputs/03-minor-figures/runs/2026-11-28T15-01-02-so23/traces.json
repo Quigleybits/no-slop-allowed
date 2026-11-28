@@ -652,9 +652,1745 @@
         "feedback": ""
       },
       "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "claude-cli:opus",
+          "arguments": {
+            "label": "concepts:r1",
+            "user": "BRIEF: # Minor Figures\n\nURL: https://minorfigures.com\n\nAn East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\n\nBRAND SHEET:\n{\n \"brand\": \"Minor Figures\",\n \"product\": \"Minor Figures Barista Oat, the 1L carton of oat milk with the duck-costume illustration that is poured in 10,000+ specialty cafés (shown alongside its Barista Chai Concentrate partner)\",\n \"one_liner\": \"The oat milk you see behind the counter of good independent cafés, in a carton you can steam at home.\",\n \"category\": \"Plant-based milk / barista oat milk (coffee)\",\n \"truths\": [\n  \"Founded 2014 by Stuart Forsyth, Jonathan Chiu and Will Rixon; based on Blackhorse Lane, Walthamstow, London E17; certified B Corp (renewed 2025).\",\n  \"Poured in more than 10,000 coffee shops and cafés worldwide, so people meet it at the café counter before the supermarket shelf.\",\n  \"Barista Oat is about 11% oats, contains rapeseed oil, has no added sugar and is fortified only with calcium.\",\n  \"UK price is £1.50 (Tesco Clubcard) to £2.10 per litre; a 6-pack direct is £12, and subscribing saves 10%.\",\n  \"The line includes Barista Oat (white/green), Organic (beige/purple, £12.90 for 6), Regenerative with Wildfarmed oats (green, £13.90 for 6, launched UK Oct 2025) and Barista Chai Concentrate (lilac/red, 20 servings per 1L, from £5.90).\",\n  \"The cartons carry line-drawn 'Penny' characters; Barista Oat shows a sunglassed woman in a duck costume holding an espresso cup, which fans call 'duck oat milk'.\",\n  \"The packs spell it 'oat m*lk', a censored-dairy in-joke, and the site's menu includes 'Dairy Disloyalty'.\",\n  \"Nitro cans (black, latte, mocha, chai, matcha) use a widget that pops on opening and pours like 'a half of Guinness'.\",\n  \"The brand claims to be the 'fastest-growing shelf-stable plant-based milk brand in North America' (own claim, sales data to Nov 2025); Oat Lattes are now in Sprouts and Hyper Oat is due in 2026.\",\n  \"Review scores: Thingtesting 4.3 with 86% recommending; Influenster 4.6/5.\",\n  \"It steams well on an espresso-machine wand, but several home users say it won't foam in handheld or jug frothers.\",\n  \"The website runs on a playful internet-culture layer: MFFM radio, the LENNY Game Boy-style game, 'Wack Friday' and the Many Penny tote.\"\n ],\n \"audience_segments\": [\n  {\n   \"name\": \"Home espresso hobbyist\",\n   \"who\": \"A 28 to 40-year-old with a Sage/Breville or Gaggia on a small kitchen counter who posts latte art attempts.\",\n   \"desire\": \"Microfoam and a rosetta that look like their favourite independent café's.\",\n   \"setting\": \"A 7am weekday kitchen, watching #HomeCafe pours on TikTok while the machine heats up.\"\n  },\n  {\n   \"name\": \"Recovering £4 / $7 latte buyer\",\n   \"who\": \"An urban renter who adds up a daily café habit and winces, especially with US coffee prices up 18.3% year on year.\",\n   \"desire\": \"To keep the café ritual without the café receipt.\",\n   \"setting\": \"A Sunday reset or payday budgeting video, then a 'what I make instead' morning.\"\n  },\n  {\n   \"name\": \"Specialty café barista or owner\",\n   \"who\": \"Someone running the bar at an indie café who chooses the house oat milk for how it stretches and pours.\",\n   \"desire\": \"A milk that holds latte art through the rush and that customers ask about.\",\n   \"setting\": \"Behind the counter between rushes, scrolling barista TikTok on a break.\"\n  },\n  {\n   \"name\": \"Home chai convert\",\n   \"who\": \"A Sporked or Erewhon-type shopper paying £4 to £6 for café chai lattes several times a week.\",\n   \"desire\": \"A café dirty chai at home for pennies a cup.\",\n   \"setting\": \"Afternoon slump at the kitchen counter, or a WFH desk.\"\n  },\n  {\n   \"name\": \"Lactose switcher\",\n   \"who\": \"A lifelong cow's-milk drinker forced off dairy, like the former ice-cream man on Substack.\",\n   \"desire\": \"A milk that doesn't taste like a compromise in coffee.\",\n   \"setting\": \"The supermarket chiller aisle, comparing cartons.\"\n  }\n…[+17560 chars]"
+          },
+          "result": {
+            "text": "{\"concepts\":[{\"format\":\"honest_ad\",\"expert\":\"ugc-selfie\",\"inserts_expert\":\"product-cinema\",\"title\":\"Named For The Wand\",\"logline\":\"A home barista reads out the one-star review about frothing, agrees with it, then shows the steam wand the carton was actually built for.\",\"hook\":\"Creator in a 7am kitchen holds up a cheap handheld frother and says flatly, 'One star: not suitable for frothing at all.' Burned-in caption shows the quote.\",\"audience_segment\":\"Home espresso hobbyist\",\"insight\":\"The angriest review is 'not suitable for frothing at all, don't understand why they name it barista!' — the name refers to the steam wand, and that is exactly the proof the doubters have never seen.\",\"beats\":[\"talking: creator deadpan, frother in hand, reads the one-star line word for word (4s)\",\"talking: 'They're right. It's not frother milk. It's named after the people holding a steam wand.' (6s)\",\"broll: phone-shot macro, wand drops into the jug, milk pulls into a glossy rolling whirlpool, real hiss loud (4s)\",\"product: the duck carton standing beside the machine, slow push-in, jug steaming behind it (3s)\",\"broll: single thin pour, rosetta lands clean and sits there without collapsing (4s)\",\"type: electric-blue on lilac card, 'Built for the wand. Poured in 10,000+ cafes.' (2s)\"],\"why_it_works\":\"It hands the harshest customer quote the microphone and then settles the argument with the one thing no reviewer filmed: the wand doing its job.\"},{\"format\":\"reply_to_comment\",\"expert\":\"ugc-selfie\",\"inserts_expert\":\"graphic-set\",\"title\":\"Replying To It Tastes Like Water\",\"logline\":\"A former dairy drinker answers a comment calling the oat milk watery by proving it was under-steamed, not thin.\",\"hook\":\"Comment overlay reads 'tastes like water in my coffee, it just disappears' while the creator leans in and says, 'You poured it in cold, didn't you.'\",\"audience_segment\":\"Lactose switcher\",\"insight\":\"The 'like water' complaint is a technique gap: at about 11% oats the body only shows up once the milk is stretched and rolled, so the fix is heat, not another brand.\",\"beats\":[\"talking: creator with the real comment on screen, reads it, then: 'You poured it in cold, didn't you.' (6s)\",\"talking: 'Eleven percent oats is plenty of body. Cold into hot coffee and it vanishes. Stretch it first.' (6s)\",\"product: the duck carton tips and pours a steady white stream into a steel jug, counter-level camera (3s)\",\"broll: wand in, milk stretches then rolls glossy, side of the jug fogging, room tone only (4s)\",\"broll: pour into the espresso, rosetta holds while the cup sits still on the counter (4s)\",\"type: card, 'Not watery. Under-steamed.' (2s)\"],\"why_it_works\":\"It takes the most damaging review phrase and converts it into a fixable mistake, with the silky rolled milk on screen as the receipt.\"},{\"format\":\"product_narrates\",\"expert\":\"product-cinema\",\"inserts_expert\":\"graphic-set\",\"title\":\"Same Carton Different Counter\",\"logline\":\"The carton explains, dryly, that it works a cafe bar six mornings a week and is only moonlighting on your kitchen counter.\",\"hook\":\"Close on the duck carton on a dark stainless cafe back bar before opening; a dry voice says, 'Six mornings a week, I stand where you queue.'\",\"audience_segment\":\"Recovering four-pound latte buyer\",\"insight\":\"People meet this carton at the cafe counter before the supermarket shelf, so the product can credibly claim it is the same working milk, not a home-only version.\",\"beats\":[\"product: duck carton on a stainless cafe back bar, lights low, slow dolly in. VO: 'Six mornings a week, I stand where you queue.' (4s)\",\"broll: carton-height view of a home kitchen at 7am, machine warming, grey window light, kettle silent (4s)\",\"broll: wand plunges into the jug, milk rolls glossy, hiss mixed loud. VO: 'Nobody at work shakes me with a plastic wand. Give me steam.' (5s)\",\"broll: thin stream pours, rosetta forms and holds on a still cup (4s)\",\"product: carton beside the finished cup on the home counter, gentle push-in. VO: 'Same c…[+1783 chars]"
+          },
+          "duration_ms": 78193
+        }
+      ],
+      "outputs": [
+        {
+          "format": "honest_ad",
+          "expert": "ugc-selfie",
+          "inserts_expert": "product-cinema",
+          "title": "Named For The Wand",
+          "logline": "A home barista reads out the one-star review about frothing, agrees with it, then shows the steam wand the carton was actually built for.",
+          "hook": "Creator in a 7am kitchen holds up a cheap handheld frother and says flatly, 'One star: not suitable for frothing at all.' Burned-in caption shows the quote.",
+          "audience_segment": "Home espresso hobbyist",
+          "insight": "The angriest review is 'not suitable for frothing at all, don't understand why they name it barista!' — the name refers to the steam wand, and that is exactly the proof the doubters have never seen.",
+          "beats": [
+            "talking: creator deadpan, frother in hand, reads the one-star line word for word (4s)",
+            "talking: 'They're right. It's not frother milk. It's named after the people holding a steam wand.' (6s)",
+            "broll: phone-shot macro, wand drops into the jug, milk pulls into a glossy rolling whirlpool, real hiss loud (4s)",
+            "product: the duck carton standing beside the machine, slow push-in, jug steaming behind it (3s)",
+            "broll: single thin pour, rosetta lands clean and sits there without collapsing (4s)",
+            "type: electric-blue on lilac card, 'Built for the wand. Poured in 10,000+ cafes.' (2s)"
+          ],
+          "why_it_works": "It hands the harshest customer quote the microphone and then settles the argument with the one thing no reviewer filmed: the wand doing its job.",
+          "round": 1
+        },
+        {
+          "format": "reply_to_comment",
+          "expert": "ugc-selfie",
+          "inserts_expert": "graphic-set",
+          "title": "Replying To It Tastes Like Water",
+          "logline": "A former dairy drinker answers a comment calling the oat milk watery by proving it was under-steamed, not thin.",
+          "hook": "Comment overlay reads 'tastes like water in my coffee, it just disappears' while the creator leans in and says, 'You poured it in cold, didn't you.'",
+          "audience_segment": "Lactose switcher",
+          "insight": "The 'like water' complaint is a technique gap: at about 11% oats the body only shows up once the milk is stretched and rolled, so the fix is heat, not another brand.",
+          "beats": [
+            "talking: creator with the real comment on screen, reads it, then: 'You poured it in cold, didn't you.' (6s)",
+            "talking: 'Eleven percent oats is plenty of body. Cold into hot coffee and it vanishes. Stretch it first.' (6s)",
+            "product: the duck carton tips and pours a steady white stream into a steel jug, counter-level camera (3s)",
+            "broll: wand in, milk stretches then rolls glossy, side of the jug fogging, room tone only (4s)",
+            "broll: pour into the espresso, rosetta holds while the cup sits still on the counter (4s)",
+            "type: card, 'Not watery. Under-steamed.' (2s)"
+          ],
+          "why_it_works": "It takes the most damaging review phrase and converts it into a fixable mistake, with the silky rolled milk on screen as the receipt.",
+          "round": 1
+        },
+        {
+          "format": "product_narrates",
+          "expert": "product-cinema",
+          "inserts_expert": "graphic-set",
+          "title": "Same Carton Different Counter",
+          "logline": "The carton explains, dryly, that it works a cafe bar six mornings a week and is only moonlighting on your kitchen counter.",
+          "hook": "Close on the duck carton on a dark stainless cafe back bar before opening; a dry voice says, 'Six mornings a week, I stand where you queue.'",
+          "audience_segment": "Recovering four-pound latte buyer",
+          "insight": "People meet this carton at the cafe counter before the supermarket shelf, so the product can credibly claim it is the same working milk, not a home-only version.",
+          "beats": [
+            "product: duck carton on a stainless cafe back bar, lights low, slow dolly in. VO: 'Six mornings a week, I stand where you queue.' (4s)",
+            "broll: carton-height view of a home kitchen at 7am, machine warming, grey window light, kettle silent (4s)",
+            "broll: wand plunges into the jug, milk rolls glossy, hiss mixed loud. VO: 'Nobody at work shakes me with a plastic wand. Give me steam.' (5s)",
+            "broll: thin stream pours, rosetta forms and holds on a still cup (4s)",
+            "product: carton beside the finished cup on the home counter, gentle push-in. VO: 'Same carton. Different counter.' (4s)",
+            "type: brand end card, Penny head logo on lilac (2s)"
+          ],
+          "why_it_works": "The carton's only brag is its day job, and the pour at your own counter is the evidence that the cafe version and the shelf version are one carton.",
+          "round": 1
+        },
+        {
+          "format": "mockumentary",
+          "expert": "human-documentary",
+          "inserts_expert": "product-cinema",
+          "title": "The Off Duty Barista",
+          "logline": "A hushed narrator observes a barista on her day off, at home, returning to the steam wand with the carton she pours at work.",
+          "hook": "Wide, still, dim kitchen at 6:58am; a whispered narrator over the shot: 'At first light, the off-duty barista returns to the wand.' Same line burned in.",
+          "audience_segment": "Specialty cafe barista or owner",
+          "insight": "Baristas take the house carton home with them, which is the quietest and strongest endorsement in the category and nobody has filmed it as the ritual it is.",
+          "beats": [
+            "broll: wide static, dark kitchen, she crosses in a dressing gown to the machine. VO: 'At first light, the off-duty barista returns to the wand.' (5s)",
+            "broll: close on the machine waking, steam spits into the drip tray. VO: 'Four hundred flat whites this week. None of them hers.' (4s)",
+            "product: the duck carton set down on the counter, slow tilt up. VO: 'She brings home the carton she pours at work.' (4s)",
+            "broll: wand into the jug, milk rolls into a glossy folding spiral, hiss and room tone only (5s)",
+            "broll: the pour, rosetta lands clean and stays. VO: 'No customer will ever see this one.' (4s)",
+            "broll: she sits by the window, first sip, calm face, no words (4s)",
+            "type: end card, 'Barista Oat. Off the clock.' (2s)"
+          ],
+          "why_it_works": "The patient documentary framing makes the ordinary act of a barista choosing this carton at home read as proof rather than a claim.",
+          "round": 1
+        }
+      ],
+      "started_at": "2026-11-28T15:03:46.552Z",
+      "duration_ms": 78194
+    },
+    {
+      "id": "step-6",
+      "name": "judge-concepts-round-1",
+      "phase": "judge",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {
+        "candidates": [
+          "Named For The Wand",
+          "Replying To It Tastes Like Water",
+          "Same Carton Different Counter",
+          "The Off Duty Barista"
+        ]
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "claude-cli:opus",
+          "arguments": {
+            "label": "judge:concepts",
+            "system": "You are a famously demanding creative director at a top agency, and an expert in what captures human attention in short-form video. You reward specificity and surprise and punish anything generic.",
+            "user": "BRIEF: # Minor Figures\n\nURL: https://minorfigures.com\n\nAn East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\n\nBRAND SHEET:\n{\n \"brand\": \"Minor Figures\",\n \"product\": \"Minor Figures Barista Oat, the 1L carton of oat milk with the duck-costume illustration that is poured in 10,000+ specialty cafés (shown alongside its Barista Chai Concentrate partner)\",\n \"one_liner\": \"The oat milk you see behind the counter of good independent cafés, in a carton you can steam at home.\",\n \"category\": \"Plant-based milk / barista oat milk (coffee)\",\n \"truths\": [\n  \"Founded 2014 by Stuart Forsyth, Jonathan Chiu and Will Rixon; based on Blackhorse Lane, Walthamstow, London E17; certified B Corp (renewed 2025).\",\n  \"Poured in more than 10,000 coffee shops and cafés worldwide, so people meet it at the café counter before the supermarket shelf.\",\n  \"Barista Oat is about 11% oats, contains rapeseed oil, has no added sugar and is fortified only with calcium.\",\n  \"UK price is £1.50 (Tesco Clubcard) to £2.10 per litre; a 6-pack direct is £12, and subscribing saves 10%.\",\n  \"The line includes Barista Oat (white/green), Organic (beige/purple, £12.90 for 6), Regenerative with Wildfarmed oats (green, £13.90 for 6, launched UK Oct 2025) and Barista Chai Concentrate (lilac/red, 20 servings per 1L, from £5.90).\",\n  \"The cartons carry line-drawn 'Penny' characters; Barista Oat shows a sunglassed woman in a duck costume holding an espresso cup, which fans call 'duck oat milk'.\",\n  \"The packs spell it 'oat m*lk', a censored-dairy in-joke, and the site's menu includes 'Dairy Disloyalty'.\",\n  \"Nitro cans (black, latte, mocha, chai, matcha) use a widget that pops on opening and pours like 'a half of Guinness'.\",\n  \"The brand claims to be the 'fastest-growing shelf-stable plant-based milk brand in North America' (own claim, sales data to Nov 2025); Oat Lattes are now in Sprouts and Hyper Oat is due in 2026.\",\n  \"Review scores: Thingtesting 4.3 with 86% recommending; Influenster 4.6/5.\",\n  \"It steams well on an espresso-machine wand, but several home users say it won't foam in handheld or jug frothers.\",\n  \"The website runs on a playful internet-culture layer: MFFM radio, the LENNY Game Boy-style game, 'Wack Friday' and the Many Penny tote.\"\n ],\n \"audience_segments\": [\n  {\n   \"name\": \"Home espresso hobbyist\",\n   \"who\": \"A 28 to 40-year-old with a Sage/Breville or Gaggia on a small kitchen counter who posts latte art attempts.\",\n   \"desire\": \"Microfoam and a rosetta that look like their favourite independent café's.\",\n   \"setting\": \"A 7am weekday kitchen, watching #HomeCafe pours on TikTok while the machine heats up.\"\n  },\n  {\n   \"name\": \"Recovering £4 / $7 latte buyer\",\n   \"who\": \"An urban renter who adds up a daily café habit and winces, especially with US coffee prices up 18.3% year on year.\",\n   \"desire\": \"To keep the café ritual without the café receipt.\",\n   \"setting\": \"A Sunday reset or payday budgeting video, then a 'what I make instead' morning.\"\n  },\n  {\n   \"name\": \"Specialty café barista or owner\",\n   \"who\": \"Someone running the bar at an indie café who chooses the house oat milk for how it stretches and pours.\",\n   \"desire\": \"A milk that holds latte art through the rush and that customers ask about.\",\n   \"setting\": \"Behind the counter between rushes, scrolling barista TikTok on a break.\"\n  },\n  {\n   \"name\": \"Home chai convert\",\n   \"who\": \"A Sporked or Erewhon-type shopper paying £4 to £6 for café chai lattes several times a week.\",\n   \"desire\": \"A café dirty chai at home for pennies a cup.\",\n   \"setting\": \"Afternoon slump at the kitchen counter, or a WFH desk.\"\n  },\n  {\n   \"name\": \"Lactose switcher\",\n   \"who\": \"A lifelong cow's-milk drinker forced off dairy, like the former ice-cream man on Substack.\",\n   \"desire\": \"A milk that doesn't taste like a compromise in coffee.\",\n   \"setting\": \"The supermarket chiller aisle, comparing cartons.\"\n  }\n…[+18611 chars]"
+          },
+          "result": {
+            "text": "{\"scores\":[{\"title\":\"Named For The Wand\",\"attention\":8,\"insight\":9,\"brand_fit\":8,\"originality\":7,\"feasibility\":9,\"clarity\":9,\"overall\":8.05,\"critique\":\"Reading the one-star review aloud and then conceding it is a genuinely disarming open, and the 'named after the people holding a steam wand' line reframes the whole objection in one sentence. The handheld-frother prop is a small-object hand risk, but it's held, not operated, so it survives.\"},{\"title\":\"Replying To It Tastes Like Water\",\"attention\":7,\"insight\":8,\"brand_fit\":7,\"originality\":6,\"feasibility\":9,\"clarity\":8,\"overall\":7.25,\"critique\":\"'You poured it in cold, didn't you' is a great accusatory hook, but reply-to-comment is the most worn format in the feed and it lands on nearly the same proof shot as concept 1 with weaker stakes. Telling the customer they're doing it wrong also costs a little warmth.\"},{\"title\":\"Same Carton Different Counter\",\"attention\":6,\"insight\":8,\"brand_fit\":7,\"originality\":7,\"feasibility\":7,\"clarity\":7,\"overall\":7.0,\"critique\":\"'Six mornings a week, I stand where you queue' is the best single line in the set and the cafe-to-kitchen claim is the brand's real unfair advantage, but a talking carton is a cute device that dilutes the earn-trust mandate. Opening on a dark back bar with no face is a slow two seconds.\"},{\"title\":\"The Off Duty Barista\",\"attention\":7,\"insight\":9,\"brand_fit\":8,\"originality\":8,\"feasibility\":7,\"clarity\":7,\"overall\":7.7,\"critique\":\"The whispered nature-doc framing over a dim kitchen is the most distinctive craft in the set and 'none of them hers' is a real line, but it is all narration and no face, and 'no customer will ever see this one' risks reading as melancholy rather than desirable.\"}],\"winner\":\"Named For The Wand\",\"pass\":true,\"notes_for_writers\":\"\"}"
+          },
+          "duration_ms": 17818
+        }
+      ],
+      "outputs": {
+        "scores": [
+          {
+            "title": "Named For The Wand",
+            "attention": 8,
+            "insight": 9,
+            "brand_fit": 8,
+            "originality": 7,
+            "feasibility": 9,
+            "clarity": 9,
+            "overall": 8.05,
+            "critique": "Reading the one-star review aloud and then conceding it is a genuinely disarming open, and the 'named after the people holding a steam wand' line reframes the whole objection in one sentence. The handheld-frother prop is a small-object hand risk, but it's held, not operated, so it survives."
+          },
+          {
+            "title": "Replying To It Tastes Like Water",
+            "attention": 7,
+            "insight": 8,
+            "brand_fit": 7,
+            "originality": 6,
+            "feasibility": 9,
+            "clarity": 8,
+            "overall": 7.25,
+            "critique": "'You poured it in cold, didn't you' is a great accusatory hook, but reply-to-comment is the most worn format in the feed and it lands on nearly the same proof shot as concept 1 with weaker stakes. Telling the customer they're doing it wrong also costs a little warmth."
+          },
+          {
+            "title": "Same Carton Different Counter",
+            "attention": 6,
+            "insight": 8,
+            "brand_fit": 7,
+            "originality": 7,
+            "feasibility": 7,
+            "clarity": 7,
+            "overall": 7,
+            "critique": "'Six mornings a week, I stand where you queue' is the best single line in the set and the cafe-to-kitchen claim is the brand's real unfair advantage, but a talking carton is a cute device that dilutes the earn-trust mandate. Opening on a dark back bar with no face is a slow two seconds."
+          },
+          {
+            "title": "The Off Duty Barista",
+            "attention": 7,
+            "insight": 9,
+            "brand_fit": 8,
+            "originality": 8,
+            "feasibility": 7,
+            "clarity": 7,
+            "overall": 7.7,
+            "critique": "The whispered nature-doc framing over a dim kitchen is the most distinctive craft in the set and 'none of them hers' is a real line, but it is all narration and no face, and 'no customer will ever see this one' risks reading as melancholy rather than desirable."
+          }
+        ],
+        "winner": "Named For The Wand",
+        "pass": true,
+        "notes_for_writers": ""
+      },
+      "started_at": "2026-11-28T15:05:04.746Z",
+      "duration_ms": 17818
+    },
+    {
+      "id": "step-7",
+      "name": "write-plan-round-1",
+      "phase": "plan",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {
+        "concept": "Named For The Wand",
+        "fixes": ""
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "claude-cli:opus",
+          "arguments": {
+            "label": "plan",
+            "user": "BRIEF: # Minor Figures\n\nURL: https://minorfigures.com\n\nAn East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\n\nBRAND SHEET: {\"brand\":\"Minor Figures\",\"product\":\"Minor Figures Barista Oat, the 1L carton of oat milk with the duck-costume illustration that is poured in 10,000+ specialty cafés (shown alongside its Barista Chai Concentrate partner)\",\"one_liner\":\"The oat milk you see behind the counter of good independent cafés, in a carton you can steam at home.\",\"category\":\"Plant-based milk / barista oat milk (coffee)\",\"truths\":[\"Founded 2014 by Stuart Forsyth, Jonathan Chiu and Will Rixon; based on Blackhorse Lane, Walthamstow, London E17; certified B Corp (renewed 2025).\",\"Poured in more than 10,000 coffee shops and cafés worldwide, so people meet it at the café counter before the supermarket shelf.\",\"Barista Oat is about 11% oats, contains rapeseed oil, has no added sugar and is fortified only with calcium.\",\"UK price is £1.50 (Tesco Clubcard) to £2.10 per litre; a 6-pack direct is £12, and subscribing saves 10%.\",\"The line includes Barista Oat (white/green), Organic (beige/purple, £12.90 for 6), Regenerative with Wildfarmed oats (green, £13.90 for 6, launched UK Oct 2025) and Barista Chai Concentrate (lilac/red, 20 servings per 1L, from £5.90).\",\"The cartons carry line-drawn 'Penny' characters; Barista Oat shows a sunglassed woman in a duck costume holding an espresso cup, which fans call 'duck oat milk'.\",\"The packs spell it 'oat m*lk', a censored-dairy in-joke, and the site's menu includes 'Dairy Disloyalty'.\",\"Nitro cans (black, latte, mocha, chai, matcha) use a widget that pops on opening and pours like 'a half of Guinness'.\",\"The brand claims to be the 'fastest-growing shelf-stable plant-based milk brand in North America' (own claim, sales data to Nov 2025); Oat Lattes are now in Sprouts and Hyper Oat is due in 2026.\",\"Review scores: Thingtesting 4.3 with 86% recommending; Influenster 4.6/5.\",\"It steams well on an espresso-machine wand, but several home users say it won't foam in handheld or jug frothers.\",\"The website runs on a playful internet-culture layer: MFFM radio, the LENNY Game Boy-style game, 'Wack Friday' and the Many Penny tote.\"],\"audience_segments\":[{\"name\":\"Home espresso hobbyist\",\"who\":\"A 28 to 40-year-old with a Sage/Breville or Gaggia on a small kitchen counter who posts latte art attempts.\",\"desire\":\"Microfoam and a rosetta that look like their favourite independent café's.\",\"setting\":\"A 7am weekday kitchen, watching #HomeCafe pours on TikTok while the machine heats up.\"},{\"name\":\"Recovering £4 / $7 latte buyer\",\"who\":\"An urban renter who adds up a daily café habit and winces, especially with US coffee prices up 18.3% year on year.\",\"desire\":\"To keep the café ritual without the café receipt.\",\"setting\":\"A Sunday reset or payday budgeting video, then a 'what I make instead' morning.\"},{\"name\":\"Specialty café barista or owner\",\"who\":\"Someone running the bar at an indie café who chooses the house oat milk for how it stretches and pours.\",\"desire\":\"A milk that holds latte art through the rush and that customers ask about.\",\"setting\":\"Behind the counter between rushes, scrolling barista TikTok on a break.\"},{\"name\":\"Home chai convert\",\"who\":\"A Sporked or Erewhon-type shopper paying £4 to £6 for café chai lattes several times a week.\",\"desire\":\"A café dirty chai at home for pennies a cup.\",\"setting\":\"Afternoon slump at the kitchen counter, or a WFH desk.\"},{\"name\":\"Lactose switcher\",\"who\":\"A lifelong cow's-milk drinker forced off dairy, like the former ice-cream man on Substack.\",\"desire\":\"A milk that doesn't taste like a compromise in coffee.\",\"setting\":\"The supermarket chiller aisle, comparing cartons.\"}],\"customer_voice\":[\"hands down the creamiest, smoothest oat milk around.\",\"There's a silkiness and body to the oat milk that adds more to my coffee, hot and cold\",\"It's really smooth and…[+23425 chars]"
+          },
+          "result": {
+            "text": "{\"title\":\"Named For The Wand\",\"format\":\"honest_ad\",\"aspect\":\"9:16\",\"cast\":[{\"name\":\"Theo\",\"description\":\"Male, 29, barista on his day off: stubble, buzzed hair, faded navy hoodie with a bleach mark, silver hoop earring; deadpan, unbothered, talks like he's mid-shift\",\"voice\":\"Will\"}],\"narrator_voice\":\"Will\",\"vo_style\":\"Deadpan, low and close to the mic, like talking over a grinder. [sighs] on the agreement line, no hype lift at the end.\",\"music\":{\"prompt\":\"Lo-fi jazzhop instrumental at 78 BPM: dusty Rhodes piano, vinyl crackle, soft swung brushed drums, mixed very low under room sound\",\"volume\":0.14},\"post\":{\"caption\":\"the one star review was right, it's not frother milk. it's wand milk. 30 seconds on the steam arm and it rolls glossy #homecafe #latteart #oatmilk\",\"sound_suggestion\":\"A lo-fi jazzhop 'home cafe' sound at ~78 BPM, kept near-silent in-app so the steam wand hiss and the pour stay the loudest thing\"},\"captions\":\"tiktok\",\"look_id\":\"phone_real\",\"look\":\"Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.\",\"type_style\":{\"bg\":\"#e9d5ff\",\"fg\":\"#2932fc\",\"accent\":\"#cdffa0\",\"font\":\"bold\"},\"shots\":[{\"id\":\"s1\",\"type\":\"talking\",\"duration_s\":4,\"keyframe_prompt\":\"Low-angle phone selfie taken from kitchen counter height: late-20s man with stubble and a faded navy hoodie, slightly off-centre frame, holding a cheap chrome handheld milk frother up beside his jaw, flat deadpan expression; out-of-focus steel milk pitcher in the foreground; battered home espresso machine venting a wisp of steam behind him; hard 7am window light from the right, crumbs and a grinder on the counter\",\"motion_prompt\":\"Handheld sway, slight tilt up from the frother to his face as he finishes the line, steam drifting behind\",\"dialogue\":\"One star: not suitable for frothing.\",\"speaker\":\"Theo\",\"vo\":\"\",\"on_screen_text\":\"not suitable for frothing at all\",\"uses_product_photo\":false,\"product_image_index\":0,\"motion\":\"push-in\",\"scene_prompt\":\"\"},{\"id\":\"s2\",\"type\":\"talking\",\"duration_s\":6,\"keyframe_prompt\":\"Slightly high phone selfie at arm's length just above eye level: the same late-20s man in the navy hoodie now leaning back against the sink, head and shoulders in the left third, frother set down out of frame; deep background of a window blown out white with morning light, kettle and open cupboard visible; natural light on one side of his face, honest skin texture\",\"motion_prompt\":\"Arm drifts, he shrugs once; small rack focus from the foreground tap to his face as he says 'steam wand'\",\"dialogue\":\"They're right. It's not frother milk. It's named after the steam wand.\",\"speaker\":\"Theo\",\"vo\":\"\",\"on_screen_text\":\"\",\"uses_product_photo\":false,\"product_image_index\":0,\"motion\":\"push-in\",\"scene_prompt\":\"\"},{\"id\":\"s3\",\"type\":\"broll\",\"duration_s\":4,\"keyframe_prompt\":\"Extreme macro top-down into a stainless steel milk pitcher on a scratched kitchen counter, chrome steam wand tip just under the surface, milk pulled into a tight glossy whirlpool with no large bubbles, condensation beading on the steel; one hard window light raking from the left, deep shadow inside the jug, shallow depth of field\",\"motion_prompt\":\"Slow push-in over the lip of the jug as the whirlpool tightens, a thin steam veil crossing the lens; real wand hiss loud\",\"dialogue\":\"\",\"speaker\":\"\",\"vo\":\"This is what the wand does to it.\",\"on_screen_text\":\"\",\"uses_product_photo\":false,\"product_image_index\":0,\"motion\":\"push-in\",\"scene_prompt\":\"\"},{\"id\":\"s4\",\"type\":\"product\",\"duration_s\":3,\"keyframe_prompt\":\"\",\"motion_prompt\":\"\",\"dialogue\":\"\",\"speaker\":\"\",\"vo\":\"Same carton we pour at work.\",\"on_screen_text\":\"\",\"uses_product_photo\":true,\"product_image_index\":0,\"motion\":\"push-in\",\"scene_prompt\":\"a lived-in kitchen counter at 7am beside a battered chrome home espresso machine, steam pitcher sitting on the drip tray, hard window light from the right, empty space in the centre of t…[+1453 chars]"
+          },
+          "duration_ms": 67638
+        }
+      ],
+      "outputs": {
+        "shots": [
+          {
+            "type": "talking",
+            "duration_s": 4,
+            "keyframe_prompt": "Low-angle phone selfie taken from kitchen counter height: late-20s man with stubble and a faded navy hoodie, slightly off-centre frame, holding a cheap chrome handheld milk frother up beside his jaw, flat deadpan expression; out-of-focus steel milk pitcher in the foreground; battered home espresso machine venting a wisp of steam behind him; hard 7am window light from the right, crumbs and a grinder on the counter",
+            "motion_prompt": "Handheld sway, slight tilt up from the frother to his face as he finishes the line, steam drifting behind",
+            "dialogue": "One star: not suitable for frothing.",
+            "on_screen_text": "not suitable for frothing at all",
+            "id": "s1",
+            "speaker": "Theo",
+            "vo": "",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          },
+          {
+            "type": "talking",
+            "duration_s": 6,
+            "keyframe_prompt": "Slightly high phone selfie at arm's length just above eye level: the same late-20s man in the navy hoodie now leaning back against the sink, head and shoulders in the left third, frother set down out of frame; deep background of a window blown out white with morning light, kettle and open cupboard visible; natural light on one side of his face, honest skin texture",
+            "motion_prompt": "Arm drifts, he shrugs once; small rack focus from the foreground tap to his face as he says 'steam wand'",
+            "dialogue": "They're right. It's not frother milk. It's named after the steam wand.",
+            "on_screen_text": "",
+            "id": "s2",
+            "speaker": "Theo",
+            "vo": "",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          },
+          {
+            "type": "broll",
+            "duration_s": 4,
+            "keyframe_prompt": "Extreme macro top-down into a stainless steel milk pitcher on a scratched kitchen counter, chrome steam wand tip just under the surface, milk pulled into a tight glossy whirlpool with no large bubbles, condensation beading on the steel; one hard window light raking from the left, deep shadow inside the jug, shallow depth of field",
+            "motion_prompt": "Slow push-in over the lip of the jug as the whirlpool tightens, a thin steam veil crossing the lens; real wand hiss loud",
+            "dialogue": "",
+            "on_screen_text": "",
+            "id": "s3",
+            "speaker": "",
+            "vo": "This is what the wand does to it.",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          },
+          {
+            "type": "product",
+            "duration_s": 3,
+            "keyframe_prompt": "",
+            "motion_prompt": "",
+            "dialogue": "",
+            "on_screen_text": "",
+            "id": "s4",
+            "speaker": "",
+            "vo": "Same carton we pour at work.",
+            "uses_product_photo": true,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": "a lived-in kitchen counter at 7am beside a battered chrome home espresso machine, steam pitcher sitting on the drip tray, hard window light from the right, empty space in the centre of the frame"
+          },
+          {
+            "type": "broll",
+            "duration_s": 4,
+            "keyframe_prompt": "Close over-the-shoulder shot of two hands pouring from a steel pitcher into a small white ceramic cup of espresso on a wooden counter, a clean white rosetta forming on the dark crema surface, milk glossy and wet-looking; out-of-focus machine group head in the foreground, bright window light behind making the steam glow",
+            "motion_prompt": "Camera eases down with the pour, then holds as the pattern settles and does not collapse",
+            "dialogue": "",
+            "on_screen_text": "",
+            "id": "s5",
+            "speaker": "",
+            "vo": "Thirty seconds. Rolls glossy. Pours a rosetta that holds.",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          },
+          {
+            "type": "product",
+            "duration_s": 4,
+            "keyframe_prompt": "",
+            "motion_prompt": "",
+            "dialogue": "",
+            "on_screen_text": "",
+            "id": "s6",
+            "speaker": "",
+            "vo": "Got a steam wand? Get this carton.",
+            "uses_product_photo": true,
+            "product_image_index": 2,
+            "motion": "parallax",
+            "scene_prompt": "a tidy pale kitchen counter with a finished latte in a small ceramic cup at the left edge, warm morning window light, soft shadow, empty space at the right of the frame"
+          },
+          {
+            "type": "type",
+            "duration_s": 2,
+            "keyframe_prompt": "",
+            "motion_prompt": "",
+            "dialogue": "",
+            "on_screen_text": "Built for the wand",
+            "id": "s7",
+            "speaker": "",
+            "vo": "",
+            "uses_product_photo": false,
+            "product_image_index": 0,
+            "motion": "push-in",
+            "scene_prompt": ""
+          }
+        ],
+        "cast": [
+          {
+            "name": "Theo",
+            "description": "Male, 29, barista on his day off: stubble, buzzed hair, faded navy hoodie with a bleach mark, silver hoop earring; deadpan, unbothered, talks like he's mid-shift",
+            "voice": "Liam"
+          }
+        ],
+        "narrator_voice": "Will",
+        "vo_style": "Deadpan, low and close to the mic, like talking over a grinder. [sighs] on the agreement line, no hype lift at the end.",
+        "captions": "tiktok",
+        "look_id": "phone_real",
+        "look": "Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.",
+        "type_style": {
+          "bg": "#e9d5ff",
+          "fg": "#2932fc",
+          "accent": "#cdffa0",
+          "font": "bold"
+        },
+        "end_card": {
+          "line": "Poured in 10,000+ cafes",
+          "cta": "Minor Figures Barista Oat"
+        },
+        "title": "Named For The Wand",
+        "format": "honest_ad",
+        "aspect": "9:16",
+        "music": {
+          "prompt": "Lo-fi jazzhop instrumental at 78 BPM: dusty Rhodes piano, vinyl crackle, soft swung brushed drums, mixed very low under room sound",
+          "volume": 0.14
+        },
+        "post": {
+          "caption": "the one star review was right, it's not frother milk. it's wand milk. 30 seconds on the steam arm and it rolls glossy #homecafe #latteart #oatmilk",
+          "sound_suggestion": "A lo-fi jazzhop 'home cafe' sound at ~78 BPM, kept near-silent in-app so the steam wand hiss and the pour stay the loudest thing"
+        }
+      },
+      "started_at": "2026-11-28T15:05:22.566Z",
+      "duration_ms": 67644
+    },
+    {
+      "id": "step-8",
+      "name": "look-frame",
+      "phase": "look",
+      "model": "bytedance/seedream/v5.5/text-to-image",
+      "inputs": {
+        "look": "Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.",
+        "look_id": "phone_real"
+      },
+      "prompt": "Extreme macro top-down into a stainless steel milk pitcher on a scratched kitchen counter, chrome steam wand tip just under the surface, milk pulled into a tight glossy whirlpool with no large bubbles, condensation beading on the steel; one hard window light raking from the left, deep shadow inside the jug, shallow depth of field. genuine smartphone front-camera footage, mixed indoor lighting, slight overexposure from a window, real room clutter, no colour grade, natural skin texture. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.. Cinematic still frame from a premium vertical ad, 9:16, considered composition, real textures. No text, no logos, no watermark.",
+      "tool_calls": [
+        {
+          "tool": "fal:bytedance/seedream/v5.5/text-to-image",
+          "arguments": {
+            "prompt": "Extreme macro top-down into a stainless steel milk pitcher on a scratched kitchen counter, chrome steam wand tip just under the surface, milk pulled into a tight glossy whirlpool with no large bubbles, condensation beading on the steel; one hard window light raking from the left, deep shadow inside the jug, shallow depth of field. genuine smartphone front-camera footage, mixed indoor lighting, slight overexposure from a window, real room clutter, no colour grade, natural skin texture. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.. Cinematic still frame from a premium vertical ad, 9:16, considered composition, real textures. No text, no logos, no watermark.",
+            "image_size": {
+              "width": 1440,
+              "height": 2560
+            },
+            "output_format": "jpeg",
+            "num_images": 1
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "afd6a9cb910d4f82a8b9861a3ed8742f.jpg",
+                "file_size": 323363,
+                "width": null,
+                "height": null
+              }
+            ],
+            "request_id": "01a222b1-8afa-71e0-8092-10cd3f0a0d30",
+            "queued_ms": 1989,
+            "run_ms": 23901
+          },
+          "duration_ms": 25890
+        },
+        {
+          "tool": "fal:bytedance/seedream/v5.5/text-to-image",
+          "arguments": {
+            "prompt": "Extreme macro top-down into a stainless steel milk pitcher on a scratched kitchen counter, chrome steam wand tip just under the surface, milk pulled into a tight glossy whirlpool with no large bubbles, condensation beading on the steel; one hard window light raking from the left, deep shadow inside the jug, shallow depth of field. genuine smartphone front-camera footage, mixed indoor lighting, slight overexposure from a window, real room clutter, no colour grade, natural skin texture. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.. Cinematic still frame from a premium vertical ad, 9:16, considered composition, real textures. No text, no logos, no watermark.",
+            "image_size": {
+              "width": 1440,
+              "height": 2560
+            },
+            "output_format": "jpeg",
+            "num_images": 1
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44b01/cZi1mWmlyARldOFQGKaj1_2714258e0c2744a099bddc2d45c8b0bd.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "2714258e0c2744a099bddc2d45c8b0bd.jpg",
+                "file_size": 362580,
+                "width": null,
+                "height": null
+              }
+            ],
+            "request_id": "01a222b1-8afb-74f3-933b-f2b847f3df8e",
+            "queued_ms": 1984,
+            "run_ms": 24025
+          },
+          "duration_ms": 26009
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "Compare two candidate frames: A (first) and B (second). These are candidate look frames for a vertical ad for Minor Figures. Intended look: genuine smartphone front-camera footage, mixed indoor lighting, slight overexposure from a window, real room clutter, no colour grade, natural skin texture. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame..\nTASTE CARD: earn-trust (content whose job is to make a product feel credible and well made)\nCraft (always):\n- One clear focal point per frame.\n- Composition with a readable hierarchy: the eye knows where to go first.\n- One palette, one lens language and one lighting plan across every shot.\n- No artefacts: no warped hands or faces, melted objects, garbled text or broken physics.\n- Motion is motivated and smooth: every camera move has a reason.\nPoint of view:\n- Restraint: fewer, longer, calmer shots.\n- Honest material detail: real textures, real wear, real light.\n- Show the product doing its job, do not claim it.\n- Natural light and a still or slow camera.\n- Quiet confidence in the sound: room tone and real sounds over hype music.\nNever: gimmicks; glitch or neon effects; fake smiles; hype slogans; lens flares for their own sake.\nWhich one would a top cinematographer choose to set the tone of the whole film: more cinematic, more specific, less \"AI stock\", no plastic skin or warped anatomy?\nPick the better one. Return JSON only: {\"winner\":\"A|B\",\"reason\":\"one line\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 1200,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg",
+              "https://v3b.fal.media/files/b/0ab44b01/cZi1mWmlyARldOFQGKaj1_2714258e0c2744a099bddc2d45c8b0bd.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"winner\":\"A\",\"reason\":\"A reads as real ungraded phone footage: hard 7am window light blows out the right side, with genuine crumbs, a worn sponge, a lilac cloth and brushed steel around one clear focal point, the milk vortex. B has a warmer, graded, stock-like feel and an awkward steam wand floating in from the frame edge.\"}",
+            "usage": {
+              "prompt_tokens": 10197,
+              "completion_tokens": 491,
+              "total_tokens": 10688,
+              "cost": 0.050608,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222b1-ef96-7de0-9c5d-2cd06d80b37b",
+            "queued_ms": 1771,
+            "run_ms": 10924
+          },
+          "duration_ms": 12695
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-opus-5.5",
+            "prompt": "Compare two candidate frames: A (first) and B (second). These are candidate look frames for a vertical ad for Minor Figures. Intended look: genuine smartphone front-camera footage, mixed indoor lighting, slight overexposure from a window, real room clutter, no colour grade, natural skin texture. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame..\nTASTE CARD: earn-trust (content whose job is to make a product feel credible and well made)\nCraft (always):\n- One clear focal point per frame.\n- Composition with a readable hierarchy: the eye knows where to go first.\n- One palette, one lens language and one lighting plan across every shot.\n- No artefacts: no warped hands or faces, melted objects, garbled text or broken physics.\n- Motion is motivated and smooth: every camera move has a reason.\nPoint of view:\n- Restraint: fewer, longer, calmer shots.\n- Honest material detail: real textures, real wear, real light.\n- Show the product doing its job, do not claim it.\n- Natural light and a still or slow camera.\n- Quiet confidence in the sound: room tone and real sounds over hype music.\nNever: gimmicks; glitch or neon effects; fake smiles; hype slogans; lens flares for their own sake.\nWhich one would a top cinematographer choose to set the tone of the whole film: more cinematic, more specific, less \"AI stock\", no plastic skin or warped anatomy?\nPick the better one. Return JSON only: {\"winner\":\"A|B\",\"reason\":\"one line\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 1200,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b01/cZi1mWmlyARldOFQGKaj1_2714258e0c2744a099bddc2d45c8b0bd.jpg",
+              "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"winner\":\"B\",\"reason\":\"B reads as genuine ungraded phone macro, with the window blowing out the right side, real crumbs and sponge, lilac and steel, and one clear focal point in the milk vortex. A carries a warm stock-like grade, a busy patterned shirt competing with the pitcher, and an awkwardly floating steam wand.\"}",
+            "usage": {
+              "prompt_tokens": 10197,
+              "completion_tokens": 426,
+              "total_tokens": 10623,
+              "cost": 0.049308,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222b1-f074-77f1-afd0-092b30f826fa",
+            "queued_ms": 1942,
+            "run_ms": 10883
+          },
+          "duration_ms": 12825
+        }
+      ],
+      "outputs": {
+        "candidates": [
+          "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg",
+          "https://v3b.fal.media/files/b/0ab44b01/cZi1mWmlyARldOFQGKaj1_2714258e0c2744a099bddc2d45c8b0bd.jpg"
+        ],
+        "chosen": "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg",
+        "recipe": "genuine smartphone front-camera footage, mixed indoor lighting, slight overexposure from a window, real room clutter, no colour grade, natural skin texture. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.",
+        "judged": "pairwise",
+        "votes": [
+          "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg",
+          "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg"
+        ],
+        "reason": "A reads as real ungraded phone footage: hard 7am window light blows out the right side, with genuine crumbs, a worn sponge, a lilac cloth and brushed steel around one clear focal point, the milk vortex. B has a warmer, graded, stock-like feel and an awkward steam wand floating in from the frame edge. | B reads as genuine ungraded phone macro, with the window blowing out the right side, real crumbs and sponge, lilac and steel, and one clear focal point in the milk vortex. A carries a warm stock-like grade, a busy patterned shirt competing with the pitcher, and an awkwardly floating steam wand."
+      },
+      "started_at": "2026-11-28T15:06:30.212Z",
+      "notes": [
+        "look:pair: 13s",
+        "look:pair: 13s",
+        "look: pairwise champion kept (A reads as real ungraded phone footage: hard 7am window light blows out the right side, with genuine crumbs, a worn sponge, a lilac cloth and brushed steel arou)"
+      ],
+      "duration_ms": 40733
+    },
+    {
+      "id": "step-9",
+      "name": "judge-plan-round-1",
+      "phase": "judge",
+      "model": "anthropic/claude-opus-5.5",
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "claude-cli:opus",
+          "arguments": {
+            "label": "judge:plan",
+            "system": "You are a ruthless ad editor who has cut thousands of short-form spots.",
+            "user": "BRIEF: # Minor Figures\n\nURL: https://minorfigures.com\n\nAn East London coffee and plant-based drinks company best known for barista oat milk, canned nitro cold brew and chai concentrate, sold across specialty cafes and supermarkets.\n\n\nBRAND SHEET: {\"brand\":\"Minor Figures\",\"product\":\"Minor Figures Barista Oat, the 1L carton of oat milk with the duck-costume illustration that is poured in 10,000+ specialty cafés (shown alongside its Barista Chai Concentrate partner)\",\"one_liner\":\"The oat milk you see behind the counter of good independent cafés, in a carton you can steam at home.\",\"category\":\"Plant-based milk / barista oat milk (coffee)\",\"truths\":[\"Founded 2014 by Stuart Forsyth, Jonathan Chiu and Will Rixon; based on Blackhorse Lane, Walthamstow, London E17; certified B Corp (renewed 2025).\",\"Poured in more than 10,000 coffee shops and cafés worldwide, so people meet it at the café counter before the supermarket shelf.\",\"Barista Oat is about 11% oats, contains rapeseed oil, has no added sugar and is fortified only with calcium.\",\"UK price is £1.50 (Tesco Clubcard) to £2.10 per litre; a 6-pack direct is £12, and subscribing saves 10%.\",\"The line includes Barista Oat (white/green), Organic (beige/purple, £12.90 for 6), Regenerative with Wildfarmed oats (green, £13.90 for 6, launched UK Oct 2025) and Barista Chai Concentrate (lilac/red, 20 servings per 1L, from £5.90).\",\"The cartons carry line-drawn 'Penny' characters; Barista Oat shows a sunglassed woman in a duck costume holding an espresso cup, which fans call 'duck oat milk'.\",\"The packs spell it 'oat m*lk', a censored-dairy in-joke, and the site's menu includes 'Dairy Disloyalty'.\",\"Nitro cans (black, latte, mocha, chai, matcha) use a widget that pops on opening and pours like 'a half of Guinness'.\",\"The brand claims to be the 'fastest-growing shelf-stable plant-based milk brand in North America' (own claim, sales data to Nov 2025); Oat Lattes are now in Sprouts and Hyper Oat is due in 2026.\",\"Review scores: Thingtesting 4.3 with 86% recommending; Influenster 4.6/5.\",\"It steams well on an espresso-machine wand, but several home users say it won't foam in handheld or jug frothers.\",\"The website runs on a playful internet-culture layer: MFFM radio, the LENNY Game Boy-style game, 'Wack Friday' and the Many Penny tote.\"],\"audience_segments\":[{\"name\":\"Home espresso hobbyist\",\"who\":\"A 28 to 40-year-old with a Sage/Breville or Gaggia on a small kitchen counter who posts latte art attempts.\",\"desire\":\"Microfoam and a rosetta that look like their favourite independent café's.\",\"setting\":\"A 7am weekday kitchen, watching #HomeCafe pours on TikTok while the machine heats up.\"},{\"name\":\"Recovering £4 / $7 latte buyer\",\"who\":\"An urban renter who adds up a daily café habit and winces, especially with US coffee prices up 18.3% year on year.\",\"desire\":\"To keep the café ritual without the café receipt.\",\"setting\":\"A Sunday reset or payday budgeting video, then a 'what I make instead' morning.\"},{\"name\":\"Specialty café barista or owner\",\"who\":\"Someone running the bar at an indie café who chooses the house oat milk for how it stretches and pours.\",\"desire\":\"A milk that holds latte art through the rush and that customers ask about.\",\"setting\":\"Behind the counter between rushes, scrolling barista TikTok on a break.\"},{\"name\":\"Home chai convert\",\"who\":\"A Sporked or Erewhon-type shopper paying £4 to £6 for café chai lattes several times a week.\",\"desire\":\"A café dirty chai at home for pennies a cup.\",\"setting\":\"Afternoon slump at the kitchen counter, or a WFH desk.\"},{\"name\":\"Lactose switcher\",\"who\":\"A lifelong cow's-milk drinker forced off dairy, like the former ice-cream man on Substack.\",\"desire\":\"A milk that doesn't taste like a compromise in coffee.\",\"setting\":\"The supermarket chiller aisle, comparing cartons.\"}],\"customer_voice\":[\"hands down the creamiest, smoothest oat milk around.\",\"There's a silkiness and body to the oat milk that adds more to my coffee, hot and cold\",\"It's really smooth and…[+30210 chars]"
+          },
+          "result": {
+            "text": "{\"cold_viewer_takeaway\":\"it's a barista milk that won't work in a cheap handheld frother but steams glossy and holds latte art on an espresso wand — the carton cafes use.\",\"makes_sense\":true,\"score\":7,\"pass\":false,\"problems\":[\"The word 'oat' is never spoken. A cold viewer hears 'frother milk', 'milk', 'carton' and only learns the category from the end card, so the hook's problem and the product's category never connect out loud.\",\"The final product beat uses image 2 (beige Organic carton) while the VO says 'Get this carton' — a different SKU to the duck carton in s4. The stranger now sees two packs and can't tell which one was just proved.\",\"Front-loaded 10s of the same man selfie-ing in the same kitchen (4s + 6s) against a 'cut every 1.5-3s' brief; the genuinely arresting frame (macro whirlpool in the jug) is buried at second 14. s2 also runs 13 words in a 6s shot, over the 12-word lip-sync ceiling.\",\"Three AI tells in the VO: the staccato fragment list 'Thirty seconds. Rolls glossy. Pours a rosetta that holds.', the rhetorical-question kicker 'Got a steam wand? Get this carton.', and 'It's not frother milk. It's named after...' (not-X-but-Y).\",\"s5 is the proof moment and the highest AI-failure risk in the plan: two hands, a steel pitcher and a rosetta forming in fluid. Generated latte art collapses into smeared blobs more often than not, which would destroy the one claim the film exists to settle.\"],\"fixes\":\"1) Say the category: change s2 to 'They're right. It's not frother oat milk. It's named for the steam wand.' (12 words). 2) Make s6 image 0 again (motion 'pull-out', latte in frame) so both product beats are the duck carton; move image 2 out entirely or drop it. 3) Reorder so the macro jug whirlpool (s3) opens the film with the burned-in caption 'not suitable for frothing at all' and the wand hiss as cold open, then cut to the low-angle frother line; trim the second talking shot to 6s max and cut one of the two selfie setups to a single 6s shot so the front half isn't 10s of face. 4) Rewrite VO lines in a human cadence: s5 becomes 'Thirty seconds on the wand and it pours like this.'; s6 becomes 'The frother can stay in the drawer.' — a callback that closes the hook instead of a question-and-answer kicker. 5) De-risk s5: frame it top-down tight on the cup with the pour already underway and the pattern mostly landed, 3s, so the model renders a settled surface rather than forming fluid; keep the pitcher mostly out of frame and show one hand, not two.\"}"
+          },
+          "duration_ms": 58082
+        }
+      ],
+      "outputs": {
+        "cold_viewer_takeaway": "it's a barista milk that won't work in a cheap handheld frother but steams glossy and holds latte art on an espresso wand — the carton cafes use.",
+        "makes_sense": true,
+        "score": 7,
+        "pass": false,
+        "problems": [
+          "The word 'oat' is never spoken. A cold viewer hears 'frother milk', 'milk', 'carton' and only learns the category from the end card, so the hook's problem and the product's category never connect out loud.",
+          "The final product beat uses image 2 (beige Organic carton) while the VO says 'Get this carton' — a different SKU to the duck carton in s4. The stranger now sees two packs and can't tell which one was just proved.",
+          "Front-loaded 10s of the same man selfie-ing in the same kitchen (4s + 6s) against a 'cut every 1.5-3s' brief; the genuinely arresting frame (macro whirlpool in the jug) is buried at second 14. s2 also runs 13 words in a 6s shot, over the 12-word lip-sync ceiling.",
+          "Three AI tells in the VO: the staccato fragment list 'Thirty seconds. Rolls glossy. Pours a rosetta that holds.', the rhetorical-question kicker 'Got a steam wand? Get this carton.', and 'It's not frother milk. It's named after...' (not-X-but-Y).",
+          "s5 is the proof moment and the highest AI-failure risk in the plan: two hands, a steel pitcher and a rosetta forming in fluid. Generated latte art collapses into smeared blobs more often than not, which would destroy the one claim the film exists to settle."
+        ],
+        "fixes": "1) Say the category: change s2 to 'They're right. It's not frother oat milk. It's named for the steam wand.' (12 words). 2) Make s6 image 0 again (motion 'pull-out', latte in frame) so both product beats are the duck carton; move image 2 out entirely or drop it. 3) Reorder so the macro jug whirlpool (s3) opens the film with the burned-in caption 'not suitable for frothing at all' and the wand hiss as cold open, then cut to the low-angle frother line; trim the second talking shot to 6s max and cut one of the two selfie setups to a single 6s shot so the front half isn't 10s of face. 4) Rewrite VO lines in a human cadence: s5 becomes 'Thirty seconds on the wand and it pours like this.'; s6 becomes 'The frother can stay in the drawer.' — a callback that closes the hook instead of a question-and-answer kicker. 5) De-risk s5: frame it top-down tight on the cup with the pour already underway and the pattern mostly landed, 3s, so the model renders a settled surface rather than forming fluid; keep the pitcher mostly out of frame and show one hand, not two."
+      },
+      "started_at": "2026-11-28T15:06:30.213Z",
+      "duration_ms": 58082
+    },
+    {
+      "id": "step-10",
+      "name": "cast-Theo",
+      "phase": "generate",
+      "model": "bytedance/seedream/v5.5/text-to-image",
+      "inputs": {
+        "name": "Theo",
+        "description": "Male, 29, barista on his day off: stubble, buzzed hair, faded navy hoodie with a bleach mark, silver hoop earring; deadpan, unbothered, talks like he's mid-shift",
+        "voice": "Liam"
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana-pro/edit",
+          "arguments": {
+            "prompt": "Reference images, in order: (1) STYLE ONLY: match its colour grade, lighting, lens and film texture; do not copy its content or composition. Male, 29, barista on his day off: stubble, buzzed hair, faded navy hoodie with a bleach mark, silver hoop earring; deadpan, unbothered, talks like he's mid-shift. Low-angle phone selfie taken from kitchen counter height: late-20s man with stubble and a faded navy hoodie, slightly off-centre frame, holding a cheap chrome handheld milk frother up beside his jaw, flat deadpan expression; out-of-focus steel milk pitcher in the foreground; battered home espresso machine venting a wisp of steam behind him; hard 7am window light from the right, crumbs and a grinder on the counter. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.. Vertical 9:16 frame. Natural skin texture, real lived-in setting, phone front-camera framing. No text, no captions, no signage, no watermarks, no logos or brand marks on anything (microphones, clothes, cups, devices) anywhere in frame.",
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg"
+            ],
+            "aspect_ratio": "9:16",
+            "resolution": "1K",
+            "output_format": "jpeg",
+            "seed": 148974
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44b0a/g7yyte4InzE25X9Ye3day_MA9TRvTw.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "g7yyte4InzE25X9Ye3day_MA9TRvTw.jpg",
+                "file_size": null,
+                "width": 768,
+                "height": 1376
+              }
+            ],
+            "description": "",
+            "conversations": [],
+            "grounding_metadata": [],
+            "request_id": "01a222b3-35c7-7770-ab90-754ab9d7aef4",
+            "queued_ms": 1821,
+            "run_ms": 18486
+          },
+          "duration_ms": 71659
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt": "These are 1 candidate keyframes (in order, index 0..0) for shot s1 of a vertical ad for Minor Figures.\nShot intent: talking: Low-angle phone selfie taken from kitchen counter height: late-20s man with stubble and a faded navy hoodie, slightly off-centre frame, holding a cheap chrome handheld milk frother up beside his jaw, flat deadpan expression; out-of-focus steel milk pitcher in the foreground; battered home espresso machine venting a wisp of steam behind him; hard 7am window light from the right, crumbs and a grinder on the counter\nThe real product looks like: A slim upright 1-litre rectangular Tetra-style carton (about 7.5cm wide and 24cm tall) in matte off-white, with a ridged white plastic screw cap on the sloped top. The top-left has bold dark bottle-green sans-serif text in two lines, 'MINOR FIGURES / BARISTA OAT'. Centred below is a dark-green line drawing of a woman with shoulder-length hair and black sunglasses wearing a round duck costume (duck head with beak on the belly) and holding a tiny espresso cup, with solid green legs and webbed feet; '1 Litre ℮' sits small at the bottom left.\nTASTE CARD: earn-trust (content whose job is to make a product feel credible and well made)\nCraft (always):\n- One clear focal point per frame.\n- Composition with a readable hierarchy: the eye knows where to go first.\n- One palette, one lens language and one lighting plan across every shot.\n- No artefacts: no warped hands or faces, melted objects, garbled text or broken physics.\n- Motion is motivated and smooth: every camera move has a reason.\nPoint of view:\n- Restraint: fewer, longer, calmer shots.\n- Honest material detail: real textures, real wear, real light.\n- Show the product doing its job, do not claim it.\n- Natural light and a still or slow camera.\n- Quiet confidence in the sound: room tone and real sounds over hype music.\nNever: gimmicks; glitch or neon effects; fake smiles; hype slogans; lens flares for their own sake.\nPick the strongest frame for a scroll-stopping, believable ad, judged by the taste card and the craft rules. Reject frames with AI tells: warped hands or faces, extra fingers, plastic skin, gibberish text, fake logos, a product that doesn't match the real one, stock-photo blandness.\nReturn JSON: {\"choice\": index, \"ok\": true if the chosen frame is good enough to animate, \"issue\": \"what is wrong, if anything, as a correction for the image prompt\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 1500,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b0a/g7yyte4InzE25X9Ye3day_MA9TRvTw.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"choice\": 0, \"ok\": true, \"issue\": \"Minor issues only: the foreground pitcher is fairly sharp rather than out of focus, and the man sits left-of-centre but is quite large in frame. The frother is held below the jaw instead of beside it. Soften the pitcher focus, raise the frother beside the jaw, and keep the hands and bleach-stain hoodie clean when animating.\"}",
+            "usage": {
+              "prompt_tokens": 2362,
+              "completion_tokens": 135,
+              "total_tokens": 2497,
+              "cost": 0.006074,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222b4-26f1-76b2-8b46-f2cac847dfd4",
+            "queued_ms": 1755,
+            "run_ms": 2757
+          },
+          "duration_ms": 46006
+        }
+      ],
+      "outputs": {
+        "portrait": "https://v3b.fal.media/files/b/0ab44b0a/g7yyte4InzE25X9Ye3day_MA9TRvTw.jpg",
+        "used_for": "s1"
+      },
+      "started_at": "2026-11-28T15:07:28.300Z",
+      "notes": [
+        "pick:s1: 46s",
+        "s1 keyframe: picked 1/1, ok=true, issue: Minor issues only: the foreground pitcher is fairly sharp rather than out of focus, and the man sits left-of-centre but is quite large in frame. The frother is held below the jaw instead of beside it. Soften the pitcher focus, raise the frother beside the jaw, and keep the hands and bleach-stain hoodie clean when animating."
+      ],
+      "duration_ms": 118467
+    },
+    {
+      "id": "step-11",
+      "name": "audio",
+      "phase": "generate",
+      "model": "fal-ai/elevenlabs/tts/eleven-v3 + elevenlabs/music/v2.5",
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "[sighs] Same carton we pour at work.",
+            "voice": "Will",
+            "stability": 0.5
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44b05/gRbcCgCkgxM4IaJ4p7SlM_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 37660
+            },
+            "timestamps": null,
+            "request_id": "01a222b2-6dcf-7da2-9359-3506909c958d",
+            "queued_ms": 1978,
+            "run_ms": 2731
+          },
+          "duration_ms": 4709
+        },
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "[sighs] This is what the wand does to it.",
+            "voice": "Will",
+            "stability": 0.5
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44b05/RErXRExZmg7Zk8zprtG_-_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 50617
+            },
+            "timestamps": null,
+            "request_id": "01a222b2-6dcc-7f31-9b7c-549ca071bd62",
+            "queued_ms": 1977,
+            "run_ms": 2953
+          },
+          "duration_ms": 4930
+        },
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "[sighs] Thirty seconds. Rolls glossy. Pours a rosetta that holds.",
+            "voice": "Will",
+            "stability": 0.5
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44b05/E1CVssh-E2rLoYWa09aCw_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 87815
+            },
+            "timestamps": null,
+            "request_id": "01a222b2-7f4c-7bb1-9d9c-ba8b9c252e6c",
+            "queued_ms": 1734,
+            "run_ms": 2852
+          },
+          "duration_ms": 9295
+        },
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "[sighs] Got a steam wand? Get this carton.",
+            "voice": "Will",
+            "stability": 0.5
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44b05/ze30yEvPq44QroYcxmJni_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 51870
+            },
+            "timestamps": null,
+            "request_id": "01a222b2-8028-7890-ab0e-3446f59adb08",
+            "queued_ms": 1723,
+            "run_ms": 3474
+          },
+          "duration_ms": 10127
+        },
+        {
+          "tool": "fal:elevenlabs/music/v2.5",
+          "arguments": {
+            "prompt": "Lo-fi jazzhop instrumental at 78 BPM: dusty Rhodes piano, vinyl crackle, soft swung brushed drums, mixed very low under room sound. Should sound like a trending TikTok/Reels audio a creator picked, slightly lo-fi and raw, a clear hook from the first second, no corporate build-ups, no stock-ad polish, no vocals.",
+            "music_length_ms": 34500,
+            "force_instrumental": true
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44b06/YZyAvSKbOwUVqkRXu4iVH_music_generated.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "music_generated.mp3",
+              "file_size": 828332
+            },
+            "request_id": "01a222b2-913d-7350-aa4d-efbec04f5b1c",
+            "queued_ms": 1788,
+            "run_ms": 5375
+          },
+          "duration_ms": 16459
+        }
+      ],
+      "outputs": {
+        "vo": 4,
+        "music": true
+      },
+      "started_at": "2026-11-28T15:07:28.302Z",
+      "duration_ms": 18090
+    },
+    {
+      "id": "step-12",
+      "name": "shot-s1-talking",
+      "phase": "generate",
+      "model": "fal-ai/veo3.1/fast/image-to-video",
+      "inputs": {
+        "shot": {
+          "type": "talking",
+          "duration_s": 4,
+          "keyframe_prompt": "Low-angle phone selfie taken from kitchen counter height: late-20s man with stubble and a faded navy hoodie, slightly off-centre frame, holding a cheap chrome handheld milk frother up beside his jaw, flat deadpan expression; out-of-focus steel milk pitcher in the foreground; battered home espresso machine venting a wisp of steam behind him; hard 7am window light from the right, crumbs and a grinder on the counter",
+          "motion_prompt": "Handheld sway, slight tilt up from the frother to his face as he finishes the line, steam drifting behind",
+          "dialogue": "One star: not suitable for frothing.",
+          "on_screen_text": "not suitable for frothing at all",
+          "id": "s1",
+          "speaker": "Theo",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        "fix": ""
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "One star: not suitable for frothing.",
+            "voice": "Liam",
+            "stability": 0.4
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44b10/ErPqAJ9EJCbbmmuapsZwo_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 45601
+            },
+            "timestamps": null,
+            "request_id": "01a222b4-3bab-7e73-ad94-a1bba23c49e6",
+            "queued_ms": 1745,
+            "run_ms": 2968
+          },
+          "duration_ms": 4713
+        },
+        {
+          "tool": "fal:heygen/avatar-6/turbo/image-to-video",
+          "arguments": {
+            "image_url": "https://v3b.fal.media/files/b/0ab44b0a/g7yyte4InzE25X9Ye3day_MA9TRvTw.jpg",
+            "audio_url": "https://v3b.fal.media/files/b/0ab44b10/ErPqAJ9EJCbbmmuapsZwo_output.mp3",
+            "motion_prompt": "Handheld sway, slight tilt up from the frother to his face as he finishes the line, steam drifting behind. Talking casually into a handheld phone camera like telling a friend: natural head movement, blinks, small hand gestures, genuine expressions. ",
+            "resolution": "1080p"
+          },
+          "result": {
+            "video": {
+              "url": "https://v3b.fal.media/files/b/0ab44b16/UWObD6LDGj39SIXVs2sBe_64tVLKnG.mp4",
+              "content_type": "video/mp4",
+              "file_name": "UWObD6LDGj39SIXVs2sBe_64tVLKnG.mp4",
+              "file_size": 5462532
+            },
+            "request_id": "01a222b4-50da-79c2-b54f-30c75cde19c0",
+            "queued_ms": 18191,
+            "run_ms": 40489
+          },
+          "duration_ms": 58680
+        }
+      ],
+      "outputs": {
+        "keyframe": "https://v3b.fal.media/files/b/0ab44b0a/g7yyte4InzE25X9Ye3day_MA9TRvTw.jpg",
+        "clip": "https://v3b.fal.media/files/b/0ab44b16/UWObD6LDGj39SIXVs2sBe_64tVLKnG.mp4",
+        "fallback": false
+      },
+      "started_at": "2026-11-28T15:07:28.303Z",
+      "notes": [
+        "s1 clip qc ok=true skipped: low on time"
+      ],
+      "duration_ms": 185034
+    },
+    {
+      "id": "step-13",
+      "name": "shot-s2-talking",
+      "phase": "generate",
+      "model": "fal-ai/veo3.1/fast/image-to-video",
+      "inputs": {
+        "shot": {
+          "type": "talking",
+          "duration_s": 6,
+          "keyframe_prompt": "Slightly high phone selfie at arm's length just above eye level: the same late-20s man in the navy hoodie now leaning back against the sink, head and shoulders in the left third, frother set down out of frame; deep background of a window blown out white with morning light, kettle and open cupboard visible; natural light on one side of his face, honest skin texture",
+          "motion_prompt": "Arm drifts, he shrugs once; small rack focus from the foreground tap to his face as he says 'steam wand'",
+          "dialogue": "They're right. It's not frother milk. It's named after the steam wand.",
+          "on_screen_text": "",
+          "id": "s2",
+          "speaker": "Theo",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        "fix": ""
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana-pro/edit",
+          "arguments": {
+            "prompt": "Reference images, in order: (1) the person: keep the exact same face, hair and wardrobe; (2) STYLE ONLY: match its colour grade, lighting, lens and film texture; do not copy its content or composition. Male, 29, barista on his day off: stubble, buzzed hair, faded navy hoodie with a bleach mark, silver hoop earring; deadpan, unbothered, talks like he's mid-shift. Slightly high phone selfie at arm's length just above eye level: the same late-20s man in the navy hoodie now leaning back against the sink, head and shoulders in the left third, frother set down out of frame; deep background of a window blown out white with morning light, kettle and open cupboard visible; natural light on one side of his face, honest skin texture. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.. Vertical 9:16 frame. Natural skin texture, real lived-in setting, phone front-camera framing. No text, no captions, no signage, no watermarks, no logos or brand marks on anything (microphones, clothes, cups, devices) anywhere in frame.",
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b0a/g7yyte4InzE25X9Ye3day_MA9TRvTw.jpg",
+              "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg"
+            ],
+            "aspect_ratio": "9:16",
+            "resolution": "1K",
+            "output_format": "jpeg",
+            "seed": 376067
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44b11/16VuOfSF-tvZpx-7JSciZ_LxeaEZfz.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "16VuOfSF-tvZpx-7JSciZ_LxeaEZfz.jpg",
+                "file_size": null,
+                "width": 768,
+                "height": 1376
+              }
+            ],
+            "description": "",
+            "conversations": [],
+            "grounding_metadata": [],
+            "request_id": "01a222b4-3bac-7633-9ce3-77276169bebb",
+            "queued_ms": 1745,
+            "run_ms": 21078
+          },
+          "duration_ms": 22823
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt": "These are 1 candidate keyframes (in order, index 0..0) for shot s2 of a vertical ad for Minor Figures.\nShot intent: talking: Slightly high phone selfie at arm's length just above eye level: the same late-20s man in the navy hoodie now leaning back against the sink, head and shoulders in the left third, frother set down out of frame; deep background of a window blown out white with morning light, kettle and open cupboard visible; natural light on one side of his face, honest skin texture\nThe real product looks like: A slim upright 1-litre rectangular Tetra-style carton (about 7.5cm wide and 24cm tall) in matte off-white, with a ridged white plastic screw cap on the sloped top. The top-left has bold dark bottle-green sans-serif text in two lines, 'MINOR FIGURES / BARISTA OAT'. Centred below is a dark-green line drawing of a woman with shoulder-length hair and black sunglasses wearing a round duck costume (duck head with beak on the belly) and holding a tiny espresso cup, with solid green legs and webbed feet; '1 Litre ℮' sits small at the bottom left.\nTASTE CARD: earn-trust (content whose job is to make a product feel credible and well made)\nCraft (always):\n- One clear focal point per frame.\n- Composition with a readable hierarchy: the eye knows where to go first.\n- One palette, one lens language and one lighting plan across every shot.\n- No artefacts: no warped hands or faces, melted objects, garbled text or broken physics.\n- Motion is motivated and smooth: every camera move has a reason.\nPoint of view:\n- Restraint: fewer, longer, calmer shots.\n- Honest material detail: real textures, real wear, real light.\n- Show the product doing its job, do not claim it.\n- Natural light and a still or slow camera.\n- Quiet confidence in the sound: room tone and real sounds over hype music.\nNever: gimmicks; glitch or neon effects; fake smiles; hype slogans; lens flares for their own sake.\nPick the strongest frame for a scroll-stopping, believable ad, judged by the taste card and the craft rules. Reject frames with AI tells: warped hands or faces, extra fingers, plastic skin, gibberish text, fake logos, a product that doesn't match the real one, stock-photo blandness.\nReturn JSON: {\"choice\": index, \"ok\": true if the chosen frame is good enough to animate, \"issue\": \"what is wrong, if anything, as a correction for the image prompt\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 1500,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b11/16VuOfSF-tvZpx-7JSciZ_LxeaEZfz.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"choice\":0,\"ok\":true,\"issue\":\"Believable, with real skin texture, a clean face and hands, and a credible kitchen. The framing misses the brief: he leans forward on the counter and fills the frame rather than leaning back against the sink in the left third. Pull the camera back slightly, raise it just above eye level, and keep the window more blown out. The crumbs and spill on the counter are a little messy but acceptable.\"}",
+            "usage": {
+              "prompt_tokens": 2322,
+              "completion_tokens": 479,
+              "total_tokens": 2801,
+              "cost": 0.009434,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222b4-94d1-7102-8778-6bdbc942dff2",
+            "queued_ms": 1743,
+            "run_ms": 8345
+          },
+          "duration_ms": 10088
+        },
+        {
+          "tool": "fal:fal-ai/elevenlabs/tts/eleven-v3",
+          "arguments": {
+            "text": "They're right. It's not frother milk. It's named after the steam wand.",
+            "voice": "Liam",
+            "stability": 0.4
+          },
+          "result": {
+            "audio": {
+              "url": "https://v3b.fal.media/files/b/0ab44b14/hWXPinLWQ67epU9IgAP7A_output.mp3",
+              "content_type": "audio/mpeg",
+              "file_name": "output.mp3",
+              "file_size": 71097
+            },
+            "timestamps": null,
+            "request_id": "01a222b4-c0e0-7d03-9627-13afd98b5b8b",
+            "queued_ms": 1910,
+            "run_ms": 2853
+          },
+          "duration_ms": 4763
+        },
+        {
+          "tool": "fal:heygen/avatar-6/turbo/image-to-video",
+          "arguments": {
+            "image_url": "https://v3b.fal.media/files/b/0ab44b11/16VuOfSF-tvZpx-7JSciZ_LxeaEZfz.jpg",
+            "audio_url": "https://v3b.fal.media/files/b/0ab44b14/hWXPinLWQ67epU9IgAP7A_output.mp3",
+            "motion_prompt": "Arm drifts, he shrugs once; small rack focus from the foreground tap to his face as he says 'steam wand'. Talking casually into a handheld phone camera like telling a friend: natural head movement, blinks, small hand gestures, genuine expressions. ",
+            "resolution": "1080p"
+          },
+          "result": {
+            "video": {
+              "url": "https://v3b.fal.media/files/b/0ab44b19/alzQ3yV84xMON3M5v6e-v_qzNj9LU5.mp4",
+              "content_type": "video/mp4",
+              "file_name": "alzQ3yV84xMON3M5v6e-v_qzNj9LU5.mp4",
+              "file_size": 12147129
+            },
+            "request_id": "01a222b4-d6c3-7de2-beea-e0686bfd0822",
+            "queued_ms": 3369,
+            "run_ms": 45216
+          },
+          "duration_ms": 48585
+        }
+      ],
+      "outputs": {
+        "keyframe": "https://v3b.fal.media/files/b/0ab44b11/16VuOfSF-tvZpx-7JSciZ_LxeaEZfz.jpg",
+        "clip": "https://v3b.fal.media/files/b/0ab44b19/alzQ3yV84xMON3M5v6e-v_qzNj9LU5.mp4",
+        "fallback": false
+      },
+      "started_at": "2026-11-28T15:07:28.304Z",
+      "notes": [
+        "pick:s2: 10s",
+        "s2 keyframe: picked 1/1, ok=true, issue: Believable, with real skin texture, a clean face and hands, and a credible kitchen. The framing misses the brief: he leans forward on the counter and fills the frame rather than leaning back against the sink in the left third. Pull the camera back slightly, raise it just above eye level, and keep the window more blown out. The crumbs and spill on the counter are a little messy but acceptable.",
+        "s2 clip qc ok=true skipped: low on time"
+      ],
+      "duration_ms": 208690
+    },
+    {
+      "id": "step-14",
+      "name": "shot-s3-broll",
+      "phase": "generate",
+      "model": "fal-ai/veo3.1/fast/image-to-video",
+      "inputs": {
+        "shot": {
+          "type": "broll",
+          "duration_s": 4,
+          "keyframe_prompt": "Extreme macro top-down into a stainless steel milk pitcher on a scratched kitchen counter, chrome steam wand tip just under the surface, milk pulled into a tight glossy whirlpool with no large bubbles, condensation beading on the steel; one hard window light raking from the left, deep shadow inside the jug, shallow depth of field",
+          "motion_prompt": "Slow push-in over the lip of the jug as the whirlpool tightens, a thin steam veil crossing the lens; real wand hiss loud",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s3",
+          "speaker": "",
+          "vo": "This is what the wand does to it.",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        "fix": ""
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana-pro/edit",
+          "arguments": {
+            "prompt": "Reference images, in order: (1) STYLE ONLY: match its colour grade, lighting, lens and film texture; do not copy its content or composition. Extreme macro top-down into a stainless steel milk pitcher on a scratched kitchen counter, chrome steam wand tip just under the surface, milk pulled into a tight glossy whirlpool with no large bubbles, condensation beading on the steel; one hard window light raking from the left, deep shadow inside the jug, shallow depth of field. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.. Vertical 9:16 frame. No text, no captions, no signage, no watermarks, no logos or brand marks on anything (microphones, clothes, cups, devices) anywhere in frame.",
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg"
+            ],
+            "aspect_ratio": "9:16",
+            "resolution": "1K",
+            "output_format": "jpeg",
+            "seed": 68013
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44b06/gLqtm5qvAXk0SpMFd3d4R_FzEEoNuK.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "gLqtm5qvAXk0SpMFd3d4R_FzEEoNuK.jpg",
+                "file_size": null,
+                "width": 768,
+                "height": 1376
+              }
+            ],
+            "description": "",
+            "conversations": [],
+            "grounding_metadata": [],
+            "request_id": "01a222b2-9473-7e82-a8d1-48076b85ac9e",
+            "queued_ms": 1724,
+            "run_ms": 21405
+          },
+          "duration_ms": 33253
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt": "These are 1 candidate keyframes (in order, index 0..0) for shot s3 of a vertical ad for Minor Figures.\nShot intent: broll: Extreme macro top-down into a stainless steel milk pitcher on a scratched kitchen counter, chrome steam wand tip just under the surface, milk pulled into a tight glossy whirlpool with no large bubbles, condensation beading on the steel; one hard window light raking from the left, deep shadow inside the jug, shallow depth of field\nThe real product looks like: A slim upright 1-litre rectangular Tetra-style carton (about 7.5cm wide and 24cm tall) in matte off-white, with a ridged white plastic screw cap on the sloped top. The top-left has bold dark bottle-green sans-serif text in two lines, 'MINOR FIGURES / BARISTA OAT'. Centred below is a dark-green line drawing of a woman with shoulder-length hair and black sunglasses wearing a round duck costume (duck head with beak on the belly) and holding a tiny espresso cup, with solid green legs and webbed feet; '1 Litre ℮' sits small at the bottom left.\nTASTE CARD: earn-trust (content whose job is to make a product feel credible and well made)\nCraft (always):\n- One clear focal point per frame.\n- Composition with a readable hierarchy: the eye knows where to go first.\n- One palette, one lens language and one lighting plan across every shot.\n- No artefacts: no warped hands or faces, melted objects, garbled text or broken physics.\n- Motion is motivated and smooth: every camera move has a reason.\nPoint of view:\n- Restraint: fewer, longer, calmer shots.\n- Honest material detail: real textures, real wear, real light.\n- Show the product doing its job, do not claim it.\n- Natural light and a still or slow camera.\n- Quiet confidence in the sound: room tone and real sounds over hype music.\nNever: gimmicks; glitch or neon effects; fake smiles; hype slogans; lens flares for their own sake.\nPick the strongest frame for a scroll-stopping, believable ad, judged by the taste card and the craft rules. Reject frames with AI tells: warped hands or faces, extra fingers, plastic skin, gibberish text, fake logos, a product that doesn't match the real one, stock-photo blandness.\nReturn JSON: {\"choice\": index, \"ok\": true if the chosen frame is good enough to animate, \"issue\": \"what is wrong, if anything, as a correction for the image prompt\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 1500,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b06/gLqtm5qvAXk0SpMFd3d4R_FzEEoNuK.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"choice\":0,\"ok\":true,\"issue\":\"Close to the brief: the milk whirlpool is glossy with no large bubbles, the steel is beaded with condensation, the counter is scratched and crumb-strewn, and the light is warm and raking. Minor fixes: the angle is a high three-quarter view rather than true top-down, the wand enters from the upper right instead of sitting just under the surface, and the shadow inside the jug is shallow. For the next prompt, go closer to overhead, keep the wand tip submerged, deepen the shadow inside the jug, and keep the light hard from the left. The bright blob at the right edge is distracting, so crop or remove it.\"}",
+            "usage": {
+              "prompt_tokens": 2326,
+              "completion_tokens": 223,
+              "total_tokens": 2549,
+              "cost": 0.006882,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222b3-435e-79a0-aabe-8f83102a0169",
+            "queued_ms": 1751,
+            "run_ms": 2715
+          },
+          "duration_ms": 26109
+        },
+        {
+          "tool": "fal:fal-ai/veo3.1/fast/image-to-video",
+          "arguments": {
+            "image_url": "https://v3b.fal.media/files/b/0ab44b06/gLqtm5qvAXk0SpMFd3d4R_FzEEoNuK.jpg",
+            "prompt": "Slow push-in over the lip of the jug as the whirlpool tightens, a thin steam veil crossing the lens; real wand hiss loud. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.. Smooth, physically plausible motion. Hands, if any, are anatomically correct. Every object is plain and unbranded: no logos, no text, no brand marks anywhere.  No dialogue.",
+            "aspect_ratio": "9:16",
+            "duration": "4s",
+            "generate_audio": false,
+            "resolution": "720p"
+          },
+          "result": {
+            "video": {
+              "url": "https://v3b.fal.media/files/b/0ab44b0f/F1z7Y81DPbwipV6gjYC7L_3f78cf9249ab48518fb4fb899718fa3e.mp4",
+              "content_type": "video/mp4",
+              "file_name": "3f78cf9249ab48518fb4fb899718fa3e.mp4",
+              "file_size": 1268029
+            },
+            "request_id": "01a222b3-84e5-72e3-953a-71433a4ce984",
+            "queued_ms": 1783,
+            "run_ms": 39712
+          },
+          "duration_ms": 52781
+        }
+      ],
+      "outputs": {
+        "keyframe": "https://v3b.fal.media/files/b/0ab44b06/gLqtm5qvAXk0SpMFd3d4R_FzEEoNuK.jpg",
+        "clip": "https://v3b.fal.media/files/b/0ab44b0f/F1z7Y81DPbwipV6gjYC7L_3f78cf9249ab48518fb4fb899718fa3e.mp4",
+        "fallback": false
+      },
+      "started_at": "2026-11-28T15:07:28.305Z",
+      "notes": [
+        "pick:s3: 26s",
+        "s3 keyframe: picked 1/1, ok=true, issue: Close to the brief: the milk whirlpool is glossy with no large bubbles, the steel is beaded with condensation, the counter is scratched and crumb-strewn, and the light is warm and raking. Minor fixes: the angle is a high three-quarter view rather than true top-down, the wand enters from the upper right instead of sitting just under the surface, and the shadow inside the jug is shallow. For the next prompt, go closer to overhead, keep the wand tip submerged, deepen the shadow inside the jug, and keep the light hard from the left. The bright blob at the right edge is distracting, so crop or remove it.",
+        "s3 clip qc ok=true skipped: low on time"
+      ],
+      "duration_ms": 114911
+    },
+    {
+      "id": "step-15",
+      "name": "shot-s4-product-still",
+      "phase": "generate",
+      "model": null,
+      "inputs": {
+        "shot": {
+          "type": "product",
+          "duration_s": 3,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s4",
+          "speaker": "",
+          "vo": "Same carton we pour at work.",
+          "uses_product_photo": true,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": "a lived-in kitchen counter at 7am beside a battered chrome home espresso machine, steam pitcher sitting on the drip tray, hard window light from the right, empty space in the centre of the frame"
+        }
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana-pro/edit",
+          "arguments": {
+            "prompt": "Reference images, in order: (1) STYLE ONLY: match its colour grade, lighting, lens and film texture; do not copy its content or composition. a lived-in kitchen counter at 7am beside a battered chrome home espresso machine, steam pitcher sitting on the drip tray, hard window light from the right, empty space in the centre of the frame. Empty space in the centre of the frame where an object will be placed. No products, no devices, no packaging, no text.. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.. Vertical 9:16 frame. No text, no captions, no signage, no watermarks, no logos or brand marks on anything (microphones, clothes, cups, devices) anywhere in frame.",
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg"
+            ],
+            "aspect_ratio": "9:16",
+            "resolution": "1K",
+            "output_format": "jpeg",
+            "seed": 984339
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44b06/qpzDYK2cvpdrkwN3C4qc7_iZaAgr26.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "qpzDYK2cvpdrkwN3C4qc7_iZaAgr26.jpg",
+                "file_size": null,
+                "width": 768,
+                "height": 1376
+              }
+            ],
+            "description": "",
+            "conversations": [],
+            "grounding_metadata": [],
+            "request_id": "01a222b2-ad34-78e2-89ca-162200caddbe",
+            "queued_ms": 2087,
+            "run_ms": 15843
+          },
+          "duration_ms": 34385
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt": "These are 1 candidate keyframes (in order, index 0..0) for shot s4-plate of a vertical ad for Minor Figures.\nShot intent: broll: a lived-in kitchen counter at 7am beside a battered chrome home espresso machine, steam pitcher sitting on the drip tray, hard window light from the right, empty space in the centre of the frame. Empty space in the centre of the frame where an object will be placed. No products, no devices, no packaging, no text.\nThe real product looks like: A slim upright 1-litre rectangular Tetra-style carton (about 7.5cm wide and 24cm tall) in matte off-white, with a ridged white plastic screw cap on the sloped top. The top-left has bold dark bottle-green sans-serif text in two lines, 'MINOR FIGURES / BARISTA OAT'. Centred below is a dark-green line drawing of a woman with shoulder-length hair and black sunglasses wearing a round duck costume (duck head with beak on the belly) and holding a tiny espresso cup, with solid green legs and webbed feet; '1 Litre ℮' sits small at the bottom left.\nTASTE CARD: earn-trust (content whose job is to make a product feel credible and well made)\nCraft (always):\n- One clear focal point per frame.\n- Composition with a readable hierarchy: the eye knows where to go first.\n- One palette, one lens language and one lighting plan across every shot.\n- No artefacts: no warped hands or faces, melted objects, garbled text or broken physics.\n- Motion is motivated and smooth: every camera move has a reason.\nPoint of view:\n- Restraint: fewer, longer, calmer shots.\n- Honest material detail: real textures, real wear, real light.\n- Show the product doing its job, do not claim it.\n- Natural light and a still or slow camera.\n- Quiet confidence in the sound: room tone and real sounds over hype music.\nNever: gimmicks; glitch or neon effects; fake smiles; hype slogans; lens flares for their own sake.\nPick the strongest frame for a scroll-stopping, believable ad, judged by the taste card and the craft rules. Reject frames with AI tells: warped hands or faces, extra fingers, plastic skin, gibberish text, fake logos, a product that doesn't match the real one, stock-photo blandness.\nReturn JSON: {\"choice\": index, \"ok\": true if the chosen frame is good enough to animate, \"issue\": \"what is wrong, if anything, as a correction for the image prompt\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 1500,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b06/qpzDYK2cvpdrkwN3C4qc7_iZaAgr26.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"choice\": 0, \"ok\": true, \"issue\": \"Usable as a plate: honest worn counter, crumbs, steam pitcher on the drip tray, hard window light from the right, and open counter in the centre-lower frame for the carton. Minor: the espresso machine is pushed into the top-left corner, so the empty space sits low rather than central. For a regenerate, pull the machine slightly further into frame, keep the centre clear and flat, and soften the blown-out window glare.\"}",
+            "usage": {
+              "prompt_tokens": 2316,
+              "completion_tokens": 159,
+              "total_tokens": 2475,
+              "cost": 0.006222,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222b3-54cd-7180-852b-c7776d83124c",
+            "queued_ms": 1737,
+            "run_ms": 2728
+          },
+          "duration_ms": 29442
+        }
+      ],
+      "outputs": {
+        "keyframe": "https://v3b.fal.media/files/b/0ab44ae0/L20XnXTR0-m7eA6aDPkk9_1795878085577.jpeg",
+        "research_image_index": 0,
+        "research_image": "Barista Oat 1L carton in off-white with dark-green text and the duck-costume Penny illustration, on white.",
+        "plate": "https://v3b.fal.media/files/b/0ab44b06/qpzDYK2cvpdrkwN3C4qc7_iZaAgr26.jpg",
+        "real_photo": true,
+        "motion": "push-in"
+      },
+      "started_at": "2026-11-28T15:07:28.306Z",
+      "notes": [
+        "pick:s4-plate: 29s",
+        "s4-plate keyframe: picked 1/1, ok=true, issue: Usable as a plate: honest worn counter, crumbs, steam pitcher on the drip tray, hard window light from the right, and open counter in the centre-lower frame for the carton. Minor: the espresso machine is pushed into the top-left corner, so the empty space sits low rather than central. For a regenerate, pull the machine slightly further into frame, keep the centre clear and flat, and soften the blown-out window glare."
+      ],
+      "duration_ms": 64693
+    },
+    {
+      "id": "step-16",
+      "name": "shot-s5-broll",
+      "phase": "generate",
+      "model": "fal-ai/veo3.1/fast/image-to-video",
+      "inputs": {
+        "shot": {
+          "type": "broll",
+          "duration_s": 4,
+          "keyframe_prompt": "Close over-the-shoulder shot of two hands pouring from a steel pitcher into a small white ceramic cup of espresso on a wooden counter, a clean white rosetta forming on the dark crema surface, milk glossy and wet-looking; out-of-focus machine group head in the foreground, bright window light behind making the steam glow",
+          "motion_prompt": "Camera eases down with the pour, then holds as the pattern settles and does not collapse",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s5",
+          "speaker": "",
+          "vo": "Thirty seconds. Rolls glossy. Pours a rosetta that holds.",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        "fix": ""
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana-pro/edit",
+          "arguments": {
+            "prompt": "Reference images, in order: (1) STYLE ONLY: match its colour grade, lighting, lens and film texture; do not copy its content or composition. Close over-the-shoulder shot of two hands pouring from a steel pitcher into a small white ceramic cup of espresso on a wooden counter, a clean white rosetta forming on the dark crema surface, milk glossy and wet-looking; out-of-focus machine group head in the foreground, bright window light behind making the steam glow. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.. Vertical 9:16 frame. No text, no captions, no signage, no watermarks, no logos or brand marks on anything (microphones, clothes, cups, devices) anywhere in frame.",
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg"
+            ],
+            "aspect_ratio": "9:16",
+            "resolution": "1K",
+            "output_format": "jpeg",
+            "seed": 828084
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44b08/K9IkgQu9giQlQ77D-C0R0_Al0snUdV.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "K9IkgQu9giQlQ77D-C0R0_Al0snUdV.jpg",
+                "file_size": null,
+                "width": 768,
+                "height": 1376
+              }
+            ],
+            "description": "",
+            "conversations": [],
+            "grounding_metadata": [],
+            "request_id": "01a222b2-eece-7f51-a2e2-ebf2a091b9c1",
+            "queued_ms": 1771,
+            "run_ms": 16331
+          },
+          "duration_ms": 51353
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt": "These are 1 candidate keyframes (in order, index 0..0) for shot s5 of a vertical ad for Minor Figures.\nShot intent: broll: Close over-the-shoulder shot of two hands pouring from a steel pitcher into a small white ceramic cup of espresso on a wooden counter, a clean white rosetta forming on the dark crema surface, milk glossy and wet-looking; out-of-focus machine group head in the foreground, bright window light behind making the steam glow\nThe real product looks like: A slim upright 1-litre rectangular Tetra-style carton (about 7.5cm wide and 24cm tall) in matte off-white, with a ridged white plastic screw cap on the sloped top. The top-left has bold dark bottle-green sans-serif text in two lines, 'MINOR FIGURES / BARISTA OAT'. Centred below is a dark-green line drawing of a woman with shoulder-length hair and black sunglasses wearing a round duck costume (duck head with beak on the belly) and holding a tiny espresso cup, with solid green legs and webbed feet; '1 Litre ℮' sits small at the bottom left.\nTASTE CARD: earn-trust (content whose job is to make a product feel credible and well made)\nCraft (always):\n- One clear focal point per frame.\n- Composition with a readable hierarchy: the eye knows where to go first.\n- One palette, one lens language and one lighting plan across every shot.\n- No artefacts: no warped hands or faces, melted objects, garbled text or broken physics.\n- Motion is motivated and smooth: every camera move has a reason.\nPoint of view:\n- Restraint: fewer, longer, calmer shots.\n- Honest material detail: real textures, real wear, real light.\n- Show the product doing its job, do not claim it.\n- Natural light and a still or slow camera.\n- Quiet confidence in the sound: room tone and real sounds over hype music.\nNever: gimmicks; glitch or neon effects; fake smiles; hype slogans; lens flares for their own sake.\nPick the strongest frame for a scroll-stopping, believable ad, judged by the taste card and the craft rules. Reject frames with AI tells: warped hands or faces, extra fingers, plastic skin, gibberish text, fake logos, a product that doesn't match the real one, stock-photo blandness.\nReturn JSON: {\"choice\": index, \"ok\": true if the chosen frame is good enough to animate, \"issue\": \"what is wrong, if anything, as a correction for the image prompt\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 1500,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b08/K9IkgQu9giQlQ77D-C0R0_Al0snUdV.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"choice\": 0, \"ok\": true, \"issue\": \"Minor: the foreground portafilter/group head is large and chrome-bright, so it competes with the cup, and the rosetta is slightly small and soft. For the prompt, keep the foreground machine more out of focus and darker, and make the cup with its rosetta the clear focal point. The hands and pitcher look natural, with no visible artefacts.\"}",
+            "usage": {
+              "prompt_tokens": 2321,
+              "completion_tokens": 133,
+              "total_tokens": 2454,
+              "cost": 0.005972,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222b3-663f-73e1-8347-6cb1c2c19485",
+            "queued_ms": 1776,
+            "run_ms": 2745
+          },
+          "duration_ms": 16994
+        },
+        {
+          "tool": "fal:fal-ai/veo3.1/fast/image-to-video",
+          "arguments": {
+            "image_url": "https://v3b.fal.media/files/b/0ab44b08/K9IkgQu9giQlQ77D-C0R0_Al0snUdV.jpg",
+            "prompt": "Camera eases down with the pour, then holds as the pattern settles and does not collapse. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.. Smooth, physically plausible motion. Hands, if any, are anatomically correct. Every object is plain and unbranded: no logos, no text, no brand marks anywhere.  No dialogue.",
+            "aspect_ratio": "9:16",
+            "duration": "4s",
+            "generate_audio": false,
+            "resolution": "720p"
+          },
+          "result": {
+            "video": {
+              "url": "https://v3b.fal.media/files/b/0ab44b10/FgrE9Oo259t7qVEr9w-p6_9caf226f62a14e919b5767ee7e166f6a.mp4",
+              "content_type": "video/mp4",
+              "file_name": "9caf226f62a14e919b5767ee7e166f6a.mp4",
+              "file_size": 1361037
+            },
+            "request_id": "01a222b3-895e-77f2-983f-08fe49ffc15c",
+            "queued_ms": 1780,
+            "run_ms": 39349
+          },
+          "duration_ms": 44841
+        }
+      ],
+      "outputs": {
+        "keyframe": "https://v3b.fal.media/files/b/0ab44b08/K9IkgQu9giQlQ77D-C0R0_Al0snUdV.jpg",
+        "clip": "https://v3b.fal.media/files/b/0ab44b10/FgrE9Oo259t7qVEr9w-p6_9caf226f62a14e919b5767ee7e166f6a.mp4",
+        "fallback": false
+      },
+      "started_at": "2026-11-28T15:07:28.307Z",
+      "notes": [
+        "pick:s5: 17s",
+        "s5 keyframe: picked 1/1, ok=true, issue: Minor: the foreground portafilter/group head is large and chrome-bright, so it competes with the cup, and the rosetta is slightly small and soft. For the prompt, keep the foreground machine more out of focus and darker, and make the cup with its rosetta the clear focal point. The hands and pitcher look natural, with no visible artefacts.",
+        "s5 clip qc ok=true skipped: low on time"
+      ],
+      "duration_ms": 115192
+    },
+    {
+      "id": "step-17",
+      "name": "shot-s6-product-still",
+      "phase": "generate",
+      "model": null,
+      "inputs": {
+        "shot": {
+          "type": "product",
+          "duration_s": 4,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s6",
+          "speaker": "",
+          "vo": "Got a steam wand? Get this carton.",
+          "uses_product_photo": true,
+          "product_image_index": 2,
+          "motion": "parallax",
+          "scene_prompt": "a tidy pale kitchen counter with a finished latte in a small ceramic cup at the left edge, warm morning window light, soft shadow, empty space at the right of the frame"
+        }
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana-pro/edit",
+          "arguments": {
+            "prompt": "Reference images, in order: (1) STYLE ONLY: match its colour grade, lighting, lens and film texture; do not copy its content or composition. a tidy pale kitchen counter with a finished latte in a small ceramic cup at the left edge, warm morning window light, soft shadow, empty space at the right of the frame. Empty space in the centre of the frame where an object will be placed. No products, no devices, no packaging, no text.. Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.. Vertical 9:16 frame. No text, no captions, no signage, no watermarks, no logos or brand marks on anything (microphones, clothes, cups, devices) anywhere in frame.",
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg"
+            ],
+            "aspect_ratio": "9:16",
+            "resolution": "1K",
+            "output_format": "jpeg",
+            "seed": 713816
+          },
+          "result": {
+            "images": [
+              {
+                "url": "https://v3b.fal.media/files/b/0ab44b08/GRr4SnkdBUG3SmS3XpXU1_tF5TNXJQ.jpg",
+                "content_type": "image/jpeg",
+                "file_name": "GRr4SnkdBUG3SmS3XpXU1_tF5TNXJQ.jpg",
+                "file_size": null,
+                "width": 768,
+                "height": 1376
+              }
+            ],
+            "description": "",
+            "conversations": [],
+            "grounding_metadata": [],
+            "request_id": "01a222b2-f338-7b60-9c08-ee5721c8b934",
+            "queued_ms": 1726,
+            "run_ms": 18785
+          },
+          "duration_ms": 54895
+        },
+        {
+          "tool": "fal:openrouter/router/vision",
+          "arguments": {
+            "model": "anthropic/claude-sonnet-5.5",
+            "prompt": "These are 1 candidate keyframes (in order, index 0..0) for shot s6-plate of a vertical ad for Minor Figures.\nShot intent: broll: a tidy pale kitchen counter with a finished latte in a small ceramic cup at the left edge, warm morning window light, soft shadow, empty space at the right of the frame. Empty space in the centre of the frame where an object will be placed. No products, no devices, no packaging, no text.\nThe real product looks like: A slim upright 1-litre rectangular Tetra-style carton (about 7.5cm wide and 24cm tall) in matte off-white, with a ridged white plastic screw cap on the sloped top. The top-left has bold dark bottle-green sans-serif text in two lines, 'MINOR FIGURES / BARISTA OAT'. Centred below is a dark-green line drawing of a woman with shoulder-length hair and black sunglasses wearing a round duck costume (duck head with beak on the belly) and holding a tiny espresso cup, with solid green legs and webbed feet; '1 Litre ℮' sits small at the bottom left.\nTASTE CARD: earn-trust (content whose job is to make a product feel credible and well made)\nCraft (always):\n- One clear focal point per frame.\n- Composition with a readable hierarchy: the eye knows where to go first.\n- One palette, one lens language and one lighting plan across every shot.\n- No artefacts: no warped hands or faces, melted objects, garbled text or broken physics.\n- Motion is motivated and smooth: every camera move has a reason.\nPoint of view:\n- Restraint: fewer, longer, calmer shots.\n- Honest material detail: real textures, real wear, real light.\n- Show the product doing its job, do not claim it.\n- Natural light and a still or slow camera.\n- Quiet confidence in the sound: room tone and real sounds over hype music.\nNever: gimmicks; glitch or neon effects; fake smiles; hype slogans; lens flares for their own sake.\nPick the strongest frame for a scroll-stopping, believable ad, judged by the taste card and the craft rules. Reject frames with AI tells: warped hands or faces, extra fingers, plastic skin, gibberish text, fake logos, a product that doesn't match the real one, stock-photo blandness.\nReturn JSON: {\"choice\": index, \"ok\": true if the chosen frame is good enough to animate, \"issue\": \"what is wrong, if anything, as a correction for the image prompt\"}\n\nOUTPUT: one JSON object only, no prose before or after. Escape any double quotes inside strings as \\\" (or use single quotes in copy). Keep every string field tight: one or two sentences.",
+            "max_tokens": 1500,
+            "temperature": 0.2,
+            "reasoning": true,
+            "image_urls": [
+              "https://v3b.fal.media/files/b/0ab44b08/GRr4SnkdBUG3SmS3XpXU1_tF5TNXJQ.jpg"
+            ]
+          },
+          "result": {
+            "output": "{\"choice\": 0, \"ok\": true, \"issue\": \"Minor: the cup is slightly cropped at the left edge, and the crumbs at lower right could distract from the product placement area. If regenerating, keep the whole cup just inside the left edge and the centre and right of the counter clean.\"}",
+            "usage": {
+              "prompt_tokens": 2307,
+              "completion_tokens": 95,
+              "total_tokens": 2402,
+              "cost": 0.005564,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0
+              }
+            },
+            "request_id": "01a222b3-77ea-7fb0-9fa6-0cfd6faa8d5f",
+            "queued_ms": 1747,
+            "run_ms": 2724
+          },
+          "duration_ms": 17923
+        }
+      ],
+      "outputs": {
+        "keyframe": "https://v3b.fal.media/files/b/0ab44ae0/iG9KqA0lmltuGgiXZtTCE_1795878085577.jpeg",
+        "research_image_index": 2,
+        "research_image": "Barista Oat (Organic) 1L carton in beige with violet text and the violet duck-costume Penny illustration.",
+        "plate": "https://v3b.fal.media/files/b/0ab44b08/GRr4SnkdBUG3SmS3XpXU1_tF5TNXJQ.jpg",
+        "real_photo": true,
+        "motion": "parallax"
+      },
+      "started_at": "2026-11-28T15:07:28.308Z",
+      "notes": [
+        "pick:s6-plate: 18s",
+        "s6-plate keyframe: picked 1/1, ok=true, issue: Minor: the cup is slightly cropped at the left edge, and the crumbs at lower right could distract from the product placement area. If regenerating, keep the whole cup just inside the left edge and the centre and right of the counter clean."
+      ],
+      "duration_ms": 74519
+    },
+    {
+      "id": "step-18",
+      "name": "compose-remotion",
+      "phase": "assemble",
+      "model": "remotion + whisper + librosa + rembg",
+      "inputs": {},
+      "prompt": null,
       "tool_calls": [],
       "outputs": {},
-      "started_at": "2026-11-28T15:03:46.552Z"
+      "started_at": "2026-11-28T15:10:57.142Z"
     }
-  ]
+  ],
+  "concepts": {
+    "story": {
+      "why": "From a home flat white that looks like bubbly beige soup to the glossy rosetta they get at their favourite indie café.",
+      "what": "A barista on their day off steams Barista Oat on a home espresso machine's wand, explaining 'this is the carton we pour at work', with the duck carton beside the machine.",
+      "proof_moment": "The wand-steamed milk rolls glossy in the jug, then pours a clean rosetta that holds; cut to the duck carton (image 0) beside the cup.",
+      "hook_seed": "Why does my oat latte never look like the café's?",
+      "evidence": "The 'Barista here — the oat milk we actually use at work' format suits this brand (format unverified); the brand is in 10,000+ cafés; 'the oat milk you notice behind the counter of good independent cafes'; home reviewer: 'steams well with my espresso machine'.",
+      "rank_reason": "It uses the brand's one unfair advantage (café credibility) and answers the top objection head-on by showing the steam wand is the method, with a fully visual proof."
+    },
+    "candidates": [
+      {
+        "format": "honest_ad",
+        "expert": "ugc-selfie",
+        "inserts_expert": "product-cinema",
+        "title": "Named For The Wand",
+        "logline": "A home barista reads out the one-star review about frothing, agrees with it, then shows the steam wand the carton was actually built for.",
+        "hook": "Creator in a 7am kitchen holds up a cheap handheld frother and says flatly, 'One star: not suitable for frothing at all.' Burned-in caption shows the quote.",
+        "audience_segment": "Home espresso hobbyist",
+        "insight": "The angriest review is 'not suitable for frothing at all, don't understand why they name it barista!' — the name refers to the steam wand, and that is exactly the proof the doubters have never seen.",
+        "beats": [
+          "talking: creator deadpan, frother in hand, reads the one-star line word for word (4s)",
+          "talking: 'They're right. It's not frother milk. It's named after the people holding a steam wand.' (6s)",
+          "broll: phone-shot macro, wand drops into the jug, milk pulls into a glossy rolling whirlpool, real hiss loud (4s)",
+          "product: the duck carton standing beside the machine, slow push-in, jug steaming behind it (3s)",
+          "broll: single thin pour, rosetta lands clean and sits there without collapsing (4s)",
+          "type: electric-blue on lilac card, 'Built for the wand. Poured in 10,000+ cafes.' (2s)"
+        ],
+        "why_it_works": "It hands the harshest customer quote the microphone and then settles the argument with the one thing no reviewer filmed: the wand doing its job.",
+        "round": 1,
+        "story": "why: From a home flat white that looks like bubbly beige soup to the glossy rosetta they get at their favourite indie café. | what: A barista on their day off steams Barista Oat on a home espresso machine's wand, explaining 'this is the carton we pour at work', with the duck carton beside the machine. | proof moment: The wand-steamed milk rolls glossy in the jug, then pours a clean rosetta that holds; cut to the duck carton (image 0) beside the cup."
+      },
+      {
+        "format": "reply_to_comment",
+        "expert": "ugc-selfie",
+        "inserts_expert": "graphic-set",
+        "title": "Replying To It Tastes Like Water",
+        "logline": "A former dairy drinker answers a comment calling the oat milk watery by proving it was under-steamed, not thin.",
+        "hook": "Comment overlay reads 'tastes like water in my coffee, it just disappears' while the creator leans in and says, 'You poured it in cold, didn't you.'",
+        "audience_segment": "Lactose switcher",
+        "insight": "The 'like water' complaint is a technique gap: at about 11% oats the body only shows up once the milk is stretched and rolled, so the fix is heat, not another brand.",
+        "beats": [
+          "talking: creator with the real comment on screen, reads it, then: 'You poured it in cold, didn't you.' (6s)",
+          "talking: 'Eleven percent oats is plenty of body. Cold into hot coffee and it vanishes. Stretch it first.' (6s)",
+          "product: the duck carton tips and pours a steady white stream into a steel jug, counter-level camera (3s)",
+          "broll: wand in, milk stretches then rolls glossy, side of the jug fogging, room tone only (4s)",
+          "broll: pour into the espresso, rosetta holds while the cup sits still on the counter (4s)",
+          "type: card, 'Not watery. Under-steamed.' (2s)"
+        ],
+        "why_it_works": "It takes the most damaging review phrase and converts it into a fixable mistake, with the silky rolled milk on screen as the receipt.",
+        "round": 1
+      },
+      {
+        "format": "product_narrates",
+        "expert": "product-cinema",
+        "inserts_expert": "graphic-set",
+        "title": "Same Carton Different Counter",
+        "logline": "The carton explains, dryly, that it works a cafe bar six mornings a week and is only moonlighting on your kitchen counter.",
+        "hook": "Close on the duck carton on a dark stainless cafe back bar before opening; a dry voice says, 'Six mornings a week, I stand where you queue.'",
+        "audience_segment": "Recovering four-pound latte buyer",
+        "insight": "People meet this carton at the cafe counter before the supermarket shelf, so the product can credibly claim it is the same working milk, not a home-only version.",
+        "beats": [
+          "product: duck carton on a stainless cafe back bar, lights low, slow dolly in. VO: 'Six mornings a week, I stand where you queue.' (4s)",
+          "broll: carton-height view of a home kitchen at 7am, machine warming, grey window light, kettle silent (4s)",
+          "broll: wand plunges into the jug, milk rolls glossy, hiss mixed loud. VO: 'Nobody at work shakes me with a plastic wand. Give me steam.' (5s)",
+          "broll: thin stream pours, rosetta forms and holds on a still cup (4s)",
+          "product: carton beside the finished cup on the home counter, gentle push-in. VO: 'Same carton. Different counter.' (4s)",
+          "type: brand end card, Penny head logo on lilac (2s)"
+        ],
+        "why_it_works": "The carton's only brag is its day job, and the pour at your own counter is the evidence that the cafe version and the shelf version are one carton.",
+        "round": 1
+      },
+      {
+        "format": "mockumentary",
+        "expert": "human-documentary",
+        "inserts_expert": "product-cinema",
+        "title": "The Off Duty Barista",
+        "logline": "A hushed narrator observes a barista on her day off, at home, returning to the steam wand with the carton she pours at work.",
+        "hook": "Wide, still, dim kitchen at 6:58am; a whispered narrator over the shot: 'At first light, the off-duty barista returns to the wand.' Same line burned in.",
+        "audience_segment": "Specialty cafe barista or owner",
+        "insight": "Baristas take the house carton home with them, which is the quietest and strongest endorsement in the category and nobody has filmed it as the ritual it is.",
+        "beats": [
+          "broll: wide static, dark kitchen, she crosses in a dressing gown to the machine. VO: 'At first light, the off-duty barista returns to the wand.' (5s)",
+          "broll: close on the machine waking, steam spits into the drip tray. VO: 'Four hundred flat whites this week. None of them hers.' (4s)",
+          "product: the duck carton set down on the counter, slow tilt up. VO: 'She brings home the carton she pours at work.' (4s)",
+          "broll: wand into the jug, milk rolls into a glossy folding spiral, hiss and room tone only (5s)",
+          "broll: the pour, rosetta lands clean and stays. VO: 'No customer will ever see this one.' (4s)",
+          "broll: she sits by the window, first sip, calm face, no words (4s)",
+          "type: end card, 'Barista Oat. Off the clock.' (2s)"
+        ],
+        "why_it_works": "The patient documentary framing makes the ordinary act of a barista choosing this carton at home read as proof rather than a claim.",
+        "round": 1
+      }
+    ],
+    "verdicts": [
+      {
+        "scores": [
+          {
+            "title": "Named For The Wand",
+            "attention": 8,
+            "insight": 9,
+            "brand_fit": 8,
+            "originality": 7,
+            "feasibility": 9,
+            "clarity": 9,
+            "overall": 8.05,
+            "critique": "Reading the one-star review aloud and then conceding it is a genuinely disarming open, and the 'named after the people holding a steam wand' line reframes the whole objection in one sentence. The handheld-frother prop is a small-object hand risk, but it's held, not operated, so it survives."
+          },
+          {
+            "title": "Replying To It Tastes Like Water",
+            "attention": 7,
+            "insight": 8,
+            "brand_fit": 7,
+            "originality": 6,
+            "feasibility": 9,
+            "clarity": 8,
+            "overall": 7.25,
+            "critique": "'You poured it in cold, didn't you' is a great accusatory hook, but reply-to-comment is the most worn format in the feed and it lands on nearly the same proof shot as concept 1 with weaker stakes. Telling the customer they're doing it wrong also costs a little warmth."
+          },
+          {
+            "title": "Same Carton Different Counter",
+            "attention": 6,
+            "insight": 8,
+            "brand_fit": 7,
+            "originality": 7,
+            "feasibility": 7,
+            "clarity": 7,
+            "overall": 7,
+            "critique": "'Six mornings a week, I stand where you queue' is the best single line in the set and the cafe-to-kitchen claim is the brand's real unfair advantage, but a talking carton is a cute device that dilutes the earn-trust mandate. Opening on a dark back bar with no face is a slow two seconds."
+          },
+          {
+            "title": "The Off Duty Barista",
+            "attention": 7,
+            "insight": 9,
+            "brand_fit": 8,
+            "originality": 8,
+            "feasibility": 7,
+            "clarity": 7,
+            "overall": 7.7,
+            "critique": "The whispered nature-doc framing over a dim kitchen is the most distinctive craft in the set and 'none of them hers' is a real line, but it is all narration and no face, and 'no customer will ever see this one' risks reading as melancholy rather than desirable."
+          }
+        ],
+        "winner": "Named For The Wand",
+        "pass": true,
+        "notes_for_writers": ""
+      }
+    ],
+    "chosen": "Named For The Wand"
+  },
+  "plan": {
+    "final": {
+      "shots": [
+        {
+          "type": "talking",
+          "duration_s": 3.2,
+          "keyframe_prompt": "Low-angle phone selfie taken from kitchen counter height: late-20s man with stubble and a faded navy hoodie, slightly off-centre frame, holding a cheap chrome handheld milk frother up beside his jaw, flat deadpan expression; out-of-focus steel milk pitcher in the foreground; battered home espresso machine venting a wisp of steam behind him; hard 7am window light from the right, crumbs and a grinder on the counter",
+          "motion_prompt": "Handheld sway, slight tilt up from the frother to his face as he finishes the line, steam drifting behind",
+          "dialogue": "One star: not suitable for frothing.",
+          "on_screen_text": "not suitable for frothing at all",
+          "id": "s1",
+          "speaker": "Theo",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        {
+          "type": "talking",
+          "duration_s": 4.8,
+          "keyframe_prompt": "Slightly high phone selfie at arm's length just above eye level: the same late-20s man in the navy hoodie now leaning back against the sink, head and shoulders in the left third, frother set down out of frame; deep background of a window blown out white with morning light, kettle and open cupboard visible; natural light on one side of his face, honest skin texture",
+          "motion_prompt": "Arm drifts, he shrugs once; small rack focus from the foreground tap to his face as he says 'steam wand'",
+          "dialogue": "They're right. It's not frother milk. It's named after the steam wand.",
+          "on_screen_text": "",
+          "id": "s2",
+          "speaker": "Theo",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        {
+          "type": "broll",
+          "duration_s": 4,
+          "keyframe_prompt": "Extreme macro top-down into a stainless steel milk pitcher on a scratched kitchen counter, chrome steam wand tip just under the surface, milk pulled into a tight glossy whirlpool with no large bubbles, condensation beading on the steel; one hard window light raking from the left, deep shadow inside the jug, shallow depth of field",
+          "motion_prompt": "Slow push-in over the lip of the jug as the whirlpool tightens, a thin steam veil crossing the lens; real wand hiss loud",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s3",
+          "speaker": "",
+          "vo": "This is what the wand does to it.",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        {
+          "type": "product",
+          "duration_s": 3,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s4",
+          "speaker": "",
+          "vo": "Same carton we pour at work.",
+          "uses_product_photo": true,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": "a lived-in kitchen counter at 7am beside a battered chrome home espresso machine, steam pitcher sitting on the drip tray, hard window light from the right, empty space in the centre of the frame"
+        },
+        {
+          "type": "broll",
+          "duration_s": 4,
+          "keyframe_prompt": "Close over-the-shoulder shot of two hands pouring from a steel pitcher into a small white ceramic cup of espresso on a wooden counter, a clean white rosetta forming on the dark crema surface, milk glossy and wet-looking; out-of-focus machine group head in the foreground, bright window light behind making the steam glow",
+          "motion_prompt": "Camera eases down with the pour, then holds as the pattern settles and does not collapse",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s5",
+          "speaker": "",
+          "vo": "Thirty seconds. Rolls glossy. Pours a rosetta that holds.",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        },
+        {
+          "type": "product",
+          "duration_s": 4,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "",
+          "id": "s6",
+          "speaker": "",
+          "vo": "Got a steam wand? Get this carton.",
+          "uses_product_photo": true,
+          "product_image_index": 2,
+          "motion": "parallax",
+          "scene_prompt": "a tidy pale kitchen counter with a finished latte in a small ceramic cup at the left edge, warm morning window light, soft shadow, empty space at the right of the frame"
+        },
+        {
+          "type": "type",
+          "duration_s": 2,
+          "keyframe_prompt": "",
+          "motion_prompt": "",
+          "dialogue": "",
+          "on_screen_text": "Built for the wand",
+          "id": "s7",
+          "speaker": "",
+          "vo": "",
+          "uses_product_photo": false,
+          "product_image_index": 0,
+          "motion": "push-in",
+          "scene_prompt": ""
+        }
+      ],
+      "cast": [
+        {
+          "name": "Theo",
+          "description": "Male, 29, barista on his day off: stubble, buzzed hair, faded navy hoodie with a bleach mark, silver hoop earring; deadpan, unbothered, talks like he's mid-shift",
+          "voice": "Liam"
+        }
+      ],
+      "narrator_voice": "Will",
+      "vo_style": "Deadpan, low and close to the mic, like talking over a grinder. [sighs] on the agreement line, no hype lift at the end.",
+      "captions": "tiktok",
+      "look_id": "phone_real",
+      "look": "Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.",
+      "type_style": {
+        "bg": "#e9d5ff",
+        "fg": "#2932fc",
+        "accent": "#cdffa0",
+        "font": "bold"
+      },
+      "end_card": {
+        "line": "Poured in 10,000+ cafes",
+        "cta": "Minor Figures Barista Oat"
+      },
+      "title": "Named For The Wand",
+      "format": "honest_ad",
+      "aspect": "9:16",
+      "music": {
+        "prompt": "Lo-fi jazzhop instrumental at 78 BPM: dusty Rhodes piano, vinyl crackle, soft swung brushed drums, mixed very low under room sound",
+        "volume": 0.14
+      },
+      "post": {
+        "caption": "the one star review was right, it's not frother milk. it's wand milk. 30 seconds on the steam arm and it rolls glossy #homecafe #latteart #oatmilk",
+        "sound_suggestion": "A lo-fi jazzhop 'home cafe' sound at ~78 BPM, kept near-silent in-app so the steam wand hiss and the pour stay the loudest thing"
+      },
+      "look_frame_url": "https://v3b.fal.media/files/b/0ab44b01/Z3jxjqURJviJAlI-qZKxe_afd6a9cb910d4f82a8b9861a3ed8742f.jpg"
+    },
+    "verdicts": [
+      {
+        "cold_viewer_takeaway": "it's a barista milk that won't work in a cheap handheld frother but steams glossy and holds latte art on an espresso wand — the carton cafes use.",
+        "makes_sense": true,
+        "score": 7,
+        "pass": false,
+        "problems": [
+          "The word 'oat' is never spoken. A cold viewer hears 'frother milk', 'milk', 'carton' and only learns the category from the end card, so the hook's problem and the product's category never connect out loud.",
+          "The final product beat uses image 2 (beige Organic carton) while the VO says 'Get this carton' — a different SKU to the duck carton in s4. The stranger now sees two packs and can't tell which one was just proved.",
+          "Front-loaded 10s of the same man selfie-ing in the same kitchen (4s + 6s) against a 'cut every 1.5-3s' brief; the genuinely arresting frame (macro whirlpool in the jug) is buried at second 14. s2 also runs 13 words in a 6s shot, over the 12-word lip-sync ceiling.",
+          "Three AI tells in the VO: the staccato fragment list 'Thirty seconds. Rolls glossy. Pours a rosetta that holds.', the rhetorical-question kicker 'Got a steam wand? Get this carton.', and 'It's not frother milk. It's named after...' (not-X-but-Y).",
+          "s5 is the proof moment and the highest AI-failure risk in the plan: two hands, a steel pitcher and a rosetta forming in fluid. Generated latte art collapses into smeared blobs more often than not, which would destroy the one claim the film exists to settle."
+        ],
+        "fixes": "1) Say the category: change s2 to 'They're right. It's not frother oat milk. It's named for the steam wand.' (12 words). 2) Make s6 image 0 again (motion 'pull-out', latte in frame) so both product beats are the duck carton; move image 2 out entirely or drop it. 3) Reorder so the macro jug whirlpool (s3) opens the film with the burned-in caption 'not suitable for frothing at all' and the wand hiss as cold open, then cut to the low-angle frother line; trim the second talking shot to 6s max and cut one of the two selfie setups to a single 6s shot so the front half isn't 10s of face. 4) Rewrite VO lines in a human cadence: s5 becomes 'Thirty seconds on the wand and it pours like this.'; s6 becomes 'The frother can stay in the drawer.' — a callback that closes the hook instead of a question-and-answer kicker. 5) De-risk s5: frame it top-down tight on the cup with the pour already underway and the pattern mostly landed, 3s, so the model renders a settled surface rather than forming fluid; keep the pitcher mostly out of frame and show one hand, not two."
+      }
+    ]
+  }
 }

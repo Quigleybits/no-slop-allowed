@@ -30,3 +30,21 @@ if (!process.env.FAL_KEY) {
   console.error("FAL_KEY missing: add it to .env");
   process.exit(1);
 }
+
+// A helper process (Remotion compositor, Claude CLI, uv) closing its pipe early must never kill a run:
+// the failing step throws/falls back on its own; a stray EPIPE is logged and ignored.
+process.on("uncaughtException", (e: any) => {
+  if (e?.code === "EPIPE" || e?.code === "ERR_STREAM_DESTROYED") {
+    console.error(`[guard] ignored ${e.code} from a child process pipe`);
+    return;
+  }
+  console.error(e);
+  process.exit(1);
+});
+process.on("unhandledRejection", (e: any) => {
+  if (e?.code === "EPIPE" || e?.code === "ERR_STREAM_DESTROYED") {
+    console.error(`[guard] ignored ${e.code} (rejection) from a child process pipe`);
+    return;
+  }
+  console.error("[guard] unhandled rejection:", e?.message ?? e);
+});

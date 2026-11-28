@@ -36,6 +36,7 @@ function claudeCli(model: string, system: string | undefined, user: string, time
             reject(new Error(`claude cli bad output: ${(out || err).slice(0, 200)}`));
           }
         });
+        p.stdin.on("error", () => {}); // CLI exiting early must not EPIPE-crash the run
         p.stdin.end(user);
       }),
   );

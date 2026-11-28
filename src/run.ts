@@ -160,6 +160,8 @@ try {
   const finalFile = path.join(workDir, "final.mp4");
   fs.copyFileSync(chosen.file, finalFile);
   for (const cut of cuts) fs.rmSync(cut.file, { force: true });
+  // Disk is tight on this machine: drop the edit's big intermediates (props.json is kept for the trace).
+  for (const f of ["silent.mp4", "mix.m4a", "joined.mp4"]) fs.rmSync(path.join(workDir, "edit", f), { force: true });
 
   // Latest run is mirrored at outputs/<slug>/final.mp4 + traces.json for the submission.
   const baseline = await baselineP;

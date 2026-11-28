@@ -3,7 +3,7 @@
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition, ensureBrowser } from "@remotion/renderer";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, mkdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -135,17 +135,26 @@ export async function renderRemotion(props: RenderProps, assetsDir: string, outF
   const prepared = prepareProps(props, absAssets);
   const serveUrl = await getBundle(absAssets);
   const inputProps = prepared as unknown as Record<string, unknown>;
-  if (existsSync(CHROME)) {
-    try {
-      await renderWith(serveUrl, inputProps, absOut, CHROME);
-      return absOut;
-    } catch (err) {
-      process.stderr.write(`[render-remotion] system Chrome failed (${(err as Error).message}); falling back to Remotion's browser\n`);
+  try {
+    if (existsSync(CHROME)) {
+      try {
+        await renderWith(serveUrl, inputProps, absOut, CHROME);
+        return absOut;
+      } catch (err) {
+        process.stderr.write(`[render-remotion] system Chrome failed (${(err as Error).message}); falling back to Remotion's browser\n`);
+      }
     }
+    await ensureBrowser();
+    await renderWith(serveUrl, inputProps, absOut, null);
+    return absOut;
+  } finally {
+    // The bundle holds a COPY of the assets folder: drop it after every render so a redo (cut 2) re-bundles
+    // the regenerated clips instead of rendering stale ones, and so temp bundles don't fill the disk.
+    bundleCache.delete(absAssets);
+    try {
+      if (serveUrl && !/^https?:/.test(serveUrl)) rmSync(serveUrl, { recursive: true, force: true });
+    } catch {}
   }
-  await ensureBrowser();
-  await renderWith(serveUrl, inputProps, absOut, null);
-  return absOut;
 }
 
 // CLI: node src/phases/render-remotion.ts props.json assetsDir out.mp4

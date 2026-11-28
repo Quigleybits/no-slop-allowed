@@ -1,0 +1,142 @@
+{
+  "shots": [
+    {
+      "type": "talking",
+      "duration_s": 4,
+      "keyframe_prompt": "Low-angle phone selfie taken from kitchen counter height: late-20s man with stubble and a faded navy hoodie, slightly off-centre frame, holding a cheap chrome handheld milk frother up beside his jaw, flat deadpan expression; out-of-focus steel milk pitcher in the foreground; battered home espresso machine venting a wisp of steam behind him; hard 7am window light from the right, crumbs and a grinder on the counter",
+      "motion_prompt": "Handheld sway, slight tilt up from the frother to his face as he finishes the line, steam drifting behind",
+      "dialogue": "One star: not suitable for frothing.",
+      "on_screen_text": "not suitable for frothing at all",
+      "id": "s1",
+      "speaker": "Theo",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "talking",
+      "duration_s": 6,
+      "keyframe_prompt": "Slightly high phone selfie at arm's length just above eye level: the same late-20s man in the navy hoodie now leaning back against the sink, head and shoulders in the left third, frother set down out of frame; deep background of a window blown out white with morning light, kettle and open cupboard visible; natural light on one side of his face, honest skin texture",
+      "motion_prompt": "Arm drifts, he shrugs once; small rack focus from the foreground tap to his face as he says 'steam wand'",
+      "dialogue": "They're right. It's not frother milk. It's named after the steam wand.",
+      "on_screen_text": "",
+      "id": "s2",
+      "speaker": "Theo",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "broll",
+      "duration_s": 4,
+      "keyframe_prompt": "Extreme macro top-down into a stainless steel milk pitcher on a scratched kitchen counter, chrome steam wand tip just under the surface, milk pulled into a tight glossy whirlpool with no large bubbles, condensation beading on the steel; one hard window light raking from the left, deep shadow inside the jug, shallow depth of field",
+      "motion_prompt": "Slow push-in over the lip of the jug as the whirlpool tightens, a thin steam veil crossing the lens; real wand hiss loud",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s3",
+      "speaker": "",
+      "vo": "This is what the wand does to it.",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "product",
+      "duration_s": 3,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s4",
+      "speaker": "",
+      "vo": "Same carton we pour at work.",
+      "uses_product_photo": true,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": "a lived-in kitchen counter at 7am beside a battered chrome home espresso machine, steam pitcher sitting on the drip tray, hard window light from the right, empty space in the centre of the frame"
+    },
+    {
+      "type": "broll",
+      "duration_s": 4,
+      "keyframe_prompt": "Close over-the-shoulder shot of two hands pouring from a steel pitcher into a small white ceramic cup of espresso on a wooden counter, a clean white rosetta forming on the dark crema surface, milk glossy and wet-looking; out-of-focus machine group head in the foreground, bright window light behind making the steam glow",
+      "motion_prompt": "Camera eases down with the pour, then holds as the pattern settles and does not collapse",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s5",
+      "speaker": "",
+      "vo": "Thirty seconds. Rolls glossy. Pours a rosetta that holds.",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    },
+    {
+      "type": "product",
+      "duration_s": 4,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "",
+      "id": "s6",
+      "speaker": "",
+      "vo": "Got a steam wand? Get this carton.",
+      "uses_product_photo": true,
+      "product_image_index": 2,
+      "motion": "parallax",
+      "scene_prompt": "a tidy pale kitchen counter with a finished latte in a small ceramic cup at the left edge, warm morning window light, soft shadow, empty space at the right of the frame"
+    },
+    {
+      "type": "type",
+      "duration_s": 2,
+      "keyframe_prompt": "",
+      "motion_prompt": "",
+      "dialogue": "",
+      "on_screen_text": "Built for the wand",
+      "id": "s7",
+      "speaker": "",
+      "vo": "",
+      "uses_product_photo": false,
+      "product_image_index": 0,
+      "motion": "push-in",
+      "scene_prompt": ""
+    }
+  ],
+  "cast": [
+    {
+      "name": "Theo",
+      "description": "Male, 29, barista on his day off: stubble, buzzed hair, faded navy hoodie with a bleach mark, silver hoop earring; deadpan, unbothered, talks like he's mid-shift",
+      "voice": "Liam"
+    }
+  ],
+  "narrator_voice": "Will",
+  "vo_style": "Deadpan, low and close to the mic, like talking over a grinder. [sighs] on the agreement line, no hype lift at the end.",
+  "captions": "tiktok",
+  "look_id": "phone_real",
+  "look": "Genuine front-camera phone footage, 7am window light blowing out the right side, no grade, real counter crumbs; inserts switch to macro with the same single window source, lilac and steel in frame.",
+  "type_style": {
+    "bg": "#e9d5ff",
+    "fg": "#2932fc",
+    "accent": "#cdffa0",
+    "font": "bold"
+  },
+  "end_card": {
+    "line": "Poured in 10,000+ cafes",
+    "cta": "Minor Figures Barista Oat"
+  },
+  "title": "Named For The Wand",
+  "format": "honest_ad",
+  "aspect": "9:16",
+  "music": {
+    "prompt": "Lo-fi jazzhop instrumental at 78 BPM: dusty Rhodes piano, vinyl crackle, soft swung brushed drums, mixed very low under room sound",
+    "volume": 0.14
+  },
+  "post": {
+    "caption": "the one star review was right, it's not frother milk. it's wand milk. 30 seconds on the steam arm and it rolls glossy #homecafe #latteart #oatmilk",
+    "sound_suggestion": "A lo-fi jazzhop 'home cafe' sound at ~78 BPM, kept near-silent in-app so the steam wand hiss and the pour stay the loudest thing"
+  }
+}
