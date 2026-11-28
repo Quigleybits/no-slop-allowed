@@ -159,6 +159,9 @@ class GuardTest(unittest.TestCase):
         self.g._key = None
 
     def test_third_review_cases(self):
+        os.environ["HARNESS_CAP_USD"] = "0.07999999999999999999999999999999999"
+        with self.assertRaises(self.g.Refused):
+            self.g.admit("fal-ai/lyria3/pro", {"prompt": "x"}, "t")
         os.environ["HARNESS_CAP_USD"] = "0.079999999999999999"
         with self.assertRaises(self.g.Refused):
             self.g.admit("fal-ai/lyria3/pro", {"prompt": "x"}, "t")

@@ -12,7 +12,7 @@ It is held in memory only: never printed, logged, written or put into os.environ
 is private to this module.
 """
 
-from decimal import ROUND_FLOOR, Decimal
+from decimal import ROUND_FLOOR, Decimal, localcontext
 import json
 import os
 import re
@@ -20,9 +20,7 @@ import threading
 import time
 from pathlib import Path
 
-import fal_client
 import httpx
-from fal_client import client as _fc
 
 CAP_USD = 100.0  # day ceiling for this harness. HARNESS_CAP_USD can only lower it.
 LEDGER = Path(os.environ.get("HARNESS_LEDGER") or ".harness/spend.jsonl").resolve()
@@ -30,6 +28,10 @@ ROUTER_MAX_TOKENS = 4000
 ROUTER_MAX_BYTES = 25_000  # prompt + system prompt in UTF-8; a byte-level token is at least one byte, so at most 25k input tokens
 VIDEO_MAX_SECONDS = 60  # total length of the videos in one video-judge call
 MICRO = 1_000_000
+QUEUE = "https://queue.fal.run/"  # fal hosts are fixed here: no environment override can redirect the key
+CDN = "https://v3.fal.media"
+TOKEN_URL = "https://rest.fal.ai/storage/auth/token?storage_type=fal-cdn-v3"
+USER_AGENT = "no-slop-harness/1.0"
 
 TEXT_MODELS = {
     "anthropic/claude-opus-5.5",
@@ -152,21 +154,30 @@ PRICES = {
 }
 
 _lock = threading.Lock()
-_client = None
 _key = None
 _video_seconds = {}
 
 
 def _cap_decimal() -> Decimal:
-    """The cap as an exact decimal, parsed from the environment string itself (no float step)."""
+    """The cap as an exact decimal, parsed from the environment string itself (no float step).
+    An over-long or unreadable value fails closed (cap 0) or falls back to the ceiling."""
     ceiling = Decimal(str(CAP_USD))
+    raw = os.environ.get("HARNESS_CAP_USD", str(CAP_USD)).strip()
+    if len(raw) > 24:
+        return Decimal(0)
     try:
-        lower = Decimal(os.environ.get("HARNESS_CAP_USD", str(CAP_USD)).strip())
+        lower = Decimal(raw)
     except ArithmeticError:
         return ceiling
     if not lower.is_finite():
         return ceiling
     return max(Decimal(0), min(ceiling, lower))
+
+
+def _cap_micro() -> int:
+    with localcontext() as ctx:
+        ctx.prec = 80
+        return int((_cap_decimal() * MICRO).to_integral_value(rounding=ROUND_FLOOR))
 
 
 def cap() -> float:
@@ -199,13 +210,17 @@ def _load_key() -> str:
     return key
 
 
-def _sdk() -> fal_client.SyncClient:
-    global _client, _key
+def _get_key() -> str:
+    global _key
     with _lock:
-        if _client is None:
+        if _key is None:
             _key = _load_key()
-            _client = fal_client.SyncClient(key=_key, default_timeout=900.0)
-        return _client
+        return _key
+
+
+def _http() -> httpx.Client:
+    """A key-bearing client for the fal queue only: no retries, no redirects."""
+    return httpx.Client(timeout=120.0, follow_redirects=False, headers={"Authorization": f"Key {_get_key()}", "User-Agent": USER_AGENT})
 
 
 class _FileLock:
@@ -263,7 +278,7 @@ def admit(endpoint: str, arguments: dict, run_id: str) -> float:
     price = _micro(float(PRICES[endpoint](arguments)))
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     with _lock, _FileLock(_lock_path()):
-        limit = int((_cap_decimal() * MICRO).to_integral_value(rounding=ROUND_FLOOR))
+        limit = _cap_micro()
         projected = _spent_micro() + price
         if projected > limit:
             raise Refused(
@@ -304,32 +319,39 @@ def _clean(exc: Exception) -> str:
 
 
 def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
-    """Submit one queue job with a single POST (no retry, no backup domain), then poll for the result.
-    Polling is GET only and cannot start a second job."""
-    sdk = _sdk()
-    headers = {"Authorization": f"Key {_key}", "User-Agent": _fc.USER_AGENT}
+    """Submit one queue job with a single POST (never retried), then poll with GETs for the result.
+    The key is only sent to the fixed fal queue host."""
     try:
-        with httpx.Client(timeout=120.0, headers=headers) as http:
-            resp = http.post(_fc.QUEUE_URL_FORMAT + endpoint, json=arguments)
-    except Exception as exc:
-        raise RuntimeError(f"fal submit failed: {_clean(exc)}") from None
-    if resp.status_code >= 400:
-        raise RuntimeError(f"fal submit failed: HTTP {resp.status_code}")
-    data = resp.json()
-    try:
-        handle = _fc.SyncRequestHandle(
-            request_id=data["request_id"],
-            response_url=data["response_url"],
-            status_url=data["status_url"],
-            cancel_url=data["cancel_url"],
-            client=sdk._client,
-        )
-        deadline = time.time() + timeout
-        while not isinstance(handle.status(), _fc.Completed):
-            if time.time() > deadline:
-                raise TimeoutError(f"fal job did not finish in {timeout:.0f} s")
-            time.sleep(1.0)
-        return handle.get()
+        with _http() as http:
+            resp = http.post(QUEUE + endpoint, json=arguments)
+            if resp.status_code >= 400:
+                raise RuntimeError(f"submit HTTP {resp.status_code}: {resp.text[:300]}")
+            data = resp.json()
+            status_url, response_url = data["status_url"], data["response_url"]
+            if not (status_url.startswith(QUEUE) and response_url.startswith(QUEUE)):
+                raise RuntimeError("the queue answered with a URL outside the queue host")
+            deadline = time.time() + timeout
+            while True:
+                if time.time() > deadline:
+                    raise TimeoutError(f"job did not finish in {timeout:.0f} s")
+                try:
+                    r = http.get(status_url)
+                    if r.status_code < 400 and r.json().get("status") == "COMPLETED":
+                        break
+                except httpx.TransportError:
+                    pass  # a status GET cannot start a job; try again
+                time.sleep(2.0)
+            for _ in range(5):
+                try:
+                    r = http.get(response_url)
+                    break
+                except httpx.TransportError:
+                    time.sleep(2.0)
+            else:
+                raise RuntimeError("could not fetch the result")
+            if r.status_code >= 400:
+                raise RuntimeError(f"result HTTP {r.status_code}: {r.text[:300]}")
+            return r.json()
     except Exception as exc:
         raise RuntimeError(f"fal job failed: {_clean(exc)}") from None
 
@@ -350,30 +372,23 @@ def call(endpoint: str, arguments: dict, run_id: str, timeout: float = 900.0) ->
 
 def upload(path: Path) -> str:
     """Upload a local file the harness made to fal storage (no model call) and return its URL.
-    The upload uses only the short-lived CDN token, never the key, and has no fallback host."""
-    sdk = _sdk()
+    The key goes only to the fixed fal token host; the file goes to the fixed CDN with the
+    short-lived CDN token. One attempt, no fallback host."""
     path = Path(path)
-    ctype = {".mp4": "video/mp4", ".png": "image/png", ".wav": "audio/wav"}.get(
-        path.suffix.lower()
-    )
+    ctype = {".mp4": "video/mp4", ".png": "image/png", ".wav": "audio/wav"}.get(path.suffix.lower())
     if ctype is None:
         raise Refused("upload: only .mp4, .png or .wav files")
     try:
-        token = sdk._token_manager.get_token()
-        headers = {
-            "Authorization": f"{token.token_type} {token.token}",
-            "User-Agent": _fc.USER_AGENT,
-            "Content-Type": ctype,
-            "X-Fal-File-Name": path.name,
-        }
-        with httpx.Client(timeout=300.0) as http:
-            resp = http.post(
-                _fc.CDN_URL + "/files/upload",
-                content=path.read_bytes(),
-                headers=headers,
-            )
+        with _http() as http:
+            t = http.post(TOKEN_URL, json={})
+        if t.status_code >= 400:
+            raise RuntimeError(f"token HTTP {t.status_code}")
+        tok = t.json()
+        headers = {"Authorization": f"{tok['token_type']} {tok['token']}", "User-Agent": USER_AGENT, "Content-Type": ctype, "X-Fal-File-Name": path.name}
+        with httpx.Client(timeout=300.0, follow_redirects=False) as http:
+            resp = http.post(CDN + "/files/upload", content=path.read_bytes(), headers=headers)
         if resp.status_code >= 400:
-            raise RuntimeError(f"HTTP {resp.status_code}")
+            raise RuntimeError(f"upload HTTP {resp.status_code}")
         return resp.json()["access_url"]
     except Exception as exc:
         raise RuntimeError(f"upload failed: {_clean(exc)}") from None
