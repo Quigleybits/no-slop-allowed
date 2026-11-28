@@ -691,7 +691,13 @@ class Run:
             fix = review["fix"]
         else:
             fix = shot["motion"]
-        url2, path2 = self.take(i, 2, f"{fix}{sound} Style: {style}", key_url)
+        try:
+            url2, path2 = self.take(i, 2, f"{fix}{sound} Style: {style}", key_url)
+        except Exception as exc:
+            if not path:
+                raise  # no usable take at all: the shot fails as before
+            self.failed(f"shot {i + 1}: video take 2", exc, "take 1 stays")
+            return path
         if not url2:
             if path:
                 return path

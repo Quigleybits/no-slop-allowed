@@ -82,10 +82,40 @@ class JudgeTest(unittest.TestCase):
             [s["name"] for s in r.trace.data["steps"]],
         )
 
+    def test_take_2_render_failure_keeps_take_1(self):
+        # should-fix 1: a failed take 2 (render or download) after a review lost the usable take 1
+        r = self.run_
+        take1 = self.tmp / "shot1_take1.mp4"
+
+        def take(i, n, motion, key_url):
+            if n == 2:
+                raise RuntimeError("fal job failed: render error")
+            return (
+                ("https://v3.fal.media/t1.mp4", take1)
+                if self.take1_ok
+                else (None, None)
+            )
+
+        r.take = take
+        r.judge_copy = lambda path: "u1"
+        r.ask = lambda *a, **k: {"good_enough": False, "fix": "steadier camera"}
+        shot = {"motion": "m", "sound": "s"}
+        self.take1_ok = True
+        self.assertEqual(r.clip(0, shot, "key", "style"), take1)
+        self.assertIn(
+            "shot 1: video take 2: failed, take 1 stays",
+            [s["name"] for s in r.trace.data["steps"]],
+        )
+        self.take1_ok = False  # no usable take at all: the shot still fails
+        with self.assertRaises(RuntimeError):
+            r.clip(0, shot, "key", "style")
+
     def test_video_pair_over_the_byte_budget_is_refused(self):
         r = self.run_
         r.judge_bytes = {"u1": 7_000_000, "u2": 6_000_000, "u3": 1_000}
-        r.ask = lambda name, *a, **k: {"winner": "B" if "champion first" in name else "A"}
+        r.ask = lambda name, *a, **k: {
+            "winner": "B" if "champion first" in name else "A"
+        }
         with self.assertRaises(RuntimeError):
             r.pairwise("p", "e", "s", "x", "u1", "u2", "video")
         with self.assertRaises(RuntimeError):
