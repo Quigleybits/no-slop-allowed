@@ -69,6 +69,9 @@ CLIP_PAIR = """You compare two takes of the same shot, A (first video) and B (se
 FINAL_PAIR = """You are a judge at a creative video competition that rewards novelty and video quality. Compare two films for the same brief, A (first video) and B (second video). Answer with JSON only:
 {"winner": "A|B", "novelty_winner": "A|B", "quality_winner": "A|B", "reason": "one or two lines"}"""
 
+# the music retry when the model refuses the concept's own music prompt
+MUSIC_NEUTRAL = "Warm cinematic instrumental, 100 BPM, soft piano, light percussion and a gentle synth pad, hopeful mood, no vocals"
+
 
 class Trace:
     """traces.json, saved after every step."""
@@ -358,10 +361,10 @@ class Run:
         )
         return url
 
-    def judge_failed(self, name, exc):
-        """Record a judge step that failed. The run keeps the champion and goes on."""
+    def failed(self, name, exc, outcome):
+        """Record an optional step that failed (a judge, the music, the end card). The run goes on."""
         self.trace.step(
-            f"{name}: judge failed, the champion stays",
+            f"{name}: failed, {outcome}",
             None,
             {},
             None,
@@ -637,7 +640,7 @@ class Run:
                     temperature=0.2,
                 )
             except Exception as exc:  # a failed review keeps take 1
-                self.judge_failed(f"shot {i + 1}: review take 1", exc)
+                self.failed(f"shot {i + 1}: review take 1", exc, "take 1 stays")
                 return path
             if (
                 not isinstance(review, dict)
@@ -667,38 +670,53 @@ class Run:
                 "video",
             )
         except Exception as exc:  # a failed comparison keeps take 1
-            self.judge_failed(f"shot {i + 1}: take 1 vs take 2", exc)
+            self.failed(f"shot {i + 1}: take 1 vs take 2", exc, "take 1 stays")
             return path
         return path2 if winner == judge2 else path
 
     def music(self, concept):
-        res = self.media_call(
-            "music bed",
-            MUSIC,
-            {
-                "prompt": f"{concept.get('music', 'cinematic instrumental')}. Instrumental only, about 20 seconds, ends cleanly."
-            },
-        )
-        url = (res.get("audio") or {}).get("url")
-        return media.download(url, self.dir / "music.wav") if url else None
+        """The music bed. If the model refuses the concept's prompt (for example a content flag),
+        one retry with a fixed neutral prompt; if that fails too, the film goes on without music."""
+        tail = ". Instrumental only, about 20 seconds, ends cleanly."
+        tries = [
+            ("music bed", f"{concept.get('music', 'cinematic instrumental')}{tail}"),
+            ("music bed (retry, neutral prompt)", f"{MUSIC_NEUTRAL}{tail}"),
+        ]
+        for n, (name, prompt) in enumerate(tries):
+            if n and self.left() < 240:
+                self.skip(name, "time budget")
+                break
+            try:
+                res = self.media_call(name, MUSIC, {"prompt": prompt})
+                url = (res.get("audio") or {}).get("url")
+                if url:
+                    return media.download(url, self.dir / "music.wav")
+            except Exception as exc:
+                self.failed(name, exc, "the film goes on without this part")
+        return None
 
     def end_card(self, concept):
+        """The end card. If it fails, the film ends on its last shot."""
         words = (
             f"'{concept.get('brand', '')}' and below it '{concept.get('end_line', '')}'"
         )
-        res = self.media_call(
-            "end card",
-            IMAGE,
-            {
-                "prompt": f"A minimal end card for a film. Clean, well-kerned typography that reads exactly {words}. Style: {concept.get('style_bible', '')}. Plenty of empty space, no other text.",
-                "num_images": 1,
-                "aspect_ratio": "16:9",
-                "resolution": "2K",
-                "output_format": "png",
-            },
-        )
-        url = (res.get("images") or [{}])[0].get("url")
-        return media.download(url, self.dir / "end_card.png") if url else None
+        try:
+            res = self.media_call(
+                "end card",
+                IMAGE,
+                {
+                    "prompt": f"A minimal end card for a film. Clean, well-kerned typography that reads exactly {words}. Style: {concept.get('style_bible', '')}. Plenty of empty space, no other text.",
+                    "num_images": 1,
+                    "aspect_ratio": "16:9",
+                    "resolution": "2K",
+                    "output_format": "png",
+                },
+            )
+            url = (res.get("images") or [{}])[0].get("url")
+            return media.download(url, self.dir / "end_card.png") if url else None
+        except Exception as exc:
+            self.failed("end card", exc, "the film goes on without this part")
+            return None
 
     def go(self):
         base_f = self.pool.submit(self.baseline)
@@ -726,10 +744,16 @@ class Run:
         if card:
             parts.append(media.still(card, self.dir / "part_end.mp4", 3.0))
         joined = media.concat(parts, self.dir / "joined.mp4")
-        music = music_f.result()
+        music = (
+            music_f.result()
+        )  # music() and end_card() return None on failure, never raise
         if music:
-            media.mix_music(joined, music, self.final)
-        else:
+            try:
+                media.mix_music(joined, music, self.final)
+            except Exception as exc:
+                self.failed("music mix", exc, "the film goes on without music")
+                music = None
+        if not music:
             joined.replace(self.final)
         self.trace.step(
             "cut and mix (ffmpeg, local)",

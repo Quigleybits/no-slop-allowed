@@ -82,7 +82,12 @@ def fake_router(system):
     raise AssertionError("unknown system prompt")
 
 
-FAIL_VIDEO_JUDGE = os.environ.get("DRY_FAIL_VIDEO_JUDGE")  # "all": every video judge fails; "pairs": only 2-video calls fail
+FAIL_VIDEO_JUDGE = os.environ.get(
+    "DRY_FAIL_VIDEO_JUDGE"
+)  # "all": every video judge fails; "pairs": only 2-video calls fail
+FAIL_PARTS = (
+    os.environ.get("DRY_FAIL_PARTS") == "1"
+)  # first music call and the end card fail
 
 
 def fake_send(endpoint, args, timeout):
@@ -94,6 +99,14 @@ def fake_send(endpoint, args, timeout):
         # what the judge provider answered when two 1080p takes passed its 20 MB request limit
         raise RuntimeError(
             "fal job failed: RuntimeError: result HTTP 422: Request body exceeds the provider maximum size"
+        )
+    if FAIL_PARTS and (
+        (endpoint == "fal-ai/lyria3/pro" and calls.count(endpoint) == 1)
+        or str(args.get("prompt", "")).startswith("A minimal end card")
+    ):
+        # the first music prompt and the end card are refused, as Lyria refused a music prompt on 28 Nov
+        raise RuntimeError(
+            "fal job failed: RuntimeError: result HTTP 422: content_policy_violation"
         )
     if endpoint.startswith("openrouter/"):
         return {
@@ -165,13 +178,32 @@ if FAIL_VIDEO_JUDGE:
     assert data.get("finished_at"), "run not finished"
     assert "error" not in data, data.get("error")
     assert "error" in data.get("vs_baseline", {}), data.get("vs_baseline")
-    reviews_failed = sum("review take 1: judge failed" in n for n in names)
-    pair_fails = sum(n.startswith("shot") and "take 1 vs take 2" in n and "failed" in n for n in names)
+    reviews_failed = sum("review take 1: failed" in n for n in names)
+    pair_fails = sum(
+        n.startswith("shot") and "take 1 vs take 2" in n and "failed" in n
+        for n in names
+    )
     if FAIL_VIDEO_JUDGE == "all":
         assert reviews_failed == 3, names
     else:
         assert reviews_failed == 0 and pair_fails >= 3, names
     print(
         "judge-failure check: OK (final.mp4 made, vs_baseline.error recorded, take 1 kept)"
+    )
+if FAIL_PARTS:
+    # a refused music prompt gets one neutral retry; a failed end card is left out; the run still finishes
+    traces = sorted(OUT.glob("01-ep-133/*/traces.json"))[-1]
+    data = json.loads(traces.read_text(encoding="utf-8"))
+    names = [s["name"] for s in data["steps"]]
+    assert code == 0, f"exit code {code}"
+    assert (traces.parent / "final.mp4").exists(), "no final.mp4"
+    assert "error" not in data, data.get("error")
+    assert "music bed: failed, the film goes on without this part" in names, names
+    assert "music bed (retry, neutral prompt)" in names, names
+    assert "end card: failed, the film goes on without this part" in names, names
+    assert (traces.parent / "music.wav").exists(), "no music after the retry"
+    assert not (traces.parent / "part_end.mp4").exists(), "end card part made"
+    print(
+        "part-failure check: OK (music retried with the neutral prompt, no end card, final.mp4 made)"
     )
 sys.exit(code)
