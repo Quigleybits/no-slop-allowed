@@ -24,7 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import guard, media, taste
+from . import experts, guard, media, taste
 
 PLANNER = "anthropic/claude-opus-5.5"  # writes; never judges
 JUDGE = "openai/gpt-6-sol"  # judges text
@@ -138,14 +138,26 @@ def side(value) -> str:
 
 
 class Run:
-    def __init__(self, brief_path: Path, out_root: Path, taste_name: str | None):
+    def __init__(
+        self,
+        brief_path: Path,
+        out_root: Path,
+        taste_name: str | None,
+        expert: str | None = None,
+    ):
         self.brief_text = brief_path.read_text(encoding="utf-8")
         slug = (
             re.sub(r"[^a-z0-9-]+", "-", brief_path.stem.lower()).strip("-")[:40]
             or "brief"
         )
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-        self.dir = out_root / slug / f"{stamp}_veo3.1-fast_1920x1080_nbpro-2k_audio-on"
+        label = f"_expert-{expert}" if expert else ""
+        self.dir = (
+            out_root / slug / f"{stamp}_veo3.1-fast_1920x1080_nbpro-2k_audio-on{label}"
+        )
+        self.expert = (
+            expert  # None (off), "auto" (the spec step routes) or a forced card name
+        )
         self.dir.mkdir(parents=True, exist_ok=False)
         self.id = f"{slug}-{stamp}"
         self.final = self.dir / "final.mp4"
@@ -307,10 +319,24 @@ class Run:
             "spec: rubric, taste, 12 ideas",
             ROUTER,
             PLANNER,
-            SPEC_SYSTEM,
+            SPEC_SYSTEM
+            + ("\n\n" + experts.spec_add() if self.expert == "auto" else ""),
             f"Brief:\n\n{self.brief_text}",
             inputs={"brief": self.brief_text},
         )
+        if self.expert == "auto":
+            routed = experts.choose(spec.get("experts"))
+        else:
+            routed = [self.expert] if self.expert else []
+        if self.expert:
+            self.trace.data["expert"] = {
+                "candidates": routed,
+                "reason": spec.get("experts_reason", "")
+                if self.expert == "auto"
+                else "",
+                "forced": self.expert != "auto",
+                "fallback": not routed,  # no valid name: the run goes on with no expert card
+            }
         name = self.forced_taste or str(spec.get("taste", "")).strip()
         if name not in taste.CARDS:
             name = "stop-the-scroll"
@@ -345,7 +371,7 @@ class Run:
             "expand: 3 full concepts",
             ROUTER,
             PLANNER,
-            EXPAND_SYSTEM,
+            EXPAND_SYSTEM + ("\n\n" + experts.expand_add(routed) if routed else ""),
             f"{context}\n\nIdeas to expand:\n{json.dumps(keep, indent=1, ensure_ascii=False)}",
             max_tokens=4000,
         )
@@ -365,18 +391,30 @@ class Run:
             temperature=0.3,
         )
         concept = pick.get("concept")
+        ranking = pick.get("ranking") or [0]
+        top = concepts[
+            ranking[0]
+            if isinstance(ranking[0], int) and 0 <= ranking[0] < len(concepts)
+            else 0
+        ]
         if (
             not isinstance(concept, dict)
             or not isinstance(concept.get("shots"), list)
             or len(concept["shots"]) < 2
         ):
-            ranking = pick.get("ranking") or [0]
-            concept = concepts[
-                ranking[0]
-                if isinstance(ranking[0], int) and 0 <= ranking[0] < len(concepts)
-                else 0
-            ]
+            concept = top
         concept["shots"] = concept["shots"][:3]
+        if routed:
+            # the winner's expert; else the ranked concept's; else the router's first choice
+            winner = next(
+                (n for n in (concept.get("expert"), top.get("expert")) if n in routed),
+                routed[0],
+            )
+            concept["expert"] = winner
+            self.card += "\n\n" + experts.render(winner)
+            self.trace.data["expert"].update(
+                {"winner": winner, "text": experts.render(winner)}
+            )
         return concept
 
     def baseline(self):
@@ -709,13 +747,18 @@ def main(argv=None) -> int:
         type=float,
         help="time budget per run in minutes; optional repair steps are skipped when time runs short",
     )
+    ap.add_argument(
+        "--expert",
+        choices=["auto", *sorted(experts.EXPERTS)],
+        help="expert card (medium and shot grammar): auto lets the spec step route 2, a name forces one; no flag = off",
+    )
     args = ap.parse_args(argv)
     global PLANNER, JUDGE
     PLANNER = args.planner or PLANNER
     JUDGE = args.judge or JUDGE
     if args.prompts:
         load_prompt_set(args.prompts)
-    runs = [Run(b, args.out, args.taste) for b in args.briefs]
+    runs = [Run(b, args.out, args.taste, args.expert) for b in args.briefs]
     for r in runs:
         if args.budget_min:
             r.deadline = time.time() + args.budget_min * 60
@@ -725,6 +768,7 @@ def main(argv=None) -> int:
                 "planner": PLANNER,
                 "judge": JUDGE,
                 "budget_min": args.budget_min,
+                "expert": args.expert,
             }
         )
         r.trace.save()

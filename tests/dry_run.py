@@ -2,7 +2,7 @@
 
 Every call still goes through guard.admit (on a temporary ledger), so this also proves that the
 guard accepts every argument set the pipeline sends. No network, no key.
-Run: python tests/dry_run.py <fixtures dir> <output dir>
+Run: python tests/dry_run.py <fixtures dir> <output dir> [pipeline flags]
 """
 
 import json
@@ -35,7 +35,7 @@ calls = []
 
 
 def fake_router(system):
-    if system == pipeline.SPEC_SYSTEM:
+    if system.startswith(pipeline.SPEC_SYSTEM):
         return {
             "audience": "a",
             "objective": "o",
@@ -45,14 +45,16 @@ def fake_router(system):
             "taste": "delight",
             "taste_reason": "r",
             "ideas": [{"device": "d", "idea": f"i{n}"} for n in range(12)],
+            "experts": ["nope", "graphic-set", "surreal-metaphor"],
+            "experts_reason": "r",
         }
-    if system == pipeline.SHORTLIST_SYSTEM:
+    if system.startswith(pipeline.SHORTLIST_SYSTEM):
         return {"keep": [1, 5, 9], "why": ["a", "b", "c"]}
-    if system == pipeline.EXPAND_SYSTEM:
-        return {"concepts": [CONCEPT, CONCEPT, CONCEPT]}
-    if system == pipeline.PICK_SYSTEM:
+    if system.startswith(pipeline.EXPAND_SYSTEM):
+        return {"concepts": [{**CONCEPT, "expert": "graphic-set"}, {**CONCEPT, "expert": "surreal-metaphor"}, CONCEPT]}
+    if system.startswith(pipeline.PICK_SYSTEM):
         return {"ranking": [2, 0, 1], "reason": "r", "concept": CONCEPT}
-    if system == pipeline.FRAME_PAIR:
+    if system.startswith(pipeline.FRAME_PAIR):
         return {
             "winner": "B",
             "reason": "r",
@@ -60,11 +62,11 @@ def fake_router(system):
             "weakest_element": "light",
             "fix": "better light",
         }
-    if system == pipeline.CLIP_REVIEW:
+    if system.startswith(pipeline.CLIP_REVIEW):
         return {"good_enough": False, "weakest_element": "morph", "fix": "slower move"}
-    if system == pipeline.CLIP_PAIR:
+    if system.startswith(pipeline.CLIP_PAIR):
         return {"winner": "A", "reason": "r"}
-    if system == pipeline.FINAL_PAIR:
+    if system.startswith(pipeline.FINAL_PAIR):
         return {
             "winner": "B",
             "novelty_winner": "B",
@@ -131,7 +133,7 @@ for bad in (
         pass
 
 OUT.mkdir(parents=True, exist_ok=True)
-code = pipeline.main(["briefs/01-ep-133.md", "--out", str(OUT)])
+code = pipeline.main(["briefs/01-ep-133.md", "--out", str(OUT), *sys.argv[3:]])  # extra args pass through, e.g. --expert auto
 print("calls:", {e: calls.count(e) for e in sorted(set(calls))})
 print("booked (max):", round(guard.spent(), 2))
 sys.exit(code)
