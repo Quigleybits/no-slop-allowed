@@ -23,3 +23,4 @@ outputs/**/assets/
 outputs/**/edit/
 outputs/**/research/
 outputs/**/cut-*.mp4
+outputs/**/*_judge.mp4
