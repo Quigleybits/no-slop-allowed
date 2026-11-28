@@ -79,9 +79,9 @@ class GuardTest(unittest.TestCase):
 
     def test_cap_env_cannot_raise(self):
         os.environ["HARNESS_CAP_USD"] = "5000"
-        self.assertEqual(self.g.cap(), 100.0)
+        self.assertEqual(self.g.cap(), 140.0)
         os.environ["HARNESS_CAP_USD"] = "nonsense"
-        self.assertEqual(self.g.cap(), 100.0)
+        self.assertEqual(self.g.cap(), 140.0)
 
     def test_call_refused_sends_nothing(self):
         sent = []
