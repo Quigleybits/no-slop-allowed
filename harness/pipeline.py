@@ -15,6 +15,7 @@
 
 import argparse
 import json
+import math
 import re
 import sys
 import threading
@@ -98,6 +99,16 @@ class Trace:
         with self._lock:
             self._step(name, model, inputs, prompt, calls, outputs, t0)
 
+    def put(self, **fields):
+        """Set top-level fields under the save lock, so a save in another thread never sees a dict change size."""
+        with self._lock:
+            self.data.update(fields)
+
+    def merge(self, key, fields):
+        """Replace a top-level dict with an updated copy, under the save lock."""
+        with self._lock:
+            self.data[key] = {**self.data.get(key, {}), **fields}
+
     def _step(self, name, model, inputs, prompt, calls, outputs, t0):
         self.data["steps"].append(
             {
@@ -131,6 +142,18 @@ def parse_json(text: str):
     if start < 0 or end < start:
         raise ValueError("no JSON object in the model answer")
     return json.loads(text[start : end + 1])
+
+
+def top_index(ranking, n: int) -> int:
+    """The first index of a judge's ranking if the ranking is a list of ints and that index is in range, else 0."""
+    if (
+        isinstance(ranking, list)
+        and ranking
+        and all(type(i) is int for i in ranking)
+        and 0 <= ranking[0] < n
+    ):
+        return ranking[0]
+    return 0
 
 
 def side(value) -> str:
@@ -295,11 +318,16 @@ class Run:
         results = list(self.judges.map(vote, orders))  # both orders at once
         votes = [v for _, v in results]
         winner = challenger if votes == [challenger, challenger] else champion
-        return winner, votes, results[0][0]
+        verdict = next(
+            (r for r, _ in results if r), results[0][0]
+        )  # first non-empty verdict
+        return winner, votes, verdict
 
     def left(self) -> float:
         """Seconds left in the time budget (infinite without --budget-min)."""
-        return float("inf") if self.deadline is None else self.deadline - time.time()
+        return (
+            float("inf") if self.deadline is None else self.deadline - time.monotonic()
+        )
 
     def skip(self, name, reason):
         """Record a step that the time budget skipped, so the trace says what did not run."""
@@ -329,29 +357,33 @@ class Run:
         else:
             routed = [self.expert] if self.expert else []
         if self.expert:
-            self.trace.data["expert"] = {
-                "candidates": routed,
-                "reason": spec.get("experts_reason", "")
-                if self.expert == "auto"
-                else "",
-                "forced": self.expert != "auto",
-                "fallback": not routed,  # no valid name: the run goes on with no expert card
-            }
+            self.trace.put(
+                expert={
+                    "candidates": routed,
+                    "reason": spec.get("experts_reason", "")
+                    if self.expert == "auto"
+                    else "",
+                    "forced": self.expert != "auto",
+                    "fallback": not routed,  # no valid name: the run goes on with no expert card
+                }
+            )
         name = self.forced_taste or str(spec.get("taste", "")).strip()
         if name not in taste.CARDS:
             name = "stop-the-scroll"
         self.card = taste.render(name)
-        self.trace.data["taste"] = {
-            "card": name,
-            "reason": spec.get("taste_reason", ""),
-            "forced": bool(self.forced_taste),
-            "text": self.card,
-        }
         rubric = {
             k: spec.get(k)
             for k in ("audience", "objective", "truths", "must_haves", "banned_cliches")
         }
-        self.trace.data["rubric"] = rubric
+        self.trace.put(
+            taste={
+                "card": name,
+                "reason": spec.get("taste_reason", ""),
+                "forced": bool(self.forced_taste),
+                "text": self.card,
+            },
+            rubric=rubric,
+        )
         ideas = spec.get("ideas", [])[:12]
         context = f"Brief:\n\n{self.brief_text}\n\nRubric:\n{json.dumps(rubric, ensure_ascii=False)}\n\n{self.card}"
         short = self.ask(
@@ -391,29 +423,25 @@ class Run:
             temperature=0.3,
         )
         concept = pick.get("concept")
-        ranking = pick.get("ranking") or [0]
-        top = concepts[
-            ranking[0]
-            if isinstance(ranking[0], int) and 0 <= ranking[0] < len(concepts)
-            else 0
-        ]
         if (
             not isinstance(concept, dict)
             or not isinstance(concept.get("shots"), list)
             or len(concept["shots"]) < 2
         ):
-            concept = top
+            concept = concepts[top_index(pick.get("ranking"), len(concepts))]
         concept["shots"] = concept["shots"][:3]
         if routed:
             # the winner's expert; else the ranked concept's; else the router's first choice
-            winner = next(
-                (n for n in (concept.get("expert"), top.get("expert")) if n in routed),
-                routed[0],
-            )
+            winner = concept.get("expert")
+            if winner not in routed:
+                top = concepts[top_index(pick.get("ranking"), len(concepts))]
+                winner = next(
+                    (n for n in (top.get("expert"),) if n in routed), routed[0]
+                )
             concept["expert"] = winner
             self.card += "\n\n" + experts.render(winner)
-            self.trace.data["expert"].update(
-                {"winner": winner, "text": experts.render(winner)}
+            self.trace.merge(
+                "expert", {"winner": winner, "text": experts.render(winner)}
             )
         return concept
 
@@ -614,7 +642,7 @@ class Run:
     def go(self):
         base_f = self.pool.submit(self.baseline)
         concept = self.plan()
-        self.trace.data["concept"] = concept
+        self.trace.put(concept=concept)
         self.trace.save()
         style = concept.get("style_bible", "")
         shots = concept["shots"]
@@ -671,9 +699,7 @@ class Run:
         try:
             base_url = base_f.result()
         except Exception as exc:
-            self.trace.data["baseline_error"] = (
-                f"{type(exc).__name__}: {str(exc)[:300]}"
-            )
+            self.trace.put(baseline_error=f"{type(exc).__name__}: {str(exc)[:300]}")
         if base_url and self.left() < 120:
             self.skip("final vs one-shot baseline", "time budget")
         elif base_url:
@@ -689,13 +715,15 @@ class Run:
                 final_url,
                 "video",
             )
-            self.trace.data["vs_baseline"] = {
-                "final_won_both_orders": winner == final_url,
-                "votes_for_final": sum(v == final_url for v in votes),
-                "of": len(votes),
-                "reason": first.get("reason", ""),
-            }
-        self.trace.data["finished_at"] = now()
+            self.trace.put(
+                vs_baseline={
+                    "final_won_both_orders": winner == final_url,
+                    "votes_for_final": sum(v == final_url for v in votes),
+                    "of": len(votes),
+                    "reason": first.get("reason", ""),
+                }
+            )
+        self.trace.put(finished_at=now())
         self.trace.save()
         return self.final
 
@@ -716,6 +744,17 @@ def load_prompt_set(name: str) -> None:
         if f.is_file():
             globals()[const] = f.read_text(encoding="utf-8").strip()
             print(f"prompt set {name}: {stage} loaded")
+
+
+def budget_minutes(text: str) -> float:
+    """--budget-min: a finite number of minutes above 0 (nan or inf would defeat the skips)."""
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a number: {text!r}") from None
+    if not math.isfinite(value) or value <= 0:
+        raise argparse.ArgumentTypeError("must be a finite number of minutes above 0")
+    return value
 
 
 def main(argv=None) -> int:
@@ -744,7 +783,7 @@ def main(argv=None) -> int:
     )
     ap.add_argument(
         "--budget-min",
-        type=float,
+        type=budget_minutes,
         help="time budget per run in minutes; optional repair steps are skipped when time runs short",
     )
     ap.add_argument(
@@ -761,15 +800,16 @@ def main(argv=None) -> int:
     runs = [Run(b, args.out, args.taste, args.expert) for b in args.briefs]
     for r in runs:
         if args.budget_min:
-            r.deadline = time.time() + args.budget_min * 60
-        r.trace.data["harness"].update(
+            r.deadline = time.monotonic() + args.budget_min * 60
+        r.trace.merge(
+            "harness",
             {
                 "prompt_set": args.prompts or "v1",
                 "planner": PLANNER,
                 "judge": JUDGE,
                 "budget_min": args.budget_min,
                 "expert": args.expert,
-            }
+            },
         )
         r.trace.save()
     with ThreadPoolExecutor(max_workers=len(runs)) as pool:
@@ -780,8 +820,9 @@ def main(argv=None) -> int:
             print(f"done: {fut.result().as_posix()}")
         except Exception as exc:
             code = 1
-            r.trace.data["error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
-            r.trace.data["finished_at"] = now()
+            r.trace.put(
+                error=f"{type(exc).__name__}: {str(exc)[:500]}", finished_at=now()
+            )
             r.trace.save()
             print(
                 f"failed: {r.dir.as_posix()}: {type(exc).__name__}: {exc}",

@@ -335,6 +335,33 @@ def _clean(exc: Exception) -> str:
     return _redact(f"{type(exc).__name__}: {exc}")[:400]
 
 
+QUEUE_STATES = ("IN_QUEUE", "IN_PROGRESS", "COMPLETED")
+
+
+def _queue_state(st: dict) -> tuple:
+    """(status, queue position) from a status answer: a known status or None, an int or None.
+    Nothing else from the answer reaches the log."""
+    status, pos = st.get("status"), st.get("queue_position")
+    return (
+        next((s for s in QUEUE_STATES if s == status), None),
+        pos if type(pos) is int else None,
+    )
+
+
+def _log_queue(endpoint: str, state: tuple, seconds: float) -> None:
+    """One stderr line per queue state change. Never raises: a log failure must not stop a booked job."""
+    if state[0] is None:
+        return
+    try:
+        print(
+            f"[fal] {endpoint} {state[0]} queue={state[1]} t={seconds:.0f}s",
+            file=sys.stderr,
+            flush=True,
+        )
+    except Exception:
+        pass
+
+
 def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
     """Submit one queue job with a single POST (never retried), then poll with GETs for the result.
     The key is only sent to the fixed fal queue host."""
@@ -359,18 +386,12 @@ def _send(endpoint: str, arguments: dict, timeout: float) -> dict:
                     raise TimeoutError(f"job did not finish in {timeout:.0f} s")
                 try:
                     r = http.get(status_url)
-                    st = (
-                        r.json()
-                        if r.status_code < 400
-                        else {"status": f"HTTP {r.status_code}"}
-                    )
-                    state = (st.get("status"), st.get("queue_position"))
+                    st = r.json() if r.status_code < 400 else {}
+                    if not isinstance(st, dict):
+                        st = {}
+                    state = _queue_state(st)
                     if state != last_state:
-                        print(
-                            f"[fal] {endpoint} {state[0]} queue={state[1]} t={time.time() - started:.0f}s",
-                            file=sys.stderr,
-                            flush=True,
-                        )
+                        _log_queue(endpoint, state, time.time() - started)
                         last_state = state
                     if st.get("status") == "COMPLETED":
                         break
